@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/ahv/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -24,7 +24,7 @@ import (
 )
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/ahv/config/physical-gpu-profiles Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/ahv/config/physical-gpu-profiles Get operation
 */
 type ListAhvPhysicalGpuProfilesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -124,7 +124,7 @@ func NewListAhvPhysicalGpuProfilesApiResponse() *ListAhvPhysicalGpuProfilesApiRe
 	p := new(ListAhvPhysicalGpuProfilesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.ListAhvPhysicalGpuProfilesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -152,7 +152,7 @@ func (p *ListAhvPhysicalGpuProfilesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/ahv/config/virtual-gpu-profiles Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/ahv/config/virtual-gpu-profiles Get operation
 */
 type ListAhvVirtualGpuProfilesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -252,7 +252,7 @@ func NewListAhvVirtualGpuProfilesApiResponse() *ListAhvVirtualGpuProfilesApiResp
 	p := new(ListAhvVirtualGpuProfilesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.ListAhvVirtualGpuProfilesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -280,7 +280,7 @@ func (p *ListAhvVirtualGpuProfilesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/ahv/config/pcie-devices Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/ahv/config/pcie-devices Get operation
 */
 type ListPcieDevicesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -380,7 +380,7 @@ func NewListPcieDevicesApiResponse() *ListPcieDevicesApiResponse {
 	p := new(ListPcieDevicesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.ListPcieDevicesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -570,7 +570,7 @@ func NewPcieDevice() *PcieDevice {
 	p := new(PcieDevice)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.PcieDevice"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -713,7 +713,7 @@ func NewPcieDeviceConfiguration() *PcieDeviceConfiguration {
 	p := new(PcieDeviceConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.PcieDeviceConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1084,7 +1084,7 @@ func NewPhysicalGpuProfile() *PhysicalGpuProfile {
 	p := new(PhysicalGpuProfile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.PhysicalGpuProfile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1179,7 +1179,7 @@ func NewPhysicalGpuProfileConfiguration() *PhysicalGpuProfileConfiguration {
 	p := new(PhysicalGpuProfileConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.PhysicalGpuProfileConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1304,7 +1304,7 @@ func NewVirtualGpuProfile() *VirtualGpuProfile {
 	p := new(VirtualGpuProfile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.VirtualGpuProfile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1447,7 +1447,7 @@ func NewVirtualGpuProfileConfiguration() *VirtualGpuProfileConfiguration {
 	p := new(VirtualGpuProfileConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.ahv.config.VirtualGpuProfileConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

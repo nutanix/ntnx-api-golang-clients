@@ -77,7 +77,7 @@ func (api *SSLCertificateServiceApi) GetSSLCertificate(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/ssl-certificate"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/ssl-certificate"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -144,7 +144,7 @@ func (api *SSLCertificateServiceApi) UpdateSSLCertificate(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/ssl-certificate"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/ssl-certificate"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

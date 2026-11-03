@@ -81,7 +81,7 @@ func (api *StorageContainersServiceApi) ClearThickProvisionedSpace(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers/{extId}/$actions/clear-thick-provisioned-space"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers/{extId}/$actions/clear-thick-provisioned-space"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -151,7 +151,7 @@ func (api *StorageContainersServiceApi) CreateStorageContainer(ctx context.Conte
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -221,7 +221,7 @@ func (api *StorageContainersServiceApi) DeleteStorageContainerById(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -291,7 +291,7 @@ func (api *StorageContainersServiceApi) GetStorageContainerById(ctx context.Cont
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -362,7 +362,7 @@ func (api *StorageContainersServiceApi) GetStorageContainerStats(ctx context.Con
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/stats/storage-containers/{extId}"
+	uri := "/api/clustermgmt/v4.4/stats/storage-containers/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -452,7 +452,7 @@ func (api *StorageContainersServiceApi) ListDataStoresByClusterId(ctx context.Co
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/storage-containers/datastores"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-containers/datastores"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -533,7 +533,7 @@ func (api *StorageContainersServiceApi) ListStorageContainers(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -612,7 +612,7 @@ func (api *StorageContainersServiceApi) MountStorageContainer(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers/{extId}/$actions/mount"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers/{extId}/$actions/mount"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -683,7 +683,7 @@ func (api *StorageContainersServiceApi) UnmountStorageContainer(ctx context.Cont
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers/{extId}/$actions/unmount"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers/{extId}/$actions/unmount"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -754,7 +754,7 @@ func (api *StorageContainersServiceApi) UpdateStorageContainerById(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/storage-containers/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/storage-containers/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

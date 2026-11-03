@@ -78,7 +78,7 @@ func (api *BmcServiceApi) GetBmcInfo(ctx context.Context, request *import2.GetBm
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -151,7 +151,7 @@ func (api *BmcServiceApi) UpdateBmcInfo(ctx context.Context, request *import2.Up
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

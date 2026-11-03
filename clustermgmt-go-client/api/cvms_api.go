@@ -78,7 +78,7 @@ func (api *CvmsServiceApi) GetCvmById(ctx context.Context, request *import11.Get
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -154,7 +154,7 @@ func (api *CvmsServiceApi) ListCvmsbyClusterId(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -237,7 +237,7 @@ func (api *CvmsServiceApi) ReconfigureCvms(ctx context.Context, request *import1
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms/$actions/reconfigure"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/$actions/reconfigure"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -309,7 +309,7 @@ func (api *CvmsServiceApi) UpdateCvmById(ctx context.Context, request *import11.
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

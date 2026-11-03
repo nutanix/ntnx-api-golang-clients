@@ -82,7 +82,7 @@ func (api *ClustersServiceApi) AddSnmpTransport(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/$actions/add-transports"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/add-transports"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -153,7 +153,7 @@ func (api *ClustersServiceApi) AssociateCategoriesToCluster(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/associate-categories"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/associate-categories"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -224,7 +224,7 @@ func (api *ClustersServiceApi) CheckHypervisorRequirements(ctx context.Context, 
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/check-hypervisor-requirements"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/check-hypervisor-requirements"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -295,7 +295,7 @@ func (api *ClustersServiceApi) ComputeNonMigratableVms(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/compute-non-migratable-vms"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/compute-non-migratable-vms"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -366,7 +366,7 @@ func (api *ClustersServiceApi) CreateCluster(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters"
+	uri := "/api/clustermgmt/v4.4/config/clusters"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -435,7 +435,7 @@ func (api *ClustersServiceApi) CreateRsyslogServer(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -506,7 +506,7 @@ func (api *ClustersServiceApi) CreateSnmpTrap(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -577,7 +577,7 @@ func (api *ClustersServiceApi) CreateSnmpUser(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -648,7 +648,7 @@ func (api *ClustersServiceApi) DeleteClusterById(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -719,7 +719,7 @@ func (api *ClustersServiceApi) DeleteRsyslogServerById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -791,7 +791,7 @@ func (api *ClustersServiceApi) DeleteSnmpTrapById(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -863,7 +863,7 @@ func (api *ClustersServiceApi) DeleteSnmpUserById(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -935,7 +935,7 @@ func (api *ClustersServiceApi) DisassociateCategoriesFromCluster(ctx context.Con
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/disassociate-categories"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/disassociate-categories"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1006,7 +1006,7 @@ func (api *ClustersServiceApi) DiscoverUnconfiguredNodes(ctx context.Context, re
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/discover-unconfigured-nodes"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/discover-unconfigured-nodes"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1078,7 +1078,7 @@ func (api *ClustersServiceApi) EnterHostMaintenance(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/enter-host-maintenance"
+	uri := "/api/clustermgmt/v4.4/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/enter-host-maintenance"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1155,7 +1155,7 @@ func (api *ClustersServiceApi) ExitHostMaintenance(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/exit-host-maintenance"
+	uri := "/api/clustermgmt/v4.4/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/exit-host-maintenance"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1231,7 +1231,7 @@ func (api *ClustersServiceApi) ExpandCluster(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/expand-cluster"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/expand-cluster"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1302,7 +1302,7 @@ func (api *ClustersServiceApi) FetchNodeNetworkingDetails(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/fetch-node-networking-details"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/fetch-node-networking-details"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1373,7 +1373,7 @@ func (api *ClustersServiceApi) FetchTaskResponse(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/task-response/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/task-response/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -1447,7 +1447,7 @@ func (api *ClustersServiceApi) GetClusterById(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -1522,7 +1522,7 @@ func (api *ClustersServiceApi) GetClusterStats(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/stats/clusters/{extId}"
+	uri := "/api/clustermgmt/v4.4/stats/clusters/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -1610,7 +1610,7 @@ func (api *ClustersServiceApi) GetHostById(ctx context.Context, request *import1
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1683,7 +1683,7 @@ func (api *ClustersServiceApi) GetHostNicById(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1765,7 +1765,7 @@ func (api *ClustersServiceApi) GetHostStats(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/stats/clusters/{clusterExtId}/hosts/{extId}"
+	uri := "/api/clustermgmt/v4.4/stats/clusters/{clusterExtId}/hosts/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1858,7 +1858,7 @@ func (api *ClustersServiceApi) GetNonMigratableVmsResultById(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/non-migratable-vms-result/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/non-migratable-vms-result/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -1930,7 +1930,7 @@ func (api *ClustersServiceApi) GetRackableUnitById(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/rackable-units/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/rackable-units/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2002,7 +2002,7 @@ func (api *ClustersServiceApi) GetRsyslogServerById(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2073,7 +2073,7 @@ func (api *ClustersServiceApi) GetSnmpConfigByClusterId(ctx context.Context, req
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2140,7 +2140,7 @@ func (api *ClustersServiceApi) GetSnmpTrapById(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2212,7 +2212,7 @@ func (api *ClustersServiceApi) GetSnmpUserById(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2285,7 +2285,7 @@ func (api *ClustersServiceApi) GetVirtualNicById(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2367,7 +2367,7 @@ func (api *ClustersServiceApi) ListClusters(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters"
+	uri := "/api/clustermgmt/v4.4/config/clusters"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -2452,7 +2452,7 @@ func (api *ClustersServiceApi) ListHostNics(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/host-nics"
+	uri := "/api/clustermgmt/v4.4/config/host-nics"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -2533,7 +2533,7 @@ func (api *ClustersServiceApi) ListHostNicsByHostId(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2625,7 +2625,7 @@ func (api *ClustersServiceApi) ListHosts(ctx context.Context, request *import10.
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/hosts"
+	uri := "/api/clustermgmt/v4.4/config/hosts"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -2709,7 +2709,7 @@ func (api *ClustersServiceApi) ListHostsByClusterId(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2802,7 +2802,7 @@ func (api *ClustersServiceApi) ListPhysicalGpuProfiles(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/physical-gpu-profiles"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/physical-gpu-profiles"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2881,7 +2881,7 @@ func (api *ClustersServiceApi) ListRackableUnitsByClusterId(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/rackable-units"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/rackable-units"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -2947,7 +2947,7 @@ func (api *ClustersServiceApi) ListRsyslogServersByClusterId(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3021,7 +3021,7 @@ func (api *ClustersServiceApi) ListVirtualGpuProfiles(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/virtual-gpu-profiles"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/virtual-gpu-profiles"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3106,7 +3106,7 @@ func (api *ClustersServiceApi) ListVirtualNicsByHostId(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3194,7 +3194,7 @@ func (api *ClustersServiceApi) RemoveNode(ctx context.Context, request *import10
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/remove-node"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/remove-node"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3265,7 +3265,7 @@ func (api *ClustersServiceApi) RemoveSnmpTransport(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/$actions/remove-transports"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/remove-transports"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3336,7 +3336,7 @@ func (api *ClustersServiceApi) UpdateClusterById(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -3408,7 +3408,7 @@ func (api *ClustersServiceApi) UpdateRsyslogServerById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3484,7 +3484,7 @@ func (api *ClustersServiceApi) UpdateSnmpStatus(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/$actions/update-status"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/update-status"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3556,7 +3556,7 @@ func (api *ClustersServiceApi) UpdateSnmpTrapById(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3633,7 +3633,7 @@ func (api *ClustersServiceApi) UpdateSnmpUserById(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -3709,7 +3709,7 @@ func (api *ClustersServiceApi) ValidateNode(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/validate-node"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/validate-node"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

@@ -77,7 +77,7 @@ func (api *ExternalStoragesServiceApi) CreateExternalStorage(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/external-storages"
+	uri := "/api/clustermgmt/v4.4/config/external-storages"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *ExternalStoragesServiceApi) GetExternalStorageById(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/external-storages/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/external-storages/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -211,7 +211,7 @@ func (api *ExternalStoragesServiceApi) ListExternalStorages(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/external-storages"
+	uri := "/api/clustermgmt/v4.4/config/external-storages"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -287,7 +287,7 @@ func (api *ExternalStoragesServiceApi) UpdateExternalStorageById(ctx context.Con
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/external-storages/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/external-storages/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

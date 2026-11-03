@@ -77,7 +77,7 @@ func (api *VcenterExtensionsServiceApi) GetVcenterExtensionById(ctx context.Cont
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/vcenter-extensions/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/vcenter-extensions/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -146,7 +146,7 @@ func (api *VcenterExtensionsServiceApi) ListVcenterExtensions(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/vcenter-extensions"
+	uri := "/api/clustermgmt/v4.4/config/vcenter-extensions"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -219,7 +219,7 @@ func (api *VcenterExtensionsServiceApi) RegisterVcenterExtension(ctx context.Con
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/vcenter-extensions/{extId}/$actions/register"
+	uri := "/api/clustermgmt/v4.4/config/vcenter-extensions/{extId}/$actions/register"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -290,7 +290,7 @@ func (api *VcenterExtensionsServiceApi) UnregisterVcenterExtension(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/vcenter-extensions/{extId}/$actions/unregister"
+	uri := "/api/clustermgmt/v4.4/config/vcenter-extensions/{extId}/$actions/unregister"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

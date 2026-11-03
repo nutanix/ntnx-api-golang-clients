@@ -79,7 +79,7 @@ func (api *EncryptionServiceApi) DownloadEncryptionKeysBackup(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/encryption-keys-backup/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/encryption-keys-backup/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -174,7 +174,7 @@ func (api *EncryptionServiceApi) GetEncryptionConfig(ctx context.Context, reques
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/encryption-config"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/encryption-config"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -240,7 +240,7 @@ func (api *EncryptionServiceApi) PrepareEncryptionKeysBackup(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/$actions/prepare-encryption-keys-backup"
+	uri := "/api/clustermgmt/v4.4/config/clusters/$actions/prepare-encryption-keys-backup"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -305,7 +305,7 @@ func (api *EncryptionServiceApi) RotateEncryptionKeys(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/rotate-encryption-keys"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/rotate-encryption-keys"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -376,7 +376,7 @@ func (api *EncryptionServiceApi) UpdateEncryptionConfig(ctx context.Context, req
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/encryption-config"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/encryption-config"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -109,7 +109,7 @@ func (e AcropolisConnectionState) Ref() *AcropolisConnectionState {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{extId}/$actions/add-disk Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId}/$actions/add-disk Post operation
 */
 type AddDiskApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -209,7 +209,7 @@ func NewAddDiskApiResponse() *AddDiskApiResponse {
 	p := new(AddDiskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.AddDiskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -237,7 +237,7 @@ func (p *AddDiskApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/$actions/add-transports Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/add-transports Post operation
 */
 type AddSnmpTransportsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -337,7 +337,7 @@ func NewAddSnmpTransportsApiResponse() *AddSnmpTransportsApiResponse {
 	p := new(AddSnmpTransportsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.AddSnmpTransportsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -444,7 +444,7 @@ func (e AddressType) Ref() *AddressType {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/cluster-profiles/{extId}/$actions/apply Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId}/$actions/apply Post operation
 */
 type ApplyClusterProfileApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -544,7 +544,7 @@ func NewApplyClusterProfileApiResponse() *ApplyClusterProfileApiResponse {
 	p := new(ApplyClusterProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ApplyClusterProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -572,7 +572,7 @@ func (p *ApplyClusterProfileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/associate-categories Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/associate-categories Post operation
 */
 type AssociateCategoriesToClusterApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -672,7 +672,7 @@ func NewAssociateCategoriesToClusterApiResponse() *AssociateCategoriesToClusterA
 	p := new(AssociateCategoriesToClusterApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.AssociateCategoriesToClusterApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -796,7 +796,7 @@ func NewAttributeItem() *AttributeItem {
 	p := new(AttributeItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.AttributeItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -899,7 +899,7 @@ func NewAuthorizedPublicKey() *AuthorizedPublicKey {
 	p := new(AuthorizedPublicKey)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.AuthorizedPublicKey"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1014,7 +1014,7 @@ func NewBackplaneNetworkParams() *BackplaneNetworkParams {
 	p := new(BackplaneNetworkParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.BackplaneNetworkParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1117,7 +1117,7 @@ func NewBlockItem() *BlockItem {
 	p := new(BlockItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.BlockItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1222,7 +1222,7 @@ func NewBmcInfo() *BmcInfo {
 	p := new(BmcInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.BmcInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1404,7 +1404,7 @@ func NewBuildInfo() *BuildInfo {
 	p := new(BuildInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.BuildInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1531,7 +1531,7 @@ func NewBuildReference() *BuildReference {
 	p := new(BuildReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.BuildReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1626,7 +1626,7 @@ func NewBundleInfo() *BundleInfo {
 	p := new(BundleInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.BundleInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1736,7 +1736,7 @@ func NewBundleParam() *BundleParam {
 	p := new(BundleParam)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.BundleParam"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1921,7 +1921,7 @@ func NewCategoryEntityReferences() *CategoryEntityReferences {
 	p := new(CategoryEntityReferences)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CategoryEntityReferences"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2108,7 +2108,7 @@ func NewCertificate() *Certificate {
 	p := new(Certificate)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Certificate"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2262,7 +2262,7 @@ func NewCertificateAuthority() *CertificateAuthority {
 	p := new(CertificateAuthority)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CertificateAuthority"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2413,7 +2413,7 @@ func NewCertificateAuthorityProjection() *CertificateAuthorityProjection {
 	p := new(CertificateAuthorityProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CertificateAuthorityProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2613,7 +2613,7 @@ func NewCertificateConfigInfo() *CertificateConfigInfo {
 	p := new(CertificateConfigInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CertificateConfigInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2846,7 +2846,7 @@ func NewCertificateDetail() *CertificateDetail {
 	p := new(CertificateDetail)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CertificateDetail"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3070,7 +3070,7 @@ func NewCertificateInfo() *CertificateInfo {
 	p := new(CertificateInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CertificateInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3189,7 +3189,7 @@ func NewCertificateMetadata() *CertificateMetadata {
 	p := new(CertificateMetadata)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CertificateMetadata"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3373,7 +3373,7 @@ func NewCertificateProjection() *CertificateProjection {
 	p := new(CertificateProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CertificateProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3483,14 +3483,14 @@ func NewChangePasswordSpec() *ChangePasswordSpec {
 	p := new(ChangePasswordSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ChangePasswordSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/system-user-passwords/{extId}/$actions/change-password Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/system-user-passwords/{extId}/$actions/change-password Post operation
 */
 type ChangeSystemUserPasswordApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -3590,7 +3590,7 @@ func NewChangeSystemUserPasswordApiResponse() *ChangeSystemUserPasswordApiRespon
 	p := new(ChangeSystemUserPasswordApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ChangeSystemUserPasswordApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3618,7 +3618,7 @@ func (p *ChangeSystemUserPasswordApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/check-hypervisor-requirements Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/check-hypervisor-requirements Post operation
 */
 type CheckHypervisorRequirementsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -3718,7 +3718,7 @@ func NewCheckHypervisorRequirementsApiResponse() *CheckHypervisorRequirementsApi
 	p := new(CheckHypervisorRequirementsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CheckHypervisorRequirementsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3746,7 +3746,7 @@ func (p *CheckHypervisorRequirementsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers/{extId}/$actions/clear-thick-provisioned-space Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId}/$actions/clear-thick-provisioned-space Post operation
 */
 type ClearThickProvisionedSpaceApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -3846,7 +3846,7 @@ func NewClearThickProvisionedSpaceApiResponse() *ClearThickProvisionedSpaceApiRe
 	p := new(ClearThickProvisionedSpaceApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClearThickProvisionedSpaceApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4058,7 +4058,7 @@ func NewCluster() *Cluster {
 	p := new(Cluster)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Cluster"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4160,7 +4160,7 @@ func NewClusterAggregate() *ClusterAggregate {
 	p := new(ClusterAggregate)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterAggregate"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4361,7 +4361,7 @@ func NewClusterConfig() *ClusterConfig {
 	p := new(ClusterConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4602,7 +4602,7 @@ func NewClusterConfigReference() *ClusterConfigReference {
 	p := new(ClusterConfigReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterConfigReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4912,7 +4912,7 @@ func NewClusterGroup() *ClusterGroup {
 	p := new(ClusterGroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterGroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5066,7 +5066,7 @@ func NewClusterNetwork() *ClusterNetwork {
 	p := new(ClusterNetwork)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterNetwork"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5275,7 +5275,7 @@ func NewClusterNetworkReference() *ClusterNetworkReference {
 	p := new(ClusterNetworkReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterNetworkReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5552,7 +5552,7 @@ func NewClusterProfile() *ClusterProfile {
 	p := new(ClusterProfile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterProfile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5829,7 +5829,7 @@ func NewClusterProfileProjection() *ClusterProfileProjection {
 	p := new(ClusterProfileProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterProfileProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6035,7 +6035,7 @@ func NewClusterProjection() *ClusterProjection {
 	p := new(ClusterProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6138,7 +6138,7 @@ func NewClusterReference() *ClusterReference {
 	p := new(ClusterReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6237,7 +6237,7 @@ func NewClusterReferenceListSpec() *ClusterReferenceListSpec {
 	p := new(ClusterReferenceListSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterReferenceListSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6333,7 +6333,7 @@ func NewClusterTimeValuePair() *ClusterTimeValuePair {
 	p := new(ClusterTimeValuePair)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ClusterTimeValuePair"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6535,7 +6535,7 @@ func NewComponentFaultTolerance() *ComponentFaultTolerance {
 	p := new(ComponentFaultTolerance)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ComponentFaultTolerance"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6785,14 +6785,14 @@ func NewComputeNodeItem() *ComputeNodeItem {
 	p := new(ComputeNodeItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ComputeNodeItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/compute-non-migratable-vms Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/compute-non-migratable-vms Post operation
 */
 type ComputeNonMigratableVmsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -6892,7 +6892,7 @@ func NewComputeNonMigratableVmsApiResponse() *ComputeNonMigratableVmsApiResponse
 	p := new(ComputeNonMigratableVmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ComputeNonMigratableVmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7021,7 +7021,7 @@ func NewComputeNonMigratableVmsSpec() *ComputeNonMigratableVmsSpec {
 	p := new(ComputeNonMigratableVmsSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ComputeNonMigratableVmsSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7170,7 +7170,7 @@ func NewConfigParams() *ConfigParams {
 	p := new(ConfigParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ConfigParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7411,14 +7411,14 @@ func NewControllerVmReference() *ControllerVmReference {
 	p := new(ControllerVmReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ControllerVmReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/certificates Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates Post operation
 */
 type CreateCertificateApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -7518,7 +7518,7 @@ func NewCreateCertificateApiResponse() *CreateCertificateApiResponse {
 	p := new(CreateCertificateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateCertificateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7546,7 +7546,7 @@ func (p *CreateCertificateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities Post operation
 */
 type CreateCertificateAuthorityApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -7646,7 +7646,7 @@ func NewCreateCertificateAuthorityApiResponse() *CreateCertificateAuthorityApiRe
 	p := new(CreateCertificateAuthorityApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateCertificateAuthorityApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7674,7 +7674,7 @@ func (p *CreateCertificateAuthorityApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters Post operation
 */
 type CreateClusterApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -7774,7 +7774,7 @@ func NewCreateClusterApiResponse() *CreateClusterApiResponse {
 	p := new(CreateClusterApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateClusterApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7802,7 +7802,7 @@ func (p *CreateClusterApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/cluster-profiles Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles Post operation
 */
 type CreateClusterProfileApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -7902,7 +7902,7 @@ func NewCreateClusterProfileApiResponse() *CreateClusterProfileApiResponse {
 	p := new(CreateClusterProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateClusterProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7930,7 +7930,7 @@ func (p *CreateClusterProfileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs Post operation
 */
 type CreateCsrApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8030,7 +8030,7 @@ func NewCreateCsrApiResponse() *CreateCsrApiResponse {
 	p := new(CreateCsrApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateCsrApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8058,7 +8058,7 @@ func (p *CreateCsrApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/external-storages Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages Post operation
 */
 type CreateExternalStorageApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8158,7 +8158,7 @@ func NewCreateExternalStorageApiResponse() *CreateExternalStorageApiResponse {
 	p := new(CreateExternalStorageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateExternalStorageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8186,7 +8186,7 @@ func (p *CreateExternalStorageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools Post operation
 */
 type CreateIpPoolApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8286,7 +8286,7 @@ func NewCreateIpPoolApiResponse() *CreateIpPoolApiResponse {
 	p := new(CreateIpPoolApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateIpPoolApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8314,7 +8314,7 @@ func (p *CreateIpPoolApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments Post operation
 */
 type CreateNetworkSegmentApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8414,7 +8414,7 @@ func NewCreateNetworkSegmentApiResponse() *CreateNetworkSegmentApiResponse {
 	p := new(CreateNetworkSegmentApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateNetworkSegmentApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8442,7 +8442,7 @@ func (p *CreateNetworkSegmentApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers Post operation
 */
 type CreateRsyslogServerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8542,7 +8542,7 @@ func NewCreateRsyslogServerApiResponse() *CreateRsyslogServerApiResponse {
 	p := new(CreateRsyslogServerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateRsyslogServerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8570,7 +8570,7 @@ func (p *CreateRsyslogServerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps Post operation
 */
 type CreateSnmpTrapApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8670,7 +8670,7 @@ func NewCreateSnmpTrapApiResponse() *CreateSnmpTrapApiResponse {
 	p := new(CreateSnmpTrapApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateSnmpTrapApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8698,7 +8698,7 @@ func (p *CreateSnmpTrapApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users Post operation
 */
 type CreateSnmpUserApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8798,7 +8798,7 @@ func NewCreateSnmpUserApiResponse() *CreateSnmpUserApiResponse {
 	p := new(CreateSnmpUserApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateSnmpUserApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8826,7 +8826,7 @@ func (p *CreateSnmpUserApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers Post operation
 */
 type CreateStorageContainerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -8926,7 +8926,7 @@ func NewCreateStorageContainerApiResponse() *CreateStorageContainerApiResponse {
 	p := new(CreateStorageContainerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CreateStorageContainerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9168,7 +9168,7 @@ func NewCsr() *Csr {
 	p := new(Csr)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Csr"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9303,7 +9303,7 @@ func NewCsrProjection() *CsrProjection {
 	p := new(CsrProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CsrProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9472,7 +9472,7 @@ func NewCvm() *Cvm {
 	p := new(Cvm)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Cvm"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9638,7 +9638,7 @@ func NewCvmProjection() *CvmProjection {
 	p := new(CvmProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CvmProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9741,7 +9741,7 @@ func NewCvmReconfigurationSpec() *CvmReconfigurationSpec {
 	p := new(CvmReconfigurationSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.CvmReconfigurationSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9913,7 +9913,7 @@ func NewDataStore() *DataStore {
 	p := new(DataStore)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DataStore"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10068,7 +10068,7 @@ func NewDataStoreMount() *DataStoreMount {
 	p := new(DataStoreMount)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DataStoreMount"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10199,14 +10199,14 @@ func NewDataStoreUnmount() *DataStoreUnmount {
 	p := new(DataStoreUnmount)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DataStoreUnmount"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities/{extId} Delete operation
 */
 type DeleteCertificateAuthorityApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -10306,7 +10306,7 @@ func NewDeleteCertificateAuthorityApiResponse() *DeleteCertificateAuthorityApiRe
 	p := new(DeleteCertificateAuthorityApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteCertificateAuthorityApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10334,7 +10334,7 @@ func (p *DeleteCertificateAuthorityApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId} Delete operation
 */
 type DeleteClusterApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -10434,7 +10434,7 @@ func NewDeleteClusterApiResponse() *DeleteClusterApiResponse {
 	p := new(DeleteClusterApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteClusterApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10462,7 +10462,7 @@ func (p *DeleteClusterApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/cluster-profiles/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId} Delete operation
 */
 type DeleteClusterProfileApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -10562,7 +10562,7 @@ func NewDeleteClusterProfileApiResponse() *DeleteClusterProfileApiResponse {
 	p := new(DeleteClusterProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteClusterProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10590,7 +10590,7 @@ func (p *DeleteClusterProfileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{extId} Delete operation
 */
 type DeleteCsrApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -10690,7 +10690,7 @@ func NewDeleteCsrApiResponse() *DeleteCsrApiResponse {
 	p := new(DeleteCsrApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteCsrApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10718,7 +10718,7 @@ func (p *DeleteCsrApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/disks/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/disks/{extId} Delete operation
 */
 type DeleteDiskApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -10818,7 +10818,7 @@ func NewDeleteDiskApiResponse() *DeleteDiskApiResponse {
 	p := new(DeleteDiskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteDiskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10846,7 +10846,7 @@ func (p *DeleteDiskApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId} Delete operation
 */
 type DeleteIpPoolApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -10946,7 +10946,7 @@ func NewDeleteIpPoolApiResponse() *DeleteIpPoolApiResponse {
 	p := new(DeleteIpPoolApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteIpPoolApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10974,7 +10974,7 @@ func (p *DeleteIpPoolApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments/{extId} Delete operation
 */
 type DeleteNetworkSegmentApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -11074,7 +11074,7 @@ func NewDeleteNetworkSegmentApiResponse() *DeleteNetworkSegmentApiResponse {
 	p := new(DeleteNetworkSegmentApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteNetworkSegmentApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11102,7 +11102,7 @@ func (p *DeleteNetworkSegmentApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Delete operation
 */
 type DeleteRsyslogServerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -11202,7 +11202,7 @@ func NewDeleteRsyslogServerApiResponse() *DeleteRsyslogServerApiResponse {
 	p := new(DeleteRsyslogServerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteRsyslogServerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11230,7 +11230,7 @@ func (p *DeleteRsyslogServerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId} Delete operation
 */
 type DeleteSnmpTrapApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -11330,7 +11330,7 @@ func NewDeleteSnmpTrapApiResponse() *DeleteSnmpTrapApiResponse {
 	p := new(DeleteSnmpTrapApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteSnmpTrapApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11358,7 +11358,7 @@ func (p *DeleteSnmpTrapApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId} Delete operation
 */
 type DeleteSnmpUserApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -11458,7 +11458,7 @@ func NewDeleteSnmpUserApiResponse() *DeleteSnmpUserApiResponse {
 	p := new(DeleteSnmpUserApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteSnmpUserApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11486,7 +11486,7 @@ func (p *DeleteSnmpUserApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers/{extId} Delete operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId} Delete operation
 */
 type DeleteStorageContainerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -11586,7 +11586,7 @@ func NewDeleteStorageContainerApiResponse() *DeleteStorageContainerApiResponse {
 	p := new(DeleteStorageContainerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DeleteStorageContainerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11742,7 +11742,7 @@ func NewDellPowerFlexConfig() *DellPowerFlexConfig {
 	p := new(DellPowerFlexConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DellPowerFlexConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11874,7 +11874,7 @@ func NewDellPowerFlexConfigProjection() *DellPowerFlexConfigProjection {
 	p := new(DellPowerFlexConfigProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DellPowerFlexConfigProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11977,7 +11977,7 @@ func NewDellPowerStoreConfig() *DellPowerStoreConfig {
 	p := new(DellPowerStoreConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DellPowerStoreConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12077,7 +12077,7 @@ func NewDellPowerStoreConfigProjection() *DellPowerStoreConfigProjection {
 	p := new(DellPowerStoreConfigProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DellPowerStoreConfigProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12180,14 +12180,14 @@ func NewDigitalCertificateMapReference() *DigitalCertificateMapReference {
 	p := new(DigitalCertificateMapReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DigitalCertificateMapReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/disassociate-categories Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/disassociate-categories Post operation
 */
 type DisassociateCategoriesFromClusterApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -12287,7 +12287,7 @@ func NewDisassociateCategoriesFromClusterApiResponse() *DisassociateCategoriesFr
 	p := new(DisassociateCategoriesFromClusterApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DisassociateCategoriesFromClusterApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12315,7 +12315,7 @@ func (p *DisassociateCategoriesFromClusterApiResponse) SetData(v interface{}) er
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/cluster-profiles/{extId}/$actions/disassociate-cluster Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId}/$actions/disassociate-cluster Post operation
 */
 type DisassociateClusterFromClusterProfileApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -12415,7 +12415,7 @@ func NewDisassociateClusterFromClusterProfileApiResponse() *DisassociateClusterF
 	p := new(DisassociateClusterFromClusterProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DisassociateClusterFromClusterProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12443,7 +12443,7 @@ func (p *DisassociateClusterFromClusterProfileApiResponse) SetData(v interface{}
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/discover-unconfigured-nodes Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/discover-unconfigured-nodes Post operation
 */
 type DiscoverUnconfiguredNodesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -12543,7 +12543,7 @@ func NewDiscoverUnconfiguredNodesApiResponse() *DiscoverUnconfiguredNodesApiResp
 	p := new(DiscoverUnconfiguredNodesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiscoverUnconfiguredNodesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12833,7 +12833,7 @@ func NewDisk() *Disk {
 	p := new(Disk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Disk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12941,7 +12941,7 @@ func NewDiskAdditionSpec() *DiskAdditionSpec {
 	p := new(DiskAdditionSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiskAdditionSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13156,7 +13156,7 @@ func NewDiskAdvanceConfig() *DiskAdvanceConfig {
 	p := new(DiskAdvanceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiskAdvanceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13258,7 +13258,7 @@ func NewDiskAggregate() *DiskAggregate {
 	p := new(DiskAggregate)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiskAggregate"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13399,7 +13399,7 @@ func NewDiskGroup() *DiskGroup {
 	p := new(DiskGroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiskGroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13519,7 +13519,7 @@ func NewDiskPartitionInfo() *DiskPartitionInfo {
 	p := new(DiskPartitionInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiskPartitionInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13644,7 +13644,7 @@ func NewDiskReference() *DiskReference {
 	p := new(DiskReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiskReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13827,7 +13827,7 @@ func NewDiskTimeValuePair() *DiskTimeValuePair {
 	p := new(DiskTimeValuePair)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DiskTimeValuePair"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14015,7 +14015,7 @@ func NewDomainFaultTolerance() *DomainFaultTolerance {
 	p := new(DomainFaultTolerance)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DomainFaultTolerance"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14117,7 +14117,7 @@ func (e DomainType) Ref() *DomainType {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs/{csrExtId}/file Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{csrExtId}/file Get operation
 */
 type DownloadCsrApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -14217,7 +14217,7 @@ func NewDownloadCsrApiResponse() *DownloadCsrApiResponse {
 	p := new(DownloadCsrApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DownloadCsrApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14245,7 +14245,7 @@ func (p *DownloadCsrApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/encryption-keys-backup/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/encryption-keys-backup/{extId} Get operation
 */
 type DownloadEncryptionKeysBackupApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -14345,7 +14345,7 @@ func NewDownloadEncryptionKeysBackupApiResponse() *DownloadEncryptionKeysBackupA
 	p := new(DownloadEncryptionKeysBackupApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.DownloadEncryptionKeysBackupApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14638,7 +14638,7 @@ func NewEncryptionBackupSpec() *EncryptionBackupSpec {
 	p := new(EncryptionBackupSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.EncryptionBackupSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14761,7 +14761,7 @@ func NewEncryptionConfig() *EncryptionConfig {
 	p := new(EncryptionConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.EncryptionConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14863,7 +14863,7 @@ func NewEncryptionKeyRotationSpec() *EncryptionKeyRotationSpec {
 	p := new(EncryptionKeyRotationSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.EncryptionKeyRotationSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15476,7 +15476,7 @@ func NewEverpureFlashArrayConfig() *EverpureFlashArrayConfig {
 	p := new(EverpureFlashArrayConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.EverpureFlashArrayConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15608,14 +15608,14 @@ func NewEverpureFlashArrayConfigProjection() *EverpureFlashArrayConfigProjection
 	p := new(EverpureFlashArrayConfigProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.EverpureFlashArrayConfigProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/expand-cluster Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/expand-cluster Post operation
 */
 type ExpandClusterApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -15715,7 +15715,7 @@ func NewExpandClusterApiResponse() *ExpandClusterApiResponse {
 	p := new(ExpandClusterApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ExpandClusterApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15858,7 +15858,7 @@ func NewExpandClusterParams() *ExpandClusterParams {
 	p := new(ExpandClusterParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ExpandClusterParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16154,7 +16154,7 @@ func NewExternalStorage() *ExternalStorage {
 	p := new(ExternalStorage)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ExternalStorage"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16295,7 +16295,7 @@ func NewExternalStorageDriverSpec() *ExternalStorageDriverSpec {
 	p := new(ExternalStorageDriverSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ExternalStorageDriverSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16560,7 +16560,7 @@ func NewExternalStorageProjection() *ExternalStorageProjection {
 	p := new(ExternalStorageProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ExternalStorageProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16577,6 +16577,8 @@ const (
 	EXTERNALSTORAGEPROVIDER_DELL_POWERFLEX      ExternalStorageProvider = 2
 	EXTERNALSTORAGEPROVIDER_EVERPURE_FLASHARRAY ExternalStorageProvider = 3
 	EXTERNALSTORAGEPROVIDER_DELL_POWERSTORE     ExternalStorageProvider = 4
+	EXTERNALSTORAGEPROVIDER_NETAPP_STORAGE      ExternalStorageProvider = 5
+	EXTERNALSTORAGEPROVIDER_LENOVO_STORAGE      ExternalStorageProvider = 6
 )
 
 // Returns the name of the enum given an ordinal number
@@ -16589,6 +16591,8 @@ func (e *ExternalStorageProvider) name(index int) string {
 		"DELL_POWERFLEX",
 		"EVERPURE_FLASHARRAY",
 		"DELL_POWERSTORE",
+		"NETAPP_STORAGE",
+		"LENOVO_STORAGE",
 	}
 	if index < 0 || index >= len(names) {
 		return "$UNKNOWN"
@@ -16605,6 +16609,8 @@ func (e ExternalStorageProvider) GetName() string {
 		"DELL_POWERFLEX",
 		"EVERPURE_FLASHARRAY",
 		"DELL_POWERSTORE",
+		"NETAPP_STORAGE",
+		"LENOVO_STORAGE",
 	}
 	if index < 0 || index >= len(names) {
 		return "$UNKNOWN"
@@ -16620,6 +16626,8 @@ func (e *ExternalStorageProvider) index(name string) ExternalStorageProvider {
 		"DELL_POWERFLEX",
 		"EVERPURE_FLASHARRAY",
 		"DELL_POWERSTORE",
+		"NETAPP_STORAGE",
+		"LENOVO_STORAGE",
 	}
 	for idx := range names {
 		if names[idx] == name {
@@ -16752,7 +16760,7 @@ func NewExternalStorageProviderInfo() *ExternalStorageProviderInfo {
 	p := new(ExternalStorageProviderInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ExternalStorageProviderInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16845,7 +16853,7 @@ func NewFaultToleranceConfiguration() *FaultToleranceConfiguration {
 	p := new(FaultToleranceConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.FaultToleranceConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16980,14 +16988,14 @@ func NewFaultToleranceState() *FaultToleranceState {
 	p := new(FaultToleranceState)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.FaultToleranceState"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/fetch-node-networking-details Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/fetch-node-networking-details Post operation
 */
 type FetchNodeNetworkingDetailsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -17087,7 +17095,7 @@ func NewFetchNodeNetworkingDetailsApiResponse() *FetchNodeNetworkingDetailsApiRe
 	p := new(FetchNodeNetworkingDetailsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.FetchNodeNetworkingDetailsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17115,7 +17123,7 @@ func (p *FetchNodeNetworkingDetailsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/task-response/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/task-response/{extId} Get operation
 */
 type FetchTaskApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -17215,7 +17223,7 @@ func NewFetchTaskApiResponse() *FetchTaskApiResponse {
 	p := new(FetchTaskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.FetchTaskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17347,14 +17355,14 @@ func NewFingerprints() *Fingerprints {
 	p := new(Fingerprints)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Fingerprints"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info Get operation
 */
 type GetBmcInfoResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -17454,7 +17462,7 @@ func NewGetBmcInfoResponse() *GetBmcInfoResponse {
 	p := new(GetBmcInfoResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetBmcInfoResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17482,7 +17490,7 @@ func (p *GetBmcInfoResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/certificates/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates/{extId} Get operation
 */
 type GetCertificateApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -17582,7 +17590,7 @@ func NewGetCertificateApiResponse() *GetCertificateApiResponse {
 	p := new(GetCertificateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetCertificateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17610,7 +17618,7 @@ func (p *GetCertificateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities/{extId} Get operation
 */
 type GetCertificateAuthorityApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -17710,7 +17718,7 @@ func NewGetCertificateAuthorityApiResponse() *GetCertificateAuthorityApiResponse
 	p := new(GetCertificateAuthorityApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetCertificateAuthorityApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17738,7 +17746,7 @@ func (p *GetCertificateAuthorityApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId} Get operation
 */
 type GetClusterApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -17838,7 +17846,7 @@ func NewGetClusterApiResponse() *GetClusterApiResponse {
 	p := new(GetClusterApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetClusterApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17866,7 +17874,7 @@ func (p *GetClusterApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/cluster-profiles/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId} Get operation
 */
 type GetClusterProfileApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -17966,7 +17974,7 @@ func NewGetClusterProfileApiResponse() *GetClusterProfileApiResponse {
 	p := new(GetClusterProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetClusterProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17994,7 +18002,7 @@ func (p *GetClusterProfileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{extId} Get operation
 */
 type GetCsrApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18094,7 +18102,7 @@ func NewGetCsrApiResponse() *GetCsrApiResponse {
 	p := new(GetCsrApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetCsrApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18122,7 +18130,7 @@ func (p *GetCsrApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/{extId} Get operation
 */
 type GetCvmApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18222,7 +18230,7 @@ func NewGetCvmApiResponse() *GetCvmApiResponse {
 	p := new(GetCvmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetCvmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18250,7 +18258,7 @@ func (p *GetCvmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/disks/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/disks/{extId} Get operation
 */
 type GetDiskApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18350,7 +18358,7 @@ func NewGetDiskApiResponse() *GetDiskApiResponse {
 	p := new(GetDiskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetDiskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18378,7 +18386,7 @@ func (p *GetDiskApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/encryption-config Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/encryption-config Get operation
 */
 type GetEncryptionConfigApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18478,7 +18486,7 @@ func NewGetEncryptionConfigApiResponse() *GetEncryptionConfigApiResponse {
 	p := new(GetEncryptionConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetEncryptionConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18506,7 +18514,7 @@ func (p *GetEncryptionConfigApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/external-storages/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages/{extId} Get operation
 */
 type GetExternalStorageApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18606,7 +18614,7 @@ func NewGetExternalStorageApiResponse() *GetExternalStorageApiResponse {
 	p := new(GetExternalStorageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetExternalStorageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18634,7 +18642,7 @@ func (p *GetExternalStorageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/external-storages Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages Get operation
 */
 type GetExternalStorageListApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18734,7 +18742,7 @@ func NewGetExternalStorageListApiResponse() *GetExternalStorageListApiResponse {
 	p := new(GetExternalStorageListApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetExternalStorageListApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18762,7 +18770,7 @@ func (p *GetExternalStorageListApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId} Get operation
 */
 type GetHostApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18862,7 +18870,7 @@ func NewGetHostApiResponse() *GetHostApiResponse {
 	p := new(GetHostApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetHostApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18890,7 +18898,7 @@ func (p *GetHostApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics/{extId} Get operation
 */
 type GetHostNicApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -18990,7 +18998,7 @@ func NewGetHostNicApiResponse() *GetHostNicApiResponse {
 	p := new(GetHostNicApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetHostNicApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19018,7 +19026,7 @@ func (p *GetHostNicApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId} Get operation
 */
 type GetIpPoolApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -19118,7 +19126,7 @@ func NewGetIpPoolApiResponse() *GetIpPoolApiResponse {
 	p := new(GetIpPoolApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetIpPoolApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19146,7 +19154,7 @@ func (p *GetIpPoolApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments/{extId} Get operation
 */
 type GetNetworkSegmentApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -19246,7 +19254,7 @@ func NewGetNetworkSegmentApiResponse() *GetNetworkSegmentApiResponse {
 	p := new(GetNetworkSegmentApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetNetworkSegmentApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19274,7 +19282,7 @@ func (p *GetNetworkSegmentApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/non-migratable-vms-result/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/non-migratable-vms-result/{extId} Get operation
 */
 type GetNonMigratableVmsResultApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -19374,7 +19382,7 @@ func NewGetNonMigratableVmsResultApiResponse() *GetNonMigratableVmsResultApiResp
 	p := new(GetNonMigratableVmsResultApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetNonMigratableVmsResultApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19402,7 +19410,7 @@ func (p *GetNonMigratableVmsResultApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/rackable-units/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rackable-units/{extId} Get operation
 */
 type GetRackableUnitApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -19502,7 +19510,7 @@ func NewGetRackableUnitApiResponse() *GetRackableUnitApiResponse {
 	p := new(GetRackableUnitApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetRackableUnitApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19530,7 +19538,7 @@ func (p *GetRackableUnitApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Get operation
 */
 type GetRsyslogServerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -19630,7 +19638,7 @@ func NewGetRsyslogServerApiResponse() *GetRsyslogServerApiResponse {
 	p := new(GetRsyslogServerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetRsyslogServerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19658,7 +19666,7 @@ func (p *GetRsyslogServerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/ssl-certificate Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ssl-certificate Get operation
 */
 type GetSSLCertificateApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -19758,7 +19766,7 @@ func NewGetSSLCertificateApiResponse() *GetSSLCertificateApiResponse {
 	p := new(GetSSLCertificateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetSSLCertificateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19786,7 +19794,7 @@ func (p *GetSSLCertificateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp Get operation
 */
 type GetSnmpConfigByClusterIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -19886,7 +19894,7 @@ func NewGetSnmpConfigByClusterIdApiResponse() *GetSnmpConfigByClusterIdApiRespon
 	p := new(GetSnmpConfigByClusterIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetSnmpConfigByClusterIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19914,7 +19922,7 @@ func (p *GetSnmpConfigByClusterIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId} Get operation
 */
 type GetSnmpTrapApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -20014,7 +20022,7 @@ func NewGetSnmpTrapApiResponse() *GetSnmpTrapApiResponse {
 	p := new(GetSnmpTrapApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetSnmpTrapApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20042,7 +20050,7 @@ func (p *GetSnmpTrapApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId} Get operation
 */
 type GetSnmpUserApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -20142,7 +20150,7 @@ func NewGetSnmpUserApiResponse() *GetSnmpUserApiResponse {
 	p := new(GetSnmpUserApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetSnmpUserApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20170,7 +20178,7 @@ func (p *GetSnmpUserApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/storage-config Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-config Get operation
 */
 type GetStorageConfigApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -20270,7 +20278,7 @@ func NewGetStorageConfigApiResponse() *GetStorageConfigApiResponse {
 	p := new(GetStorageConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetStorageConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20298,7 +20306,7 @@ func (p *GetStorageConfigApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId} Get operation
 */
 type GetStorageContainerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -20398,7 +20406,7 @@ func NewGetStorageContainerApiResponse() *GetStorageContainerApiResponse {
 	p := new(GetStorageContainerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetStorageContainerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20426,7 +20434,7 @@ func (p *GetStorageContainerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/vcenter-extensions/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions/{extId} Get operation
 */
 type GetVcenterExtensionApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -20526,7 +20534,7 @@ func NewGetVcenterExtensionApiResponse() *GetVcenterExtensionApiResponse {
 	p := new(GetVcenterExtensionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetVcenterExtensionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20554,7 +20562,7 @@ func (p *GetVcenterExtensionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics/{extId} Get operation
 */
 type GetVirtualNicApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -20654,7 +20662,7 @@ func NewGetVirtualNicApiResponse() *GetVirtualNicApiResponse {
 	p := new(GetVirtualNicApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.GetVirtualNicApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21220,7 +21228,7 @@ func NewHost() *Host {
 	p := new(Host)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Host"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21322,7 +21330,7 @@ func NewHostAggregate() *HostAggregate {
 	p := new(HostAggregate)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HostAggregate"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21490,7 +21498,7 @@ func NewHostGpu() *HostGpu {
 	p := new(HostGpu)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HostGpu"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21610,7 +21618,7 @@ func NewHostGroup() *HostGroup {
 	p := new(HostGroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HostGroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21733,7 +21741,7 @@ func NewHostNameParam() *HostNameParam {
 	p := new(HostNameParam)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HostNameParam"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22096,7 +22104,7 @@ func NewHostNic() *HostNic {
 	p := new(HostNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HostNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	// set value for OperatingMode
@@ -22460,7 +22468,7 @@ func NewHostNicProjection() *HostNicProjection {
 	p := new(HostNicProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HostNicProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22556,7 +22564,7 @@ func NewHostTimeValuePair() *HostTimeValuePair {
 	p := new(HostTimeValuePair)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HostTimeValuePair"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22779,7 +22787,7 @@ func NewHttpProxyConfig() *HttpProxyConfig {
 	p := new(HttpProxyConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HttpProxyConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22882,7 +22890,7 @@ func NewHttpProxyConfiguration() *HttpProxyConfiguration {
 	p := new(HttpProxyConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HttpProxyConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23075,7 +23083,7 @@ func NewHttpProxyWhiteListConfig() *HttpProxyWhiteListConfig {
 	p := new(HttpProxyWhiteListConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HttpProxyWhiteListConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23265,7 +23273,7 @@ func NewHypervCredentials() *HypervCredentials {
 	p := new(HypervCredentials)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HypervCredentials"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23366,7 +23374,7 @@ func NewHypervisorIsoMap() *HypervisorIsoMap {
 	p := new(HypervisorIsoMap)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HypervisorIsoMap"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23501,7 +23509,7 @@ func NewHypervisorReference() *HypervisorReference {
 	p := new(HypervisorReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HypervisorReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23806,7 +23814,7 @@ func NewHypervisorUploadInfo() *HypervisorUploadInfo {
 	p := new(HypervisorUploadInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HypervisorUploadInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23969,7 +23977,7 @@ func NewHypervisorUploadNodeListItem() *HypervisorUploadNodeListItem {
 	p := new(HypervisorUploadNodeListItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HypervisorUploadNodeListItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24071,7 +24079,7 @@ func NewHypervisorUploadParam() *HypervisorUploadParam {
 	p := new(HypervisorUploadParam)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.HypervisorUploadParam"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24218,7 +24226,7 @@ func NewIpPool() *IpPool {
 	p := new(IpPool)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.IpPool"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24362,7 +24370,7 @@ func NewIpPoolProjection() *IpPoolProjection {
 	p := new(IpPoolProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.IpPoolProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24470,7 +24478,7 @@ func NewIpPoolRange() *IpPoolRange {
 	p := new(IpPoolRange)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.IpPoolRange"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24571,7 +24579,7 @@ func NewIpmiReference() *IpmiReference {
 	p := new(IpmiReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.IpmiReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24674,7 +24682,7 @@ func NewKeyManagementDeviceToCertStatusInfo() *KeyManagementDeviceToCertStatusIn
 	p := new(KeyManagementDeviceToCertStatusInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.KeyManagementDeviceToCertStatusInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24972,7 +24980,7 @@ func NewKmsSpec() *KmsSpec {
 	p := new(KmsSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.KmsSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25161,14 +25169,133 @@ func NewLEDStateUpdationSpec() *LEDStateUpdationSpec {
 	p := new(LEDStateUpdationSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.LEDStateUpdationSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities Get operation
+The configuration to connect to Lenovo Storage. Currently, the connection to Lenovo Storage is unsupported.
+*/
+type LenovoStorageConfig struct {
+	ObjectType_ *string `json:"$objectType,omitempty"`
+
+	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
+
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
+	*/
+	NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	/*
+	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
+	*/
+	NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	/*
+	  Password to connect to the external storage.
+	*/
+	Password *string `json:"password,omitempty"`
+	/*
+	  Username to connect to the external storage.
+	*/
+	Username *string `json:"username,omitempty"`
+}
+
+func (p *LenovoStorageConfig) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias LenovoStorageConfig
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *LenovoStorageConfig) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias LenovoStorageConfig
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewLenovoStorageConfig()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.NfsDataExportPaths != nil {
+		p.NfsDataExportPaths = known.NfsDataExportPaths
+	}
+	if known.NfsManagementExportPaths != nil {
+		p.NfsManagementExportPaths = known.NfsManagementExportPaths
+	}
+	if known.Password != nil {
+		p.Password = known.Password
+	}
+	if known.Username != nil {
+		p.Username = known.Username
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "nfsDataExportPaths")
+	delete(allFields, "nfsManagementExportPaths")
+	delete(allFields, "password")
+	delete(allFields, "username")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewLenovoStorageConfig() *LenovoStorageConfig {
+	p := new(LenovoStorageConfig)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "clustermgmt.v4.config.LenovoStorageConfig"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+/*
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities Get operation
 */
 type ListCertificateAuthoritiesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -25268,7 +25395,7 @@ func NewListCertificateAuthoritiesApiResponse() *ListCertificateAuthoritiesApiRe
 	p := new(ListCertificateAuthoritiesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListCertificateAuthoritiesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25296,7 +25423,7 @@ func (p *ListCertificateAuthoritiesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/certificates Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates Get operation
 */
 type ListCertificatesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -25396,7 +25523,7 @@ func NewListCertificatesApiResponse() *ListCertificatesApiResponse {
 	p := new(ListCertificatesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListCertificatesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25424,7 +25551,7 @@ func (p *ListCertificatesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/cluster-profiles Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles Get operation
 */
 type ListClusterProfilesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -25524,7 +25651,7 @@ func NewListClusterProfilesApiResponse() *ListClusterProfilesApiResponse {
 	p := new(ListClusterProfilesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListClusterProfilesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25552,7 +25679,7 @@ func (p *ListClusterProfilesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters Get operation
 */
 type ListClustersApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -25652,7 +25779,7 @@ func NewListClustersApiResponse() *ListClustersApiResponse {
 	p := new(ListClustersApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListClustersApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25680,7 +25807,7 @@ func (p *ListClustersApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs Get operation
 */
 type ListCsrsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -25780,7 +25907,7 @@ func NewListCsrsApiResponse() *ListCsrsApiResponse {
 	p := new(ListCsrsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListCsrsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25808,7 +25935,7 @@ func (p *ListCsrsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms Get operation
 */
 type ListCvmsByClusterIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -25908,7 +26035,7 @@ func NewListCvmsByClusterIdApiResponse() *ListCvmsByClusterIdApiResponse {
 	p := new(ListCvmsByClusterIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListCvmsByClusterIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25936,7 +26063,7 @@ func (p *ListCvmsByClusterIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/storage-containers/datastores Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-containers/datastores Get operation
 */
 type ListDataStoresByClusterIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26036,7 +26163,7 @@ func NewListDataStoresByClusterIdApiResponse() *ListDataStoresByClusterIdApiResp
 	p := new(ListDataStoresByClusterIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListDataStoresByClusterIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26064,7 +26191,7 @@ func (p *ListDataStoresByClusterIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/disks Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/disks Get operation
 */
 type ListDisksApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26164,7 +26291,7 @@ func NewListDisksApiResponse() *ListDisksApiResponse {
 	p := new(ListDisksApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListDisksApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26192,7 +26319,7 @@ func (p *ListDisksApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/host-nics Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/host-nics Get operation
 */
 type ListHostNicsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26292,7 +26419,7 @@ func NewListHostNicsApiResponse() *ListHostNicsApiResponse {
 	p := new(ListHostNicsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListHostNicsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26320,7 +26447,7 @@ func (p *ListHostNicsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics Get operation
 */
 type ListHostNicsByHostIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26420,7 +26547,7 @@ func NewListHostNicsByHostIdApiResponse() *ListHostNicsByHostIdApiResponse {
 	p := new(ListHostNicsByHostIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListHostNicsByHostIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26448,7 +26575,7 @@ func (p *ListHostNicsByHostIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/hosts Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/hosts Get operation
 */
 type ListHostsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26548,7 +26675,7 @@ func NewListHostsApiResponse() *ListHostsApiResponse {
 	p := new(ListHostsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListHostsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26576,7 +26703,7 @@ func (p *ListHostsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts Get operation
 */
 type ListHostsByClusterIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26676,7 +26803,7 @@ func NewListHostsByClusterIdApiResponse() *ListHostsByClusterIdApiResponse {
 	p := new(ListHostsByClusterIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListHostsByClusterIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26704,7 +26831,7 @@ func (p *ListHostsByClusterIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools Get operation
 */
 type ListIpPoolsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26804,7 +26931,7 @@ func NewListIpPoolsApiResponse() *ListIpPoolsApiResponse {
 	p := new(ListIpPoolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListIpPoolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26832,7 +26959,7 @@ func (p *ListIpPoolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments Get operation
 */
 type ListNetworkSegmentsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -26932,7 +27059,7 @@ func NewListNetworkSegmentsApiResponse() *ListNetworkSegmentsApiResponse {
 	p := new(ListNetworkSegmentsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListNetworkSegmentsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26960,7 +27087,7 @@ func (p *ListNetworkSegmentsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/physical-gpu-profiles Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/physical-gpu-profiles Get operation
 */
 type ListPhysicalGpuProfilesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27060,7 +27187,7 @@ func NewListPhysicalGpuProfilesApiResponse() *ListPhysicalGpuProfilesApiResponse
 	p := new(ListPhysicalGpuProfilesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListPhysicalGpuProfilesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27088,7 +27215,7 @@ func (p *ListPhysicalGpuProfilesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/rackable-units Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rackable-units Get operation
 */
 type ListRackableUnitsByClusterIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27188,7 +27315,7 @@ func NewListRackableUnitsByClusterIdApiResponse() *ListRackableUnitsByClusterIdA
 	p := new(ListRackableUnitsByClusterIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListRackableUnitsByClusterIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27216,7 +27343,7 @@ func (p *ListRackableUnitsByClusterIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers Get operation
 */
 type ListRsyslogServersByClusterIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27316,7 +27443,7 @@ func NewListRsyslogServersByClusterIdApiResponse() *ListRsyslogServersByClusterI
 	p := new(ListRsyslogServersByClusterIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListRsyslogServersByClusterIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27344,7 +27471,7 @@ func (p *ListRsyslogServersByClusterIdApiResponse) SetData(v interface{}) error 
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers Get operation
 */
 type ListStorageContainersApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27444,7 +27571,7 @@ func NewListStorageContainersApiResponse() *ListStorageContainersApiResponse {
 	p := new(ListStorageContainersApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListStorageContainersApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27472,7 +27599,7 @@ func (p *ListStorageContainersApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/system-user-passwords Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/system-user-passwords Get operation
 */
 type ListSystemUserPasswordsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27572,7 +27699,7 @@ func NewListSystemUserPasswordsApiResponse() *ListSystemUserPasswordsApiResponse
 	p := new(ListSystemUserPasswordsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListSystemUserPasswordsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27600,7 +27727,7 @@ func (p *ListSystemUserPasswordsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/vcenter-extensions Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions Get operation
 */
 type ListVcenterExtensionsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27700,7 +27827,7 @@ func NewListVcenterExtensionsApiResponse() *ListVcenterExtensionsApiResponse {
 	p := new(ListVcenterExtensionsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListVcenterExtensionsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27728,7 +27855,7 @@ func (p *ListVcenterExtensionsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/virtual-gpu-profiles Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/virtual-gpu-profiles Get operation
 */
 type ListVirtualGpuProfilesApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27828,7 +27955,7 @@ func NewListVirtualGpuProfilesApiResponse() *ListVirtualGpuProfilesApiResponse {
 	p := new(ListVirtualGpuProfilesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListVirtualGpuProfilesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27856,7 +27983,7 @@ func (p *ListVirtualGpuProfilesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics Get operation
 */
 type ListVirtualNicsByHostIdApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -27956,7 +28083,7 @@ func NewListVirtualNicsByHostIdApiResponse() *ListVirtualNicsByHostIdApiResponse
 	p := new(ListVirtualNicsByHostIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ListVirtualNicsByHostIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28118,7 +28245,7 @@ func NewLldpConfig() *LldpConfig {
 	p := new(LldpConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.LldpConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28244,7 +28371,7 @@ func NewManagedCluster() *ManagedCluster {
 	p := new(ManagedCluster)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ManagedCluster"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28367,7 +28494,7 @@ func NewManagementServerRef() *ManagementServerRef {
 	p := new(ManagementServerRef)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ManagementServerRef"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28449,7 +28576,7 @@ func (e ManagementServerType) Ref() *ManagementServerType {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers/{extId}/$actions/mount Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId}/$actions/mount Post operation
 */
 type MountStorageContainerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -28549,7 +28676,7 @@ func NewMountStorageContainerApiResponse() *MountStorageContainerApiResponse {
 	p := new(MountStorageContainerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.MountStorageContainerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28686,7 +28813,7 @@ func NewMultiDomainFaultToleranceStatus() *MultiDomainFaultToleranceStatus {
 	p := new(MultiDomainFaultToleranceStatus)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.MultiDomainFaultToleranceStatus"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28817,7 +28944,7 @@ func NewNameMacRef() *NameMacRef {
 	p := new(NameMacRef)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NameMacRef"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28954,7 +29081,337 @@ func NewNameNetworkRef() *NameNetworkRef {
 	p := new(NameNetworkRef)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NameNetworkRef"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+/*
+The configuration for connecting to NetApp storage volume.
+*/
+type NetAppExportPathConfig struct {
+	ObjectType_ *string `json:"$objectType,omitempty"`
+
+	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
+
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  NFS export path name for connecting to NetApp storage volume.
+	*/
+	NfsExportPathName *string `json:"nfsExportPathName,omitempty"`
+}
+
+func (p *NetAppExportPathConfig) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias NetAppExportPathConfig
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *NetAppExportPathConfig) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias NetAppExportPathConfig
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewNetAppExportPathConfig()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.NfsExportPathName != nil {
+		p.NfsExportPathName = known.NfsExportPathName
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "nfsExportPathName")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewNetAppExportPathConfig() *NetAppExportPathConfig {
+	p := new(NetAppExportPathConfig)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "clustermgmt.v4.config.NetAppExportPathConfig"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+/*
+The configuration for connecting to NetApp Storage.
+*/
+type NetAppStorageConfig struct {
+	ObjectType_ *string `json:"$objectType,omitempty"`
+
+	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
+
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
+	*/
+	NfsDataExportPaths []NetAppExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	/*
+	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
+	*/
+	NfsManagementExportPaths []NetAppExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	/*
+	  Password to connect to the external storage.
+	*/
+	Password *string `json:"password,omitempty"`
+	/*
+	  Username to connect to the external storage.
+	*/
+	Username *string `json:"username,omitempty"`
+}
+
+func (p *NetAppStorageConfig) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias NetAppStorageConfig
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *NetAppStorageConfig) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias NetAppStorageConfig
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewNetAppStorageConfig()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.NfsDataExportPaths != nil {
+		p.NfsDataExportPaths = known.NfsDataExportPaths
+	}
+	if known.NfsManagementExportPaths != nil {
+		p.NfsManagementExportPaths = known.NfsManagementExportPaths
+	}
+	if known.Password != nil {
+		p.Password = known.Password
+	}
+	if known.Username != nil {
+		p.Username = known.Username
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "nfsDataExportPaths")
+	delete(allFields, "nfsManagementExportPaths")
+	delete(allFields, "password")
+	delete(allFields, "username")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewNetAppStorageConfig() *NetAppStorageConfig {
+	p := new(NetAppStorageConfig)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "clustermgmt.v4.config.NetAppStorageConfig"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+type NetAppStorageConfigProjection struct {
+	ObjectType_ *string `json:"$objectType,omitempty"`
+
+	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
+
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
+	*/
+	NfsDataExportPaths []NetAppExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	/*
+	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
+	*/
+	NfsManagementExportPaths []NetAppExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	/*
+	  Password to connect to the external storage.
+	*/
+	Password *string `json:"password,omitempty"`
+	/*
+	  Username to connect to the external storage.
+	*/
+	Username *string `json:"username,omitempty"`
+}
+
+func (p *NetAppStorageConfigProjection) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias NetAppStorageConfigProjection
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *NetAppStorageConfigProjection) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias NetAppStorageConfigProjection
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewNetAppStorageConfigProjection()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.NfsDataExportPaths != nil {
+		p.NfsDataExportPaths = known.NfsDataExportPaths
+	}
+	if known.NfsManagementExportPaths != nil {
+		p.NfsManagementExportPaths = known.NfsManagementExportPaths
+	}
+	if known.Password != nil {
+		p.Password = known.Password
+	}
+	if known.Username != nil {
+		p.Username = known.Username
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "nfsDataExportPaths")
+	delete(allFields, "nfsManagementExportPaths")
+	delete(allFields, "password")
+	delete(allFields, "username")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewNetAppStorageConfigProjection() *NetAppStorageConfigProjection {
+	p := new(NetAppStorageConfigProjection)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "clustermgmt.v4.config.NetAppStorageConfigProjection"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29057,7 +29514,7 @@ func NewNetworkInfo() *NetworkInfo {
 	p := new(NetworkInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29247,7 +29704,7 @@ func NewNetworkSegment() *NetworkSegment {
 	p := new(NetworkSegment)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegment"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.Mtu = new(int)
@@ -29373,7 +29830,7 @@ func NewNetworkSegmentAhvBacking() *NetworkSegmentAhvBacking {
 	p := new(NetworkSegmentAhvBacking)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentAhvBacking"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29472,7 +29929,7 @@ func NewNetworkSegmentBackplaneInfo() *NetworkSegmentBackplaneInfo {
 	p := new(NetworkSegmentBackplaneInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentBackplaneInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29573,7 +30030,7 @@ func NewNetworkSegmentDRService() *NetworkSegmentDRService {
 	p := new(NetworkSegmentDRService)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentDRService"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsStretchedNetwork = new(bool)
@@ -29686,7 +30143,7 @@ func NewNetworkSegmentEsxBacking() *NetworkSegmentEsxBacking {
 	p := new(NetworkSegmentEsxBacking)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentEsxBacking"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29781,7 +30238,7 @@ func NewNetworkSegmentExternalStorageService() *NetworkSegmentExternalStorageSer
 	p := new(NetworkSegmentExternalStorageService)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentExternalStorageService"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29972,7 +30429,7 @@ func NewNetworkSegmentProjection() *NetworkSegmentProjection {
 	p := new(NetworkSegmentProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.Mtu = new(int)
@@ -30103,7 +30560,7 @@ func NewNetworkSegmentServiceInfo() *NetworkSegmentServiceInfo {
 	p := new(NetworkSegmentServiceInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentServiceInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30240,7 +30697,7 @@ func NewNetworkSegmentVolumesService() *NetworkSegmentVolumesService {
 	p := new(NetworkSegmentVolumesService)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentVolumesService"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30347,7 +30804,7 @@ func NewNetworkSegmentedIPInfo() *NetworkSegmentedIPInfo {
 	p := new(NetworkSegmentedIPInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSegmentedIPInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30560,7 +31017,337 @@ func NewNetworkSwitchInterface() *NetworkSwitchInterface {
 	p := new(NetworkSwitchInterface)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NetworkSwitchInterface"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+/*
+The configuration for connecting to NFS storage volume of external storage.
+*/
+type NfsExportPathConfig struct {
+	ObjectType_ *string `json:"$objectType,omitempty"`
+
+	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
+
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  NFS export path name for connecting to NetApp storage volume.
+	*/
+	Name *string `json:"name,omitempty"`
+}
+
+func (p *NfsExportPathConfig) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias NfsExportPathConfig
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *NfsExportPathConfig) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias NfsExportPathConfig
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewNfsExportPathConfig()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.Name != nil {
+		p.Name = known.Name
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "name")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewNfsExportPathConfig() *NfsExportPathConfig {
+	p := new(NfsExportPathConfig)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "clustermgmt.v4.config.NfsExportPathConfig"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+/*
+The configuration for connecting to NFS storage of external storage.
+*/
+type NfsStorageConfig struct {
+	ObjectType_ *string `json:"$objectType,omitempty"`
+
+	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
+
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
+	*/
+	NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	/*
+	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
+	*/
+	NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	/*
+	  Password to connect to the external storage.
+	*/
+	Password *string `json:"password,omitempty"`
+	/*
+	  Username to connect to the external storage.
+	*/
+	Username *string `json:"username,omitempty"`
+}
+
+func (p *NfsStorageConfig) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias NfsStorageConfig
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *NfsStorageConfig) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias NfsStorageConfig
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewNfsStorageConfig()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.NfsDataExportPaths != nil {
+		p.NfsDataExportPaths = known.NfsDataExportPaths
+	}
+	if known.NfsManagementExportPaths != nil {
+		p.NfsManagementExportPaths = known.NfsManagementExportPaths
+	}
+	if known.Password != nil {
+		p.Password = known.Password
+	}
+	if known.Username != nil {
+		p.Username = known.Username
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "nfsDataExportPaths")
+	delete(allFields, "nfsManagementExportPaths")
+	delete(allFields, "password")
+	delete(allFields, "username")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewNfsStorageConfig() *NfsStorageConfig {
+	p := new(NfsStorageConfig)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "clustermgmt.v4.config.NfsStorageConfig"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+type NfsStorageConfigProjection struct {
+	ObjectType_ *string `json:"$objectType,omitempty"`
+
+	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
+
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
+	*/
+	NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	/*
+	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
+	*/
+	NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	/*
+	  Password to connect to the external storage.
+	*/
+	Password *string `json:"password,omitempty"`
+	/*
+	  Username to connect to the external storage.
+	*/
+	Username *string `json:"username,omitempty"`
+}
+
+func (p *NfsStorageConfigProjection) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias NfsStorageConfigProjection
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *NfsStorageConfigProjection) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias NfsStorageConfigProjection
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewNfsStorageConfigProjection()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.NfsDataExportPaths != nil {
+		p.NfsDataExportPaths = known.NfsDataExportPaths
+	}
+	if known.NfsManagementExportPaths != nil {
+		p.NfsManagementExportPaths = known.NfsManagementExportPaths
+	}
+	if known.Password != nil {
+		p.Password = known.Password
+	}
+	if known.Username != nil {
+		p.Username = known.Username
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "nfsDataExportPaths")
+	delete(allFields, "nfsManagementExportPaths")
+	delete(allFields, "password")
+	delete(allFields, "username")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewNfsStorageConfigProjection() *NfsStorageConfigProjection {
+	p := new(NfsStorageConfigProjection)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "clustermgmt.v4.config.NfsStorageConfigProjection"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30670,7 +31457,7 @@ func NewNodeDetails() *NodeDetails {
 	p := new(NodeDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30803,7 +31590,7 @@ func NewNodeDiscoveryParams() *NodeDiscoveryParams {
 	p := new(NodeDiscoveryParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeDiscoveryParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31002,7 +31789,7 @@ func NewNodeInfo() *NodeInfo {
 	p := new(NodeInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31215,7 +32002,7 @@ func NewNodeItem() *NodeItem {
 	p := new(NodeItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31322,7 +32109,7 @@ func NewNodeListItemReference() *NodeListItemReference {
 	p := new(NodeListItemReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeListItemReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31521,7 +32308,7 @@ func NewNodeListNetworkingDetails() *NodeListNetworkingDetails {
 	p := new(NodeListNetworkingDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeListNetworkingDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31701,7 +32488,7 @@ func NewNodeNetworkConfig() *NodeNetworkConfig {
 	p := new(NodeNetworkConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeNetworkConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31810,7 +32597,7 @@ func NewNodeNetworkingDetails() *NodeNetworkingDetails {
 	p := new(NodeNetworkingDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeNetworkingDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31951,7 +32738,7 @@ func NewNodeParam() *NodeParam {
 	p := new(NodeParam)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeParam"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32054,7 +32841,7 @@ func NewNodeReference() *NodeReference {
 	p := new(NodeReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32165,7 +32952,7 @@ func NewNodeRemovalExtraParam() *NodeRemovalExtraParam {
 	p := new(NodeRemovalExtraParam)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeRemovalExtraParam"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32289,7 +33076,7 @@ func NewNodeRemovalParams() *NodeRemovalParams {
 	p := new(NodeRemovalParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeRemovalParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32408,7 +33195,7 @@ func NewNodeResourceConfig() *NodeResourceConfig {
 	p := new(NodeResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NodeResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32606,7 +33393,7 @@ func NewNonCompatibleClusterReference() *NonCompatibleClusterReference {
 	p := new(NonCompatibleClusterReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NonCompatibleClusterReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32723,7 +33510,7 @@ func NewNonMigratableVmInfo() *NonMigratableVmInfo {
 	p := new(NonMigratableVmInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NonMigratableVmInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32839,7 +33626,7 @@ func NewNonMigratableVmsResult() *NonMigratableVmsResult {
 	p := new(NonMigratableVmsResult)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NonMigratableVmsResult"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33036,7 +33823,7 @@ func NewNtpServerConfig() *NtpServerConfig {
 	p := new(NtpServerConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.NtpServerConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33618,7 +34405,7 @@ func NewPhysicalGpuConfig() *PhysicalGpuConfig {
 	p := new(PhysicalGpuConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.PhysicalGpuConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsInUse = new(bool)
@@ -33746,14 +34533,14 @@ func NewPhysicalGpuProfile() *PhysicalGpuProfile {
 	p := new(PhysicalGpuProfile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.PhysicalGpuProfile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/$actions/prepare-encryption-keys-backup Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/$actions/prepare-encryption-keys-backup Post operation
 */
 type PrepareEncryptionKeysBackupApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -33853,7 +34640,7 @@ func NewPrepareEncryptionKeysBackupApiResponse() *PrepareEncryptionKeysBackupApi
 	p := new(PrepareEncryptionKeysBackupApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.PrepareEncryptionKeysBackupApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -34179,7 +34966,7 @@ func NewProtectedEntity() *ProtectedEntity {
 	p := new(ProtectedEntity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ProtectedEntity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -34312,7 +35099,7 @@ func NewProtectionInfo() *ProtectionInfo {
 	p := new(ProtectionInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ProtectionInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -34421,7 +35208,7 @@ func NewProtectionSpec() *ProtectionSpec {
 	p := new(ProtectionSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ProtectionSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.LocalSnapshotRetentionPolicy = new(int)
@@ -34720,7 +35507,7 @@ func NewPublicKey() *PublicKey {
 	p := new(PublicKey)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.PublicKey"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -34821,7 +35608,7 @@ func NewPulseStatus() *PulseStatus {
 	p := new(PulseStatus)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.PulseStatus"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -34924,7 +35711,7 @@ func NewRackReference() *RackReference {
 	p := new(RackReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RackReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -35079,7 +35866,7 @@ func NewRackableUnit() *RackableUnit {
 	p := new(RackableUnit)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RackableUnit"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -35325,7 +36112,7 @@ func NewRackableUnitNode() *RackableUnitNode {
 	p := new(RackableUnitNode)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RackableUnitNode"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -35420,7 +36207,7 @@ func NewRebuildReservationConfig() *RebuildReservationConfig {
 	p := new(RebuildReservationConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RebuildReservationConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsRebuildReservationEnabled = new(bool)
@@ -35430,7 +36217,7 @@ func NewRebuildReservationConfig() *RebuildReservationConfig {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms/$actions/reconfigure Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/$actions/reconfigure Post operation
 */
 type ReconfigureCvmsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -35530,7 +36317,7 @@ func NewReconfigureCvmsApiResponse() *ReconfigureCvmsApiResponse {
 	p := new(ReconfigureCvmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ReconfigureCvmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -35650,7 +36437,7 @@ func NewRecoveryInfo() *RecoveryInfo {
 	p := new(RecoveryInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RecoveryInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -35745,7 +36532,7 @@ func NewRecoverySpec() *RecoverySpec {
 	p := new(RecoverySpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RecoverySpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -35854,7 +36641,7 @@ func NewRecoveryStatus() *RecoveryStatus {
 	p := new(RecoveryStatus)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RecoveryStatus"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -35957,14 +36744,14 @@ func NewRedundancyStatusDetails() *RedundancyStatusDetails {
 	p := new(RedundancyStatusDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RedundancyStatusDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/vcenter-extensions/{extId}/$actions/register Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions/{extId}/$actions/register Post operation
 */
 type RegisterVcenterExtensionApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -36064,7 +36851,7 @@ func NewRegisterVcenterExtensionApiResponse() *RegisterVcenterExtensionApiRespon
 	p := new(RegisterVcenterExtensionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RegisterVcenterExtensionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -36092,7 +36879,7 @@ func (p *RegisterVcenterExtensionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/remove-node Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/remove-node Post operation
 */
 type RemoveNodeApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -36192,7 +36979,7 @@ func NewRemoveNodeApiResponse() *RemoveNodeApiResponse {
 	p := new(RemoveNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RemoveNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -36220,7 +37007,7 @@ func (p *RemoveNodeApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/$actions/remove-transports Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/remove-transports Post operation
 */
 type RemoveSnmpTransportsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -36320,7 +37107,7 @@ func NewRemoveSnmpTransportsApiResponse() *RemoveSnmpTransportsApiResponse {
 	p := new(RemoveSnmpTransportsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RemoveSnmpTransportsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -36436,7 +37223,7 @@ func NewResilientCapacityWarningThresholdConfig() *ResilientCapacityWarningThres
 	p := new(ResilientCapacityWarningThresholdConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ResilientCapacityWarningThresholdConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ResilientCapacityWarningThresholdPercentage = new(int)
@@ -36446,7 +37233,7 @@ func NewResilientCapacityWarningThresholdConfig() *ResilientCapacityWarningThres
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/rotate-encryption-keys Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/rotate-encryption-keys Post operation
 */
 type RotateEncryptionKeysApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -36546,7 +37333,7 @@ func NewRotateEncryptionKeysApiResponse() *RotateEncryptionKeysApiResponse {
 	p := new(RotateEncryptionKeysApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RotateEncryptionKeysApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -36683,7 +37470,7 @@ func NewRsyslogModuleItem() *RsyslogModuleItem {
 	p := new(RsyslogModuleItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RsyslogModuleItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldLogMonitorFiles = new(bool)
@@ -37187,7 +37974,7 @@ func NewRsyslogServer() *RsyslogServer {
 	p := new(RsyslogServer)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.RsyslogServer"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -37319,7 +38106,7 @@ func NewSSLCertificate() *SSLCertificate {
 	p := new(SSLCertificate)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SSLCertificate"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -37629,7 +38416,7 @@ func NewSmtpNetwork() *SmtpNetwork {
 	p := new(SmtpNetwork)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SmtpNetwork"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -37745,7 +38532,7 @@ func NewSmtpServerRef() *SmtpServerRef {
 	p := new(SmtpServerRef)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SmtpServerRef"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -38066,7 +38853,7 @@ func NewSnmpConfig() *SnmpConfig {
 	p := new(SnmpConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SnmpConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -38342,7 +39129,7 @@ func NewSnmpStatusParam() *SnmpStatusParam {
 	p := new(SnmpStatusParam)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SnmpStatusParam"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -38452,7 +39239,7 @@ func NewSnmpTransport() *SnmpTransport {
 	p := new(SnmpTransport)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SnmpTransport"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -38638,7 +39425,7 @@ func NewSnmpTrap() *SnmpTrap {
 	p := new(SnmpTrap)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SnmpTrap"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -38875,7 +39662,7 @@ func NewSnmpUser() *SnmpUser {
 	p := new(SnmpUser)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SnmpUser"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -38976,7 +39763,7 @@ func NewSoftwareMapReference() *SoftwareMapReference {
 	p := new(SoftwareMapReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SoftwareMapReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -39201,7 +39988,7 @@ func NewStorageConfig() *StorageConfig {
 	p := new(StorageConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -39340,7 +40127,7 @@ func NewStorageConfigProjection() *StorageConfigProjection {
 	p := new(StorageConfigProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageConfigProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -39482,7 +40269,7 @@ func NewStorageConfigs() *StorageConfigs {
 	p := new(StorageConfigs)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageConfigs"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -39621,7 +40408,7 @@ func NewStorageConfigsProjection() *StorageConfigsProjection {
 	p := new(StorageConfigsProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageConfigsProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -39954,7 +40741,7 @@ func NewStorageContainer() *StorageContainer {
 	p := new(StorageContainer)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageContainer"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -40293,7 +41080,7 @@ func NewStorageContainerProjection() *StorageContainerProjection {
 	p := new(StorageContainerProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageContainerProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -40471,7 +41258,7 @@ func NewStorageSummary() *StorageSummary {
 	p := new(StorageSummary)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageSummary"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -40571,7 +41358,7 @@ func NewStorageSummaryProjection() *StorageSummaryProjection {
 	p := new(StorageSummaryProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.StorageSummaryProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -40951,7 +41738,7 @@ func NewSubnet() *Subnet {
 	p := new(Subnet)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Subnet"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -41207,7 +41994,7 @@ func NewSystemUserPassword() *SystemUserPassword {
 	p := new(SystemUserPassword)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SystemUserPassword"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -41379,7 +42166,7 @@ func NewSystemUserPasswordProjection() *SystemUserPasswordProjection {
 	p := new(SystemUserPasswordProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.SystemUserPasswordProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -41507,7 +42294,7 @@ func NewTaskResponse() *TaskResponse {
 	p := new(TaskResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.TaskResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -41722,7 +42509,7 @@ func NewToleranceMessage() *ToleranceMessage {
 	p := new(ToleranceMessage)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ToleranceMessage"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -41817,7 +42604,7 @@ func NewUnconfigureNodeDetails() *UnconfigureNodeDetails {
 	p := new(UnconfigureNodeDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UnconfigureNodeDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -41944,7 +42731,7 @@ func NewUnconfiguredNodeAttributeMap() *UnconfiguredNodeAttributeMap {
 	p := new(UnconfiguredNodeAttributeMap)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UnconfiguredNodeAttributeMap"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -42201,14 +42988,14 @@ func NewUnconfiguredNodeListItem() *UnconfiguredNodeListItem {
 	p := new(UnconfiguredNodeListItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UnconfiguredNodeListItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers/{extId}/$actions/unmount Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId}/$actions/unmount Post operation
 */
 type UnmountStorageContainerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -42308,7 +43095,7 @@ func NewUnmountStorageContainerApiResponse() *UnmountStorageContainerApiResponse
 	p := new(UnmountStorageContainerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UnmountStorageContainerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -42336,7 +43123,7 @@ func (p *UnmountStorageContainerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/vcenter-extensions/{extId}/$actions/unregister Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions/{extId}/$actions/unregister Post operation
 */
 type UnregisterVcenterExtensionApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -42436,7 +43223,7 @@ func NewUnregisterVcenterExtensionApiResponse() *UnregisterVcenterExtensionApiRe
 	p := new(UnregisterVcenterExtensionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UnregisterVcenterExtensionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -42464,7 +43251,7 @@ func (p *UnregisterVcenterExtensionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info Put operation
 */
 type UpdateBmcInfoResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -42564,7 +43351,7 @@ func NewUpdateBmcInfoResponse() *UpdateBmcInfoResponse {
 	p := new(UpdateBmcInfoResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateBmcInfoResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -42592,7 +43379,7 @@ func (p *UpdateBmcInfoResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId} Put operation
 */
 type UpdateClusterApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -42692,7 +43479,7 @@ func NewUpdateClusterApiResponse() *UpdateClusterApiResponse {
 	p := new(UpdateClusterApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateClusterApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -42720,7 +43507,7 @@ func (p *UpdateClusterApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/cluster-profiles/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId} Put operation
 */
 type UpdateClusterProfileApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -42820,7 +43607,7 @@ func NewUpdateClusterProfileApiResponse() *UpdateClusterProfileApiResponse {
 	p := new(UpdateClusterProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateClusterProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -42848,7 +43635,7 @@ func (p *UpdateClusterProfileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/cvms/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/{extId} Put operation
 */
 type UpdateCvmApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -42948,7 +43735,7 @@ func NewUpdateCvmApiResponse() *UpdateCvmApiResponse {
 	p := new(UpdateCvmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateCvmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -42976,7 +43763,7 @@ func (p *UpdateCvmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/disks/{extId}/$actions/update-led-state Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/disks/{extId}/$actions/update-led-state Post operation
 */
 type UpdateDiskLEDStateTaskResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43076,7 +43863,7 @@ func NewUpdateDiskLEDStateTaskResponse() *UpdateDiskLEDStateTaskResponse {
 	p := new(UpdateDiskLEDStateTaskResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateDiskLEDStateTaskResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -43104,7 +43891,7 @@ func (p *UpdateDiskLEDStateTaskResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/encryption-config Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/encryption-config Put operation
 */
 type UpdateEncryptionConfigApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43204,7 +43991,7 @@ func NewUpdateEncryptionConfigApiResponse() *UpdateEncryptionConfigApiResponse {
 	p := new(UpdateEncryptionConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateEncryptionConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -43232,7 +44019,7 @@ func (p *UpdateEncryptionConfigApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/external-storages/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages/{extId} Put operation
 */
 type UpdateExternalStorageApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43332,7 +44119,7 @@ func NewUpdateExternalStorageApiResponse() *UpdateExternalStorageApiResponse {
 	p := new(UpdateExternalStorageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateExternalStorageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -43360,7 +44147,7 @@ func (p *UpdateExternalStorageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId} Put operation
 */
 type UpdateIpPoolApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43460,7 +44247,7 @@ func NewUpdateIpPoolApiResponse() *UpdateIpPoolApiResponse {
 	p := new(UpdateIpPoolApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateIpPoolApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -43488,7 +44275,7 @@ func (p *UpdateIpPoolApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Put operation
 */
 type UpdateRsyslogServerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43588,7 +44375,7 @@ func NewUpdateRsyslogServerApiResponse() *UpdateRsyslogServerApiResponse {
 	p := new(UpdateRsyslogServerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateRsyslogServerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -43616,7 +44403,7 @@ func (p *UpdateRsyslogServerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/ssl-certificate Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ssl-certificate Put operation
 */
 type UpdateSSLCertificateApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43716,7 +44503,7 @@ func NewUpdateSSLCertificateApiResponse() *UpdateSSLCertificateApiResponse {
 	p := new(UpdateSSLCertificateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateSSLCertificateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -43744,7 +44531,7 @@ func (p *UpdateSSLCertificateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/$actions/update-status Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/update-status Post operation
 */
 type UpdateSnmpStatusApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43844,7 +44631,7 @@ func NewUpdateSnmpStatusApiResponse() *UpdateSnmpStatusApiResponse {
 	p := new(UpdateSnmpStatusApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateSnmpStatusApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -43872,7 +44659,7 @@ func (p *UpdateSnmpStatusApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/traps/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId} Put operation
 */
 type UpdateSnmpTrapApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -43972,7 +44759,7 @@ func NewUpdateSnmpTrapApiResponse() *UpdateSnmpTrapApiResponse {
 	p := new(UpdateSnmpTrapApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateSnmpTrapApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -44000,7 +44787,7 @@ func (p *UpdateSnmpTrapApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/snmp/users/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId} Put operation
 */
 type UpdateSnmpUserApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -44100,7 +44887,7 @@ func NewUpdateSnmpUserApiResponse() *UpdateSnmpUserApiResponse {
 	p := new(UpdateSnmpUserApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateSnmpUserApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -44128,7 +44915,7 @@ func (p *UpdateSnmpUserApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/storage-config Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-config Put operation
 */
 type UpdateStorageConfigApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -44228,7 +45015,7 @@ func NewUpdateStorageConfigApiResponse() *UpdateStorageConfigApiResponse {
 	p := new(UpdateStorageConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateStorageConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -44256,7 +45043,7 @@ func (p *UpdateStorageConfigApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/storage-containers/{extId} Put operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId} Put operation
 */
 type UpdateStorageContainerApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -44356,7 +45143,7 @@ func NewUpdateStorageContainerApiResponse() *UpdateStorageContainerApiResponse {
 	p := new(UpdateStorageContainerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UpdateStorageContainerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -44585,7 +45372,7 @@ func NewUplinkInfo() *UplinkInfo {
 	p := new(UplinkInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UplinkInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -44702,7 +45489,7 @@ func NewUplinkNetworkItem() *UplinkNetworkItem {
 	p := new(UplinkNetworkItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UplinkNetworkItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -44818,7 +45605,7 @@ func NewUplinkNode() *UplinkNode {
 	p := new(UplinkNode)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UplinkNode"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -45000,7 +45787,7 @@ func NewUplinks() *Uplinks {
 	p := new(Uplinks)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.Uplinks"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -45111,7 +45898,7 @@ func NewUplinksField() *UplinksField {
 	p := new(UplinksField)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UplinksField"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -45260,7 +46047,7 @@ func NewUploadInfoNodeItem() *UploadInfoNodeItem {
 	p := new(UploadInfoNodeItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UploadInfoNodeItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -45371,7 +46158,7 @@ func NewUserInfo() *UserInfo {
 	p := new(UserInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.UserInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -45545,14 +46332,14 @@ func NewValidateBundleInfo() *ValidateBundleInfo {
 	p := new(ValidateBundleInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ValidateBundleInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/config/clusters/{clusterExtId}/$actions/validate-node Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/validate-node Post operation
 */
 type ValidateNodeApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -45652,7 +46439,7 @@ func NewValidateNodeApiResponse() *ValidateNodeApiResponse {
 	p := new(ValidateNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ValidateNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -45783,7 +46570,7 @@ func NewValidateNodeParam() *ValidateNodeParam {
 	p := new(ValidateNodeParam)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.ValidateNodeParam"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -45924,7 +46711,7 @@ func NewVcenterCredentials() *VcenterCredentials {
 	p := new(VcenterCredentials)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.VcenterCredentials"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.Port = new(int)
@@ -46062,7 +46849,7 @@ func NewVcenterExtension() *VcenterExtension {
 	p := new(VcenterExtension)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.VcenterExtension"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -46170,7 +46957,7 @@ func NewVcenterInfo() *VcenterInfo {
 	p := new(VcenterInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.VcenterInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -46375,7 +47162,7 @@ func NewVirtualGpuConfig() *VirtualGpuConfig {
 	p := new(VirtualGpuConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.VirtualGpuConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsInUse = new(bool)
@@ -46503,7 +47290,7 @@ func NewVirtualGpuProfile() *VirtualGpuProfile {
 	p := new(VirtualGpuProfile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.VirtualGpuProfile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -46710,7 +47497,7 @@ func NewVirtualNic() *VirtualNic {
 	p := new(VirtualNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.config.VirtualNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -50823,282 +51610,6 @@ func (p *OneOfGetExternalStorageApiResponseData) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("No value to marshal for OneOfGetExternalStorageApiResponseData")
 }
 
-type OneOfExternalStorageProjectionConfig struct {
-	Discriminator *string                   `json:"-"`
-	ObjectType_   *string                   `json:"-"`
-	oneOfType2100 *DellPowerFlexConfig      `json:"-"`
-	oneOfType2102 *DellPowerStoreConfig     `json:"-"`
-	oneOfType2101 *EverpureFlashArrayConfig `json:"-"`
-	// Holds data with unknown oneOf types
-	UnknownValue_ interface{} `json:"-"`
-}
-
-func NewOneOfExternalStorageProjectionConfig() *OneOfExternalStorageProjectionConfig {
-	p := new(OneOfExternalStorageProjectionConfig)
-	p.Discriminator = new(string)
-	p.ObjectType_ = new(string)
-	return p
-}
-
-func (p *OneOfExternalStorageProjectionConfig) SetValue(v interface{}) error {
-	if nil == p {
-		return errors.New(fmt.Sprintf("OneOfExternalStorageProjectionConfig is nil"))
-	}
-	switch v.(type) {
-	case DellPowerFlexConfig:
-		if nil == p.oneOfType2100 {
-			p.oneOfType2100 = new(DellPowerFlexConfig)
-		}
-		*p.oneOfType2100 = v.(DellPowerFlexConfig)
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		*p.Discriminator = *p.oneOfType2100.ObjectType_
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.oneOfType2100.ObjectType_
-	case DellPowerStoreConfig:
-		if nil == p.oneOfType2102 {
-			p.oneOfType2102 = new(DellPowerStoreConfig)
-		}
-		*p.oneOfType2102 = v.(DellPowerStoreConfig)
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		*p.Discriminator = *p.oneOfType2102.ObjectType_
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.oneOfType2102.ObjectType_
-	case EverpureFlashArrayConfig:
-		if nil == p.oneOfType2101 {
-			p.oneOfType2101 = new(EverpureFlashArrayConfig)
-		}
-		*p.oneOfType2101 = v.(EverpureFlashArrayConfig)
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		*p.Discriminator = *p.oneOfType2101.ObjectType_
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.oneOfType2101.ObjectType_
-	default:
-		return errors.New(fmt.Sprintf("%T(%v) is not expected type", v, v))
-	}
-	return nil
-}
-
-func (p *OneOfExternalStorageProjectionConfig) GetValue() interface{} {
-	if p.UnknownValue_ != nil {
-		return p.UnknownValue_
-	}
-	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
-		return *p.oneOfType2100
-	}
-	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
-		return *p.oneOfType2102
-	}
-	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
-		return *p.oneOfType2101
-	}
-	return nil
-}
-
-func (p *OneOfExternalStorageProjectionConfig) UnmarshalJSON(b []byte) error {
-	p.UnknownValue_ = nil
-	// Try to handle nested structure like {"": {"value": {...}}}
-	// This recursively unwraps {"field": {"value": {...}}} patterns for nested oneOf fields
-	var rawMap map[string]interface{}
-	if err := json.Unmarshal(b, &rawMap); err == nil {
-		// Check if this field name exists in the map (handles nested structure)
-		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
-			// Check for "value" wrapper
-			if valueData, ok := nestedMap["value"]; ok {
-				valueJSON, marshalErr := json.Marshal(valueData)
-				if marshalErr == nil {
-					vOneOfType2100 := new(DellPowerFlexConfig)
-					var unmarshalErr error
-					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
-					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2100)
-					if unmarshalErr == nil {
-						// For struct items, verify the ObjectType matches
-						if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
-							if nil == p.oneOfType2100 {
-								p.oneOfType2100 = new(DellPowerFlexConfig)
-							}
-							*p.oneOfType2100 = *vOneOfType2100
-							if nil == p.Discriminator {
-								p.Discriminator = new(string)
-							}
-							*p.Discriminator = *p.oneOfType2100.ObjectType_
-							if nil == p.ObjectType_ {
-								p.ObjectType_ = new(string)
-							}
-							*p.ObjectType_ = *p.oneOfType2100.ObjectType_
-							return nil
-						}
-					}
-				}
-			}
-		}
-		// Check if this field name exists in the map (handles nested structure)
-		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
-			// Check for "value" wrapper
-			if valueData, ok := nestedMap["value"]; ok {
-				valueJSON, marshalErr := json.Marshal(valueData)
-				if marshalErr == nil {
-					vOneOfType2102 := new(DellPowerStoreConfig)
-					var unmarshalErr error
-					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
-					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2102)
-					if unmarshalErr == nil {
-						// For struct items, verify the ObjectType matches
-						if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
-							if nil == p.oneOfType2102 {
-								p.oneOfType2102 = new(DellPowerStoreConfig)
-							}
-							*p.oneOfType2102 = *vOneOfType2102
-							if nil == p.Discriminator {
-								p.Discriminator = new(string)
-							}
-							*p.Discriminator = *p.oneOfType2102.ObjectType_
-							if nil == p.ObjectType_ {
-								p.ObjectType_ = new(string)
-							}
-							*p.ObjectType_ = *p.oneOfType2102.ObjectType_
-							return nil
-						}
-					}
-				}
-			}
-		}
-		// Check if this field name exists in the map (handles nested structure)
-		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
-			// Check for "value" wrapper
-			if valueData, ok := nestedMap["value"]; ok {
-				valueJSON, marshalErr := json.Marshal(valueData)
-				if marshalErr == nil {
-					vOneOfType2101 := new(EverpureFlashArrayConfig)
-					var unmarshalErr error
-					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
-					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2101)
-					if unmarshalErr == nil {
-						// For struct items, verify the ObjectType matches
-						if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
-							if nil == p.oneOfType2101 {
-								p.oneOfType2101 = new(EverpureFlashArrayConfig)
-							}
-							*p.oneOfType2101 = *vOneOfType2101
-							if nil == p.Discriminator {
-								p.Discriminator = new(string)
-							}
-							*p.Discriminator = *p.oneOfType2101.ObjectType_
-							if nil == p.ObjectType_ {
-								p.ObjectType_ = new(string)
-							}
-							*p.ObjectType_ = *p.oneOfType2101.ObjectType_
-							return nil
-						}
-					}
-				}
-			}
-		}
-	}
-
-	// Fallback: try direct unmarshalling (for non-nested structures)
-	vOneOfType2100 := new(DellPowerFlexConfig)
-	if err := json.Unmarshal(b, vOneOfType2100); err == nil {
-		if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
-			if nil == p.oneOfType2100 {
-				p.oneOfType2100 = new(DellPowerFlexConfig)
-			}
-			*p.oneOfType2100 = *vOneOfType2100
-			if nil == p.Discriminator {
-				p.Discriminator = new(string)
-			}
-			*p.Discriminator = *p.oneOfType2100.ObjectType_
-			if nil == p.ObjectType_ {
-				p.ObjectType_ = new(string)
-			}
-			*p.ObjectType_ = *p.oneOfType2100.ObjectType_
-			return nil
-		}
-	}
-	vOneOfType2102 := new(DellPowerStoreConfig)
-	if err := json.Unmarshal(b, vOneOfType2102); err == nil {
-		if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
-			if nil == p.oneOfType2102 {
-				p.oneOfType2102 = new(DellPowerStoreConfig)
-			}
-			*p.oneOfType2102 = *vOneOfType2102
-			if nil == p.Discriminator {
-				p.Discriminator = new(string)
-			}
-			*p.Discriminator = *p.oneOfType2102.ObjectType_
-			if nil == p.ObjectType_ {
-				p.ObjectType_ = new(string)
-			}
-			*p.ObjectType_ = *p.oneOfType2102.ObjectType_
-			return nil
-		}
-	}
-	vOneOfType2101 := new(EverpureFlashArrayConfig)
-	if err := json.Unmarshal(b, vOneOfType2101); err == nil {
-		if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
-			if nil == p.oneOfType2101 {
-				p.oneOfType2101 = new(EverpureFlashArrayConfig)
-			}
-			*p.oneOfType2101 = *vOneOfType2101
-			if nil == p.Discriminator {
-				p.Discriminator = new(string)
-			}
-			*p.Discriminator = *p.oneOfType2101.ObjectType_
-			if nil == p.ObjectType_ {
-				p.ObjectType_ = new(string)
-			}
-			*p.ObjectType_ = *p.oneOfType2101.ObjectType_
-			return nil
-		}
-	}
-	// Store raw when no known variant matched
-	var unknownRaw map[string]interface{}
-	if err := json.Unmarshal(b, &unknownRaw); err == nil {
-		p.UnknownValue_ = unknownRaw
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		if ot, ok := unknownRaw["$objectType"].(string); ok && ot != "" {
-			*p.Discriminator = ot
-		} else {
-			*p.Discriminator = "UNKNOWN"
-		}
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.Discriminator
-		return nil
-	}
-	return errors.New(fmt.Sprintf("Unable to unmarshal for OneOfExternalStorageProjectionConfig"))
-}
-
-func (p *OneOfExternalStorageProjectionConfig) MarshalJSON() ([]byte, error) {
-	if p.UnknownValue_ != nil {
-		return json.Marshal(p.UnknownValue_)
-	}
-	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
-		return json.Marshal(p.oneOfType2100)
-	}
-	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
-		return json.Marshal(p.oneOfType2102)
-	}
-	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
-		return json.Marshal(p.oneOfType2101)
-	}
-	return nil, errors.New("No value to marshal for OneOfExternalStorageProjectionConfig")
-}
-
 type OneOfUpdateSnmpUserApiResponseData struct {
 	Discriminator *string                `json:"-"`
 	ObjectType_   *string                `json:"-"`
@@ -52639,6 +53150,420 @@ func (p *OneOfGetRackableUnitApiResponseData) MarshalJSON() ([]byte, error) {
 		return json.Marshal(p.oneOfType2001)
 	}
 	return nil, errors.New("No value to marshal for OneOfGetRackableUnitApiResponseData")
+}
+
+type OneOfExternalStorageProjectionConfig struct {
+	Discriminator *string                   `json:"-"`
+	ObjectType_   *string                   `json:"-"`
+	oneOfType2100 *DellPowerFlexConfig      `json:"-"`
+	oneOfType2103 *NetAppStorageConfig      `json:"-"`
+	oneOfType2102 *DellPowerStoreConfig     `json:"-"`
+	oneOfType2105 *LenovoStorageConfig      `json:"-"`
+	oneOfType2101 *EverpureFlashArrayConfig `json:"-"`
+	// Holds data with unknown oneOf types
+	UnknownValue_ interface{} `json:"-"`
+}
+
+func NewOneOfExternalStorageProjectionConfig() *OneOfExternalStorageProjectionConfig {
+	p := new(OneOfExternalStorageProjectionConfig)
+	p.Discriminator = new(string)
+	p.ObjectType_ = new(string)
+	return p
+}
+
+func (p *OneOfExternalStorageProjectionConfig) SetValue(v interface{}) error {
+	if nil == p {
+		return errors.New(fmt.Sprintf("OneOfExternalStorageProjectionConfig is nil"))
+	}
+	switch v.(type) {
+	case DellPowerFlexConfig:
+		if nil == p.oneOfType2100 {
+			p.oneOfType2100 = new(DellPowerFlexConfig)
+		}
+		*p.oneOfType2100 = v.(DellPowerFlexConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2100.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2100.ObjectType_
+	case NetAppStorageConfig:
+		if nil == p.oneOfType2103 {
+			p.oneOfType2103 = new(NetAppStorageConfig)
+		}
+		*p.oneOfType2103 = v.(NetAppStorageConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2103.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2103.ObjectType_
+	case DellPowerStoreConfig:
+		if nil == p.oneOfType2102 {
+			p.oneOfType2102 = new(DellPowerStoreConfig)
+		}
+		*p.oneOfType2102 = v.(DellPowerStoreConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2102.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+	case LenovoStorageConfig:
+		if nil == p.oneOfType2105 {
+			p.oneOfType2105 = new(LenovoStorageConfig)
+		}
+		*p.oneOfType2105 = v.(LenovoStorageConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2105.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2105.ObjectType_
+	case EverpureFlashArrayConfig:
+		if nil == p.oneOfType2101 {
+			p.oneOfType2101 = new(EverpureFlashArrayConfig)
+		}
+		*p.oneOfType2101 = v.(EverpureFlashArrayConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2101.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+	default:
+		return errors.New(fmt.Sprintf("%T(%v) is not expected type", v, v))
+	}
+	return nil
+}
+
+func (p *OneOfExternalStorageProjectionConfig) GetValue() interface{} {
+	if p.UnknownValue_ != nil {
+		return p.UnknownValue_
+	}
+	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2100
+	}
+	if p.oneOfType2103 != nil && *p.oneOfType2103.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2103
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2102
+	}
+	if p.oneOfType2105 != nil && *p.oneOfType2105.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2105
+	}
+	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2101
+	}
+	return nil
+}
+
+func (p *OneOfExternalStorageProjectionConfig) UnmarshalJSON(b []byte) error {
+	p.UnknownValue_ = nil
+	// Try to handle nested structure like {"": {"value": {...}}}
+	// This recursively unwraps {"field": {"value": {...}}} patterns for nested oneOf fields
+	var rawMap map[string]interface{}
+	if err := json.Unmarshal(b, &rawMap); err == nil {
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2100 := new(DellPowerFlexConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2100)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
+							if nil == p.oneOfType2100 {
+								p.oneOfType2100 = new(DellPowerFlexConfig)
+							}
+							*p.oneOfType2100 = *vOneOfType2100
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2100.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2100.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2103 := new(NetAppStorageConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2103)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2103.ObjectType_ != nil && "clustermgmt.v4.config.NetAppStorageConfig" == *vOneOfType2103.ObjectType_ {
+							if nil == p.oneOfType2103 {
+								p.oneOfType2103 = new(NetAppStorageConfig)
+							}
+							*p.oneOfType2103 = *vOneOfType2103
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2103.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2103.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2102 := new(DellPowerStoreConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2102)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
+							if nil == p.oneOfType2102 {
+								p.oneOfType2102 = new(DellPowerStoreConfig)
+							}
+							*p.oneOfType2102 = *vOneOfType2102
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2102.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2105 := new(LenovoStorageConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2105)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2105.ObjectType_ != nil && "clustermgmt.v4.config.LenovoStorageConfig" == *vOneOfType2105.ObjectType_ {
+							if nil == p.oneOfType2105 {
+								p.oneOfType2105 = new(LenovoStorageConfig)
+							}
+							*p.oneOfType2105 = *vOneOfType2105
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2105.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2105.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2101 := new(EverpureFlashArrayConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2101)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
+							if nil == p.oneOfType2101 {
+								p.oneOfType2101 = new(EverpureFlashArrayConfig)
+							}
+							*p.oneOfType2101 = *vOneOfType2101
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2101.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Fallback: try direct unmarshalling (for non-nested structures)
+	vOneOfType2100 := new(DellPowerFlexConfig)
+	if err := json.Unmarshal(b, vOneOfType2100); err == nil {
+		if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
+			if nil == p.oneOfType2100 {
+				p.oneOfType2100 = new(DellPowerFlexConfig)
+			}
+			*p.oneOfType2100 = *vOneOfType2100
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2100.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2100.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2103 := new(NetAppStorageConfig)
+	if err := json.Unmarshal(b, vOneOfType2103); err == nil {
+		if vOneOfType2103.ObjectType_ != nil && "clustermgmt.v4.config.NetAppStorageConfig" == *vOneOfType2103.ObjectType_ {
+			if nil == p.oneOfType2103 {
+				p.oneOfType2103 = new(NetAppStorageConfig)
+			}
+			*p.oneOfType2103 = *vOneOfType2103
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2103.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2103.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2102 := new(DellPowerStoreConfig)
+	if err := json.Unmarshal(b, vOneOfType2102); err == nil {
+		if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
+			if nil == p.oneOfType2102 {
+				p.oneOfType2102 = new(DellPowerStoreConfig)
+			}
+			*p.oneOfType2102 = *vOneOfType2102
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2102.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2105 := new(LenovoStorageConfig)
+	if err := json.Unmarshal(b, vOneOfType2105); err == nil {
+		if vOneOfType2105.ObjectType_ != nil && "clustermgmt.v4.config.LenovoStorageConfig" == *vOneOfType2105.ObjectType_ {
+			if nil == p.oneOfType2105 {
+				p.oneOfType2105 = new(LenovoStorageConfig)
+			}
+			*p.oneOfType2105 = *vOneOfType2105
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2105.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2105.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2101 := new(EverpureFlashArrayConfig)
+	if err := json.Unmarshal(b, vOneOfType2101); err == nil {
+		if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
+			if nil == p.oneOfType2101 {
+				p.oneOfType2101 = new(EverpureFlashArrayConfig)
+			}
+			*p.oneOfType2101 = *vOneOfType2101
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2101.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+			return nil
+		}
+	}
+	// Store raw when no known variant matched
+	var unknownRaw map[string]interface{}
+	if err := json.Unmarshal(b, &unknownRaw); err == nil {
+		p.UnknownValue_ = unknownRaw
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		if ot, ok := unknownRaw["$objectType"].(string); ok && ot != "" {
+			*p.Discriminator = ot
+		} else {
+			*p.Discriminator = "UNKNOWN"
+		}
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.Discriminator
+		return nil
+	}
+	return errors.New(fmt.Sprintf("Unable to unmarshal for OneOfExternalStorageProjectionConfig"))
+}
+
+func (p *OneOfExternalStorageProjectionConfig) MarshalJSON() ([]byte, error) {
+	if p.UnknownValue_ != nil {
+		return json.Marshal(p.UnknownValue_)
+	}
+	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2100)
+	}
+	if p.oneOfType2103 != nil && *p.oneOfType2103.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2103)
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2102)
+	}
+	if p.oneOfType2105 != nil && *p.oneOfType2105.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2105)
+	}
+	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2101)
+	}
+	return nil, errors.New("No value to marshal for OneOfExternalStorageProjectionConfig")
 }
 
 type OneOfListRackableUnitsByClusterIdApiResponseData struct {
@@ -62751,6 +63676,420 @@ func (p *OneOfUpdateRsyslogServerApiResponseData) MarshalJSON() ([]byte, error) 
 	return nil, errors.New("No value to marshal for OneOfUpdateRsyslogServerApiResponseData")
 }
 
+type OneOfExternalStorageConfig struct {
+	Discriminator *string                   `json:"-"`
+	ObjectType_   *string                   `json:"-"`
+	oneOfType2100 *DellPowerFlexConfig      `json:"-"`
+	oneOfType2103 *NetAppStorageConfig      `json:"-"`
+	oneOfType2102 *DellPowerStoreConfig     `json:"-"`
+	oneOfType2105 *LenovoStorageConfig      `json:"-"`
+	oneOfType2101 *EverpureFlashArrayConfig `json:"-"`
+	// Holds data with unknown oneOf types
+	UnknownValue_ interface{} `json:"-"`
+}
+
+func NewOneOfExternalStorageConfig() *OneOfExternalStorageConfig {
+	p := new(OneOfExternalStorageConfig)
+	p.Discriminator = new(string)
+	p.ObjectType_ = new(string)
+	return p
+}
+
+func (p *OneOfExternalStorageConfig) SetValue(v interface{}) error {
+	if nil == p {
+		return errors.New(fmt.Sprintf("OneOfExternalStorageConfig is nil"))
+	}
+	switch v.(type) {
+	case DellPowerFlexConfig:
+		if nil == p.oneOfType2100 {
+			p.oneOfType2100 = new(DellPowerFlexConfig)
+		}
+		*p.oneOfType2100 = v.(DellPowerFlexConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2100.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2100.ObjectType_
+	case NetAppStorageConfig:
+		if nil == p.oneOfType2103 {
+			p.oneOfType2103 = new(NetAppStorageConfig)
+		}
+		*p.oneOfType2103 = v.(NetAppStorageConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2103.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2103.ObjectType_
+	case DellPowerStoreConfig:
+		if nil == p.oneOfType2102 {
+			p.oneOfType2102 = new(DellPowerStoreConfig)
+		}
+		*p.oneOfType2102 = v.(DellPowerStoreConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2102.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+	case LenovoStorageConfig:
+		if nil == p.oneOfType2105 {
+			p.oneOfType2105 = new(LenovoStorageConfig)
+		}
+		*p.oneOfType2105 = v.(LenovoStorageConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2105.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2105.ObjectType_
+	case EverpureFlashArrayConfig:
+		if nil == p.oneOfType2101 {
+			p.oneOfType2101 = new(EverpureFlashArrayConfig)
+		}
+		*p.oneOfType2101 = v.(EverpureFlashArrayConfig)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2101.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+	default:
+		return errors.New(fmt.Sprintf("%T(%v) is not expected type", v, v))
+	}
+	return nil
+}
+
+func (p *OneOfExternalStorageConfig) GetValue() interface{} {
+	if p.UnknownValue_ != nil {
+		return p.UnknownValue_
+	}
+	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2100
+	}
+	if p.oneOfType2103 != nil && *p.oneOfType2103.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2103
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2102
+	}
+	if p.oneOfType2105 != nil && *p.oneOfType2105.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2105
+	}
+	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2101
+	}
+	return nil
+}
+
+func (p *OneOfExternalStorageConfig) UnmarshalJSON(b []byte) error {
+	p.UnknownValue_ = nil
+	// Try to handle nested structure like {"": {"value": {...}}}
+	// This recursively unwraps {"field": {"value": {...}}} patterns for nested oneOf fields
+	var rawMap map[string]interface{}
+	if err := json.Unmarshal(b, &rawMap); err == nil {
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2100 := new(DellPowerFlexConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2100)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
+							if nil == p.oneOfType2100 {
+								p.oneOfType2100 = new(DellPowerFlexConfig)
+							}
+							*p.oneOfType2100 = *vOneOfType2100
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2100.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2100.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2103 := new(NetAppStorageConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2103)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2103.ObjectType_ != nil && "clustermgmt.v4.config.NetAppStorageConfig" == *vOneOfType2103.ObjectType_ {
+							if nil == p.oneOfType2103 {
+								p.oneOfType2103 = new(NetAppStorageConfig)
+							}
+							*p.oneOfType2103 = *vOneOfType2103
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2103.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2103.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2102 := new(DellPowerStoreConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2102)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
+							if nil == p.oneOfType2102 {
+								p.oneOfType2102 = new(DellPowerStoreConfig)
+							}
+							*p.oneOfType2102 = *vOneOfType2102
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2102.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2105 := new(LenovoStorageConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2105)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2105.ObjectType_ != nil && "clustermgmt.v4.config.LenovoStorageConfig" == *vOneOfType2105.ObjectType_ {
+							if nil == p.oneOfType2105 {
+								p.oneOfType2105 = new(LenovoStorageConfig)
+							}
+							*p.oneOfType2105 = *vOneOfType2105
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2105.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2105.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2101 := new(EverpureFlashArrayConfig)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2101)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
+							if nil == p.oneOfType2101 {
+								p.oneOfType2101 = new(EverpureFlashArrayConfig)
+							}
+							*p.oneOfType2101 = *vOneOfType2101
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2101.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// Fallback: try direct unmarshalling (for non-nested structures)
+	vOneOfType2100 := new(DellPowerFlexConfig)
+	if err := json.Unmarshal(b, vOneOfType2100); err == nil {
+		if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
+			if nil == p.oneOfType2100 {
+				p.oneOfType2100 = new(DellPowerFlexConfig)
+			}
+			*p.oneOfType2100 = *vOneOfType2100
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2100.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2100.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2103 := new(NetAppStorageConfig)
+	if err := json.Unmarshal(b, vOneOfType2103); err == nil {
+		if vOneOfType2103.ObjectType_ != nil && "clustermgmt.v4.config.NetAppStorageConfig" == *vOneOfType2103.ObjectType_ {
+			if nil == p.oneOfType2103 {
+				p.oneOfType2103 = new(NetAppStorageConfig)
+			}
+			*p.oneOfType2103 = *vOneOfType2103
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2103.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2103.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2102 := new(DellPowerStoreConfig)
+	if err := json.Unmarshal(b, vOneOfType2102); err == nil {
+		if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
+			if nil == p.oneOfType2102 {
+				p.oneOfType2102 = new(DellPowerStoreConfig)
+			}
+			*p.oneOfType2102 = *vOneOfType2102
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2102.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2105 := new(LenovoStorageConfig)
+	if err := json.Unmarshal(b, vOneOfType2105); err == nil {
+		if vOneOfType2105.ObjectType_ != nil && "clustermgmt.v4.config.LenovoStorageConfig" == *vOneOfType2105.ObjectType_ {
+			if nil == p.oneOfType2105 {
+				p.oneOfType2105 = new(LenovoStorageConfig)
+			}
+			*p.oneOfType2105 = *vOneOfType2105
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2105.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2105.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2101 := new(EverpureFlashArrayConfig)
+	if err := json.Unmarshal(b, vOneOfType2101); err == nil {
+		if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
+			if nil == p.oneOfType2101 {
+				p.oneOfType2101 = new(EverpureFlashArrayConfig)
+			}
+			*p.oneOfType2101 = *vOneOfType2101
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2101.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+			return nil
+		}
+	}
+	// Store raw when no known variant matched
+	var unknownRaw map[string]interface{}
+	if err := json.Unmarshal(b, &unknownRaw); err == nil {
+		p.UnknownValue_ = unknownRaw
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		if ot, ok := unknownRaw["$objectType"].(string); ok && ot != "" {
+			*p.Discriminator = ot
+		} else {
+			*p.Discriminator = "UNKNOWN"
+		}
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.Discriminator
+		return nil
+	}
+	return errors.New(fmt.Sprintf("Unable to unmarshal for OneOfExternalStorageConfig"))
+}
+
+func (p *OneOfExternalStorageConfig) MarshalJSON() ([]byte, error) {
+	if p.UnknownValue_ != nil {
+		return json.Marshal(p.UnknownValue_)
+	}
+	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2100)
+	}
+	if p.oneOfType2103 != nil && *p.oneOfType2103.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2103)
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2102)
+	}
+	if p.oneOfType2105 != nil && *p.oneOfType2105.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2105)
+	}
+	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2101)
+	}
+	return nil, errors.New("No value to marshal for OneOfExternalStorageConfig")
+}
+
 type OneOfGetClusterApiResponseData struct {
 	Discriminator *string                `json:"-"`
 	ObjectType_   *string                `json:"-"`
@@ -64975,282 +66314,6 @@ func (p *OneOfDeleteCertificateAuthorityApiResponseData) MarshalJSON() ([]byte, 
 		return json.Marshal(p.oneOfType400)
 	}
 	return nil, errors.New("No value to marshal for OneOfDeleteCertificateAuthorityApiResponseData")
-}
-
-type OneOfExternalStorageConfig struct {
-	Discriminator *string                   `json:"-"`
-	ObjectType_   *string                   `json:"-"`
-	oneOfType2100 *DellPowerFlexConfig      `json:"-"`
-	oneOfType2102 *DellPowerStoreConfig     `json:"-"`
-	oneOfType2101 *EverpureFlashArrayConfig `json:"-"`
-	// Holds data with unknown oneOf types
-	UnknownValue_ interface{} `json:"-"`
-}
-
-func NewOneOfExternalStorageConfig() *OneOfExternalStorageConfig {
-	p := new(OneOfExternalStorageConfig)
-	p.Discriminator = new(string)
-	p.ObjectType_ = new(string)
-	return p
-}
-
-func (p *OneOfExternalStorageConfig) SetValue(v interface{}) error {
-	if nil == p {
-		return errors.New(fmt.Sprintf("OneOfExternalStorageConfig is nil"))
-	}
-	switch v.(type) {
-	case DellPowerFlexConfig:
-		if nil == p.oneOfType2100 {
-			p.oneOfType2100 = new(DellPowerFlexConfig)
-		}
-		*p.oneOfType2100 = v.(DellPowerFlexConfig)
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		*p.Discriminator = *p.oneOfType2100.ObjectType_
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.oneOfType2100.ObjectType_
-	case DellPowerStoreConfig:
-		if nil == p.oneOfType2102 {
-			p.oneOfType2102 = new(DellPowerStoreConfig)
-		}
-		*p.oneOfType2102 = v.(DellPowerStoreConfig)
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		*p.Discriminator = *p.oneOfType2102.ObjectType_
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.oneOfType2102.ObjectType_
-	case EverpureFlashArrayConfig:
-		if nil == p.oneOfType2101 {
-			p.oneOfType2101 = new(EverpureFlashArrayConfig)
-		}
-		*p.oneOfType2101 = v.(EverpureFlashArrayConfig)
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		*p.Discriminator = *p.oneOfType2101.ObjectType_
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.oneOfType2101.ObjectType_
-	default:
-		return errors.New(fmt.Sprintf("%T(%v) is not expected type", v, v))
-	}
-	return nil
-}
-
-func (p *OneOfExternalStorageConfig) GetValue() interface{} {
-	if p.UnknownValue_ != nil {
-		return p.UnknownValue_
-	}
-	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
-		return *p.oneOfType2100
-	}
-	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
-		return *p.oneOfType2102
-	}
-	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
-		return *p.oneOfType2101
-	}
-	return nil
-}
-
-func (p *OneOfExternalStorageConfig) UnmarshalJSON(b []byte) error {
-	p.UnknownValue_ = nil
-	// Try to handle nested structure like {"": {"value": {...}}}
-	// This recursively unwraps {"field": {"value": {...}}} patterns for nested oneOf fields
-	var rawMap map[string]interface{}
-	if err := json.Unmarshal(b, &rawMap); err == nil {
-		// Check if this field name exists in the map (handles nested structure)
-		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
-			// Check for "value" wrapper
-			if valueData, ok := nestedMap["value"]; ok {
-				valueJSON, marshalErr := json.Marshal(valueData)
-				if marshalErr == nil {
-					vOneOfType2100 := new(DellPowerFlexConfig)
-					var unmarshalErr error
-					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
-					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2100)
-					if unmarshalErr == nil {
-						// For struct items, verify the ObjectType matches
-						if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
-							if nil == p.oneOfType2100 {
-								p.oneOfType2100 = new(DellPowerFlexConfig)
-							}
-							*p.oneOfType2100 = *vOneOfType2100
-							if nil == p.Discriminator {
-								p.Discriminator = new(string)
-							}
-							*p.Discriminator = *p.oneOfType2100.ObjectType_
-							if nil == p.ObjectType_ {
-								p.ObjectType_ = new(string)
-							}
-							*p.ObjectType_ = *p.oneOfType2100.ObjectType_
-							return nil
-						}
-					}
-				}
-			}
-		}
-		// Check if this field name exists in the map (handles nested structure)
-		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
-			// Check for "value" wrapper
-			if valueData, ok := nestedMap["value"]; ok {
-				valueJSON, marshalErr := json.Marshal(valueData)
-				if marshalErr == nil {
-					vOneOfType2102 := new(DellPowerStoreConfig)
-					var unmarshalErr error
-					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
-					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2102)
-					if unmarshalErr == nil {
-						// For struct items, verify the ObjectType matches
-						if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
-							if nil == p.oneOfType2102 {
-								p.oneOfType2102 = new(DellPowerStoreConfig)
-							}
-							*p.oneOfType2102 = *vOneOfType2102
-							if nil == p.Discriminator {
-								p.Discriminator = new(string)
-							}
-							*p.Discriminator = *p.oneOfType2102.ObjectType_
-							if nil == p.ObjectType_ {
-								p.ObjectType_ = new(string)
-							}
-							*p.ObjectType_ = *p.oneOfType2102.ObjectType_
-							return nil
-						}
-					}
-				}
-			}
-		}
-		// Check if this field name exists in the map (handles nested structure)
-		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
-			// Check for "value" wrapper
-			if valueData, ok := nestedMap["value"]; ok {
-				valueJSON, marshalErr := json.Marshal(valueData)
-				if marshalErr == nil {
-					vOneOfType2101 := new(EverpureFlashArrayConfig)
-					var unmarshalErr error
-					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
-					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2101)
-					if unmarshalErr == nil {
-						// For struct items, verify the ObjectType matches
-						if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
-							if nil == p.oneOfType2101 {
-								p.oneOfType2101 = new(EverpureFlashArrayConfig)
-							}
-							*p.oneOfType2101 = *vOneOfType2101
-							if nil == p.Discriminator {
-								p.Discriminator = new(string)
-							}
-							*p.Discriminator = *p.oneOfType2101.ObjectType_
-							if nil == p.ObjectType_ {
-								p.ObjectType_ = new(string)
-							}
-							*p.ObjectType_ = *p.oneOfType2101.ObjectType_
-							return nil
-						}
-					}
-				}
-			}
-		}
-	}
-
-	// Fallback: try direct unmarshalling (for non-nested structures)
-	vOneOfType2100 := new(DellPowerFlexConfig)
-	if err := json.Unmarshal(b, vOneOfType2100); err == nil {
-		if vOneOfType2100.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerFlexConfig" == *vOneOfType2100.ObjectType_ {
-			if nil == p.oneOfType2100 {
-				p.oneOfType2100 = new(DellPowerFlexConfig)
-			}
-			*p.oneOfType2100 = *vOneOfType2100
-			if nil == p.Discriminator {
-				p.Discriminator = new(string)
-			}
-			*p.Discriminator = *p.oneOfType2100.ObjectType_
-			if nil == p.ObjectType_ {
-				p.ObjectType_ = new(string)
-			}
-			*p.ObjectType_ = *p.oneOfType2100.ObjectType_
-			return nil
-		}
-	}
-	vOneOfType2102 := new(DellPowerStoreConfig)
-	if err := json.Unmarshal(b, vOneOfType2102); err == nil {
-		if vOneOfType2102.ObjectType_ != nil && "clustermgmt.v4.config.DellPowerStoreConfig" == *vOneOfType2102.ObjectType_ {
-			if nil == p.oneOfType2102 {
-				p.oneOfType2102 = new(DellPowerStoreConfig)
-			}
-			*p.oneOfType2102 = *vOneOfType2102
-			if nil == p.Discriminator {
-				p.Discriminator = new(string)
-			}
-			*p.Discriminator = *p.oneOfType2102.ObjectType_
-			if nil == p.ObjectType_ {
-				p.ObjectType_ = new(string)
-			}
-			*p.ObjectType_ = *p.oneOfType2102.ObjectType_
-			return nil
-		}
-	}
-	vOneOfType2101 := new(EverpureFlashArrayConfig)
-	if err := json.Unmarshal(b, vOneOfType2101); err == nil {
-		if vOneOfType2101.ObjectType_ != nil && "clustermgmt.v4.config.EverpureFlashArrayConfig" == *vOneOfType2101.ObjectType_ {
-			if nil == p.oneOfType2101 {
-				p.oneOfType2101 = new(EverpureFlashArrayConfig)
-			}
-			*p.oneOfType2101 = *vOneOfType2101
-			if nil == p.Discriminator {
-				p.Discriminator = new(string)
-			}
-			*p.Discriminator = *p.oneOfType2101.ObjectType_
-			if nil == p.ObjectType_ {
-				p.ObjectType_ = new(string)
-			}
-			*p.ObjectType_ = *p.oneOfType2101.ObjectType_
-			return nil
-		}
-	}
-	// Store raw when no known variant matched
-	var unknownRaw map[string]interface{}
-	if err := json.Unmarshal(b, &unknownRaw); err == nil {
-		p.UnknownValue_ = unknownRaw
-		if nil == p.Discriminator {
-			p.Discriminator = new(string)
-		}
-		if ot, ok := unknownRaw["$objectType"].(string); ok && ot != "" {
-			*p.Discriminator = ot
-		} else {
-			*p.Discriminator = "UNKNOWN"
-		}
-		if nil == p.ObjectType_ {
-			p.ObjectType_ = new(string)
-		}
-		*p.ObjectType_ = *p.Discriminator
-		return nil
-	}
-	return errors.New(fmt.Sprintf("Unable to unmarshal for OneOfExternalStorageConfig"))
-}
-
-func (p *OneOfExternalStorageConfig) MarshalJSON() ([]byte, error) {
-	if p.UnknownValue_ != nil {
-		return json.Marshal(p.UnknownValue_)
-	}
-	if p.oneOfType2100 != nil && *p.oneOfType2100.ObjectType_ == *p.Discriminator {
-		return json.Marshal(p.oneOfType2100)
-	}
-	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
-		return json.Marshal(p.oneOfType2102)
-	}
-	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
-		return json.Marshal(p.oneOfType2101)
-	}
-	return nil, errors.New("No value to marshal for OneOfExternalStorageConfig")
 }
 
 type OneOfUpdateIpPoolApiResponseData struct {

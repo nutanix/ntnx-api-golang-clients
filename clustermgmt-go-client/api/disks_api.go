@@ -81,7 +81,7 @@ func (api *DisksServiceApi) AddDisk(ctx context.Context, request *import12.AddDi
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{extId}/$actions/add-disk"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{extId}/$actions/add-disk"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -151,7 +151,7 @@ func (api *DisksServiceApi) DeleteDiskById(ctx context.Context, request *import1
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/disks/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/disks/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -217,7 +217,7 @@ func (api *DisksServiceApi) GetDiskById(ctx context.Context, request *import12.G
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/disks/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/disks/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -287,7 +287,7 @@ func (api *DisksServiceApi) GetDiskStats(ctx context.Context, request *import12.
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/stats/disks/{extId}"
+	uri := "/api/clustermgmt/v4.4/stats/disks/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -376,7 +376,7 @@ func (api *DisksServiceApi) ListDisks(ctx context.Context, request *import12.Lis
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/disks"
+	uri := "/api/clustermgmt/v4.4/config/disks"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -455,7 +455,7 @@ func (api *DisksServiceApi) UpdateDiskLEDState(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/disks/{extId}/$actions/update-led-state"
+	uri := "/api/clustermgmt/v4.4/config/disks/{extId}/$actions/update-led-state"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

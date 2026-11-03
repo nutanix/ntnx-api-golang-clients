@@ -32,7 +32,7 @@ const (
 	basic      = "basic"
 	eTag       = "ETag"
 	ifMatch    = "If-Match"
-	sdkVersion = "v4.3"
+	sdkVersion = "v4.4"
 )
 
 var (
@@ -41,7 +41,7 @@ var (
 	uriCheck                = regexp.MustCompile(`/(?P<namespace>[-\w]+)/v\d+\.\d+(\.[a|b]\d+)?/(?P<suffix>.*)`)
 	contentDispositionCheck = regexp.MustCompile("attachment;\\s*filename=\"(.*)\"")
 	retryStatusList         = []int{408, 429, 503, 504}
-	userAgent               = "Nutanix-clustermgmt/v4.3.2"
+	userAgent               = "Nutanix-clustermgmt/v4.4.1"
 )
 
 /*

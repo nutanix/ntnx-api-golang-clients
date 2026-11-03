@@ -81,7 +81,7 @@ func (api *GpuProfilesServiceApi) ListAhvPhysicalGpuProfiles(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/ahv/config/physical-gpu-profiles"
+	uri := "/api/clustermgmt/v4.4/ahv/config/physical-gpu-profiles"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -160,7 +160,7 @@ func (api *GpuProfilesServiceApi) ListAhvVirtualGpuProfiles(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/ahv/config/virtual-gpu-profiles"
+	uri := "/api/clustermgmt/v4.4/ahv/config/virtual-gpu-profiles"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

@@ -78,7 +78,7 @@ func (api *PasswordManagerServiceApi) ChangeSystemUserPasswordById(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/system-user-passwords/{extId}/$actions/change-password"
+	uri := "/api/clustermgmt/v4.4/config/system-user-passwords/{extId}/$actions/change-password"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -153,7 +153,7 @@ func (api *PasswordManagerServiceApi) ListSystemUserPasswords(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/system-user-passwords"
+	uri := "/api/clustermgmt/v4.4/config/system-user-passwords"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

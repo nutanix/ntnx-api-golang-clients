@@ -78,7 +78,7 @@ func (api *NetworkSegmentsServiceApi) CreateIpPoolByClusterId(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -149,7 +149,7 @@ func (api *NetworkSegmentsServiceApi) CreateNetworkSegmentByClusterId(ctx contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -220,7 +220,7 @@ func (api *NetworkSegmentsServiceApi) DeleteIpPoolById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -292,7 +292,7 @@ func (api *NetworkSegmentsServiceApi) DeleteNetworkSegmentById(ctx context.Conte
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -364,7 +364,7 @@ func (api *NetworkSegmentsServiceApi) GetIpPoolById(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -436,7 +436,7 @@ func (api *NetworkSegmentsServiceApi) GetNetworkSegmentById(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -512,7 +512,7 @@ func (api *NetworkSegmentsServiceApi) ListIpPoolsByClusterId(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -600,7 +600,7 @@ func (api *NetworkSegmentsServiceApi) ListNetworkSegmentsByClusterId(ctx context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/network-segments"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -687,7 +687,7 @@ func (api *NetworkSegmentsServiceApi) UpdateIpPoolById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/ip-pools/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

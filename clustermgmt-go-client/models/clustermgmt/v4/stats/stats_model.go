@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/stats/stats_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -713,14 +713,14 @@ func NewClusterStats() *ClusterStats {
 	p := new(ClusterStats)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.ClusterStats"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/stats/clusters/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/stats/clusters/{extId} Get operation
 */
 type ClusterStatsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -820,7 +820,7 @@ func NewClusterStatsApiResponse() *ClusterStatsApiResponse {
 	p := new(ClusterStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.ClusterStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1533,7 +1533,7 @@ func NewClusterStatsProjection() *ClusterStatsProjection {
 	p := new(ClusterStatsProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.ClusterStatsProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1905,14 +1905,14 @@ func NewDiskStats() *DiskStats {
 	p := new(DiskStats)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.DiskStats"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/stats/disks/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/stats/disks/{extId} Get operation
 */
 type GetDiskStatsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -2012,7 +2012,7 @@ func NewGetDiskStatsApiResponse() *GetDiskStatsApiResponse {
 	p := new(GetDiskStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.GetDiskStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2040,7 +2040,7 @@ func (p *GetDiskStatsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/stats/storage-containers/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/stats/storage-containers/{extId} Get operation
 */
 type GetStorageContainerStatsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -2140,7 +2140,7 @@ func NewGetStorageContainerStatsApiResponse() *GetStorageContainerStatsApiRespon
 	p := new(GetStorageContainerStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.GetStorageContainerStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2784,14 +2784,14 @@ func NewHostStats() *HostStats {
 	p := new(HostStats)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.HostStats"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/stats/clusters/{clusterExtId}/hosts/{extId} Get operation
+REST response for all response codes in API path /clustermgmt/v4.4/stats/clusters/{clusterExtId}/hosts/{extId} Get operation
 */
 type HostStatsApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -2891,7 +2891,7 @@ func NewHostStatsApiResponse() *HostStatsApiResponse {
 	p := new(HostStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.HostStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3532,7 +3532,7 @@ func NewHostStatsProjection() *HostStatsProjection {
 	p := new(HostStatsProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.HostStatsProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4008,7 +4008,7 @@ func NewStorageContainerStats() *StorageContainerStats {
 	p := new(StorageContainerStats)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.StorageContainerStats"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4484,7 +4484,7 @@ func NewStorageContainerStatsProjection() *StorageContainerStatsProjection {
 	p := new(StorageContainerStatsProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.StorageContainerStatsProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4587,7 +4587,7 @@ func NewTimeValuePair() *TimeValuePair {
 	p := new(TimeValuePair)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.stats.TimeValuePair"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

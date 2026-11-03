@@ -79,7 +79,7 @@ func (api *ClusterProfilesServiceApi) ApplyClusterProfile(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/cluster-profiles/{extId}/$actions/apply"
+	uri := "/api/clustermgmt/v4.4/config/cluster-profiles/{extId}/$actions/apply"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -153,7 +153,7 @@ func (api *ClusterProfilesServiceApi) CreateClusterProfile(ctx context.Context, 
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/cluster-profiles"
+	uri := "/api/clustermgmt/v4.4/config/cluster-profiles"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -217,7 +217,7 @@ func (api *ClusterProfilesServiceApi) DeleteClusterProfileById(ctx context.Conte
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/cluster-profiles/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/cluster-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -284,7 +284,7 @@ func (api *ClusterProfilesServiceApi) DisassociateClusterFromClusterProfile(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/cluster-profiles/{extId}/$actions/disassociate-cluster"
+	uri := "/api/clustermgmt/v4.4/config/cluster-profiles/{extId}/$actions/disassociate-cluster"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -354,7 +354,7 @@ func (api *ClusterProfilesServiceApi) GetClusterProfileById(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/cluster-profiles/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/cluster-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -424,7 +424,7 @@ func (api *ClusterProfilesServiceApi) ListClusterProfiles(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/cluster-profiles"
+	uri := "/api/clustermgmt/v4.4/config/cluster-profiles"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -501,7 +501,7 @@ func (api *ClusterProfilesServiceApi) UpdateClusterProfileById(ctx context.Conte
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/cluster-profiles/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/cluster-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

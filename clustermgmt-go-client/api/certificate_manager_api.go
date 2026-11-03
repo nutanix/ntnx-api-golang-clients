@@ -80,7 +80,7 @@ func (api *CertificateManagerServiceApi) CreateCertificateAuthorityByClusterId(c
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -152,7 +152,7 @@ func (api *CertificateManagerServiceApi) CreateCertificateByClusterId(ctx contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/certificates"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -227,7 +227,7 @@ func (api *CertificateManagerServiceApi) CreateCsrByClusterId(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -298,7 +298,7 @@ func (api *CertificateManagerServiceApi) DeleteCertificateAuthorityById(ctx cont
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -370,7 +370,7 @@ func (api *CertificateManagerServiceApi) DeleteCsrById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -442,7 +442,7 @@ func (api *CertificateManagerServiceApi) DownloadCsrById(ctx context.Context, re
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs/{csrExtId}/file"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{csrExtId}/file"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -543,7 +543,7 @@ func (api *CertificateManagerServiceApi) GetCertificateAuthorityById(ctx context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -615,7 +615,7 @@ func (api *CertificateManagerServiceApi) GetCertificateById(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/certificates/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -687,7 +687,7 @@ func (api *CertificateManagerServiceApi) GetCsrById(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs/{extId}"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{extId}"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -763,7 +763,7 @@ func (api *CertificateManagerServiceApi) ListCertificateAuthoritiesByClusterId(c
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/certificate-authorities"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -850,7 +850,7 @@ func (api *CertificateManagerServiceApi) ListCertificatesByClusterId(ctx context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/certificates"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -937,7 +937,7 @@ func (api *CertificateManagerServiceApi) ListCsrsByClusterId(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/csrs"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

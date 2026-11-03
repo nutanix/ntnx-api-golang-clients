@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/operations/operations_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -26,7 +26,7 @@ import (
 )
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/enter-host-maintenance Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/enter-host-maintenance Post operation
 */
 type EnterHostMaintenanceApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -126,7 +126,7 @@ func NewEnterHostMaintenanceApiResponse() *EnterHostMaintenanceApiResponse {
 	p := new(EnterHostMaintenanceApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.operations.EnterHostMaintenanceApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -264,7 +264,7 @@ func NewEnterHostMaintenanceSpec() *EnterHostMaintenanceSpec {
 	p := new(EnterHostMaintenanceSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.operations.EnterHostMaintenanceSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldRollbackOnFailure = new(bool)
@@ -276,7 +276,7 @@ func NewEnterHostMaintenanceSpec() *EnterHostMaintenanceSpec {
 }
 
 /*
-REST response for all response codes in API path /clustermgmt/v4.3/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/exit-host-maintenance Post operation
+REST response for all response codes in API path /clustermgmt/v4.4/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/exit-host-maintenance Post operation
 */
 type ExitHostMaintenanceApiResponse struct {
 	ObjectType_ *string `json:"$objectType,omitempty"`
@@ -376,7 +376,7 @@ func NewExitHostMaintenanceApiResponse() *ExitHostMaintenanceApiResponse {
 	p := new(ExitHostMaintenanceApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.operations.ExitHostMaintenanceApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -498,7 +498,7 @@ func NewHostMaintenanceCommonSpec() *HostMaintenanceCommonSpec {
 	p := new(HostMaintenanceCommonSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.operations.HostMaintenanceCommonSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -692,7 +692,7 @@ func NewRollingRebootParams() *RollingRebootParams {
 	p := new(RollingRebootParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.operations.RollingRebootParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -793,7 +793,7 @@ func NewTargetRebootDomain() *TargetRebootDomain {
 	p := new(TargetRebootDomain)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "clustermgmt.v4.operations.TargetRebootDomain"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

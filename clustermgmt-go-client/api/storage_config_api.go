@@ -77,7 +77,7 @@ func (api *StorageConfigServiceApi) GetStorageConfig(ctx context.Context, reques
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/storage-config"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-config"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {
@@ -144,7 +144,7 @@ func (api *StorageConfigServiceApi) UpdateStorageConfig(ctx context.Context, req
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/config/clusters/{clusterExtId}/storage-config"
+	uri := "/api/clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-config"
 
 	// verify the required parameter 'clusterExtId' is set
 	if nil == request.ClusterExtId {

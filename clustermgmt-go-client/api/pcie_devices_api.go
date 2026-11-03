@@ -81,7 +81,7 @@ func (api *PcieDevicesServiceApi) ListPcieDevices(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/clustermgmt/v4.3/ahv/config/pcie-devices"
+	uri := "/api/clustermgmt/v4.4/ahv/config/pcie-devices"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
