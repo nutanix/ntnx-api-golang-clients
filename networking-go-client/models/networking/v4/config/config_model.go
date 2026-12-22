@@ -1,7 +1,7 @@
 /*
  * Generated file models/networking/v4/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Networking APIs
  *
@@ -113,15 +113,12 @@ func (e AddressType) Ref() *AddressType {
 Address Type like "EXTERNAL" or "ANY".
 */
 type AddressTypeObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AddressType *AddressType `json:"addressType"`
-
-	SubnetPrefix *IPSubnet `json:"subnetPrefix,omitempty"`
+	// (Required)
+	AddressType  *AddressType `json:"addressType"`
+	SubnetPrefix *IPSubnet    `json:"subnetPrefix,omitempty"`
 }
 
 func (p *AddressTypeObject) MarshalJSON() ([]byte, error) {
@@ -291,53 +288,40 @@ func (e Algorithm) Ref() *Algorithm {
 }
 
 type Anc struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Resolve name server for the ANC services.
-	*/
-	AncDomainNameServerList []import1.IPAddress `json:"ancDomainNameServerList,omitempty"`
+	*/AncDomainNameServerList []import1.IPAddress `json:"ancDomainNameServerList,omitempty"`
 	/*
 	  URL of Atlas Network Controller (ANC).
-	*/
-	AncUrl *string `json:"ancUrl,omitempty"`
+	*/AncUrl *string `json:"ancUrl,omitempty"`
 	/*
 	  Configuration version for the current ANC. It is the logical timestamp for the current V4 release and will be updated by the actual configuration version in future releases.
-	*/
-	ConfigVersion *int64 `json:"configVersion,omitempty"`
+	*/ConfigVersion *int64 `json:"configVersion,omitempty"`
 	/*
 	  UUIDs of the clusters excluded from advanced networking.
-	*/
-	ExcludedClusters []string `json:"excludedClusters,omitempty"`
+	*/ExcludedClusters []string `json:"excludedClusters,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True if atlas networking is enabled and false otherwise.
-	*/
-	IsAtlasNetworkingEnabled *bool `json:"isAtlasNetworkingEnabled,omitempty"`
+	*/IsAtlasNetworkingEnabled *bool `json:"isAtlasNetworkingEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  OVN remote address of the Atlas Network Controller (ANC).
-	*/
-	OvnRemoteAddress *string `json:"ovnRemoteAddress,omitempty"`
+	*/OvnRemoteAddress *string `json:"ovnRemoteAddress,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Anc) MarshalJSON() ([]byte, error) {
@@ -800,31 +784,24 @@ func (e AuthenticationType) Ref() *AuthenticationType {
 Authorization data.
 */
 type AuthorizationData struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Client Id.
-	*/
-	ClientId *string `json:"clientId,omitempty"`
+	*/ClientId *string `json:"clientId,omitempty"`
 	/*
 	  Expiry time of the authorization token.
-	*/
-	ExpiryTimeSeconds *int64 `json:"expiryTimeSeconds,omitempty"`
+	*/ExpiryTimeSeconds *int64 `json:"expiryTimeSeconds,omitempty"`
 	/*
-	  Subscription ID.
-	*/
-	SubscriptionId *string `json:"subscriptionId"`
+	  Subscription ID. (Required)
+	*/SubscriptionId *string `json:"subscriptionId"`
 	/*
 	  Tenant Id.
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
-	  Authorization token.
-	*/
-	Token *string `json:"token"`
+	  Authorization token. (Required)
+	*/Token *string `json:"token"`
 }
 
 func (p *AuthorizationData) MarshalJSON() ([]byte, error) {
@@ -936,15 +913,12 @@ func NewAuthorizationData() *AuthorizationData {
 AWS configuration.
 */
 type AwsConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The AWS external subnet configuration list.
-	*/
-	ExternalSubnetConfigList []AwsExternalSubnetConfig `json:"externalSubnetConfigList"`
+	  The AWS external subnet configuration list. (Required)
+	*/ExternalSubnetConfigList []AwsExternalSubnetConfig `json:"externalSubnetConfigList"`
 }
 
 func (p *AwsConfig) MarshalJSON() ([]byte, error) {
@@ -1038,17 +1012,14 @@ func NewAwsConfig() *AwsConfig {
 The AWS external subnet configuration.
 */
 type AwsExternalSubnetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	AwsSubnetConfig *AwsSubnetConfig `json:"awsSubnetConfig"`
 	/*
 	  Cluster
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 }
 
 func (p *AwsExternalSubnetConfig) MarshalJSON() ([]byte, error) {
@@ -1146,33 +1117,26 @@ func NewAwsExternalSubnetConfig() *AwsExternalSubnetConfig {
 The AWS subnet configuration.
 */
 type AwsSubnetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The cloud subnet availability zone.
-	*/
-	AvailabilityZone *string `json:"availabilityZone"`
+	  The cloud subnet availability zone. (Required)
+	*/AvailabilityZone *string `json:"availabilityZone"`
 	/*
-	  Subnet CIDR.
-	*/
-	Cidr *string `json:"cidr"`
-
+	  Subnet CIDR. (Required)
+	*/Cidr *string `json:"cidr"`
+	// (Required)
 	GatewayIpAddress *import1.IPAddress `json:"gatewayIpAddress"`
 	/*
-	  The security group ID list.
-	*/
-	SecurityGroupReferenceList []string `json:"securityGroupReferenceList"`
+	  The security group ID list. (Required)
+	*/SecurityGroupReferenceList []string `json:"securityGroupReferenceList"`
 	/*
-	  AWS subnet Id.
-	*/
-	SubnetReference *string `json:"subnetReference"`
+	  AWS subnet Id. (Required)
+	*/SubnetReference *string `json:"subnetReference"`
 	/*
-	  VPC
-	*/
-	VpcReference *string `json:"vpcReference"`
+	  VPC (Required)
+	*/VpcReference *string `json:"vpcReference"`
 }
 
 func (p *AwsSubnetConfig) MarshalJSON() ([]byte, error) {
@@ -1296,27 +1260,20 @@ func NewAwsSubnetConfig() *AwsSubnetConfig {
 Azure configuration.
 */
 type AzureConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AuthorizationData *AuthorizationData `json:"authorizationData,omitempty"`
-
-	BgpInfo *BgpInfo `json:"bgpInfo,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	AuthorizationData *AuthorizationData     `json:"authorizationData,omitempty"`
+	BgpInfo           *BgpInfo               `json:"bgpInfo,omitempty"`
 	/*
 	  External routing domain UUID list.
-	*/
-	ExternalRoutingDomainUuidList []string `json:"externalRoutingDomainUuidList,omitempty"`
+	*/ExternalRoutingDomainUuidList []string `json:"externalRoutingDomainUuidList,omitempty"`
 	/*
-	  The external subnet configuration list for the Azure cloud.
-	*/
-	ExternalSubnetConfigList []AzureExternalSubnetConfig `json:"externalSubnetConfigList"`
+	  The external subnet configuration list for the Azure cloud. (Required)
+	*/ExternalSubnetConfigList []AzureExternalSubnetConfig `json:"externalSubnetConfigList"`
 	/*
 	  True if flow gateway scale out is supported.
-	*/
-	IsScaleOut *bool `json:"isScaleOut,omitempty"`
+	*/IsScaleOut *bool `json:"isScaleOut,omitempty"`
 }
 
 func (p *AzureConfig) MarshalJSON() ([]byte, error) {
@@ -1429,29 +1386,22 @@ func NewAzureConfig() *AzureConfig {
 Binding of Atlas Flow Gateway external subnet with Azure external subnet.
 */
 type AzureExternalSubnetBinding struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	AzureExternalNetworkPrefix *IPSubnet `json:"azureExternalNetworkPrefix"`
 	/*
 	  External network interface Id.
-	*/
-	EniId *string `json:"eniId,omitempty"`
-
-	EniPrimaryIp *import1.IPAddress `json:"eniPrimaryIp,omitempty"`
-
-	PeerToPeerNetworkPrefix *IPSubnet `json:"peerToPeerNetworkPrefix,omitempty"`
+	*/EniId                 *string            `json:"eniId,omitempty"`
+	EniPrimaryIp            *import1.IPAddress `json:"eniPrimaryIp,omitempty"`
+	PeerToPeerNetworkPrefix *IPSubnet          `json:"peerToPeerNetworkPrefix,omitempty"`
 	/*
 	  Resource group Id.
-	*/
-	ResourceGroupId *string `json:"resourceGroupId,omitempty"`
+	*/ResourceGroupId *string `json:"resourceGroupId,omitempty"`
 	/*
-	  MAC address of the router port of Atlas Flow Gateway.
-	*/
-	RouterPortMac *string `json:"routerPortMac"`
+	  MAC address of the router port of Atlas Flow Gateway. (Required)
+	*/RouterPortMac *string `json:"routerPortMac"`
 }
 
 func (p *AzureExternalSubnetBinding) MarshalJSON() ([]byte, error) {
@@ -1567,21 +1517,17 @@ func NewAzureExternalSubnetBinding() *AzureExternalSubnetBinding {
 The external subnet configuration for the Azure cloud.
 */
 type AzureExternalSubnetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Gateway MAC address of the external subnet.
-	*/
-	GatewayMacAddress *string `json:"gatewayMacAddress,omitempty"`
-
+	*/GatewayMacAddress *string `json:"gatewayMacAddress,omitempty"`
+	// (Required)
 	IpConfig *IPConfig `json:"ipConfig"`
 	/*
 	  List of mappings of private IP (SNAT or floating IP) to public IP.
-	*/
-	PublicIpMappingList []PublicIpMapping `json:"publicIpMappingList,omitempty"`
+	*/PublicIpMappingList []PublicIpMapping `json:"publicIpMappingList,omitempty"`
 }
 
 func (p *AzureExternalSubnetConfig) MarshalJSON() ([]byte, error) {
@@ -1683,45 +1629,33 @@ func NewAzureExternalSubnetConfig() *AzureExternalSubnetConfig {
 Base model of route.
 */
 type BaseRoute struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  BGP session description.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	Destination *IPSubnet `json:"destination,omitempty"`
+	*/Description *string   `json:"description,omitempty"`
+	Destination   *IPSubnet `json:"destination,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Route name.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name  *string  `json:"name,omitempty"`
 	Nexthop *Nexthop `json:"nexthop,omitempty"`
 	/*
 	  Nexthops for the route.
-	*/
-	Nexthops []Nexthop `json:"nexthops,omitempty"`
+	*/Nexthops []Nexthop `json:"nexthops,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BaseRoute) MarshalJSON() ([]byte, error) {
@@ -1844,19 +1778,15 @@ func NewBaseRoute() *BaseRoute {
 BGP community.
 */
 type BgpCommunity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Autonomous System Number that originated the community.
-	*/
-	AutonomousSystemNumber *int `json:"autonomousSystemNumber"`
+	  Autonomous System Number that originated the community. (Required)
+	*/AutonomousSystemNumber *int `json:"autonomousSystemNumber"`
 	/*
-	  Unique number assigned by the autonomous system.
-	*/
-	CommunityValue *int `json:"communityValue"`
+	  Unique number assigned by the autonomous system. (Required)
+	*/CommunityValue *int `json:"communityValue"`
 }
 
 func (p *BgpCommunity) MarshalJSON() ([]byte, error) {
@@ -1956,23 +1886,18 @@ func NewBgpCommunity() *BgpCommunity {
 BGP configuration.
 */
 type BgpConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Autonomous system number. 0 and 4294967295 are reserved.
-	*/
-	Asn *int64 `json:"asn,omitempty"`
+	*/Asn *int64 `json:"asn,omitempty"`
 	/*
 	  BPG password.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Redistribute routes over eBGP. Applicable only to network gateways deployed on VLAN subnets with eBGP over VPN.
-	*/
-	ShouldRedistributeRoutes *bool `json:"shouldRedistributeRoutes,omitempty"`
+	*/ShouldRedistributeRoutes *bool `json:"shouldRedistributeRoutes,omitempty"`
 }
 
 func (p *BgpConfig) MarshalJSON() ([]byte, error) {
@@ -2070,14 +1995,12 @@ func NewBgpConfig() *BgpConfig {
 BGP info needed for flow gateway scale out model.
 */
 type BgpInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	LocalBgpGatewayList []LocalBgpGateway `json:"localBgpGatewayList"`
-
+	// (Required)
 	RemoteBgpGatewayList []RemoteBgpGateway `json:"remoteBgpGatewayList"`
 }
 
@@ -2178,55 +2101,41 @@ func NewBgpInfo() *BgpInfo {
 Route advertised or received over a BGP session.
 */
 type BgpRoute struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  BGP community tags.
-	*/
-	BgpCommunities []BgpCommunity `json:"bgpCommunities,omitempty"`
-
+	*/BgpCommunities []BgpCommunity `json:"bgpCommunities,omitempty"`
+	// (Required)
 	BgpRouteType *BgpRouteType `json:"bgpRouteType"`
 	/*
-	  BGP session over which the route is advertised or received.
-	*/
-	BgpSessionReference *string `json:"bgpSessionReference"`
+	  BGP session over which the route is advertised or received. (Required)
+	*/BgpSessionReference *string `json:"bgpSessionReference"`
 	/*
 	  BGP session description.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	Destination *IPSubnet `json:"destination,omitempty"`
+	*/Description *string   `json:"description,omitempty"`
+	Destination   *IPSubnet `json:"destination,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Route name.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name  *string  `json:"name,omitempty"`
 	Nexthop *Nexthop `json:"nexthop,omitempty"`
 	/*
 	  Nexthops for the route.
-	*/
-	Nexthops []Nexthop `json:"nexthops,omitempty"`
+	*/Nexthops []Nexthop `json:"nexthops,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BgpRoute) MarshalJSON() ([]byte, error) {
@@ -2453,77 +2362,56 @@ func (e BgpRouteType) Ref() *BgpRouteType {
 BGP session.
 */
 type BgpSession struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  BGP community tags for advertised routes.
-	*/
-	AdvertisedRoutesCommunities []BgpCommunity `json:"advertisedRoutesCommunities,omitempty"`
+	*/AdvertisedRoutesCommunities []BgpCommunity `json:"advertisedRoutesCommunities,omitempty"`
 	/*
 	  BGP session description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Priority assigned to routes received over this BGP session.
-	*/
-	DynamicRoutePriority *int `json:"dynamicRoutePriority,omitempty"`
+	*/DynamicRoutePriority *int `json:"dynamicRoutePriority,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  VPC externally-routable prefixes to advertise.
-	*/
-	ExternallyRoutablePrefixesToAdvertise []IPSubnet `json:"externallyRoutablePrefixesToAdvertise,omitempty"`
+	*/ExternallyRoutablePrefixesToAdvertise []IPSubnet `json:"externallyRoutablePrefixesToAdvertise,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	LocalGateway *Gateway `json:"localGateway,omitempty"`
-
+	*/Links                        []import2.ApiLink  `json:"links,omitempty"`
+	LocalGateway                   *Gateway           `json:"localGateway,omitempty"`
 	LocalGatewayInterfaceIpAddress *import1.IPAddress `json:"localGatewayInterfaceIpAddress,omitempty"`
 	/*
-	  Local BGP gateway reference.
-	*/
-	LocalGatewayReference *string `json:"localGatewayReference"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	  Local BGP gateway reference. (Required)
+	*/LocalGatewayReference *string           `json:"localGatewayReference"`
+	Metadata                *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  BGP session name.
-	*/
-	Name *string `json:"name"`
+	  BGP session name. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  BGP password
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  List of ASNs to prepend to the AS_path attribute of BGP updates for this session.
-	*/
-	PrependedAutonomousSystemPath []int64 `json:"prependedAutonomousSystemPath,omitempty"`
+	*/PrependedAutonomousSystemPath []int64 `json:"prependedAutonomousSystemPath,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RemoteGateway *Gateway `json:"remoteGateway,omitempty"`
+	*/ProjectExtId *string  `json:"projectExtId,omitempty"`
+	RemoteGateway  *Gateway `json:"remoteGateway,omitempty"`
 	/*
-	  Remote BGP gateway reference.
-	*/
-	RemoteGatewayReference *string `json:"remoteGatewayReference"`
+	  Remote BGP gateway reference. (Required)
+	*/RemoteGatewayReference *string `json:"remoteGatewayReference"`
 	/*
 	  Advertise all VPC externally-routable prefixes.
-	*/
-	ShouldAdvertiseAllExternallyRoutablePrefixes *bool `json:"shouldAdvertiseAllExternallyRoutablePrefixes,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	*/ShouldAdvertiseAllExternallyRoutablePrefixes *bool   `json:"shouldAdvertiseAllExternallyRoutablePrefixes,omitempty"`
+	Status                                         *Status `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BgpSession) MarshalJSON() ([]byte, error) {
@@ -2690,79 +2578,57 @@ func NewBgpSession() *BgpSession {
 }
 
 type BgpSessionProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  BGP community tags for advertised routes.
-	*/
-	AdvertisedRoutesCommunities []BgpCommunity `json:"advertisedRoutesCommunities,omitempty"`
+	*/AdvertisedRoutesCommunities []BgpCommunity `json:"advertisedRoutesCommunities,omitempty"`
 	/*
 	  BGP session description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Priority assigned to routes received over this BGP session.
-	*/
-	DynamicRoutePriority *int `json:"dynamicRoutePriority,omitempty"`
+	*/DynamicRoutePriority *int `json:"dynamicRoutePriority,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  VPC externally-routable prefixes to advertise.
-	*/
-	ExternallyRoutablePrefixesToAdvertise []IPSubnet `json:"externallyRoutablePrefixesToAdvertise,omitempty"`
-
-	GatewayProjection *GatewayProjection `json:"gatewayProjection,omitempty"`
+	*/ExternallyRoutablePrefixesToAdvertise []IPSubnet         `json:"externallyRoutablePrefixesToAdvertise,omitempty"`
+	GatewayProjection                       *GatewayProjection `json:"gatewayProjection,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	LocalGateway *Gateway `json:"localGateway,omitempty"`
-
+	*/Links                        []import2.ApiLink  `json:"links,omitempty"`
+	LocalGateway                   *Gateway           `json:"localGateway,omitempty"`
 	LocalGatewayInterfaceIpAddress *import1.IPAddress `json:"localGatewayInterfaceIpAddress,omitempty"`
 	/*
-	  Local BGP gateway reference.
-	*/
-	LocalGatewayReference *string `json:"localGatewayReference"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	  Local BGP gateway reference. (Required)
+	*/LocalGatewayReference *string           `json:"localGatewayReference"`
+	Metadata                *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  BGP session name.
-	*/
-	Name *string `json:"name"`
+	  BGP session name. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  BGP password
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  List of ASNs to prepend to the AS_path attribute of BGP updates for this session.
-	*/
-	PrependedAutonomousSystemPath []int64 `json:"prependedAutonomousSystemPath,omitempty"`
+	*/PrependedAutonomousSystemPath []int64 `json:"prependedAutonomousSystemPath,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RemoteGateway *Gateway `json:"remoteGateway,omitempty"`
+	*/ProjectExtId *string  `json:"projectExtId,omitempty"`
+	RemoteGateway  *Gateway `json:"remoteGateway,omitempty"`
 	/*
-	  Remote BGP gateway reference.
-	*/
-	RemoteGatewayReference *string `json:"remoteGatewayReference"`
+	  Remote BGP gateway reference. (Required)
+	*/RemoteGatewayReference *string `json:"remoteGatewayReference"`
 	/*
 	  Advertise all VPC externally-routable prefixes.
-	*/
-	ShouldAdvertiseAllExternallyRoutablePrefixes *bool `json:"shouldAdvertiseAllExternallyRoutablePrefixes,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	*/ShouldAdvertiseAllExternallyRoutablePrefixes *bool   `json:"shouldAdvertiseAllExternallyRoutablePrefixes,omitempty"`
+	Status                                         *Status `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BgpSessionProjection) MarshalJSON() ([]byte, error) {
@@ -3023,45 +2889,34 @@ func (e BondModeType) Ref() *BondModeType {
 Schema of bridge to migrate to a Virtual Switch
 */
 type Bridge struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Prism Element cluster reference. This header can be optionally supplied for Virtual Switch list requests, but is deprecated for all other Virtual Switch fetch/create/update/delete requests.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  Input body to migrate to a Virtual Switch
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
-	  Name of bridge to convert from
-	*/
-	ExistingBridgeName *string `json:"existingBridgeName"`
+	  Name of bridge to convert from (Required)
+	*/ExistingBridgeName *string `json:"existingBridgeName"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Virtual Switch name to migrate to
-	*/
-	Name *string `json:"name"`
+	  Virtual Switch name to migrate to (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Bridge) MarshalJSON() ([]byte, error) {
@@ -3186,45 +3041,34 @@ func NewBridge() *Bridge {
 }
 
 type BridgeProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Prism Element cluster reference. This header can be optionally supplied for Virtual Switch list requests, but is deprecated for all other Virtual Switch fetch/create/update/delete requests.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  Input body to migrate to a Virtual Switch
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
-	  Name of bridge to convert from
-	*/
-	ExistingBridgeName *string `json:"existingBridgeName"`
+	  Name of bridge to convert from (Required)
+	*/ExistingBridgeName *string `json:"existingBridgeName"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Virtual Switch name to migrate to
-	*/
-	Name *string `json:"name"`
+	  Virtual Switch name to migrate to (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BridgeProjection) MarshalJSON() ([]byte, error) {
@@ -3352,19 +3196,15 @@ func NewBridgeProjection() *BridgeProjection {
 Capability dictionary entry with capability name and boolean value indicating support
 */
 type Capability struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the capability e.g. "SUPPORTS_PC_SPAN"
-	*/
-	CapabilityName *string `json:"capabilityName"`
+	  Name of the capability e.g. "SUPPORTS_PC_SPAN" (Required)
+	*/CapabilityName *string `json:"capabilityName"`
 	/*
-	  Boolean - true if the capability is supported, false otherwise
-	*/
-	IsSupported *bool `json:"isSupported"`
+	  Boolean - true if the capability is supported, false otherwise (Required)
+	*/IsSupported *bool `json:"isSupported"`
 }
 
 func (p *Capability) MarshalJSON() ([]byte, error) {
@@ -3464,12 +3304,10 @@ func NewCapability() *Capability {
 Capability specification of the NIC Profile. Capability will be enabled on the host NICs when associated with the NIC Profile.
 */
 type CapabilityConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	CapabilityType *CapabilityType `json:"capabilityType"`
 }
 
@@ -3722,21 +3560,17 @@ func (e CategoryScope) Ref() *CategoryScope {
 Targets that are defined by categories for the load balancer, which are eventually resolved to virtual NIC(s).
 */
 type CategoryTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	MatchAll []CategoryVnicSelector `json:"matchAll"`
 	/*
 	  Details of the load balancer target's virtual NIC(s), including their Ext ID, port and health status, which are configured as load balancer targets derived through configured category targets.
-	*/
-	Nics []NicTarget `json:"nics,omitempty"`
+	*/Nics []NicTarget `json:"nics,omitempty"`
 	/*
 	  Port value of the load balancer session target. If not specified, traffic is forwarded to the same port as listener's port. When listener port ranges are empty (listening on all ports 1-65535), target ports must not be specified.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 }
 
 func (p *CategoryTarget) MarshalJSON() ([]byte, error) {
@@ -3838,17 +3672,13 @@ func NewCategoryTarget() *CategoryTarget {
 Specifies a category and its scope used to select virtual NIC(s) for the load balancer session.
 */
 type CategoryVnicSelector struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External ID of the category.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	Scope *CategoryScope `json:"scope,omitempty"`
+	*/ExtId *string        `json:"extId,omitempty"`
+	Scope   *CategoryScope `json:"scope,omitempty"`
 }
 
 func (p *CategoryVnicSelector) MarshalJSON() ([]byte, error) {
@@ -4022,25 +3852,19 @@ func (e CloudSubstrate) Ref() *CloudSubstrate {
 Input body to configure cluster
 */
 type Cluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Reference ExtId for the cluster. This is a required parameter on Prism Element ; and is optional on Prism Central
-	*/
-	ExtId *string `json:"extId"`
-
+	  Reference ExtId for the cluster. This is a required parameter on Prism Element ; and is optional on Prism Central (Required)
+	*/ExtId          *string              `json:"extId"`
 	GatewayIpAddress *import1.IPv4Address `json:"gatewayIpAddress,omitempty"`
 	/*
-	  Host configuration array
-	*/
-	Hosts []Host `json:"hosts"`
+	  Host configuration array (Required)
+	*/Hosts []Host `json:"hosts"`
 	/*
 	  VLAN Identifier for this virtual switch cluster; set to 0 to remove VLAN tagging.
-	*/
-	VlanIdentifier *int `json:"vlanIdentifier,omitempty"`
+	*/VlanIdentifier *int `json:"vlanIdentifier,omitempty"`
 }
 
 func (p *Cluster) MarshalJSON() ([]byte, error) {
@@ -4145,37 +3969,28 @@ func NewCluster() *Cluster {
 }
 
 type ClusterCapability struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  A dictionary with a key as a capability name and a value as a boolean, true if supported by the cluster, false if not.  For example, dictionary will look like { "SUPPORTS_PC_SPAN": true, "SUPPORTS_VGPU_CONSOLE": true }
-	*/
-	Capabilities []Capability `json:"capabilities"`
+	  A dictionary with a key as a capability name and a value as a boolean, true if supported by the cluster, false if not.  For example, dictionary will look like { "SUPPORTS_PC_SPAN": true, "SUPPORTS_VGPU_CONSOLE": true } (Required)
+	*/Capabilities []Capability `json:"capabilities"`
 	/*
-	  Cluster UUID whose capabilities are retrieved.
-	*/
-	ClusterId *string `json:"clusterId"`
+	  Cluster UUID whose capabilities are retrieved. (Required)
+	*/ClusterId *string `json:"clusterId"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClusterCapability) MarshalJSON() ([]byte, error) {
@@ -4295,27 +4110,21 @@ func NewClusterCapability() *ClusterCapability {
 Get the Flow Networking usage of each registered Prism Element cluster.
 */
 type ClusterFlowStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Flow Networking usage status for every cluster.
-	*/
-	ClusterStatusList []ClusterStatus `json:"clusterStatusList,omitempty"`
+	*/ClusterStatusList []ClusterStatus `json:"clusterStatusList,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClusterFlowStatus) MarshalJSON() ([]byte, error) {
@@ -4414,25 +4223,19 @@ func NewClusterFlowStatus() *ClusterFlowStatus {
 List of PE clusters.
 */
 type ClusterHealth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of PE cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Name of PE cluster.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
-
+	*/ClusterName    *string           `json:"clusterName,omitempty"`
 	ConnectionStatus *ControllerStatus `json:"connectionStatus,omitempty"`
 	/*
 	  List of AHV nodes.
-	*/
-	Nodes []NodeHealth `json:"nodes,omitempty"`
+	*/Nodes []NodeHealth `json:"nodes,omitempty"`
 }
 
 func (p *ClusterHealth) MarshalJSON() ([]byte, error) {
@@ -4531,19 +4334,15 @@ func NewClusterHealth() *ClusterHealth {
 Flow Networking usage status for a Prism Element cluster.
 */
 type ClusterStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  UUID of respective cluster.
-	*/
-	ClusterReference *string `json:"clusterReference"`
+	  UUID of respective cluster. (Required)
+	*/ClusterReference *string `json:"clusterReference"`
 	/*
-	  Indicates the flow status on the cluster. It is set to True if the cluster has at least one vNIC that is part of an Atlas subnet
-	*/
-	HasFlowStatus *bool `json:"hasFlowStatus"`
+	  Indicates the flow status on the cluster. It is set to True if the cluster has at least one vNIC that is part of an Atlas subnet (Required)
+	*/HasFlowStatus *bool `json:"hasFlowStatus"`
 }
 
 func (p *ClusterStatus) MarshalJSON() ([]byte, error) {
@@ -4726,27 +4525,21 @@ func (e ControllerStatus) Ref() *ControllerStatus {
 Data Plane Health check configuration applied for the network function.
 */
 type DataPlaneHealthCheckConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The number of failure checks after which the target is considered unhealthy.
-	*/
-	FailureThreshold *int `json:"failureThreshold,omitempty"`
+	*/FailureThreshold *int `json:"failureThreshold,omitempty"`
 	/*
 	  The interval, in seconds, between health checks.
-	*/
-	IntervalSecs *int `json:"intervalSecs,omitempty"`
+	*/IntervalSecs *int `json:"intervalSecs,omitempty"`
 	/*
 	  The number of successful checks after which the target is considered healthy.
-	*/
-	SuccessThreshold *int `json:"successThreshold,omitempty"`
+	*/SuccessThreshold *int `json:"successThreshold,omitempty"`
 	/*
 	  The time, in seconds, after which a health check times out.
-	*/
-	TimeoutSecs *int `json:"timeoutSecs,omitempty"`
+	*/TimeoutSecs *int `json:"timeoutSecs,omitempty"`
 }
 
 func (p *DataPlaneHealthCheckConfig) MarshalJSON() ([]byte, error) {
@@ -4933,35 +4726,27 @@ func (e DefaultVlanStack) Ref() *DefaultVlanStack {
 List of DHCP options to be configured.
 */
 type DhcpOptions struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Boot file name (option 67).
-	*/
-	BootFileName *string `json:"bootFileName,omitempty"`
+	*/BootFileName *string `json:"bootFileName,omitempty"`
 	/*
 	  The DNS domain name of the client (option 15).
-	*/
-	DomainName *string `json:"domainName,omitempty"`
+	*/DomainName *string `json:"domainName,omitempty"`
 	/*
 	  List of Domain Name Server addresses (option 6).
-	*/
-	DomainNameServers []import1.IPAddress `json:"domainNameServers,omitempty"`
+	*/DomainNameServers []import1.IPAddress `json:"domainNameServers,omitempty"`
 	/*
 	  List of NTP server addresses (option 42).
-	*/
-	NtpServers []import1.IPAddress `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddress `json:"ntpServers,omitempty"`
 	/*
 	  The DNS domain search list (option 119).
-	*/
-	SearchDomains []string `json:"searchDomains,omitempty"`
+	*/SearchDomains []string `json:"searchDomains,omitempty"`
 	/*
 	  TFTP server name (option 66).
-	*/
-	TftpServerName *string `json:"tftpServerName,omitempty"`
+	*/TftpServerName *string `json:"tftpServerName,omitempty"`
 }
 
 func (p *DhcpOptions) MarshalJSON() ([]byte, error) {
@@ -5068,21 +4853,16 @@ func NewDhcpOptions() *DhcpOptions {
 Dead peer detection configuration for the VPN connection
 */
 type DpdConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The amount of time the peer waits for traffic before sending a DPD request
-	*/
-	IntervalSecs *int64 `json:"intervalSecs,omitempty"`
-
-	Operation *DpdOperation `json:"operation,omitempty"`
+	*/IntervalSecs *int64        `json:"intervalSecs,omitempty"`
+	Operation      *DpdOperation `json:"operation,omitempty"`
 	/*
 	  The maximum amount of time to wait for a DPD response before marking the peer as dead
-	*/
-	TimeoutSecs *int64 `json:"timeoutSecs,omitempty"`
+	*/TimeoutSecs *int64 `json:"timeoutSecs,omitempty"`
 }
 
 func (p *DpdConfig) MarshalJSON() ([]byte, error) {
@@ -5347,19 +5127,14 @@ func (e EncryptionAlgorithm) Ref() *EncryptionAlgorithm {
 Contains the UUID and scope type information for a particular export scope.
 */
 type ExportScope struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpFamily *IpFamily `json:"ipFamily,omitempty"`
-
-	ScopeType *ScopeType `json:"scopeType,omitempty"`
+	IpFamily       *IpFamily              `json:"ipFamily,omitempty"`
+	ScopeType      *ScopeType             `json:"scopeType,omitempty"`
 	/*
 	  UUID of the PE or PC cluster.
-	*/
-	Uuid *string `json:"uuid,omitempty"`
+	*/Uuid *string `json:"uuid,omitempty"`
 }
 
 func (p *ExportScope) MarshalJSON() ([]byte, error) {
@@ -5537,17 +5312,13 @@ func (e ExporterProtocol) Ref() *ExporterProtocol {
 External DHCP server used by this subnet.
 */
 type ExternalDhcpServer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ExternalDhcpServerIpAddress *import1.IPAddress `json:"externalDhcpServerIpAddress,omitempty"`
+	ObjectType_                 *string                `json:"$objectType,omitempty"`
+	Reserved_                   map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_              map[string]interface{} `json:"$unknownFields,omitempty"`
+	ExternalDhcpServerIpAddress *import1.IPAddress     `json:"externalDhcpServerIpAddress,omitempty"`
 	/*
 	  External DHCP server Port used by this subnet.
-	*/
-	ExternalDhcpServerPort *int `json:"externalDhcpServerPort,omitempty"`
+	*/ExternalDhcpServerPort *int `json:"externalDhcpServerPort,omitempty"`
 }
 
 func (p *ExternalDhcpServer) MarshalJSON() ([]byte, error) {
@@ -5638,31 +5409,24 @@ func NewExternalDhcpServer() *ExternalDhcpServer {
 Information about the external subnet, SNAT IPs and the gateway nodes.
 */
 type ExternalSubnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Maximum number of active gateway nodes for the VPC external subnet association.
-	*/
-	ActiveGatewayCount *int `json:"activeGatewayCount,omitempty"`
+	*/ActiveGatewayCount *int `json:"activeGatewayCount,omitempty"`
 	/*
 	  Currently active gateway nodes that are used for external connectivity.
-	*/
-	ActiveGatewayNodes []GatewayNodeReference `json:"activeGatewayNodes,omitempty"`
+	*/ActiveGatewayNodes []GatewayNodeReference `json:"activeGatewayNodes,omitempty"`
 	/*
 	  List of IP Addresses used for SNAT, if NAT is enabled on the external subnet. If NAT is not enabled, this specifies the IP address of the VPC port connected to the external gateway.
-	*/
-	ExternalIps []import1.IPAddress `json:"externalIps,omitempty"`
+	*/ExternalIps []import1.IPAddress `json:"externalIps,omitempty"`
 	/*
 	  List of gateway nodes that can be used for external connectivity.
-	*/
-	GatewayNodes []string `json:"gatewayNodes,omitempty"`
+	*/GatewayNodes []string `json:"gatewayNodes,omitempty"`
 	/*
-	  External subnet reference.
-	*/
-	SubnetReference *string `json:"subnetReference"`
+	  External subnet reference. (Required)
+	*/SubnetReference *string `json:"subnetReference"`
 }
 
 func (p *ExternalSubnet) MarshalJSON() ([]byte, error) {
@@ -5855,15 +5619,11 @@ func (e FailureHandling) Ref() *FailureHandling {
 Floating IP address.
 */
 type FloatingIPAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4 *FloatingIPv4Address `json:"ipv4,omitempty"`
-
-	Ipv6 *FloatingIPv6Address `json:"ipv6,omitempty"`
+	Ipv4           *FloatingIPv4Address   `json:"ipv4,omitempty"`
+	Ipv6           *FloatingIPv6Address   `json:"ipv6,omitempty"`
 }
 
 func (p *FloatingIPAddress) MarshalJSON() ([]byte, error) {
@@ -5965,19 +5725,15 @@ func (i *FloatingIPAddress) IsValid() bool {
 IPv4 address.
 */
 type FloatingIPv4Address struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Prefix length of the network to which this host IPv4 address belongs.
-	*/
-	PrefixLength *int `json:"prefixLength,omitempty"`
+	*/PrefixLength *int `json:"prefixLength,omitempty"`
 	/*
 	  Prefix of the network to which this host IPv4 address belongs.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *FloatingIPv4Address) MarshalJSON() ([]byte, error) {
@@ -6071,19 +5827,15 @@ func NewFloatingIPv4Address() *FloatingIPv4Address {
 IPv6 address.
 */
 type FloatingIPv6Address struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Prefix length of the network to which this host IPv6 address belongs.
-	*/
-	PrefixLength *int `json:"prefixLength,omitempty"`
+	*/PrefixLength *int `json:"prefixLength,omitempty"`
 	/*
 	  Prefix of the network to which this host IPv6 address belongs.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *FloatingIPv6Address) MarshalJSON() ([]byte, error) {
@@ -6177,79 +5929,57 @@ func NewFloatingIPv6Address() *FloatingIPv6Address {
 Configure a floating IP.
 */
 type FloatingIp struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AssociationItemDiscriminator_ *string `json:"$associationItemDiscriminator,omitempty"`
+	 */AssociationItemDiscriminator_ *string `json:"$associationItemDiscriminator,omitempty"`
 	/*
 	  Association of the Floating IP with either NIC or Private IP
-	*/
-	Association *OneOfFloatingIpAssociation `json:"association,omitempty"`
-
-	AssociationStatus *AssociationStatus `json:"associationStatus,omitempty"`
+	*/Association     *OneOfFloatingIpAssociation `json:"association,omitempty"`
+	AssociationStatus *AssociationStatus          `json:"associationStatus,omitempty"`
 	/*
 	  Description for the Floating IP.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId        *string `json:"extId,omitempty"`
 	ExternalSubnet *Subnet `json:"externalSubnet,omitempty"`
 	/*
 	  External subnet reference for the Floating IP to be allocated in on-prem only.
-	*/
-	ExternalSubnetReference *string `json:"externalSubnetReference,omitempty"`
-
-	FloatingIp *FloatingIPAddress `json:"floatingIp,omitempty"`
+	*/ExternalSubnetReference *string            `json:"externalSubnetReference,omitempty"`
+	FloatingIp                *FloatingIPAddress `json:"floatingIp,omitempty"`
 	/*
 	  Floating IP value in string
-	*/
-	FloatingIpValue *string `json:"floatingIpValue,omitempty"`
+	*/FloatingIpValue *string `json:"floatingIpValue,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Load Balancer Session reference UUID.
-	*/
-	LoadBalancerSessionReference *string `json:"loadBalancerSessionReference,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	*/LoadBalancerSessionReference *string           `json:"loadBalancerSessionReference,omitempty"`
+	Metadata                       *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the floating IP.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Private IP value in string
-	*/
-	PrivateIp *string `json:"privateIp,omitempty"`
+	*/PrivateIp *string `json:"privateIp,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	VmNic *VmNic `json:"vmNic,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
+	VmNic      *VmNic  `json:"vmNic,omitempty"`
 	/*
 	  VM NIC reference.
-	*/
-	VmNicReference *string `json:"vmNicReference,omitempty"`
-
-	Vpc *Vpc `json:"vpc,omitempty"`
+	*/VmNicReference *string `json:"vmNicReference,omitempty"`
+	Vpc              *Vpc    `json:"vpc,omitempty"`
 	/*
 	  VPC reference UUID
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *FloatingIp) MarshalJSON() ([]byte, error) {
@@ -6430,83 +6160,58 @@ func (p *FloatingIp) SetAssociation(v interface{}) error {
 }
 
 type FloatingIpProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AssociationItemDiscriminator_ *string `json:"$associationItemDiscriminator,omitempty"`
+	ObjectType_                   *string                `json:"$objectType,omitempty"`
+	Reserved_                     map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_                map[string]interface{} `json:"$unknownFields,omitempty"`
+	AssociationItemDiscriminator_ *string                `json:"$associationItemDiscriminator,omitempty"`
 	/*
 	  Association of the Floating IP with either NIC or Private IP
-	*/
-	Association *OneOfFloatingIpProjectionAssociation `json:"association,omitempty"`
-
-	AssociationStatus *AssociationStatus `json:"associationStatus,omitempty"`
+	*/Association     *OneOfFloatingIpProjectionAssociation `json:"association,omitempty"`
+	AssociationStatus *AssociationStatus                    `json:"associationStatus,omitempty"`
 	/*
 	  Description for the Floating IP.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId        *string `json:"extId,omitempty"`
 	ExternalSubnet *Subnet `json:"externalSubnet,omitempty"`
 	/*
 	  External subnet reference for the Floating IP to be allocated in on-prem only.
-	*/
-	ExternalSubnetReference *string `json:"externalSubnetReference,omitempty"`
-
-	FloatingIp *FloatingIPAddress `json:"floatingIp,omitempty"`
+	*/ExternalSubnetReference *string            `json:"externalSubnetReference,omitempty"`
+	FloatingIp                *FloatingIPAddress `json:"floatingIp,omitempty"`
 	/*
 	  Floating IP value in string
-	*/
-	FloatingIpValue *string `json:"floatingIpValue,omitempty"`
+	*/FloatingIpValue *string `json:"floatingIpValue,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Load Balancer Session reference UUID.
-	*/
-	LoadBalancerSessionReference *string `json:"loadBalancerSessionReference,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	*/LoadBalancerSessionReference *string           `json:"loadBalancerSessionReference,omitempty"`
+	Metadata                       *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the floating IP.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Private IP value in string
-	*/
-	PrivateIp *string `json:"privateIp,omitempty"`
+	*/PrivateIp *string `json:"privateIp,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId   *string           `json:"projectExtId,omitempty"`
 	SubnetProjection *SubnetProjection `json:"subnetProjection,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	VmNic *VmNic `json:"vmNic,omitempty"`
-
+	*/TenantId      *string          `json:"tenantId,omitempty"`
+	VmNic           *VmNic           `json:"vmNic,omitempty"`
 	VmNicProjection *VmNicProjection `json:"vmNicProjection,omitempty"`
 	/*
 	  VM NIC reference.
-	*/
-	VmNicReference *string `json:"vmNicReference,omitempty"`
-
-	Vpc *Vpc `json:"vpc,omitempty"`
-
-	VpcProjection *VpcProjection `json:"vpcProjection,omitempty"`
+	*/VmNicReference *string        `json:"vmNicReference,omitempty"`
+	Vpc              *Vpc           `json:"vpc,omitempty"`
+	VpcProjection    *VpcProjection `json:"vpcProjection,omitempty"`
 	/*
 	  VPC reference UUID
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *FloatingIpProjection) MarshalJSON() ([]byte, error) {
@@ -6678,43 +6383,32 @@ func NewFloatingIpProjection() *FloatingIpProjection {
 }
 
 type FlowGateway struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of bindings of the Atlas Flow Gateway external subnet with the Azure external subnet.
-	*/
-	AzureExternalSubnetBindingList []AzureExternalSubnetBinding `json:"azureExternalSubnetBindingList"`
+	  List of bindings of the Atlas Flow Gateway external subnet with the Azure external subnet. (Required)
+	*/AzureExternalSubnetBindingList []AzureExternalSubnetBinding `json:"azureExternalSubnetBindingList"`
 	/*
-	  Chassis UUID of the Atlas Flow Gateway.
-	*/
-	ChassisUuid *string `json:"chassisUuid"`
+	  Chassis UUID of the Atlas Flow Gateway. (Required)
+	*/ChassisUuid *string `json:"chassisUuid"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId       *string            `json:"extId,omitempty"`
 	GatewayStatus *FlowGatewayStatus `json:"gatewayStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Version of the OVN controller
-	*/
-	OvnControllerVersion *string `json:"ovnControllerVersion,omitempty"`
+	*/OvnControllerVersion *string `json:"ovnControllerVersion,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *FlowGateway) MarshalJSON() ([]byte, error) {
@@ -6842,25 +6536,19 @@ func NewFlowGateway() *FlowGateway {
 Request model for Flow Gateway Keepalive.
 */
 type FlowGatewayKeepAliveRequestSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Chassis UUID of the Atlas Flow Gateway.
-	*/
-	ChassisUuid *string `json:"chassisUuid"`
+	  Chassis UUID of the Atlas Flow Gateway. (Required)
+	*/ChassisUuid *string `json:"chassisUuid"`
 	/*
 	  List of external network interface's primary IP addresses corresponding to the external subnet bindings in the flow gateway.
-	*/
-	EniPrimaryIpList []import1.IPAddress `json:"eniPrimaryIpList,omitempty"`
-
-	GatewayStatus *FlowGatewayStatus `json:"gatewayStatus,omitempty"`
+	*/EniPrimaryIpList []import1.IPAddress `json:"eniPrimaryIpList,omitempty"`
+	GatewayStatus      *FlowGatewayStatus  `json:"gatewayStatus,omitempty"`
 	/*
 	  Version of the OVN controller
-	*/
-	OvnControllerVersion *string `json:"ovnControllerVersion,omitempty"`
+	*/OvnControllerVersion *string `json:"ovnControllerVersion,omitempty"`
 }
 
 func (p *FlowGatewayKeepAliveRequestSpec) MarshalJSON() ([]byte, error) {
@@ -7053,17 +6741,13 @@ func (e FlowGatewayState) Ref() *FlowGatewayState {
 Status of the Atlas Flow Gateway.
 */
 type FlowGatewayStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Status detail of the Atlas Flow Gateway.
-	*/
-	Detail *string `json:"detail,omitempty"`
-
-	State *FlowGatewayState `json:"state,omitempty"`
+	*/Detail *string           `json:"detail,omitempty"`
+	State    *FlowGatewayState `json:"state,omitempty"`
 }
 
 func (p *FlowGatewayStatus) MarshalJSON() ([]byte, error) {
@@ -7154,83 +6838,60 @@ func NewFlowGatewayStatus() *FlowGatewayStatus {
 Network gateway.
 */
 type Gateway struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cloud network on which network gateway is deployed.
-	*/
-	CloudNetworkReference *string `json:"cloudNetworkReference,omitempty"`
-
-	Deployment *GatewayDeployment `json:"deployment,omitempty"`
+	*/CloudNetworkReference *string            `json:"cloudNetworkReference,omitempty"`
+	Deployment              *GatewayDeployment `json:"deployment,omitempty"`
 	/*
 	  Description of the gateway.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Third-party gateway vendor.
-	*/
-	GatewayDeviceVendor *string `json:"gatewayDeviceVendor,omitempty"`
-
+	*/GatewayDeviceVendor *string                `json:"gatewayDeviceVendor,omitempty"`
 	HighAvailabilityGroup *HighAvailabilityGroup `json:"highAvailabilityGroup,omitempty"`
 	/*
 	  Software version installed on the gateway appliance.
-	*/
-	InstalledSoftwareVersion *string `json:"installedSoftwareVersion,omitempty"`
+	*/InstalledSoftwareVersion *string `json:"installedSoftwareVersion,omitempty"`
 	/*
 	  Indicates whether the gateway can be used to service a subnet extension's datapath.
-	*/
-	IsActive *bool `json:"isActive,omitempty"`
+	*/IsActive *bool `json:"isActive,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the gateway.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 
-	 */
-	ServicesItemDiscriminator_ *string `json:"$servicesItemDiscriminator,omitempty"`
+	 */ServicesItemDiscriminator_ *string `json:"$servicesItemDiscriminator,omitempty"`
 	/*
 	  Local or remote gateway service type.
-	*/
-	Services *OneOfGatewayServices `json:"services,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	*/Services *OneOfGatewayServices `json:"services,omitempty"`
+	Status     *Status               `json:"status,omitempty"`
 	/*
 	  Supported gateway appliance version.
-	*/
-	SupportedSoftwareVersion *string `json:"supportedSoftwareVersion,omitempty"`
+	*/SupportedSoftwareVersion *string `json:"supportedSoftwareVersion,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Vm *Vm `json:"vm,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
+	Vm         *Vm     `json:"vm,omitempty"`
 	/*
 	  Reference to a dedicated VM on which a local gateway is deployed.
-	*/
-	VmReference *string `json:"vmReference,omitempty"`
-
-	Vpc *Vpc `json:"vpc,omitempty"`
+	*/VmReference *string `json:"vmReference,omitempty"`
+	Vpc           *Vpc    `json:"vpc,omitempty"`
 	/*
 	  VPC
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *Gateway) MarshalJSON() ([]byte, error) {
@@ -7418,15 +7079,12 @@ func (p *Gateway) SetServices(v interface{}) error {
 Network gateway deployment configuration.
 */
 type GatewayDeployment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster reference required to identify which on-prem cluster to deploy the gateway VM on.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  List of DNS servers configured on the gateway.
 
@@ -7441,13 +7099,10 @@ type GatewayDeployment struct {
 	  4.4.4.4
 
 	The prefixLength property of each IP address will always have a value of 32.
-	*/
-	DnsServers []import1.IPAddress `json:"dnsServers,omitempty"`
+	*/DnsServers []import1.IPAddress `json:"dnsServers,omitempty"`
 	/*
 	  List of network interfaces for this gateway.
-	*/
-	Interfaces []GatewayInterface `json:"interfaces,omitempty"`
-
+	*/Interfaces        []GatewayInterface          `json:"interfaces,omitempty"`
 	ManagementInterface *GatewayManagementInterface `json:"managementInterface,omitempty"`
 	/*
 	  List of NTP servers configured on the gateway.
@@ -7470,20 +7125,16 @@ type GatewayDeployment struct {
 
 	When an NTP server is provided as an IP address, the prefixLength property of each IP address will always have a
 	value of 32.
-	*/
-	NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 	/*
 	  Boolean flag indicating which DNS servers are configured on the gateway. When True, the gateway will use the same DNS servers configured on the PC. When False, the gateway will use the list of DNS servers specified by dnsServers.
-	*/
-	ShouldSynchronizeSystemDnsServers *bool `json:"shouldSynchronizeSystemDnsServers,omitempty"`
+	*/ShouldSynchronizeSystemDnsServers *bool `json:"shouldSynchronizeSystemDnsServers,omitempty"`
 	/*
 	  Boolean flag indicating which NTP servers are configured on the gateway. When True, the gateway will use the same NTP servers configured on the PC. When False, the gateway will use the list of NTP servers specified by ntpServers.
-	*/
-	ShouldSynchronizeSystemNtpServers *bool `json:"shouldSynchronizeSystemNtpServers,omitempty"`
+	*/ShouldSynchronizeSystemNtpServers *bool `json:"shouldSynchronizeSystemNtpServers,omitempty"`
 	/*
 	  vCenter datastore to which the gateway disks and images will be uploaded during deployment.
-	*/
-	VcenterDatastoreName *string `json:"vcenterDatastoreName,omitempty"`
+	*/VcenterDatastoreName *string `json:"vcenterDatastoreName,omitempty"`
 }
 
 func (p *GatewayDeployment) MarshalJSON() ([]byte, error) {
@@ -7603,27 +7254,20 @@ func NewGatewayDeployment() *GatewayDeployment {
 Network interface used to deliver network services. If the client supplies a VPC reference, but does not specify a VPC subnet, the gateway will be deployed on an auto-configured dedicated subnet within the VPC. If the client specifies a VPC subnet, the gateway will be deployed on that subnet. If the gateway is deployed on a VLAN subnet, with or without IPAM, then statically-allocated IP addresses on that subnet must be provided for each interface.
 */
 type GatewayInterface struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DefaultGatewayAddress *import1.IPAddress `json:"defaultGatewayAddress,omitempty"`
-
-	IpAddress *import1.IPAddress `json:"ipAddress,omitempty"`
+	ObjectType_           *string                `json:"$objectType,omitempty"`
+	Reserved_             map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_        map[string]interface{} `json:"$unknownFields,omitempty"`
+	DefaultGatewayAddress *import1.IPAddress     `json:"defaultGatewayAddress,omitempty"`
+	IpAddress             *import1.IPAddress     `json:"ipAddress,omitempty"`
 	/*
 	  MAC address of this gateway interface.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 	/*
 	  MTU of this gateway interface.
-	*/
-	Mtu *int `json:"mtu,omitempty"`
+	*/Mtu *int `json:"mtu,omitempty"`
 	/*
 	  The VLAN subnet to deploy this network gateway VM on.
-	*/
-	SubnetReference *string `json:"subnetReference,omitempty"`
+	*/SubnetReference *string `json:"subnetReference,omitempty"`
 }
 
 func (p *GatewayInterface) MarshalJSON() ([]byte, error) {
@@ -7726,27 +7370,20 @@ func NewGatewayInterface() *GatewayInterface {
 Network interface used to deliver network services and for managing the gateway. If a VPC reference is supplied then the gateway will be deployed on a dedicated subnet within the VPC. If a VPC reference is not supplied, then this interface defines the subnet on which the gateway will be deployed, and the address it will be assigned. When a VPC reference is not present, either a subnet reference or a VLAN id must be supplied, along with the address and default gateway of the subnet. A VLAN network without IPAM may be used.
 */
 type GatewayManagementInterface struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Address *import1.IPAddress `json:"address,omitempty"`
-
-	DefaultGateway *import1.IPAddress `json:"defaultGateway,omitempty"`
+	Address        *import1.IPAddress     `json:"address,omitempty"`
+	DefaultGateway *import1.IPAddress     `json:"defaultGateway,omitempty"`
 	/*
 	  MTU of management interface.
-	*/
-	Mtu *int `json:"mtu,omitempty"`
+	*/Mtu *int `json:"mtu,omitempty"`
 	/*
 	  Management Subnet extId reference used for deploying Network Gateway.
-	*/
-	SubnetReference *string `json:"subnetReference,omitempty"`
+	*/SubnetReference *string `json:"subnetReference,omitempty"`
 	/*
 	  The on-prem VLAN to deploy the gateway on.
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *GatewayManagementInterface) MarshalJSON() ([]byte, error) {
@@ -7849,21 +7486,17 @@ func NewGatewayManagementInterface() *GatewayManagementInterface {
 Information of the VNICs attached to the local BGP gateways.
 */
 type GatewayNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Index of the NIC.
-	*/
-	Index *int `json:"index"`
-
+	  Index of the NIC. (Required)
+	*/Index *int `json:"index"`
+	// (Required)
 	IpAddress *import1.IPAddress `json:"ipAddress"`
 	/*
-	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress"`
+	  MAC address of the NIC. (Required)
+	*/MacAddress *string `json:"macAddress"`
 }
 
 func (p *GatewayNic) MarshalJSON() ([]byte, error) {
@@ -7969,16 +7602,12 @@ func NewGatewayNic() *GatewayNic {
 Reference of gateway nodes.
 */
 type GatewayNodeReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of gateway nodes
-	*/
-	NodeId *string `json:"nodeId,omitempty"`
-
+	*/NodeId      *string            `json:"nodeId,omitempty"`
 	NodeIpAddress *import1.IPAddress `json:"nodeIpAddress,omitempty"`
 }
 
@@ -8070,15 +7699,12 @@ func NewGatewayNodeReference() *GatewayNodeReference {
 Selector used to identify gateway nodes candidates within the Kubernetes cluster.
 */
 type GatewayNodesSelector struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Labels used to select the entities within the Kubernetes cluster. These labels are key-value pairs.
-	*/
-	MatchLabels []import1.KVStringPair `json:"matchLabels,omitempty"`
+	*/MatchLabels []import1.KVStringPair `json:"matchLabels,omitempty"`
 }
 
 func (p *GatewayNodesSelector) MarshalJSON() ([]byte, error) {
@@ -8162,85 +7788,60 @@ func NewGatewayNodesSelector() *GatewayNodesSelector {
 }
 
 type GatewayProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cloud network on which network gateway is deployed.
-	*/
-	CloudNetworkReference *string `json:"cloudNetworkReference,omitempty"`
-
-	Deployment *GatewayDeployment `json:"deployment,omitempty"`
+	*/CloudNetworkReference *string            `json:"cloudNetworkReference,omitempty"`
+	Deployment              *GatewayDeployment `json:"deployment,omitempty"`
 	/*
 	  Description of the gateway.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Third-party gateway vendor.
-	*/
-	GatewayDeviceVendor *string `json:"gatewayDeviceVendor,omitempty"`
-
+	*/GatewayDeviceVendor *string                `json:"gatewayDeviceVendor,omitempty"`
 	HighAvailabilityGroup *HighAvailabilityGroup `json:"highAvailabilityGroup,omitempty"`
 	/*
 	  Software version installed on the gateway appliance.
-	*/
-	InstalledSoftwareVersion *string `json:"installedSoftwareVersion,omitempty"`
+	*/InstalledSoftwareVersion *string `json:"installedSoftwareVersion,omitempty"`
 	/*
 	  Indicates whether the gateway can be used to service a subnet extension's datapath.
-	*/
-	IsActive *bool `json:"isActive,omitempty"`
+	*/IsActive *bool `json:"isActive,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the gateway.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId             *string `json:"projectExtId,omitempty"`
 	ServicesItemDiscriminator_ *string `json:"$servicesItemDiscriminator,omitempty"`
 	/*
 	  Local or remote gateway service type.
-	*/
-	Services *OneOfGatewayProjectionServices `json:"services,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	*/Services *OneOfGatewayProjectionServices `json:"services,omitempty"`
+	Status     *Status                         `json:"status,omitempty"`
 	/*
 	  Supported gateway appliance version.
-	*/
-	SupportedSoftwareVersion *string `json:"supportedSoftwareVersion,omitempty"`
+	*/SupportedSoftwareVersion *string `json:"supportedSoftwareVersion,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Vm *Vm `json:"vm,omitempty"`
-
+	*/TenantId   *string       `json:"tenantId,omitempty"`
+	Vm           *Vm           `json:"vm,omitempty"`
 	VmProjection *VmProjection `json:"vmProjection,omitempty"`
 	/*
 	  Reference to a dedicated VM on which a local gateway is deployed.
-	*/
-	VmReference *string `json:"vmReference,omitempty"`
-
-	Vpc *Vpc `json:"vpc,omitempty"`
-
+	*/VmReference *string        `json:"vmReference,omitempty"`
+	Vpc           *Vpc           `json:"vpc,omitempty"`
 	VpcProjection *VpcProjection `json:"vpcProjection,omitempty"`
 	/*
 	  VPC
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *GatewayProjection) MarshalJSON() ([]byte, error) {
@@ -8494,15 +8095,12 @@ func (e GatewayRole) Ref() *GatewayRole {
 GCP configuration
 */
 type GcpConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The GCP external subnet configuration list.
-	*/
-	ExternalSubnetConfigList []GcpExternalSubnetConfig `json:"externalSubnetConfigList"`
+	  The GCP external subnet configuration list. (Required)
+	*/ExternalSubnetConfigList []GcpExternalSubnetConfig `json:"externalSubnetConfigList"`
 }
 
 func (p *GcpConfig) MarshalJSON() ([]byte, error) {
@@ -8596,16 +8194,13 @@ func NewGcpConfig() *GcpConfig {
 The GCP external subnet configuration.
 */
 type GcpExternalSubnetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUIDs of the Nutanix clusters where the subnet is configured.
-	*/
-	Clusters []string `json:"clusters,omitempty"`
-
+	*/Clusters []string `json:"clusters,omitempty"`
+	// (Required)
 	GcpSubnetConfig *GcpSubnetConfig `json:"gcpSubnetConfig"`
 }
 
@@ -8704,19 +8299,15 @@ func NewGcpExternalSubnetConfig() *GcpExternalSubnetConfig {
 The GCP subnet configuration.
 */
 type GcpSubnetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Subnet CIDR.
-	*/
-	Cidr *string `json:"cidr"`
+	  Subnet CIDR. (Required)
+	*/Cidr *string `json:"cidr"`
 	/*
-	  True if NAT is enabled for the external subnet.
-	*/
-	IsNatEnabled *bool `json:"isNatEnabled"`
+	  True if NAT is enabled for the external subnet. (Required)
+	*/IsNatEnabled *bool `json:"isNatEnabled"`
 }
 
 func (p *GcpSubnetConfig) MarshalJSON() ([]byte, error) {
@@ -8819,19 +8410,14 @@ func NewGcpSubnetConfig() *GcpSubnetConfig {
 REST response for all response codes in API path /networking/v4.4/config/bgp-sessions/{bgpSessionExtId}/bgp-routes/{extId} Get operation
 */
 type GetBgpRouteApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetBgpRouteApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetBgpRouteApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *GetBgpRouteApiResponse) MarshalJSON() ([]byte, error) {
@@ -8947,19 +8533,14 @@ func (p *GetBgpRouteApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/bgp-sessions/{extId} Get operation
 */
 type GetBgpSessionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetBgpSessionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetBgpSessionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetBgpSessionApiResponse) MarshalJSON() ([]byte, error) {
@@ -9075,19 +8656,14 @@ func (p *GetBgpSessionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/floating-ips/{extId} Get operation
 */
 type GetFloatingIpApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetFloatingIpApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetFloatingIpApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetFloatingIpApiResponse) MarshalJSON() ([]byte, error) {
@@ -9203,19 +8779,14 @@ func (p *GetFloatingIpApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/gateways/{extId} Get operation
 */
 type GetGatewayApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetGatewayApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetGatewayApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetGatewayApiResponse) MarshalJSON() ([]byte, error) {
@@ -9331,19 +8902,14 @@ func (p *GetGatewayApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/ipfix-exporters/{extId} Get operation
 */
 type GetIPFIXExporterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetIPFIXExporterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetIPFIXExporterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetIPFIXExporterApiResponse) MarshalJSON() ([]byte, error) {
@@ -9459,19 +9025,14 @@ func (p *GetIPFIXExporterApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/layer2-stretches/{extId} Get operation
 */
 type GetLayer2StretchApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLayer2StretchApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLayer2StretchApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetLayer2StretchApiResponse) MarshalJSON() ([]byte, error) {
@@ -9587,19 +9148,14 @@ func (p *GetLayer2StretchApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/layer2-stretches/{layer2StretchExtId}/learned-mac-addresses/{extId} Get operation
 */
 type GetLearnedMacAddressApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLearnedMacAddressApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLearnedMacAddressApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetLearnedMacAddressApiResponse) MarshalJSON() ([]byte, error) {
@@ -9715,19 +9271,14 @@ func (p *GetLearnedMacAddressApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/load-balancer-sessions/{extId} Get operation
 */
 type GetLoadBalancerSessionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLoadBalancerSessionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLoadBalancerSessionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *GetLoadBalancerSessionApiResponse) MarshalJSON() ([]byte, error) {
@@ -9843,19 +9394,14 @@ func (p *GetLoadBalancerSessionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/controllers/{extId} Get operation
 */
 type GetNetworkControllerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNetworkControllerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNetworkControllerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetNetworkControllerApiResponse) MarshalJSON() ([]byte, error) {
@@ -9971,19 +9517,14 @@ func (p *GetNetworkControllerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/network-functions/{extId} Get operation
 */
 type GetNetworkFunctionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNetworkFunctionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNetworkFunctionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetNetworkFunctionApiResponse) MarshalJSON() ([]byte, error) {
@@ -10099,19 +9640,14 @@ func (p *GetNetworkFunctionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/nic-profiles/{extId} Get operation
 */
 type GetNicProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNicProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNicProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetNicProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -10227,19 +9763,14 @@ func (p *GetNicProfileApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/clusters/{clusterExtId}/remote-subnets/{extId} Get operation
 */
 type GetRemoteSubnetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRemoteSubnetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRemoteSubnetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetRemoteSubnetApiResponse) MarshalJSON() ([]byte, error) {
@@ -10355,19 +9886,14 @@ func (p *GetRemoteSubnetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/route-tables/{routeTableExtId}/routes/{extId} Get operation
 */
 type GetRouteApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRouteApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRouteApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetRouteApiResponse) MarshalJSON() ([]byte, error) {
@@ -10483,19 +10009,14 @@ func (p *GetRouteApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/route-tables/{extId} Get operation
 */
 type GetRouteTableApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRouteTableApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRouteTableApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetRouteTableApiResponse) MarshalJSON() ([]byte, error) {
@@ -10611,19 +10132,14 @@ func (p *GetRouteTableApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/routing-policies/{extId} Get operation
 */
 type GetRoutingPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRoutingPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRoutingPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetRoutingPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -10739,19 +10255,14 @@ func (p *GetRoutingPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/subnets/{extId} Get operation
 */
 type GetSubnetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSubnetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSubnetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetSubnetApiResponse) MarshalJSON() ([]byte, error) {
@@ -10867,19 +10378,14 @@ func (p *GetSubnetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/traffic-mirrors/{extId} Get operation
 */
 type GetTrafficMirrorApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTrafficMirrorApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTrafficMirrorApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetTrafficMirrorApiResponse) MarshalJSON() ([]byte, error) {
@@ -10995,19 +10501,14 @@ func (p *GetTrafficMirrorApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/uplink-bonds/{extId} Get operation
 */
 type GetUplinkBondApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetUplinkBondApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetUplinkBondApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetUplinkBondApiResponse) MarshalJSON() ([]byte, error) {
@@ -11123,19 +10624,14 @@ func (p *GetUplinkBondApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/virtual-switches/{extId} Get operation
 */
 type GetVirtualSwitchApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVirtualSwitchApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVirtualSwitchApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetVirtualSwitchApiResponse) MarshalJSON() ([]byte, error) {
@@ -11251,19 +10747,14 @@ func (p *GetVirtualSwitchApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/vpcs/{extId} Get operation
 */
 type GetVpcApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVpcApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVpcApiResponseData  `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetVpcApiResponse) MarshalJSON() ([]byte, error) {
@@ -11379,19 +10870,14 @@ func (p *GetVpcApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/vpn-connections/{extId} Get operation
 */
 type GetVpnConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVpnConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVpnConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetVpnConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -11507,27 +10993,21 @@ func (p *GetVpnConnectionApiResponse) SetData(v interface{}) error {
 Health check configuration for the load balancer session.
 */
 type HealthCheck struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The number of failure checks after which the target is considered unhealthy.
-	*/
-	FailureThreshold *int `json:"failureThreshold,omitempty"`
+	*/FailureThreshold *int `json:"failureThreshold,omitempty"`
 	/*
 	  The interval, in seconds, between health checks.
-	*/
-	IntervalSecs *int `json:"intervalSecs,omitempty"`
+	*/IntervalSecs *int `json:"intervalSecs,omitempty"`
 	/*
 	  The number of successful checks after which the target is considered healthy.
-	*/
-	SuccessThreshold *int `json:"successThreshold,omitempty"`
+	*/SuccessThreshold *int `json:"successThreshold,omitempty"`
 	/*
 	  The time, in seconds, after which a health check times out.
-	*/
-	TimeoutSecs *int `json:"timeoutSecs,omitempty"`
+	*/TimeoutSecs *int `json:"timeoutSecs,omitempty"`
 }
 
 func (p *HealthCheck) MarshalJSON() ([]byte, error) {
@@ -11789,18 +11269,13 @@ func (e HighAvailabilityAlgorithm) Ref() *HighAvailabilityAlgorithm {
 High availability group configuration.
 */
 type HighAvailabilityGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Algorithm *HighAvailabilityAlgorithm `json:"algorithm,omitempty"`
+	ObjectType_    *string                    `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}     `json:"$unknownFields,omitempty"`
+	Algorithm      *HighAvailabilityAlgorithm `json:"algorithm,omitempty"`
 	/*
 	  Indicates whether high availability is enabled.
-	*/
-	IsHaEnabled *bool `json:"isHaEnabled,omitempty"`
-
+	*/IsHaEnabled  *bool           `json:"isHaEnabled,omitempty"`
 	PeeredGateways []PeeredGateway `json:"peeredGateways,omitempty"`
 }
 
@@ -12058,17 +11533,13 @@ func (e HighAvailabilityState) Ref() *HighAvailabilityState {
 Status of the connection being serviced by the high-availability group
 */
 type HighAvailabilityStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Detailed text describing the most recent configuration failure.
-	*/
-	ErrorDetails *string `json:"errorDetails,omitempty"`
-
-	State *HighAvailabilityState `json:"state,omitempty"`
+	*/ErrorDetails *string                `json:"errorDetails,omitempty"`
+	State          *HighAvailabilityState `json:"state,omitempty"`
 }
 
 func (p *HighAvailabilityStatus) MarshalJSON() ([]byte, error) {
@@ -12159,33 +11630,25 @@ func NewHighAvailabilityStatus() *HighAvailabilityStatus {
 Input body to configure hosts
 */
 type Host struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Host active uplink interface
-	*/
-	ActiveUplink *string `json:"activeUplink,omitempty"`
+	*/ActiveUplink *string `json:"activeUplink,omitempty"`
 	/*
-	  Reference to the host
-	*/
-	ExtId *string `json:"extId"`
+	  Reference to the host (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  Host NIC array
-	*/
-	HostNics []string `json:"hostNics,omitempty"`
+	*/HostNics []string `json:"hostNics,omitempty"`
 	/*
 	  Internal bridge name as br0
-	*/
-	InternalBridgeName *string `json:"internalBridgeName,omitempty"`
-
-	IpAddress *IPv4Subnet `json:"ipAddress,omitempty"`
+	*/InternalBridgeName *string     `json:"internalBridgeName,omitempty"`
+	IpAddress            *IPv4Subnet `json:"ipAddress,omitempty"`
 	/*
 	  Internal route table number for the routing rules associated with the IP address on this host
-	*/
-	RouteTable *int `json:"routeTable,omitempty"`
+	*/RouteTable *int `json:"routeTable,omitempty"`
 }
 
 func (p *Host) MarshalJSON() ([]byte, error) {
@@ -12299,15 +11762,12 @@ func NewHost() *Host {
 Host NIC to associate/disassociate with the NIC Profile.
 */
 type HostNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the Host Nic.
-	*/
-	HostNicExtId *string `json:"hostNicExtId,omitempty"`
+	*/HostNicExtId *string `json:"hostNicExtId,omitempty"`
 }
 
 func (p *HostNic) MarshalJSON() ([]byte, error) {
@@ -12485,25 +11945,19 @@ func (e HostNicComplianceStatus) Ref() *HostNicComplianceStatus {
 Host NIC reference associated with the NIC Profile.
 */
 type HostNicReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of VM NICs references associated with the Host Nic.
-	*/
-	AssociatedVmNicReferences []string `json:"associatedVmNicReferences,omitempty"`
-
-	ComplianceStatus *HostNicComplianceStatus `json:"complianceStatus,omitempty"`
+	*/AssociatedVmNicReferences []string                 `json:"associatedVmNicReferences,omitempty"`
+	ComplianceStatus            *HostNicComplianceStatus `json:"complianceStatus,omitempty"`
 	/*
 	  UUID of the Host Nic.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Number of VFs associated with the Host Nic.
-	*/
-	NumVFs *int `json:"numVFs,omitempty"`
+	*/NumVFs *int `json:"numVFs,omitempty"`
 }
 
 func (p *HostNicReference) MarshalJSON() ([]byte, error) {
@@ -12602,19 +12056,15 @@ func NewHostNicReference() *HostNicReference {
 ICMP parameters to be matched in routing policy.
 */
 type ICMPObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ICMP code for the ICMP param to be matched in routing policy.
-	*/
-	IcmpCode *int `json:"icmpCode,omitempty"`
+	*/IcmpCode *int `json:"icmpCode,omitempty"`
 	/*
 	  ICMP type for the ICMP param to be matched in routing policy.
-	*/
-	IcmpType *int `json:"icmpType,omitempty"`
+	*/IcmpType *int `json:"icmpType,omitempty"`
 }
 
 func (p *ICMPObject) MarshalJSON() ([]byte, error) {
@@ -12705,15 +12155,11 @@ func NewICMPObject() *ICMPObject {
 IP configuration.
 */
 type IPConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4 *IPv4Config `json:"ipv4,omitempty"`
-
-	Ipv6 *IPv6Config `json:"ipv6,omitempty"`
+	Ipv4           *IPv4Config            `json:"ipv4,omitempty"`
+	Ipv6           *IPv6Config            `json:"ipv6,omitempty"`
 }
 
 func (p *IPConfig) MarshalJSON() ([]byte, error) {
@@ -12812,55 +12258,42 @@ func (i *IPConfig) IsValid() bool {
 }
 
 type IPFIXExporter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The IP address of the IPFIX collector.
-	*/
-	CollectorIp *string `json:"collectorIp"`
+	  The IP address of the IPFIX collector. (Required)
+	*/CollectorIp *string `json:"collectorIp"`
 	/*
-	  The port number of the IPFIX collector.
-	*/
-	CollectorPort *int64 `json:"collectorPort"`
+	  The port number of the IPFIX collector. (Required)
+	*/CollectorPort *int64 `json:"collectorPort"`
 	/*
 	  IPFIX exporter description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The maximum export rate in bits per second(bps) at which the exporter should try to export data.
-	*/
-	ExportRateLimitPerNodeBps *int64 `json:"exportRateLimitPerNodeBps,omitempty"`
+	*/ExportRateLimitPerNodeBps *int64 `json:"exportRateLimitPerNodeBps,omitempty"`
 	/*
-	  List of IPFIX exporter scopes.
-	*/
-	ExportScopes []ExportScope `json:"exportScopes"`
+	  List of IPFIX exporter scopes. (Required)
+	*/ExportScopes []ExportScope `json:"exportScopes"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the IPFIX Exporter.
-	*/
-	Name *string `json:"name"`
+	  Name of the IPFIX Exporter. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
+	// (Required)
 	Protocol *ExporterProtocol `json:"protocol"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *IPFIXExporter) MarshalJSON() ([]byte, error) {
@@ -13006,21 +12439,16 @@ func NewIPFIXExporter() *IPFIXExporter {
 IP pool Usage.
 */
 type IPPoolUsage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of free IPs.
-	*/
-	NumFreeIPs *int64 `json:"numFreeIPs,omitempty"`
+	*/NumFreeIPs *int64 `json:"numFreeIPs,omitempty"`
 	/*
 	  Total number of IPs in this pool.
-	*/
-	NumTotalIPs *int64 `json:"numTotalIPs,omitempty"`
-
-	Range *IPv4Pool `json:"range,omitempty"`
+	*/NumTotalIPs *int64    `json:"numTotalIPs,omitempty"`
+	Range         *IPv4Pool `json:"range,omitempty"`
 }
 
 func (p *IPPoolUsage) MarshalJSON() ([]byte, error) {
@@ -13115,15 +12543,11 @@ func NewIPPoolUsage() *IPPoolUsage {
 IP subnet.
 */
 type IPSubnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4 *IPv4Subnet `json:"ipv4,omitempty"`
-
-	Ipv6 *IPv6Subnet `json:"ipv6,omitempty"`
+	Ipv4           *IPv4Subnet            `json:"ipv4,omitempty"`
+	Ipv6           *IPv6Subnet            `json:"ipv6,omitempty"`
 }
 
 func (p *IPSubnet) MarshalJSON() ([]byte, error) {
@@ -13225,25 +12649,19 @@ func (i *IPSubnet) IsValid() bool {
 IP usage statistics.This field is only returned in subnet GET response.
 */
 type IPUsage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpPoolUsages []IPPoolUsage `json:"ipPoolUsages,omitempty"`
+	IpPoolUsages   []IPPoolUsage          `json:"ipPoolUsages,omitempty"`
 	/*
 	  Number of assigned IPs.
-	*/
-	NumAssignedIPs *int64 `json:"numAssignedIPs,omitempty"`
+	*/NumAssignedIPs *int64 `json:"numAssignedIPs,omitempty"`
 	/*
 	  Number of free IPs.
-	*/
-	NumFreeIPs *int64 `json:"numFreeIPs,omitempty"`
+	*/NumFreeIPs *int64 `json:"numFreeIPs,omitempty"`
 	/*
 	  Number of MAC addresses.
-	*/
-	NumMacs *int64 `json:"numMacs,omitempty"`
+	*/NumMacs *int64 `json:"numMacs,omitempty"`
 }
 
 func (p *IPUsage) MarshalJSON() ([]byte, error) {
@@ -13342,21 +12760,16 @@ func NewIPUsage() *IPUsage {
 IP V4 configuration.
 */
 type IPv4Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DefaultGatewayIp *import1.IPv4Address `json:"defaultGatewayIp,omitempty"`
-
-	DhcpServerAddress *import1.IPv4Address `json:"dhcpServerAddress,omitempty"`
-
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	DefaultGatewayIp  *import1.IPv4Address   `json:"defaultGatewayIp,omitempty"`
+	DhcpServerAddress *import1.IPv4Address   `json:"dhcpServerAddress,omitempty"`
+	// (Required)
 	IpSubnet *IPv4Subnet `json:"ipSubnet"`
 	/*
 	  Pool of IP addresses from where IPs are allocated.
-	*/
-	PoolList []IPv4Pool `json:"poolList,omitempty"`
+	*/PoolList []IPv4Pool `json:"poolList,omitempty"`
 }
 
 func (p *IPv4Config) MarshalJSON() ([]byte, error) {
@@ -13462,14 +12875,12 @@ func NewIPv4Config() *IPv4Config {
 Start/end IP address range.
 */
 type IPv4Pool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndIp *import1.IPv4Address `json:"endIp"`
-
+	// (Required)
 	StartIp *import1.IPv4Address `json:"startIp"`
 }
 
@@ -13570,17 +12981,14 @@ func NewIPv4Pool() *IPv4Pool {
 IPv4 subnet.
 */
 type IPv4Subnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Ip *import1.IPv4Address `json:"ip"`
 	/*
-	  Prefix length of the IPv4 subnet.
-	*/
-	PrefixLength *int `json:"prefixLength"`
+	  Prefix length of the IPv4 subnet. (Required)
+	*/PrefixLength *int `json:"prefixLength"`
 }
 
 func (p *IPv4Subnet) MarshalJSON() ([]byte, error) {
@@ -13680,21 +13088,16 @@ func NewIPv4Subnet() *IPv4Subnet {
 IP V6 configuration.
 */
 type IPv6Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DefaultGatewayIp *import1.IPv6Address `json:"defaultGatewayIp,omitempty"`
-
-	DhcpServerAddress *import1.IPv6Address `json:"dhcpServerAddress,omitempty"`
-
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	DefaultGatewayIp  *import1.IPv6Address   `json:"defaultGatewayIp,omitempty"`
+	DhcpServerAddress *import1.IPv6Address   `json:"dhcpServerAddress,omitempty"`
+	// (Required)
 	IpSubnet *IPv6Subnet `json:"ipSubnet"`
 	/*
 	  Pool of IP addresses from where IPs are allocated.
-	*/
-	PoolList []IPv6Pool `json:"poolList,omitempty"`
+	*/PoolList []IPv6Pool `json:"poolList,omitempty"`
 }
 
 func (p *IPv6Config) MarshalJSON() ([]byte, error) {
@@ -13800,14 +13203,12 @@ func NewIPv6Config() *IPv6Config {
 Start/end IP address range.
 */
 type IPv6Pool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndIp *import1.IPv6Address `json:"endIp"`
-
+	// (Required)
 	StartIp *import1.IPv6Address `json:"startIp"`
 }
 
@@ -13908,17 +13309,14 @@ func NewIPv6Pool() *IPv6Pool {
 IPv6 subnet.
 */
 type IPv6Subnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Ip *import1.IPv6Address `json:"ip"`
 	/*
-	  Prefix length of the IPv6 subnet.
-	*/
-	PrefixLength *int `json:"prefixLength"`
+	  Prefix length of the IPv6 subnet. (Required)
+	*/PrefixLength *int `json:"prefixLength"`
 }
 
 func (p *IPv6Subnet) MarshalJSON() ([]byte, error) {
@@ -14018,25 +13416,19 @@ func NewIPv6Subnet() *IPv6Subnet {
 Internal BGP configuration.
 */
 type IbgpConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Autonomous system number. 0 and 4294967295 are reserved.
-	*/
-	Asn *int64 `json:"asn,omitempty"`
+	*/Asn *int64 `json:"asn,omitempty"`
 	/*
 	  BPG password.
-	*/
-	Password *string `json:"password,omitempty"`
-
-	PeerIp *import1.IPAddress `json:"peerIp,omitempty"`
+	*/Password *string            `json:"password,omitempty"`
+	PeerIp     *import1.IPAddress `json:"peerIp,omitempty"`
 	/*
 	  Redistribute routes over eBGP. Applicable only to network gateways deployed on VLAN subnets with eBGP over VPN.
-	*/
-	ShouldRedistributeRoutes *bool `json:"shouldRedistributeRoutes,omitempty"`
+	*/ShouldRedistributeRoutes *bool `json:"shouldRedistributeRoutes,omitempty"`
 }
 
 func (p *IbgpConfig) MarshalJSON() ([]byte, error) {
@@ -14138,21 +13530,16 @@ func NewIbgpConfig() *IbgpConfig {
 Schema to configure IGMP Snooping on Virtual Switch
 */
 type IgmpSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Enable IGMP snooping on this Virtual Switch
-	*/
-	IsSnoopingEnabled *bool `json:"isSnoopingEnabled,omitempty"`
-
-	QuerierSpec *QuerierSpec `json:"querierSpec,omitempty"`
+	*/IsSnoopingEnabled *bool        `json:"isSnoopingEnabled,omitempty"`
+	QuerierSpec         *QuerierSpec `json:"querierSpec,omitempty"`
 	/*
 	  IGMP Snooping timeout value in seconds
-	*/
-	SnoopingTimeout *int64 `json:"snoopingTimeout,omitempty"`
+	*/SnoopingTimeout *int64 `json:"snoopingTimeout,omitempty"`
 }
 
 func (p *IgmpSpec) MarshalJSON() ([]byte, error) {
@@ -14252,21 +13639,16 @@ func NewIgmpSpec() *IgmpSpec {
 Describes the routing protocol configuration spec needed by this gateway to peer and learn routes from internal routers using either iBGP or OSPF.
 */
 type InternalRoutingConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  iBGP configuration.
-	*/
-	IbgpConfigList []IbgpConfig `json:"ibgpConfigList,omitempty"`
+	*/IbgpConfigList []IbgpConfig `json:"ibgpConfigList,omitempty"`
 	/*
 	  List of local prefixes to be advertised over eBGP.
-	*/
-	LocalPrefixList []IPSubnet `json:"localPrefixList,omitempty"`
-
-	OspfConfig *OspfConfig `json:"ospfConfig,omitempty"`
+	*/LocalPrefixList []IPSubnet  `json:"localPrefixList,omitempty"`
+	OspfConfig        *OspfConfig `json:"ospfConfig,omitempty"`
 }
 
 func (p *InternalRoutingConfig) MarshalJSON() ([]byte, error) {
@@ -14444,26 +13826,20 @@ func (e IpFamily) Ref() *IpFamily {
 Input required to reserve IP addresses on a subnet.
 */
 type IpReserveSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Optional context to associate with a reserved IP address.
-	*/
-	ClientContext *string `json:"clientContext,omitempty"`
+	*/ClientContext *string `json:"clientContext,omitempty"`
 	/*
 	  Number of IP addresses reserved.
-	*/
-	Count *int64 `json:"count,omitempty"`
+	*/Count *int64 `json:"count,omitempty"`
 	/*
 	  List of IP addresses to reserve.
-	*/
-	IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
-
-	ReserveType *ReserveType `json:"reserveType"`
-
+	*/IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
+	// (Required)
+	ReserveType    *ReserveType       `json:"reserveType"`
 	StartIpAddress *import1.IPAddress `json:"startIpAddress,omitempty"`
 }
 
@@ -14574,26 +13950,20 @@ func NewIpReserveSpec() *IpReserveSpec {
 Input required to unreserve IP addresses on a subnet.
 */
 type IpUnreserveSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Optional context to associate with a reserved IP address.
-	*/
-	ClientContext *string `json:"clientContext,omitempty"`
+	*/ClientContext *string `json:"clientContext,omitempty"`
 	/*
 	  Number of IP addresses unreserved.
-	*/
-	Count *int64 `json:"count,omitempty"`
+	*/Count *int64 `json:"count,omitempty"`
 	/*
 	  List of IP addresses to unreserve.
-	*/
-	IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
-
-	StartIpAddress *import1.IPAddress `json:"startIpAddress,omitempty"`
-
+	*/IpAddresses  []import1.IPAddress `json:"ipAddresses,omitempty"`
+	StartIpAddress *import1.IPAddress  `json:"startIpAddress,omitempty"`
+	// (Required)
 	UnreserveType *UnreserveType `json:"unreserveType"`
 }
 
@@ -14704,47 +14074,33 @@ func NewIpUnreserveSpec() *IpUnreserveSpec {
 IPSec configuration
 */
 type IpsecConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Diffie-Hellman group value of 14, 19 or 20 to be used for Perfect Forward Secrecy (PFS)
-	*/
-	EspPfsDhGroupNumber *int `json:"espPfsDhGroupNumber,omitempty"`
-
+	*/EspPfsDhGroupNumber      *int                     `json:"espPfsDhGroupNumber,omitempty"`
 	IkeAuthenticationAlgorithm *AuthenticationAlgorithm `json:"ikeAuthenticationAlgorithm,omitempty"`
-
-	IkeEncryptionAlgorithm *EncryptionAlgorithm `json:"ikeEncryptionAlgorithm,omitempty"`
+	IkeEncryptionAlgorithm     *EncryptionAlgorithm     `json:"ikeEncryptionAlgorithm,omitempty"`
 	/*
 	  IKE lifetime (seconds)
-	*/
-	IkeLifetimeSecs *int64 `json:"ikeLifetimeSecs,omitempty"`
-
+	*/IkeLifetimeSecs            *int64                   `json:"ikeLifetimeSecs,omitempty"`
 	IpsecAuthenticationAlgorithm *AuthenticationAlgorithm `json:"ipsecAuthenticationAlgorithm,omitempty"`
-
-	IpsecEncryptionAlgorithm *EncryptionAlgorithm `json:"ipsecEncryptionAlgorithm,omitempty"`
+	IpsecEncryptionAlgorithm     *EncryptionAlgorithm     `json:"ipsecEncryptionAlgorithm,omitempty"`
 	/*
 	  IPSec lifetime (seconds)
-	*/
-	IpsecLifetimeSecs *int64 `json:"ipsecLifetimeSecs,omitempty"`
+	*/IpsecLifetimeSecs *int64 `json:"ipsecLifetimeSecs,omitempty"`
 	/*
 	  Local IKE authentication Id used for this connection
-	*/
-	LocalAuthenticationId *string `json:"localAuthenticationId,omitempty"`
-
-	LocalVtiIp *import1.IPAddress `json:"localVtiIp,omitempty"`
+	*/LocalAuthenticationId *string            `json:"localAuthenticationId,omitempty"`
+	LocalVtiIp              *import1.IPAddress `json:"localVtiIp,omitempty"`
 	/*
-	  Shared secret for authentication between gateway peers
-	*/
-	PreSharedKey *string `json:"preSharedKey"`
+	  Shared secret for authentication between gateway peers (Required)
+	*/PreSharedKey *string `json:"preSharedKey"`
 	/*
 	  IKE authentication Id of the remote peer
-	*/
-	RemoteAuthenticationId *string `json:"remoteAuthenticationId,omitempty"`
-
-	RemoteVtiIp *import1.IPAddress `json:"remoteVtiIp,omitempty"`
+	*/RemoteAuthenticationId *string            `json:"remoteAuthenticationId,omitempty"`
+	RemoteVtiIp              *import1.IPAddress `json:"remoteVtiIp,omitempty"`
 }
 
 func (p *IpsecConfig) MarshalJSON() ([]byte, error) {
@@ -14882,21 +14238,15 @@ func NewIpsecConfig() *IpsecConfig {
 Kubernetes cluster associated with the VPC.
 */
 type KubernetesCluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  ExtID of the Kubernetes cluster.
-	*/
-	ExtId *string `json:"extId"`
-
-	GatewayNodesSelector *GatewayNodesSelector `json:"gatewayNodesSelector,omitempty"`
-
-	NamespaceSelector *KubernetesEntitySelector `json:"namespaceSelector,omitempty"`
-
-	PodNetwork *PodNetwork `json:"podNetwork,omitempty"`
+	  ExtID of the Kubernetes cluster. (Required)
+	*/ExtId              *string                   `json:"extId"`
+	GatewayNodesSelector *GatewayNodesSelector     `json:"gatewayNodesSelector,omitempty"`
+	NamespaceSelector    *KubernetesEntitySelector `json:"namespaceSelector,omitempty"`
+	PodNetwork           *PodNetwork               `json:"podNetwork,omitempty"`
 }
 
 func (p *KubernetesCluster) MarshalJSON() ([]byte, error) {
@@ -15002,15 +14352,12 @@ func NewKubernetesCluster() *KubernetesCluster {
 Selector used to identify entities within the Kubernetes cluster.
 */
 type KubernetesEntitySelector struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Labels used to select the entities within the Kubernetes cluster. These labels are key-value pairs.
-	*/
-	MatchLabels []import1.KVStringPair `json:"matchLabels,omitempty"`
+	*/MatchLabels []import1.KVStringPair `json:"matchLabels,omitempty"`
 }
 
 func (p *KubernetesEntitySelector) MarshalJSON() ([]byte, error) {
@@ -15097,57 +14444,40 @@ func NewKubernetesEntitySelector() *KubernetesEntitySelector {
 Layer2 stretch configuration details between subnets on two sites.
 */
 type Layer2Stretch struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
 	ConnectionType *StretchConnectionType `json:"connectionType,omitempty"`
 	/*
 	  Layer2 stretch configuration details between subnets on two sites.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId                *string                 `json:"extId,omitempty"`
 	HighAvailabilityStatus *HighAvailabilityStatus `json:"highAvailabilityStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	LocalSiteParams *SiteParams `json:"localSiteParams,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	*/Links         []import2.ApiLink `json:"links,omitempty"`
+	LocalSiteParams *SiteParams       `json:"localSiteParams,omitempty"`
+	Metadata        *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  The MTU size setting for the VXLAN session.
-	*/
-	Mtu *int `json:"mtu,omitempty"`
+	*/Mtu *int `json:"mtu,omitempty"`
 	/*
-	  Layer2 stretch configuration name.
-	*/
-	Name *string `json:"name"`
+	  Layer2 stretch configuration name. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RemoteSiteParams *SiteParams `json:"remoteSiteParams,omitempty"`
-
+	*/ProjectExtId      *string                   `json:"projectExtId,omitempty"`
+	RemoteSiteParams    *SiteParams               `json:"remoteSiteParams,omitempty"`
 	RemoteStretchStatus []RemoteVtepStretchStatus `json:"remoteStretchStatus,omitempty"`
-
-	StretchStatus *StretchStatus `json:"stretchStatus,omitempty"`
+	StretchStatus       *StretchStatus            `json:"stretchStatus,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The VXLAN network identifier used to uniquely identify the VXLAN tunnel.
-	*/
-	Vni *int `json:"vni,omitempty"`
+	*/Vni *int `json:"vni,omitempty"`
 }
 
 func (p *Layer2Stretch) MarshalJSON() ([]byte, error) {
@@ -15294,57 +14624,40 @@ func NewLayer2Stretch() *Layer2Stretch {
 }
 
 type Layer2StretchProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
 	ConnectionType *StretchConnectionType `json:"connectionType,omitempty"`
 	/*
 	  Layer2 stretch configuration details between subnets on two sites.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId                *string                 `json:"extId,omitempty"`
 	HighAvailabilityStatus *HighAvailabilityStatus `json:"highAvailabilityStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	LocalSiteParams *SiteParams `json:"localSiteParams,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	*/Links         []import2.ApiLink `json:"links,omitempty"`
+	LocalSiteParams *SiteParams       `json:"localSiteParams,omitempty"`
+	Metadata        *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  The MTU size setting for the VXLAN session.
-	*/
-	Mtu *int `json:"mtu,omitempty"`
+	*/Mtu *int `json:"mtu,omitempty"`
 	/*
-	  Layer2 stretch configuration name.
-	*/
-	Name *string `json:"name"`
+	  Layer2 stretch configuration name. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RemoteSiteParams *SiteParams `json:"remoteSiteParams,omitempty"`
-
+	*/ProjectExtId      *string                   `json:"projectExtId,omitempty"`
+	RemoteSiteParams    *SiteParams               `json:"remoteSiteParams,omitempty"`
 	RemoteStretchStatus []RemoteVtepStretchStatus `json:"remoteStretchStatus,omitempty"`
-
-	StretchStatus *StretchStatus `json:"stretchStatus,omitempty"`
+	StretchStatus       *StretchStatus            `json:"stretchStatus,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The VXLAN network identifier used to uniquely identify the VXLAN tunnel.
-	*/
-	Vni *int `json:"vni,omitempty"`
+	*/Vni *int `json:"vni,omitempty"`
 }
 
 func (p *Layer2StretchProjection) MarshalJSON() ([]byte, error) {
@@ -15494,15 +14807,11 @@ func NewLayer2StretchProjection() *Layer2StretchProjection {
 L4 TCP/UDP protocol parameters to be matched in routing policy.
 */
 type LayerFourProtocolObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DestinationPortRanges []PortRange `json:"destinationPortRanges,omitempty"`
-
-	SourcePortRanges []PortRange `json:"sourcePortRanges,omitempty"`
+	ObjectType_           *string                `json:"$objectType,omitempty"`
+	Reserved_             map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_        map[string]interface{} `json:"$unknownFields,omitempty"`
+	DestinationPortRanges []PortRange            `json:"destinationPortRanges,omitempty"`
+	SourcePortRanges      []PortRange            `json:"sourcePortRanges,omitempty"`
 }
 
 func (p *LayerFourProtocolObject) MarshalJSON() ([]byte, error) {
@@ -15593,40 +14902,29 @@ func NewLayerFourProtocolObject() *LayerFourProtocolObject {
 Layer2 Stretch MAC address properties.
 */
 type LearnedMacAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	MacType *MacType `json:"macType,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
+	MacType  *MacType          `json:"macType,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A reference to the associated remote VTEP Gateway.
-	*/
-	RemoteGatewayReference *string `json:"remoteGatewayReference,omitempty"`
+	*/RemoteGatewayReference *string `json:"remoteGatewayReference,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Hexadecimal representation of this MAC address.
-	*/
-	Value *string `json:"value,omitempty"`
-
+	*/Value       *string            `json:"value,omitempty"`
 	VtepIPAddress *import1.IPAddress `json:"vtepIPAddress,omitempty"`
 }
 
@@ -15746,19 +15044,14 @@ func NewLearnedMacAddress() *LearnedMacAddress {
 REST response for all response codes in API path /networking/v4.4/config/bgp-sessions/{bgpSessionExtId}/bgp-routes Get operation
 */
 type ListBgpRoutesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListBgpRoutesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListBgpRoutesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *ListBgpRoutesApiResponse) MarshalJSON() ([]byte, error) {
@@ -15874,19 +15167,14 @@ func (p *ListBgpRoutesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/bgp-sessions Get operation
 */
 type ListBgpSessionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListBgpSessionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListBgpSessionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListBgpSessionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -16002,19 +15290,14 @@ func (p *ListBgpSessionsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/capabilities Get operation
 */
 type ListClusterCapabilitiesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListClusterCapabilitiesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListClusterCapabilitiesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListClusterCapabilitiesApiResponse) MarshalJSON() ([]byte, error) {
@@ -16130,19 +15413,14 @@ func (p *ListClusterCapabilitiesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/floating-ips Get operation
 */
 type ListFloatingIpsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListFloatingIpsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListFloatingIpsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListFloatingIpsApiResponse) MarshalJSON() ([]byte, error) {
@@ -16258,19 +15536,14 @@ func (p *ListFloatingIpsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/gateways Get operation
 */
 type ListGatewaysApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListGatewaysApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListGatewaysApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListGatewaysApiResponse) MarshalJSON() ([]byte, error) {
@@ -16386,19 +15659,14 @@ func (p *ListGatewaysApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/ipfix-exporters Get operation
 */
 type ListIPFIXExportersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListIPFIXExportersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListIPFIXExportersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ListIPFIXExportersApiResponse) MarshalJSON() ([]byte, error) {
@@ -16514,19 +15782,14 @@ func (p *ListIPFIXExportersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/layer2-stretches Get operation
 */
 type ListLayer2StretchesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLayer2StretchesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLayer2StretchesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListLayer2StretchesApiResponse) MarshalJSON() ([]byte, error) {
@@ -16642,19 +15905,14 @@ func (p *ListLayer2StretchesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/layer2-stretches/{layer2StretchExtId}/learned-mac-addresses Get operation
 */
 type ListLearnedMacAddressesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLearnedMacAddressesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLearnedMacAddressesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListLearnedMacAddressesApiResponse) MarshalJSON() ([]byte, error) {
@@ -16770,19 +16028,14 @@ func (p *ListLearnedMacAddressesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/load-balancer-sessions Get operation
 */
 type ListLoadBalancerSessionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLoadBalancerSessionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLoadBalancerSessionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ListLoadBalancerSessionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -16898,19 +16151,14 @@ func (p *ListLoadBalancerSessionsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/controllers Get operation
 */
 type ListNetworkControllersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNetworkControllersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNetworkControllersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *ListNetworkControllersApiResponse) MarshalJSON() ([]byte, error) {
@@ -17026,19 +16274,14 @@ func (p *ListNetworkControllersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/network-functions Get operation
 */
 type ListNetworkFunctionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNetworkFunctionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNetworkFunctionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListNetworkFunctionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -17154,19 +16397,14 @@ func (p *ListNetworkFunctionsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/nic-profiles Get operation
 */
 type ListNicProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNicProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNicProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListNicProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -17282,19 +16520,14 @@ func (p *ListNicProfilesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/node-schedulable-statuses Get operation
 */
 type ListNodeSchedulableStatusesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNodeSchedulableStatusesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNodeSchedulableStatusesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *ListNodeSchedulableStatusesApiResponse) MarshalJSON() ([]byte, error) {
@@ -17410,19 +16643,14 @@ func (p *ListNodeSchedulableStatusesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/clusters/{clusterExtId}/remote-subnets Get operation
 */
 type ListRemoteSubnetsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRemoteSubnetsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRemoteSubnetsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListRemoteSubnetsApiResponse) MarshalJSON() ([]byte, error) {
@@ -17538,19 +16766,14 @@ func (p *ListRemoteSubnetsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/route-tables Get operation
 */
 type ListRouteTablesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRouteTablesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRouteTablesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListRouteTablesApiResponse) MarshalJSON() ([]byte, error) {
@@ -17666,19 +16889,14 @@ func (p *ListRouteTablesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/route-tables/{routeTableExtId}/routes Get operation
 */
 type ListRoutesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRoutesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRoutesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListRoutesApiResponse) MarshalJSON() ([]byte, error) {
@@ -17794,19 +17012,14 @@ func (p *ListRoutesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/routing-policies Get operation
 */
 type ListRoutingPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRoutingPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRoutingPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListRoutingPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -17922,19 +17135,14 @@ func (p *ListRoutingPoliciesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/subnets/{subnetExtId}/reserved-ips Get operation
 */
 type ListSubnetReservedIpsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSubnetReservedIpsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSubnetReservedIpsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListSubnetReservedIpsApiResponse) MarshalJSON() ([]byte, error) {
@@ -18050,19 +17258,14 @@ func (p *ListSubnetReservedIpsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/subnets/{subnetExtId}/vnics Get operation
 */
 type ListSubnetVnicsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSubnetVnicsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSubnetVnicsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListSubnetVnicsApiResponse) MarshalJSON() ([]byte, error) {
@@ -18178,19 +17381,14 @@ func (p *ListSubnetVnicsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/subnets Get operation
 */
 type ListSubnetsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSubnetsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSubnetsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListSubnetsApiResponse) MarshalJSON() ([]byte, error) {
@@ -18306,19 +17504,14 @@ func (p *ListSubnetsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/traffic-mirrors Get operation
 */
 type ListTrafficMirrorsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTrafficMirrorsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTrafficMirrorsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ListTrafficMirrorsApiResponse) MarshalJSON() ([]byte, error) {
@@ -18434,19 +17627,14 @@ func (p *ListTrafficMirrorsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/uplink-bonds Get operation
 */
 type ListUplinkBondsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListUplinkBondsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListUplinkBondsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListUplinkBondsApiResponse) MarshalJSON() ([]byte, error) {
@@ -18562,19 +17750,14 @@ func (p *ListUplinkBondsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/virtual-switches Get operation
 */
 type ListVirtualSwitchesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVirtualSwitchesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVirtualSwitchesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListVirtualSwitchesApiResponse) MarshalJSON() ([]byte, error) {
@@ -18690,19 +17873,14 @@ func (p *ListVirtualSwitchesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/vpc-virtual-switch-mappings Get operation
 */
 type ListVpcVirtualSwitchMappingsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVpcVirtualSwitchMappingsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVpcVirtualSwitchMappingsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *ListVpcVirtualSwitchMappingsApiResponse) MarshalJSON() ([]byte, error) {
@@ -18818,19 +17996,14 @@ func (p *ListVpcVirtualSwitchMappingsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/vpcs Get operation
 */
 type ListVpcsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVpcsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVpcsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *ListVpcsApiResponse) MarshalJSON() ([]byte, error) {
@@ -18946,19 +18119,14 @@ func (p *ListVpcsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/vpn-connections Get operation
 */
 type ListVpnConnectionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVpnConnectionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVpnConnectionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ListVpnConnectionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -19074,19 +18242,14 @@ func (p *ListVpnConnectionsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/vpn-connections/{vpnConnectionExtId}/vpn-vendor-configs Get operation
 */
 type ListVpnVendorConfigsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVpnVendorConfigsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVpnVendorConfigsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListVpnVendorConfigsApiResponse) MarshalJSON() ([]byte, error) {
@@ -19202,18 +18365,15 @@ func (p *ListVpnVendorConfigsApiResponse) SetData(v interface{}) error {
 Listener configuration for the load balancer session.
 */
 type Listener struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Doc(LoadBalancerSessionPortRange)
-	*/
-	PortRanges []PortRange `json:"portRanges"`
-
+	  Doc(LoadBalancerSessionPortRange) (Required)
+	*/PortRanges []PortRange `json:"portRanges"`
+	// (Required)
 	Protocol *Protocol `json:"protocol"`
-
+	// (Required)
 	VirtualIP *VirtualIP `json:"virtualIP"`
 }
 
@@ -19317,51 +18477,39 @@ func NewListener() *Listener {
 }
 
 type LoadBalancerSession struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Algorithm *Algorithm `json:"algorithm,omitempty"`
+	Algorithm      *Algorithm             `json:"algorithm,omitempty"`
 	/*
-	  Description of the load balancer session.
-	*/
-	Description *string `json:"description"`
+	  Description of the load balancer session. (Required)
+	*/Description *string `json:"description"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	HealthCheckConfig *HealthCheck `json:"healthCheckConfig"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Listener *Listener `json:"listener"`
-
+	*/Links []import2.ApiLink `json:"links,omitempty"`
+	// (Required)
+	Listener *Listener         `json:"listener"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the load balancer session.
-	*/
-	Name *string `json:"name"`
+	  Name of the load balancer session. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
+	// (Required)
 	TargetsConfig *Target `json:"targetsConfig"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LoadBalancerSessionType `json:"type,omitempty"`
+	*/TenantId *string                  `json:"tenantId,omitempty"`
+	Type       *LoadBalancerSessionType `json:"type,omitempty"`
 	/*
-	  UUID of the Virtual Private Cloud this load balancer session belongs to.
-	*/
-	VpcReference *string `json:"vpcReference"`
+	  UUID of the Virtual Private Cloud this load balancer session belongs to. (Required)
+	*/VpcReference *string `json:"vpcReference"`
 }
 
 func (p *LoadBalancerSession) MarshalJSON() ([]byte, error) {
@@ -19513,21 +18661,16 @@ func NewLoadBalancerSession() *LoadBalancerSession {
 Load Balancer Session to which the floating IP is associated.
 */
 type LoadBalancerSessionAssociation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Load Balancer Session reference UUID.
-	*/
-	LoadBalancerSessionReference *string `json:"loadBalancerSessionReference"`
-
-	PrivateIp *import1.IPAddress `json:"privateIp,omitempty"`
+	  Load Balancer Session reference UUID. (Required)
+	*/LoadBalancerSessionReference *string            `json:"loadBalancerSessionReference"`
+	PrivateIp                      *import1.IPAddress `json:"privateIp,omitempty"`
 	/*
 	  VPC reference to which the VM NIC subnet belongs.
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *LoadBalancerSessionAssociation) MarshalJSON() ([]byte, error) {
@@ -19626,51 +18769,39 @@ func NewLoadBalancerSessionAssociation() *LoadBalancerSessionAssociation {
 }
 
 type LoadBalancerSessionProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Algorithm *Algorithm `json:"algorithm,omitempty"`
+	Algorithm      *Algorithm             `json:"algorithm,omitempty"`
 	/*
-	  Description of the load balancer session.
-	*/
-	Description *string `json:"description"`
+	  Description of the load balancer session. (Required)
+	*/Description *string `json:"description"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	HealthCheckConfig *HealthCheck `json:"healthCheckConfig"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Listener *Listener `json:"listener"`
-
+	*/Links []import2.ApiLink `json:"links,omitempty"`
+	// (Required)
+	Listener *Listener         `json:"listener"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the load balancer session.
-	*/
-	Name *string `json:"name"`
+	  Name of the load balancer session. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
+	// (Required)
 	TargetsConfig *Target `json:"targetsConfig"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LoadBalancerSessionType `json:"type,omitempty"`
+	*/TenantId *string                  `json:"tenantId,omitempty"`
+	Type       *LoadBalancerSessionType `json:"type,omitempty"`
 	/*
-	  UUID of the Virtual Private Cloud this load balancer session belongs to.
-	*/
-	VpcReference *string `json:"vpcReference"`
+	  UUID of the Virtual Private Cloud this load balancer session belongs to. (Required)
+	*/VpcReference *string `json:"vpcReference"`
 }
 
 func (p *LoadBalancerSessionProjection) MarshalJSON() ([]byte, error) {
@@ -19897,20 +19028,16 @@ func (e LoadBalancerSessionType) Ref() *LoadBalancerSessionType {
 Local BGP gateway info needed for flow gateway scale out model.
 */
 type LocalBgpGateway struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  ASN number of the BGP gateway.
-	*/
-	Asn *int `json:"asn"`
+	  ASN number of the BGP gateway. (Required)
+	*/Asn *int `json:"asn"`
 	/*
-	  Prefix length of the VNIC IP addresses of the local BGP gateways.
-	*/
-	VnicIpPrefixLength *int `json:"vnicIpPrefixLength"`
-
+	  Prefix length of the VNIC IP addresses of the local BGP gateways. (Required)
+	*/VnicIpPrefixLength *int `json:"vnicIpPrefixLength"`
+	// (Required)
 	VnicList []GatewayNic `json:"vnicList"`
 }
 
@@ -20017,23 +19144,18 @@ func NewLocalBgpGateway() *LocalBgpGateway {
 BGP service hosted on this local gateway.
 */
 type LocalBgpService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Autonomous system number. 0 and 4294967295 are reserved.
-	*/
-	Asn *int64 `json:"asn"`
+	  Autonomous system number. 0 and 4294967295 are reserved. (Required)
+	*/Asn *int64 `json:"asn"`
 	/*
 	  If the BGP additional paths capability is enabled on this local gateway.
-	*/
-	IsBgpAddPathEnabled *bool `json:"isBgpAddPathEnabled,omitempty"`
+	*/IsBgpAddPathEnabled *bool `json:"isBgpAddPathEnabled,omitempty"`
 	/*
 	  Reference to the VPC that this network gateway serves as its BGP speaker. Note that this BGP gateway will not service a regular VPC sitting behind a Transit VPC.
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *LocalBgpService) MarshalJSON() ([]byte, error) {
@@ -20138,23 +19260,16 @@ func NewLocalBgpService() *LocalBgpService {
 Services of this local gateway.
 */
 type LocalNetworkServices struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	LocalBgpService *LocalBgpService `json:"localBgpService,omitempty"`
-
-	LocalVpnService *LocalVpnService `json:"localVpnService,omitempty"`
-
-	LocalVtepService *LocalVtepService `json:"localVtepService,omitempty"`
-
-	ServiceAddress *import1.IPAddress `json:"serviceAddress,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	LocalBgpService  *LocalBgpService       `json:"localBgpService,omitempty"`
+	LocalVpnService  *LocalVpnService       `json:"localVpnService,omitempty"`
+	LocalVtepService *LocalVtepService      `json:"localVtepService,omitempty"`
+	ServiceAddress   *import1.IPAddress     `json:"serviceAddress,omitempty"`
 	/*
 	  List of floating IP addresses associated with this local gateway.
-	*/
-	ServiceAddresses []import1.IPAddress `json:"serviceAddresses,omitempty"`
+	*/ServiceAddresses []import1.IPAddress `json:"serviceAddresses,omitempty"`
 }
 
 func (p *LocalNetworkServices) MarshalJSON() ([]byte, error) {
@@ -20257,15 +19372,11 @@ func NewLocalNetworkServices() *LocalNetworkServices {
 VPN service hosted on this local gateway.
 */
 type LocalVpnService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EbgpConfig *BgpConfig `json:"ebgpConfig,omitempty"`
-
-	PeerIgpConfig *InternalRoutingConfig `json:"peerIgpConfig,omitempty"`
+	EbgpConfig     *BgpConfig             `json:"ebgpConfig,omitempty"`
+	PeerIgpConfig  *InternalRoutingConfig `json:"peerIgpConfig,omitempty"`
 }
 
 func (p *LocalVpnService) MarshalJSON() ([]byte, error) {
@@ -20356,15 +19467,12 @@ func NewLocalVpnService() *LocalVpnService {
 VTEP service hosted on this local gateway.
 */
 type LocalVtepService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  VXLAN port.
-	*/
-	VxlanPort *int `json:"vxlanPort"`
+	  VXLAN port. (Required)
+	*/VxlanPort *int `json:"vxlanPort"`
 }
 
 func (p *LocalVtepService) MarshalJSON() ([]byte, error) {
@@ -20458,35 +19566,26 @@ func NewLocalVtepService() *LocalVtepService {
 MAC address.
 */
 type MacAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	MacType *MacType `json:"macType,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
+	MacType  *MacType          `json:"macType,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Hexadecimal representation of this MAC address.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *MacAddress) MarshalJSON() ([]byte, error) {
@@ -20760,35 +19859,25 @@ func (e MigrationState) Ref() *MigrationState {
 }
 
 type NetworkCloudConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AwsConfig *AwsConfig `json:"awsConfig,omitempty"`
-
-	AzureConfig *AzureConfig `json:"azureConfig,omitempty"`
+	AwsConfig      *AwsConfig             `json:"awsConfig,omitempty"`
+	AzureConfig    *AzureConfig           `json:"azureConfig,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId   *string    `json:"extId,omitempty"`
 	GcpConfig *GcpConfig `json:"gcpConfig,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NetworkCloudConfig) MarshalJSON() ([]byte, error) {
@@ -20900,48 +19989,34 @@ func NewNetworkCloudConfig() *NetworkCloudConfig {
 }
 
 type NetworkController struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CloudSubstrate *CloudSubstrate `json:"cloudSubstrate,omitempty"`
-
-	ControllerStatus *ControllerStatus `json:"controllerStatus,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	CloudSubstrate   *CloudSubstrate        `json:"cloudSubstrate,omitempty"`
+	ControllerStatus *ControllerStatus      `json:"controllerStatus,omitempty"`
 	/*
 	  Network controller software version.
-	*/
-	ControllerVersion *string `json:"controllerVersion,omitempty"`
-
-	DefaultVlanStack *DefaultVlanStack `json:"defaultVlanStack,omitempty"`
+	*/ControllerVersion *string           `json:"controllerVersion,omitempty"`
+	DefaultVlanStack    *DefaultVlanStack `json:"defaultVlanStack,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Minimum AHV version that this network controller supports.
-	*/
-	MinimumAHVVersion *string `json:"minimumAHVVersion,omitempty"`
+	*/MinimumAHVVersion *string `json:"minimumAHVVersion,omitempty"`
 	/*
 	  Minimum NOS version that this network controller supports.
-	*/
-	MinimumNOSVersion *string `json:"minimumNOSVersion,omitempty"`
+	*/MinimumNOSVersion *string `json:"minimumNOSVersion,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId      *string          `json:"tenantId,omitempty"`
 	VpcGlobalConfig *VpcGlobalConfig `json:"vpcGlobalConfig,omitempty"`
 }
 
@@ -21070,48 +20145,35 @@ func NewNetworkController() *NetworkController {
 }
 
 type NetworkFunction struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                *string                     `json:"$objectType,omitempty"`
+	Reserved_                  map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_             map[string]interface{}      `json:"$unknownFields,omitempty"`
 	DataPlaneHealthCheckConfig *DataPlaneHealthCheckConfig `json:"dataPlaneHealthCheckConfig,omitempty"`
 	/*
 	  Description of the network function.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId         *string          `json:"extId,omitempty"`
 	FailureHandling *FailureHandling `json:"failureHandling,omitempty"`
-
+	// (Required)
 	HighAvailabilityMode *HighAvailabilityMode `json:"highAvailabilityMode"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the network function.
-	*/
-	Name *string `json:"name"`
+	  Name of the network function. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  List of all NIC pairs part of this network function.
-	*/
-	NicPairs []NicPair `json:"nicPairs"`
+	  List of all NIC pairs part of this network function. (Required)
+	*/NicPairs []NicPair `json:"nicPairs"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId            *string                `json:"tenantId,omitempty"`
 	TrafficForwardingMode *TrafficForwardingMode `json:"trafficForwardingMode,omitempty"`
 }
 
@@ -21251,48 +20313,35 @@ func NewNetworkFunction() *NetworkFunction {
 }
 
 type NetworkFunctionProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                *string                     `json:"$objectType,omitempty"`
+	Reserved_                  map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_             map[string]interface{}      `json:"$unknownFields,omitempty"`
 	DataPlaneHealthCheckConfig *DataPlaneHealthCheckConfig `json:"dataPlaneHealthCheckConfig,omitempty"`
 	/*
 	  Description of the network function.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId         *string          `json:"extId,omitempty"`
 	FailureHandling *FailureHandling `json:"failureHandling,omitempty"`
-
+	// (Required)
 	HighAvailabilityMode *HighAvailabilityMode `json:"highAvailabilityMode"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the network function.
-	*/
-	Name *string `json:"name"`
+	  Name of the network function. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  List of all NIC pairs part of this network function.
-	*/
-	NicPairs []NicPair `json:"nicPairs"`
+	  List of all NIC pairs part of this network function. (Required)
+	*/NicPairs []NicPair `json:"nicPairs"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId            *string                `json:"tenantId,omitempty"`
 	TrafficForwardingMode *TrafficForwardingMode `json:"trafficForwardingMode,omitempty"`
 }
 
@@ -21435,29 +20484,22 @@ func NewNetworkFunctionProjection() *NetworkFunctionProjection {
 Networking common base object
 */
 type NetworkingBaseModel struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NetworkingBaseModel) MarshalJSON() ([]byte, error) {
@@ -21560,22 +20602,17 @@ func NewNetworkingBaseModel() *NetworkingBaseModel {
 Nexthop for the route. Deprecated in favor of 'nexthops' to support multiple nexthops.
 */
 type Nexthop struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	NexthopIpAddress *import1.IPAddress `json:"nexthopIpAddress,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	NexthopIpAddress *import1.IPAddress     `json:"nexthopIpAddress,omitempty"`
 	/*
 	  Name of the nexthop, where nexthop is either an IP address, a VPN connection, or a subnet.
-	*/
-	NexthopName *string `json:"nexthopName,omitempty"`
+	*/NexthopName *string `json:"nexthopName,omitempty"`
 	/*
 	  Reference to a link, such as a VPN connection or subnet.
-	*/
-	NexthopReference *string `json:"nexthopReference,omitempty"`
-
+	*/NexthopReference *string `json:"nexthopReference,omitempty"`
+	// (Required)
 	NexthopType *NexthopType `json:"nexthopType"`
 }
 
@@ -21852,31 +20889,23 @@ func (e NicHighAvailabilityState) Ref() *NicHighAvailabilityState {
 List of all NIC pairs part of this network function.
 */
 type NicPair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DataPlaneHealthStatus *HealthStatus `json:"dataPlaneHealthStatus,omitempty"`
+	ObjectType_           *string                `json:"$objectType,omitempty"`
+	Reserved_             map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_        map[string]interface{} `json:"$unknownFields,omitempty"`
+	DataPlaneHealthStatus *HealthStatus          `json:"dataPlaneHealthStatus,omitempty"`
 	/*
 	  UUID of NIC which will be used as egress NIC.
-	*/
-	EgressNicReference *string `json:"egressNicReference,omitempty"`
-
+	*/EgressNicReference  *string                   `json:"egressNicReference,omitempty"`
 	HighAvailabilityState *NicHighAvailabilityState `json:"highAvailabilityState,omitempty"`
 	/*
-	  UUID of NIC which will be used as ingress NIC.
-	*/
-	IngressNicReference *string `json:"ingressNicReference"`
+	  UUID of NIC which will be used as ingress NIC. (Required)
+	*/IngressNicReference *string `json:"ingressNicReference"`
 	/*
-	  Administrative state of the NIC pair. If it's set to False, the NIC pair will not be selected as ACTIVE network function.
-	*/
-	IsEnabled *bool `json:"isEnabled"`
+	  Administrative state of the NIC pair. If it's set to False, the NIC pair will not be selected as ACTIVE network function. (Required)
+	*/IsEnabled *bool `json:"isEnabled"`
 	/*
 	  VM UUID which both ingress/egress NICs are part of.
-	*/
-	VmReference *string `json:"vmReference,omitempty"`
+	*/VmReference *string `json:"vmReference,omitempty"`
 }
 
 func (p *NicPair) MarshalJSON() ([]byte, error) {
@@ -21992,51 +21021,38 @@ func NewNicPair() *NicPair {
 }
 
 type NicProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	CapabilityConfig *CapabilityConfig `json:"capabilityConfig"`
 	/*
 	  Description of the NIC Profile.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of host NICs references associated with the NIC Profile.
-	*/
-	HostNicReferences []HostNicReference `json:"hostNicReferences,omitempty"`
+	*/HostNicReferences []HostNicReference `json:"hostNicReferences,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the NIC Profile.
-	*/
-	Name *string `json:"name"`
+	  Name of the NIC Profile. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Specification for a specific device family of Host NIC. The given string must be in the format vendor_id:device_id.
-	*/
-	NicFamily *string `json:"nicFamily"`
-
+	  Specification for a specific device family of Host NIC. The given string must be in the format vendor_id:device_id. (Required)
+	*/NicFamily   *string                `json:"nicFamily"`
 	OperatingMode *import4.OperatingMode `json:"operatingMode,omitempty"`
-
-	OwnerType *NicProfileOwnerType `json:"ownerType,omitempty"`
+	OwnerType     *NicProfileOwnerType   `json:"ownerType,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NicProfile) MarshalJSON() ([]byte, error) {
@@ -22254,51 +21270,38 @@ func (e NicProfileOwnerType) Ref() *NicProfileOwnerType {
 }
 
 type NicProfileProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	CapabilityConfig *CapabilityConfig `json:"capabilityConfig"`
 	/*
 	  Description of the NIC Profile.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of host NICs references associated with the NIC Profile.
-	*/
-	HostNicReferences []HostNicReference `json:"hostNicReferences,omitempty"`
+	*/HostNicReferences []HostNicReference `json:"hostNicReferences,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the NIC Profile.
-	*/
-	Name *string `json:"name"`
+	  Name of the NIC Profile. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Specification for a specific device family of Host NIC. The given string must be in the format vendor_id:device_id.
-	*/
-	NicFamily *string `json:"nicFamily"`
-
+	  Specification for a specific device family of Host NIC. The given string must be in the format vendor_id:device_id. (Required)
+	*/NicFamily   *string                `json:"nicFamily"`
 	OperatingMode *import4.OperatingMode `json:"operatingMode,omitempty"`
-
-	OwnerType *NicProfileOwnerType `json:"ownerType,omitempty"`
+	OwnerType     *NicProfileOwnerType   `json:"ownerType,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NicProfileProjection) MarshalJSON() ([]byte, error) {
@@ -22440,25 +21443,19 @@ func NewNicProfileProjection() *NicProfileProjection {
 Targets that are associated with the load balancer using virtual NIC.
 */
 type NicTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Health *TargetHealth `json:"health,omitempty"`
+	Health         *TargetHealth          `json:"health,omitempty"`
 	/*
 	  Port value of the load balancer session target. If not specified, traffic is forwarded to the same port as listener's port. When listener port ranges are empty (listening on all ports 1-65535), target ports must not be specified.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
 	  UUID of the virtual NIC of the load balancer session target.
-	*/
-	VirtualNicReference *string `json:"virtualNicReference,omitempty"`
+	*/VirtualNicReference *string `json:"virtualNicReference,omitempty"`
 	/*
 	  UUID of the VM of the load balancer session target.
-	*/
-	VmReference *string `json:"vmReference,omitempty"`
+	*/VmReference *string `json:"vmReference,omitempty"`
 }
 
 func (p *NicTarget) MarshalJSON() ([]byte, error) {
@@ -22557,21 +21554,16 @@ func NewNicTarget() *NicTarget {
 Health status of AHV node.
 */
 type NodeHealth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Reference of external ID of node.
-	*/
-	NodeExtId *string `json:"nodeExtId,omitempty"`
-
-	NodeIp *import1.IPAddress `json:"nodeIp,omitempty"`
+	*/NodeExtId *string            `json:"nodeExtId,omitempty"`
+	NodeIp      *import1.IPAddress `json:"nodeIp,omitempty"`
 	/*
 	  List of networking services running on AHV node.
-	*/
-	NodeServices []NodeServiceHealth `json:"nodeServices,omitempty"`
+	*/NodeServices []NodeServiceHealth `json:"nodeServices,omitempty"`
 }
 
 func (p *NodeHealth) MarshalJSON() ([]byte, error) {
@@ -22666,27 +21658,21 @@ func NewNodeHealth() *NodeHealth {
 Array of node UUIDs and boolean pairs, indicating whether the nodes are storage-only.
 */
 type NodeSchedulableStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The boolean value to indicate whether or not node is a storage only node
-	*/
-	IsNeverSchedulable *bool `json:"isNeverSchedulable,omitempty"`
+	*/IsNeverSchedulable *bool `json:"isNeverSchedulable,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NodeSchedulableStatus) MarshalJSON() ([]byte, error) {
@@ -22782,27 +21768,21 @@ func NewNodeSchedulableStatus() *NodeSchedulableStatus {
 }
 
 type NodeSchedulableStatusProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The boolean value to indicate whether or not node is a storage only node
-	*/
-	IsNeverSchedulable *bool `json:"isNeverSchedulable,omitempty"`
+	*/IsNeverSchedulable *bool `json:"isNeverSchedulable,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NodeSchedulableStatusProjection) MarshalJSON() ([]byte, error) {
@@ -22901,15 +21881,11 @@ func NewNodeSchedulableStatusProjection() *NodeSchedulableStatusProjection {
 Health of networking services running on AHV nodes.
 */
 type NodeServiceHealth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Service *NodeServiceName `json:"service,omitempty"`
-
-	State *ControllerStatus `json:"state,omitempty"`
+	Service        *NodeServiceName       `json:"service,omitempty"`
+	State          *ControllerStatus      `json:"state,omitempty"`
 }
 
 func (p *NodeServiceHealth) MarshalJSON() ([]byte, error) {
@@ -23075,21 +22051,16 @@ func (e NodeServiceName) Ref() *NodeServiceName {
 OSPF configuration for route peering with internal routers.
 */
 type OspfConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  OSPF area id of this gateway.
-	*/
-	AreaId *string `json:"areaId,omitempty"`
-
+	*/AreaId           *string             `json:"areaId,omitempty"`
 	AuthenticationType *AuthenticationType `json:"authenticationType,omitempty"`
 	/*
 	  Password for authentication.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 }
 
 func (p *OspfConfig) MarshalJSON() ([]byte, error) {
@@ -23263,17 +22234,13 @@ func (e OwnerType) Ref() *OwnerType {
 Information about a peered gateway in a high availability group.
 */
 type PeeredGateway struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External ID of the peered gateway.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
+	Status  *Status `json:"status,omitempty"`
 }
 
 func (p *PeeredGateway) MarshalJSON() ([]byte, error) {
@@ -23364,17 +22331,14 @@ func NewPeeredGateway() *PeeredGateway {
 Pod network of the Kubernetes cluster.
 */
 type PodNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Cidr *IPSubnet `json:"cidr"`
 	/*
 	  Host slice of the pod network. This is the slice from the pod network CIDR that is allocated to each node. For example, if the pod network CIDR is 10.0.0.0/16 and the host slice is 24, then the pod network CIDR for node1 will be 10.0.0.0/24, for node2 will be 10.0.1.0/24, and so on. This field is required and must be between 8 and 32. The default value is 24.
-	*/
-	HostSlice *int `json:"hostSlice,omitempty"`
+	*/HostSlice *int `json:"hostSlice,omitempty"`
 }
 
 func (p *PodNetwork) MarshalJSON() ([]byte, error) {
@@ -23475,19 +22439,15 @@ func NewPodNetwork() *PodNetwork {
 Range of TCP/UDP ports.
 */
 type PortRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  End port of TCP/UDP port range.
-	*/
-	EndPort *int `json:"endPort"`
+	  End port of TCP/UDP port range. (Required)
+	*/EndPort *int `json:"endPort"`
 	/*
-	  Start port of TCP/UDP port range.
-	*/
-	StartPort *int `json:"startPort"`
+	  Start port of TCP/UDP port range. (Required)
+	*/StartPort *int `json:"startPort"`
 }
 
 func (p *PortRange) MarshalJSON() ([]byte, error) {
@@ -23587,17 +22547,14 @@ func NewPortRange() *PortRange {
 Private IP and VPC to which the floating IP is associated.
 */
 type PrivateIpAssociation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	PrivateIp *import1.IPAddress `json:"privateIp"`
 	/*
-	  VPC in which the private IP exists.
-	*/
-	VpcReference *string `json:"vpcReference"`
+	  VPC in which the private IP exists. (Required)
+	*/VpcReference *string `json:"vpcReference"`
 }
 
 func (p *PrivateIpAssociation) MarshalJSON() ([]byte, error) {
@@ -23697,15 +22654,12 @@ func NewPrivateIpAssociation() *PrivateIpAssociation {
 Reference to project an entity is shared or unshared with.
 */
 type ProjectReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  UUID of the project that an entity is shared or unshared with.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  UUID of the project that an entity is shared or unshared with. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 }
 
 func (p *ProjectReference) MarshalJSON() ([]byte, error) {
@@ -23875,15 +22829,12 @@ func (e Protocol) Ref() *Protocol {
 }
 
 type ProtocolNumberObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Routing Policy IP protocol parameter number.
-	*/
-	ProtocolNumber *int `json:"protocolNumber"`
+	  Routing Policy IP protocol parameter number. (Required)
+	*/ProtocolNumber *int `json:"protocolNumber"`
 }
 
 func (p *ProtocolNumberObject) MarshalJSON() ([]byte, error) {
@@ -24065,14 +23016,12 @@ func (e ProtocolType) Ref() *ProtocolType {
 }
 
 type PublicIpMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	PrivateIp *import1.IPAddress `json:"privateIp"`
-
+	// (Required)
 	PublicIp *import1.IPAddress `json:"publicIp"`
 }
 
@@ -24173,19 +23122,15 @@ func NewPublicIpMapping() *PublicIpMapping {
 Quality of Service configuration for the VPN IPSec tunnel
 */
 type QosConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Egress traffic limit (Mbps)
-	*/
-	EgressLimitMbps *int64 `json:"egressLimitMbps,omitempty"`
+	*/EgressLimitMbps *int64 `json:"egressLimitMbps,omitempty"`
 	/*
 	  Ingress traffic limit (Mbps)
-	*/
-	IngressLimitMbps *int64 `json:"ingressLimitMbps,omitempty"`
+	*/IngressLimitMbps *int64 `json:"ingressLimitMbps,omitempty"`
 }
 
 func (p *QosConfig) MarshalJSON() ([]byte, error) {
@@ -24276,19 +23221,15 @@ func NewQosConfig() *QosConfig {
 Schema to configure Querier for Virtual Switch
 */
 type QuerierSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Enable IGMP querier on this Virtual Switch
-	*/
-	IsQuerierEnabled *bool `json:"isQuerierEnabled,omitempty"`
+	*/IsQuerierEnabled *bool `json:"isQuerierEnabled,omitempty"`
 	/*
 	  VLAN Id list on which IGMP queries must be sent
-	*/
-	VlanIdList []int `json:"vlanIdList,omitempty"`
+	*/VlanIdList []int `json:"vlanIdList,omitempty"`
 }
 
 func (p *QuerierSpec) MarshalJSON() ([]byte, error) {
@@ -24382,16 +23323,13 @@ func NewQuerierSpec() *QuerierSpec {
 Remote BGP gateway info needed for flow gateway scale out model.
 */
 type RemoteBgpGateway struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  ASN number of the BGP gateway.
-	*/
-	Asn *int `json:"asn"`
-
+	  ASN number of the BGP gateway. (Required)
+	*/Asn *int `json:"asn"`
+	// (Required)
 	IpAddress *import1.IPAddress `json:"ipAddress"`
 }
 
@@ -24492,17 +23430,14 @@ func NewRemoteBgpGateway() *RemoteBgpGateway {
 BGP service hosted on this remote gateway.
 */
 type RemoteBgpService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Address *import1.IPAddress `json:"address"`
 	/*
-	  Autonomous system number. 0 and 4294967295 are reserved.
-	*/
-	Asn *int64 `json:"asn"`
+	  Autonomous system number. 0 and 4294967295 are reserved. (Required)
+	*/Asn *int64 `json:"asn"`
 }
 
 func (p *RemoteBgpService) MarshalJSON() ([]byte, error) {
@@ -24602,17 +23537,12 @@ func NewRemoteBgpService() *RemoteBgpService {
 Services of this remote gateway.
 */
 type RemoteNetworkServices struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	RemoteBgpService *RemoteBgpService `json:"remoteBgpService,omitempty"`
-
-	RemoteVpnService *RemoteVpnService `json:"remoteVpnService,omitempty"`
-
-	RemoteVtepService *RemoteVtepService `json:"remoteVtepService,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	RemoteBgpService  *RemoteBgpService      `json:"remoteBgpService,omitempty"`
+	RemoteVpnService  *RemoteVpnService      `json:"remoteVpnService,omitempty"`
+	RemoteVtepService *RemoteVtepService     `json:"remoteVtepService,omitempty"`
 }
 
 func (p *RemoteNetworkServices) MarshalJSON() ([]byte, error) {
@@ -24707,139 +23637,101 @@ func NewRemoteNetworkServices() *RemoteNetworkServices {
 Information about a subnet from the specified Prism Central cluster.
 */
 type RemoteSubnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the bridge on the host for the subnet.
-	*/
-	BridgeName *string `json:"bridgeName,omitempty"`
+	*/BridgeName *string `json:"bridgeName,omitempty"`
 	/*
 	  Cluster Name
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  List of cluster names this subnet belongs to.
-	*/
-	ClusterNameList []string `json:"clusterNameList,omitempty"`
+	*/ClusterNameList []string `json:"clusterNameList,omitempty"`
 	/*
 	  UUID of the cluster this subnet belongs to.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  List of UUIDs of the cluster this subnet belongs to.
-	*/
-	ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
+	*/ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
 	/*
 	  Description of the subnet.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DhcpOptions *DhcpOptions `json:"dhcpOptions,omitempty"`
+	*/Description *string      `json:"description,omitempty"`
+	DhcpOptions   *DhcpOptions `json:"dhcpOptions,omitempty"`
 	/*
 	  List of IPs, which are a subset from the reserved IP address list, that must be advertised to the SDN gateway.
-	*/
-	DynamicIpAddresses []import1.IPAddress `json:"dynamicIpAddresses,omitempty"`
+	*/DynamicIpAddresses []import1.IPAddress `json:"dynamicIpAddresses,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of External DHCP servers used by this subnet.
-	*/
-	ExternalDhcpServers []ExternalDhcpServer `json:"externalDhcpServers,omitempty"`
+	*/ExternalDhcpServers []ExternalDhcpServer `json:"externalDhcpServers,omitempty"`
 	/*
 	  Hypervisor Type
-	*/
-	HypervisorType *string `json:"hypervisorType,omitempty"`
+	*/HypervisorType *string `json:"hypervisorType,omitempty"`
 	/*
 	  IP configuration for the subnet.
-	*/
-	IpConfig []IPConfig `json:"ipConfig,omitempty"`
+	*/IpConfig []IPConfig `json:"ipConfig,omitempty"`
 	/*
 	  IP Prefix in CIDR format.
-	*/
-	IpPrefix *string `json:"ipPrefix,omitempty"`
-
-	IpUsage *IPUsage `json:"ipUsage,omitempty"`
+	*/IpPrefix *string  `json:"ipPrefix,omitempty"`
+	IpUsage    *IPUsage `json:"ipUsage,omitempty"`
 	/*
 	  Indicates whether the subnet is used for advanced networking.
-	*/
-	IsAdvancedNetworking *bool `json:"isAdvancedNetworking,omitempty"`
+	*/IsAdvancedNetworking *bool `json:"isAdvancedNetworking,omitempty"`
 	/*
 	  Indicates whether the subnet is in a connected or disconnected state.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  Indicates whether the subnet is used for external connectivity.
-	*/
-	IsExternal *bool `json:"isExternal,omitempty"`
+	*/IsExternal *bool `json:"isExternal,omitempty"`
 	/*
 	  Indicates whether NAT must be enabled for VPCs attached to the subnet. This is supported only for external subnets. NAT is enabled by default on external subnets.
-	*/
-	IsNatEnabled *bool `json:"isNatEnabled,omitempty"`
-
+	*/IsNatEnabled         *bool          `json:"isNatEnabled,omitempty"`
 	Layer2StretchReference *Layer2Stretch `json:"layer2StretchReference,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
-
-	MigrationState *MigrationState `json:"migrationState,omitempty"`
+	*/Links        []import2.ApiLink `json:"links,omitempty"`
+	Metadata       *import1.Metadata `json:"metadata,omitempty"`
+	MigrationState *MigrationState   `json:"migrationState,omitempty"`
 	/*
 	  Name of the subnet.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the Network function chain entity that this subnet belongs to (type VLAN only).
-	*/
-	NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
+	*/NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
 	/*
 	  For VLAN subnet, this field represents VLAN Id, valid range is from 0 to 4095; For overlay subnet, this field represents 24-bit VNI, this field is read-only.
-	*/
-	NetworkId *int `json:"networkId,omitempty"`
+	*/NetworkId *int `json:"networkId,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Name of the project that the remote entities belong to on their host cluster.
-	*/
-	ProjectName *string `json:"projectName,omitempty"`
+	*/ProjectName *string `json:"projectName,omitempty"`
 	/*
 	  List of IPs that are excluded while allocating IP addresses to VM ports.
-	*/
-	ReservedIpAddresses []import1.IPAddress `json:"reservedIpAddresses,omitempty"`
+	*/ReservedIpAddresses []import1.IPAddress `json:"reservedIpAddresses,omitempty"`
 	/*
 	  List of project UUIDs this subnet is shared with.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
-
-	SubnetType *SubnetType `json:"subnetType,omitempty"`
+	*/SharedWithProjects []string    `json:"sharedWithProjects,omitempty"`
+	SubnetType           *SubnetType `json:"subnetType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId    *string        `json:"tenantId,omitempty"`
 	VirtualSwitch *VirtualSwitch `json:"virtualSwitch,omitempty"`
 	/*
 	  UUID of the virtual switch this subnet belongs to (type VLAN only).
-	*/
-	VirtualSwitchReference *string `json:"virtualSwitchReference,omitempty"`
-
-	Vpc *Vpc `json:"vpc,omitempty"`
+	*/VirtualSwitchReference *string `json:"virtualSwitchReference,omitempty"`
+	Vpc                      *Vpc    `json:"vpc,omitempty"`
 	/*
 	  Name of the VPC associated with the subnet.
-	*/
-	VpcName *string `json:"vpcName,omitempty"`
+	*/VpcName *string `json:"vpcName,omitempty"`
 	/*
 	  UUID of Virtual Private Cloud this subnet belongs to (type Overlay only).
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *RemoteSubnet) MarshalJSON() ([]byte, error) {
@@ -25069,89 +23961,66 @@ func NewRemoteSubnet() *RemoteSubnet {
 Information about a VPN connection from the specified Prism Central cluster.
 */
 type RemoteVpnConnection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  IP prefixes advertised to the remote gateway over BGP.
-	*/
-	AdvertisedPrefixes []IPSubnet `json:"advertisedPrefixes,omitempty"`
+	*/AdvertisedPrefixes []IPSubnet `json:"advertisedPrefixes,omitempty"`
 	/*
 	  Name of the remote Prism Element cluster where the remote gateway of the VPN connection is located.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Reference to the remote Prism Element cluster where the remote gateway of the VPN connection is located.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  VPN connection description
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DpdConfig *DpdConfig `json:"dpdConfig,omitempty"`
+	*/Description *string    `json:"description,omitempty"`
+	DpdConfig     *DpdConfig `json:"dpdConfig,omitempty"`
 	/*
 	  Priority assigned to routes received on this connection over eBGP. A higher priority value indicates that the routes are more preferred
-	*/
-	DynamicRoutePriority *int `json:"dynamicRoutePriority,omitempty"`
-
-	EbgpStatus *Status `json:"ebgpStatus,omitempty"`
+	*/DynamicRoutePriority *int    `json:"dynamicRoutePriority,omitempty"`
+	EbgpStatus             *Status `json:"ebgpStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	IpsecConfig *IpsecConfig `json:"ipsecConfig"`
-
-	IpsecTunnelStatus *Status `json:"ipsecTunnelStatus,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
+	IpsecConfig       *IpsecConfig `json:"ipsecConfig"`
+	IpsecTunnelStatus *Status      `json:"ipsecTunnelStatus,omitempty"`
 	/*
 	  IP prefixes learned from the remote gateway over BGP.
-	*/
-	LearnedPrefixes []IPSubnet `json:"learnedPrefixes,omitempty"`
+	*/LearnedPrefixes []IPSubnet `json:"learnedPrefixes,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  The local VPN gateway reference
-	*/
-	LocalGatewayReference *string `json:"localGatewayReference"`
-
-	LocalGatewayRole *GatewayRole `json:"localGatewayRole"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	  The local VPN gateway reference (Required)
+	*/LocalGatewayReference *string `json:"localGatewayReference"`
+	// (Required)
+	LocalGatewayRole *GatewayRole      `json:"localGatewayRole"`
+	Metadata         *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  VPN connection name
-	*/
-	Name *string `json:"name"`
+	  VPN connection name (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Name of the project that the remote entities belong to on their host cluster.
-	*/
-	ProjectName *string `json:"projectName,omitempty"`
-
-	QosConfig *QosConfig `json:"qosConfig,omitempty"`
+	*/ProjectName *string    `json:"projectName,omitempty"`
+	QosConfig     *QosConfig `json:"qosConfig,omitempty"`
 	/*
-	  The remote VPN gateway reference
-	*/
-	RemoteGatewayReference *string `json:"remoteGatewayReference"`
+	  The remote VPN gateway reference (Required)
+	*/RemoteGatewayReference *string `json:"remoteGatewayReference"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Name of the VPC associated with the VPN connection.
-	*/
-	VpcName *string `json:"vpcName,omitempty"`
+	*/VpcName *string `json:"vpcName,omitempty"`
 	/*
 	  Reference to the VPC associated with the VPN connection.
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *RemoteVpnConnection) MarshalJSON() ([]byte, error) {
@@ -25341,19 +24210,14 @@ func NewRemoteVpnConnection() *RemoteVpnConnection {
 REST response for all response codes in API path /networking/v4.4/config/clusters/{clusterExtId}/remote-vpn-connections/{extId} Get operation
 */
 type RemoteVpnConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoteVpnConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoteVpnConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *RemoteVpnConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -25469,19 +24333,14 @@ func (p *RemoteVpnConnectionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/clusters/{clusterExtId}/remote-vpn-connections Get operation
 */
 type RemoteVpnConnectionListApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoteVpnConnectionListApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoteVpnConnectionListApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *RemoteVpnConnectionListApiResponse) MarshalJSON() ([]byte, error) {
@@ -25597,21 +24456,15 @@ func (p *RemoteVpnConnectionListApiResponse) SetData(v interface{}) error {
 VPN service hosted on this remote gateway.
 */
 type RemoteVpnService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EbgpConfig *BgpConfig `json:"ebgpConfig,omitempty"`
-
-	PeerIgpConfig *InternalRoutingConfig `json:"peerIgpConfig,omitempty"`
-
-	ServiceAddress *import1.IPAddress `json:"serviceAddress,omitempty"`
+	EbgpConfig     *BgpConfig             `json:"ebgpConfig,omitempty"`
+	PeerIgpConfig  *InternalRoutingConfig `json:"peerIgpConfig,omitempty"`
+	ServiceAddress *import1.IPAddress     `json:"serviceAddress,omitempty"`
 	/*
 	  Boolean flag indicating user opt-in for installing Xi LB route in on-prem Prism Central and Prism Element CVMs provided on-prem Prism Central, Prism Element and VPN VM are in the same subnet.
-	*/
-	ShouldInstallXiRoute *bool `json:"shouldInstallXiRoute,omitempty"`
+	*/ShouldInstallXiRoute *bool `json:"shouldInstallXiRoute,omitempty"`
 }
 
 func (p *RemoteVpnService) MarshalJSON() ([]byte, error) {
@@ -25710,67 +24563,50 @@ func NewRemoteVpnService() *RemoteVpnService {
 }
 
 type RemoteVtepGateway struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the remote Prism Element cluster that owns the VTEP gateway.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Reference to the remote Prism Element cluster that owns the VTEP gateway.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId               *string                `json:"extId,omitempty"`
 	HighAvailabilityGroup *HighAvailabilityGroup `json:"highAvailabilityGroup,omitempty"`
 	/*
 	  Indicates whether the gateway can be used to service a subnet extension's datapath.
-	*/
-	IsActive *bool `json:"isActive,omitempty"`
+	*/IsActive *bool `json:"isActive,omitempty"`
 	/*
 	  If set to true, the VTEP gateway is local. When set to false, the VTEP gateway is remote.
-	*/
-	IsLocal *bool `json:"isLocal,omitempty"`
+	*/IsLocal *bool `json:"isLocal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  VTEP gateway name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Name of the project that the remote entities belong to on their host cluster.
-	*/
-	ProjectName *string `json:"projectName,omitempty"`
+	*/ProjectName *string `json:"projectName,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Name of the VPC associated with the VTEP gateway.
-	*/
-	VpcName *string `json:"vpcName,omitempty"`
+	*/VpcName *string `json:"vpcName,omitempty"`
 	/*
 	  Reference to the VPC associated with the VTEP gateway.
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 	/*
 	  VXLAN port.
-	*/
-	VxlanPort *int `json:"vxlanPort,omitempty"`
+	*/VxlanPort *int `json:"vxlanPort,omitempty"`
 }
 
 func (p *RemoteVtepGateway) MarshalJSON() ([]byte, error) {
@@ -25913,19 +24749,14 @@ func NewRemoteVtepGateway() *RemoteVtepGateway {
 REST response for all response codes in API path /networking/v4.4/config/clusters/{clusterExtId}/remote-vtep-gateways/{extId} Get operation
 */
 type RemoteVtepGatewayApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoteVtepGatewayApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoteVtepGatewayApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *RemoteVtepGatewayApiResponse) MarshalJSON() ([]byte, error) {
@@ -26041,19 +24872,14 @@ func (p *RemoteVtepGatewayApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/config/clusters/{clusterExtId}/remote-vtep-gateways Get operation
 */
 type RemoteVtepGatewayListApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoteVtepGatewayListApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoteVtepGatewayListApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *RemoteVtepGatewayListApiResponse) MarshalJSON() ([]byte, error) {
@@ -26169,19 +24995,15 @@ func (p *RemoteVtepGatewayListApiResponse) SetData(v interface{}) error {
 VTEP service hosted on this remote gateway.
 */
 type RemoteVtepService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Remote VXLAN Tunnel Endpoints configuration.
-	*/
-	Vteps []Vtep `json:"vteps,omitempty"`
+	*/Vteps []Vtep `json:"vteps,omitempty"`
 	/*
 	  VXLAN port.
-	*/
-	VxlanPort *int `json:"vxlanPort,omitempty"`
+	*/VxlanPort *int `json:"vxlanPort,omitempty"`
 }
 
 func (p *RemoteVtepService) MarshalJSON() ([]byte, error) {
@@ -26275,17 +25097,12 @@ func NewRemoteVtepService() *RemoteVtepService {
 Status of each VTEP. Applicable only when connectionType is VXLAN.
 */
 type RemoteVtepStretchStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Address *import1.IPAddress `json:"address,omitempty"`
-
+	ObjectType_            *string                 `json:"$objectType,omitempty"`
+	Reserved_              map[string]interface{}  `json:"$reserved,omitempty"`
+	UnknownFields_         map[string]interface{}  `json:"$unknownFields,omitempty"`
+	Address                *import1.IPAddress      `json:"address,omitempty"`
 	HighAvailabilityStatus *HighAvailabilityStatus `json:"highAvailabilityStatus,omitempty"`
-
-	Status *StretchStatus `json:"status,omitempty"`
+	Status                 *StretchStatus          `json:"status,omitempty"`
 }
 
 func (p *RemoteVtepStretchStatus) MarshalJSON() ([]byte, error) {
@@ -26467,19 +25284,13 @@ func (e RerouteFallbackAction) Ref() *RerouteFallbackAction {
 Parameters for the reroute action which includes the reroute service IP and the fallback action when the service IP is down.
 */
 type RerouteParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EgressServiceIp *import1.IPAddress `json:"egressServiceIp,omitempty"`
-
-	IngressServiceIp *import1.IPAddress `json:"ingressServiceIp,omitempty"`
-
+	ObjectType_           *string                `json:"$objectType,omitempty"`
+	Reserved_             map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_        map[string]interface{} `json:"$unknownFields,omitempty"`
+	EgressServiceIp       *import1.IPAddress     `json:"egressServiceIp,omitempty"`
+	IngressServiceIp      *import1.IPAddress     `json:"ingressServiceIp,omitempty"`
 	RerouteFallbackAction *RerouteFallbackAction `json:"rerouteFallbackAction,omitempty"`
-
-	ServiceIp *import1.IPAddress `json:"serviceIp,omitempty"`
+	ServiceIp             *import1.IPAddress     `json:"serviceIp,omitempty"`
 }
 
 func (p *RerouteParam) MarshalJSON() ([]byte, error) {
@@ -26661,31 +25472,24 @@ func (e ReserveType) Ref() *ReserveType {
 Information pertaining to a reserved IP address on a subnet.
 */
 type ReservedIp struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Optional context to associate with a reserved IP address.
-	*/
-	ClientContext *string `json:"clientContext,omitempty"`
+	*/ClientContext *string `json:"clientContext,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Reserved IPv4 address.
-	*/
-	Ipv4Address *string `json:"ipv4Address,omitempty"`
+	*/Ipv4Address *string `json:"ipv4Address,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ReservedIp) MarshalJSON() ([]byte, error) {
@@ -26788,67 +25592,50 @@ func NewReservedIp() *ReservedIp {
 Route of the VPC route table.
 */
 type Route struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  BGP session description.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	Destination *IPSubnet `json:"destination,omitempty"`
+	*/Description *string   `json:"description,omitempty"`
+	Destination   *IPSubnet `json:"destination,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External routing domain to which this route belongs.
-	*/
-	ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
+	*/ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
 	/*
 	  Indicates whether the route is active in the forwarding plane.
-	*/
-	IsActive *bool `json:"isActive,omitempty"`
+	*/IsActive *bool `json:"isActive,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Route name.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name  *string  `json:"name,omitempty"`
 	Nexthop *Nexthop `json:"nexthop,omitempty"`
 	/*
 	  Nexthops for the route.
-	*/
-	Nexthops []Nexthop `json:"nexthops,omitempty"`
+	*/Nexthops []Nexthop `json:"nexthops,omitempty"`
 	/*
 	  Route priority. A higher value implies greater preference is assigned to the route.
-	*/
-	Priority *int `json:"priority,omitempty"`
+	*/Priority *int `json:"priority,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Route table to which this route belongs.
-	*/
-	RouteTableReference *string `json:"routeTableReference,omitempty"`
-
+	*/RouteTableReference *string `json:"routeTableReference,omitempty"`
+	// (Required)
 	RouteType *RouteType `json:"routeType"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VPC to which this route belongs.
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *Route) MarshalJSON() ([]byte, error) {
@@ -27002,37 +25789,28 @@ func NewRoute() *Route {
 Route table
 */
 type RouteTable struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External routing domain associated with this route table
-	*/
-	ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
+	*/ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VPC
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *RouteTable) MarshalJSON() ([]byte, error) {
@@ -27226,49 +26004,37 @@ func (e RouteType) Ref() *RouteType {
 Schema to configure a routing policy.
 */
 type RoutingPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A description of the routing policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the routing policy.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the routing policy. (Required)
+	*/Name *string `json:"name"`
+	// (Required)
 	Policies []RoutingPolicyRule `json:"policies"`
 	/*
-	  Priority of the routing policy.
-	*/
-	Priority *int `json:"priority"`
+	  Priority of the routing policy. (Required)
+	*/Priority *int `json:"priority"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Vpc *VpcName `json:"vpc,omitempty"`
+	*/TenantId *string  `json:"tenantId,omitempty"`
+	Vpc        *VpcName `json:"vpc,omitempty"`
 	/*
-	  ExtId of the VPC extId to which the routing policy belongs.
-	*/
-	VpcExtId *string `json:"vpcExtId"`
+	  ExtId of the VPC extId to which the routing policy belongs. (Required)
+	*/VpcExtId *string `json:"vpcExtId"`
 }
 
 func (p *RoutingPolicy) MarshalJSON() ([]byte, error) {
@@ -27408,17 +26174,13 @@ func NewRoutingPolicy() *RoutingPolicy {
 The action to be taken on the traffic matching the routing policy.
 */
 type RoutingPolicyAction struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ActionType *RoutingPolicyActionType `json:"actionType"`
-
-	NexthopIpAddress *import1.IPAddress `json:"nexthopIpAddress,omitempty"`
-
-	RerouteParams []RerouteParam `json:"rerouteParams,omitempty"`
+	// (Required)
+	ActionType       *RoutingPolicyActionType `json:"actionType"`
+	NexthopIpAddress *import1.IPAddress       `json:"nexthopIpAddress,omitempty"`
+	RerouteParams    []RerouteParam           `json:"rerouteParams,omitempty"`
 }
 
 func (p *RoutingPolicyAction) MarshalJSON() ([]byte, error) {
@@ -27607,24 +26369,20 @@ func (e RoutingPolicyActionType) Ref() *RoutingPolicyActionType {
 Match condition for the traffic that is entering the VPC.
 */
 type RoutingPolicyMatchCondition struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Destination *AddressTypeObject `json:"destination"`
 	/*
 
-	 */
-	ProtocolParametersItemDiscriminator_ *string `json:"$protocolParametersItemDiscriminator,omitempty"`
+	 */ProtocolParametersItemDiscriminator_ *string `json:"$protocolParametersItemDiscriminator,omitempty"`
 	/*
 	  Protocol parameters of the traffic that is exiting/leaving the VPC.
-	*/
-	ProtocolParameters *OneOfRoutingPolicyMatchConditionProtocolParameters `json:"protocolParameters,omitempty"`
-
+	*/ProtocolParameters *OneOfRoutingPolicyMatchConditionProtocolParameters `json:"protocolParameters,omitempty"`
+	// (Required)
 	ProtocolType *ProtocolType `json:"protocolType"`
-
+	// (Required)
 	Source *AddressTypeObject `json:"source"`
 }
 
@@ -27757,50 +26515,37 @@ func (p *RoutingPolicyMatchCondition) SetProtocolParameters(v interface{}) error
 }
 
 type RoutingPolicyProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A description of the routing policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  Name of the routing policy.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the routing policy. (Required)
+	*/Name *string `json:"name"`
+	// (Required)
 	Policies []RoutingPolicyRule `json:"policies"`
 	/*
-	  Priority of the routing policy.
-	*/
-	Priority *int `json:"priority"`
+	  Priority of the routing policy. (Required)
+	*/Priority *int `json:"priority"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Vpc *VpcName `json:"vpc,omitempty"`
+	*/TenantId *string  `json:"tenantId,omitempty"`
+	Vpc        *VpcName `json:"vpc,omitempty"`
 	/*
-	  ExtId of the VPC extId to which the routing policy belongs.
-	*/
-	VpcExtId *string `json:"vpcExtId"`
-
+	  ExtId of the VPC extId to which the routing policy belongs. (Required)
+	*/VpcExtId        *string            `json:"vpcExtId"`
 	VpcNameProjection *VpcNameProjection `json:"vpcNameProjection,omitempty"`
 }
 
@@ -27945,18 +26690,15 @@ func NewRoutingPolicyProjection() *RoutingPolicyProjection {
 Policy indicating the match rule and the action.
 */
 type RoutingPolicyRule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If True, policies in the reverse direction will be installed with the same action but source and destination will be swapped.
-	*/
-	IsBidirectional *bool `json:"isBidirectional,omitempty"`
-
+	*/IsBidirectional *bool `json:"isBidirectional,omitempty"`
+	// (Required)
 	PolicyAction *RoutingPolicyAction `json:"policyAction"`
-
+	// (Required)
 	PolicyMatch *RoutingPolicyMatchCondition `json:"policyMatch"`
 }
 
@@ -28143,15 +26885,11 @@ func (e ScopeType) Ref() *ScopeType {
 Health of the shared services like OVN, Hermes, Mysql and Policydb.
 */
 type SharedServiceHealth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Service *SharedServiceName `json:"service,omitempty"`
-
-	State *ControllerStatus `json:"state,omitempty"`
+	Service        *SharedServiceName     `json:"service,omitempty"`
+	State          *ControllerStatus      `json:"state,omitempty"`
 }
 
 func (p *SharedServiceHealth) MarshalJSON() ([]byte, error) {
@@ -28321,31 +27059,22 @@ func (e SharedServiceName) Ref() *SharedServiceName {
 Site-specific stretch configuration parameters.
 */
 type SiteParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The VPN connection or network gateway with VTEP service used for this Layer2 stretch.
-	*/
-	ConnectionReference *string `json:"connectionReference,omitempty"`
-
-	DefaultGatewayIPAddress *import1.IPAddress `json:"defaultGatewayIPAddress,omitempty"`
-
-	HighAvailabilityGroup *HighAvailabilityGroup `json:"highAvailabilityGroup,omitempty"`
+	*/ConnectionReference   *string                `json:"connectionReference,omitempty"`
+	DefaultGatewayIPAddress *import1.IPAddress     `json:"defaultGatewayIPAddress,omitempty"`
+	HighAvailabilityGroup   *HighAvailabilityGroup `json:"highAvailabilityGroup,omitempty"`
 	/*
 	  Prism Central cluster reference.
-	*/
-	PcClusterReference *string `json:"pcClusterReference,omitempty"`
-
+	*/PcClusterReference      *string            `json:"pcClusterReference,omitempty"`
 	StretchInterfaceIpAddress *import1.IPAddress `json:"stretchInterfaceIpAddress,omitempty"`
 	/*
 	  Subnet reference.
-	*/
-	StretchSubnetReference *string `json:"stretchSubnetReference,omitempty"`
-
-	VpnInterfaceIPAddress *import1.IPAddress `json:"vpnInterfaceIPAddress,omitempty"`
+	*/StretchSubnetReference *string            `json:"stretchSubnetReference,omitempty"`
+	VpnInterfaceIPAddress    *import1.IPAddress `json:"vpnInterfaceIPAddress,omitempty"`
 }
 
 func (p *SiteParams) MarshalJSON() ([]byte, error) {
@@ -28547,17 +27276,13 @@ func (e State) Ref() *State {
 Up/Down status of component and message.
 */
 type Status struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Detailed message of component status.
-	*/
-	Message *string `json:"message,omitempty"`
-
-	State *State `json:"state,omitempty"`
+	*/Message *string `json:"message,omitempty"`
+	State     *State  `json:"state,omitempty"`
 }
 
 func (p *Status) MarshalJSON() ([]byte, error) {
@@ -28727,23 +27452,17 @@ func (e StretchConnectionType) Ref() *StretchConnectionType {
 Current status of the Layer2 extension among subnets.
 */
 type StretchStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Detailed text describing the runtime status of this stretch configuration.
-	*/
-	Detail *string `json:"detail,omitempty"`
-
-	InterfaceState *State `json:"interfaceState,omitempty"`
+	*/Detail       *string `json:"detail,omitempty"`
+	InterfaceState *State  `json:"interfaceState,omitempty"`
 	/*
 	  The round-trip time, in milliseconds, between subnets in this stretch configuration.
-	*/
-	RoundTripTimeMillis *float32 `json:"roundTripTimeMillis,omitempty"`
-
-	TunnelState *State `json:"tunnelState,omitempty"`
+	*/RoundTripTimeMillis *float32 `json:"roundTripTimeMillis,omitempty"`
+	TunnelState           *State   `json:"tunnelState,omitempty"`
 }
 
 func (p *StretchStatus) MarshalJSON() ([]byte, error) {
@@ -28842,131 +27561,95 @@ func NewStretchStatus() *StretchStatus {
 API schema for subnet.
 */
 type Subnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the bridge on the host for the subnet.
-	*/
-	BridgeName *string `json:"bridgeName,omitempty"`
+	*/BridgeName *string `json:"bridgeName,omitempty"`
 	/*
 	  Cluster Name
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  List of cluster names this subnet belongs to.
-	*/
-	ClusterNameList []string `json:"clusterNameList,omitempty"`
+	*/ClusterNameList []string `json:"clusterNameList,omitempty"`
 	/*
 	  UUID of the cluster this subnet belongs to.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  List of UUIDs of the cluster this subnet belongs to.
-	*/
-	ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
+	*/ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
 	/*
 	  Description of the subnet.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DhcpOptions *DhcpOptions `json:"dhcpOptions,omitempty"`
+	*/Description *string      `json:"description,omitempty"`
+	DhcpOptions   *DhcpOptions `json:"dhcpOptions,omitempty"`
 	/*
 	  List of IPs, which are a subset from the reserved IP address list, that must be advertised to the SDN gateway.
-	*/
-	DynamicIpAddresses []import1.IPAddress `json:"dynamicIpAddresses,omitempty"`
+	*/DynamicIpAddresses []import1.IPAddress `json:"dynamicIpAddresses,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of External DHCP servers used by this subnet.
-	*/
-	ExternalDhcpServers []ExternalDhcpServer `json:"externalDhcpServers,omitempty"`
+	*/ExternalDhcpServers []ExternalDhcpServer `json:"externalDhcpServers,omitempty"`
 	/*
 	  Hypervisor Type
-	*/
-	HypervisorType *string `json:"hypervisorType,omitempty"`
+	*/HypervisorType *string `json:"hypervisorType,omitempty"`
 	/*
 	  IP configuration for the subnet.
-	*/
-	IpConfig []IPConfig `json:"ipConfig,omitempty"`
+	*/IpConfig []IPConfig `json:"ipConfig,omitempty"`
 	/*
 	  IP Prefix in CIDR format.
-	*/
-	IpPrefix *string `json:"ipPrefix,omitempty"`
-
-	IpUsage *IPUsage `json:"ipUsage,omitempty"`
+	*/IpPrefix *string  `json:"ipPrefix,omitempty"`
+	IpUsage    *IPUsage `json:"ipUsage,omitempty"`
 	/*
 	  Indicates whether the subnet is used for advanced networking.
-	*/
-	IsAdvancedNetworking *bool `json:"isAdvancedNetworking,omitempty"`
+	*/IsAdvancedNetworking *bool `json:"isAdvancedNetworking,omitempty"`
 	/*
 	  Indicates whether the subnet is in a connected or disconnected state.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  Indicates whether the subnet is used for external connectivity.
-	*/
-	IsExternal *bool `json:"isExternal,omitempty"`
+	*/IsExternal *bool `json:"isExternal,omitempty"`
 	/*
 	  Indicates whether NAT must be enabled for VPCs attached to the subnet. This is supported only for external subnets. NAT is enabled by default on external subnets.
-	*/
-	IsNatEnabled *bool `json:"isNatEnabled,omitempty"`
-
+	*/IsNatEnabled         *bool          `json:"isNatEnabled,omitempty"`
 	Layer2StretchReference *Layer2Stretch `json:"layer2StretchReference,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
-
-	MigrationState *MigrationState `json:"migrationState,omitempty"`
+	*/Links        []import2.ApiLink `json:"links,omitempty"`
+	Metadata       *import1.Metadata `json:"metadata,omitempty"`
+	MigrationState *MigrationState   `json:"migrationState,omitempty"`
 	/*
 	  Name of the subnet.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the Network function chain entity that this subnet belongs to (type VLAN only).
-	*/
-	NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
+	*/NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
 	/*
 	  For VLAN subnet, this field represents VLAN Id, valid range is from 0 to 4095; For overlay subnet, this field represents 24-bit VNI, this field is read-only.
-	*/
-	NetworkId *int `json:"networkId,omitempty"`
+	*/NetworkId *int `json:"networkId,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  List of IPs that are excluded while allocating IP addresses to VM ports.
-	*/
-	ReservedIpAddresses []import1.IPAddress `json:"reservedIpAddresses,omitempty"`
+	*/ReservedIpAddresses []import1.IPAddress `json:"reservedIpAddresses,omitempty"`
 	/*
 	  List of project UUIDs this subnet is shared with.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
-
-	SubnetType *SubnetType `json:"subnetType,omitempty"`
+	*/SharedWithProjects []string    `json:"sharedWithProjects,omitempty"`
+	SubnetType           *SubnetType `json:"subnetType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId    *string        `json:"tenantId,omitempty"`
 	VirtualSwitch *VirtualSwitch `json:"virtualSwitch,omitempty"`
 	/*
 	  UUID of the virtual switch this subnet belongs to (type VLAN only).
-	*/
-	VirtualSwitchReference *string `json:"virtualSwitchReference,omitempty"`
-
-	Vpc *Vpc `json:"vpc,omitempty"`
+	*/VirtualSwitchReference *string `json:"virtualSwitchReference,omitempty"`
+	Vpc                      *Vpc    `json:"vpc,omitempty"`
 	/*
 	  UUID of Virtual Private Cloud this subnet belongs to (type Overlay only).
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *Subnet) MarshalJSON() ([]byte, error) {
@@ -29185,15 +27868,12 @@ func NewSubnet() *Subnet {
 }
 
 type SubnetInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  UUID of the subnet to be migrated.
-	*/
-	SubnetUuid *string `json:"subnetUuid"`
+	  UUID of the subnet to be migrated. (Required)
+	*/SubnetUuid *string `json:"subnetUuid"`
 }
 
 func (p *SubnetInfo) MarshalJSON() ([]byte, error) {
@@ -29284,137 +27964,98 @@ func NewSubnetInfo() *SubnetInfo {
 }
 
 type SubnetProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the bridge on the host for the subnet.
-	*/
-	BridgeName *string `json:"bridgeName,omitempty"`
+	*/BridgeName *string `json:"bridgeName,omitempty"`
 	/*
 	  Cluster Name
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  List of cluster names this subnet belongs to.
-	*/
-	ClusterNameList []string `json:"clusterNameList,omitempty"`
+	*/ClusterNameList []string `json:"clusterNameList,omitempty"`
 	/*
 	  UUID of the cluster this subnet belongs to.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  List of UUIDs of the cluster this subnet belongs to.
-	*/
-	ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
+	*/ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
 	/*
 	  Description of the subnet.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DhcpOptions *DhcpOptions `json:"dhcpOptions,omitempty"`
+	*/Description *string      `json:"description,omitempty"`
+	DhcpOptions   *DhcpOptions `json:"dhcpOptions,omitempty"`
 	/*
 	  List of IPs, which are a subset from the reserved IP address list, that must be advertised to the SDN gateway.
-	*/
-	DynamicIpAddresses []import1.IPAddress `json:"dynamicIpAddresses,omitempty"`
+	*/DynamicIpAddresses []import1.IPAddress `json:"dynamicIpAddresses,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of External DHCP servers used by this subnet.
-	*/
-	ExternalDhcpServers []ExternalDhcpServer `json:"externalDhcpServers,omitempty"`
+	*/ExternalDhcpServers []ExternalDhcpServer `json:"externalDhcpServers,omitempty"`
 	/*
 	  Hypervisor Type
-	*/
-	HypervisorType *string `json:"hypervisorType,omitempty"`
+	*/HypervisorType *string `json:"hypervisorType,omitempty"`
 	/*
 	  IP configuration for the subnet.
-	*/
-	IpConfig []IPConfig `json:"ipConfig,omitempty"`
+	*/IpConfig []IPConfig `json:"ipConfig,omitempty"`
 	/*
 	  IP Prefix in CIDR format.
-	*/
-	IpPrefix *string `json:"ipPrefix,omitempty"`
-
-	IpUsage *IPUsage `json:"ipUsage,omitempty"`
+	*/IpPrefix *string  `json:"ipPrefix,omitempty"`
+	IpUsage    *IPUsage `json:"ipUsage,omitempty"`
 	/*
 	  Indicates whether the subnet is used for advanced networking.
-	*/
-	IsAdvancedNetworking *bool `json:"isAdvancedNetworking,omitempty"`
+	*/IsAdvancedNetworking *bool `json:"isAdvancedNetworking,omitempty"`
 	/*
 	  Indicates whether the subnet is in a connected or disconnected state.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  Indicates whether the subnet is used for external connectivity.
-	*/
-	IsExternal *bool `json:"isExternal,omitempty"`
+	*/IsExternal *bool `json:"isExternal,omitempty"`
 	/*
 	  Indicates whether NAT must be enabled for VPCs attached to the subnet. This is supported only for external subnets. NAT is enabled by default on external subnets.
-	*/
-	IsNatEnabled *bool `json:"isNatEnabled,omitempty"`
-
+	*/IsNatEnabled          *bool                    `json:"isNatEnabled,omitempty"`
 	Layer2StretchProjection *Layer2StretchProjection `json:"layer2StretchProjection,omitempty"`
-
-	Layer2StretchReference *Layer2Stretch `json:"layer2StretchReference,omitempty"`
+	Layer2StretchReference  *Layer2Stretch           `json:"layer2StretchReference,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
-
-	MigrationState *MigrationState `json:"migrationState,omitempty"`
+	*/Links        []import2.ApiLink `json:"links,omitempty"`
+	Metadata       *import1.Metadata `json:"metadata,omitempty"`
+	MigrationState *MigrationState   `json:"migrationState,omitempty"`
 	/*
 	  Name of the subnet.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the Network function chain entity that this subnet belongs to (type VLAN only).
-	*/
-	NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
+	*/NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
 	/*
 	  For VLAN subnet, this field represents VLAN Id, valid range is from 0 to 4095; For overlay subnet, this field represents 24-bit VNI, this field is read-only.
-	*/
-	NetworkId *int `json:"networkId,omitempty"`
+	*/NetworkId *int `json:"networkId,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  List of IPs that are excluded while allocating IP addresses to VM ports.
-	*/
-	ReservedIpAddresses []import1.IPAddress `json:"reservedIpAddresses,omitempty"`
+	*/ReservedIpAddresses []import1.IPAddress `json:"reservedIpAddresses,omitempty"`
 	/*
 	  List of project UUIDs this subnet is shared with.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
-
-	SubnetType *SubnetType `json:"subnetType,omitempty"`
+	*/SharedWithProjects []string    `json:"sharedWithProjects,omitempty"`
+	SubnetType           *SubnetType `json:"subnetType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	VirtualSwitch *VirtualSwitch `json:"virtualSwitch,omitempty"`
-
+	*/TenantId              *string                  `json:"tenantId,omitempty"`
+	VirtualSwitch           *VirtualSwitch           `json:"virtualSwitch,omitempty"`
 	VirtualSwitchProjection *VirtualSwitchProjection `json:"virtualSwitchProjection,omitempty"`
 	/*
 	  UUID of the virtual switch this subnet belongs to (type VLAN only).
-	*/
-	VirtualSwitchReference *string `json:"virtualSwitchReference,omitempty"`
-
-	Vpc *Vpc `json:"vpc,omitempty"`
-
-	VpcProjection *VpcProjection `json:"vpcProjection,omitempty"`
+	*/VirtualSwitchReference *string        `json:"virtualSwitchReference,omitempty"`
+	Vpc                      *Vpc           `json:"vpc,omitempty"`
+	VpcProjection            *VpcProjection `json:"vpcProjection,omitempty"`
 	/*
 	  UUID of Virtual Private Cloud this subnet belongs to (type Overlay only).
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *SubnetProjection) MarshalJSON() ([]byte, error) {
@@ -29814,15 +28455,11 @@ func (e SupportedMultipleExternalSubnetType) Ref() *SupportedMultipleExternalSub
 Target configuration for the load balancer session.
 */
 type Target struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CategoryTargets []CategoryTarget `json:"categoryTargets,omitempty"`
-
-	NicTargets []NicTarget `json:"nicTargets,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	CategoryTargets []CategoryTarget       `json:"categoryTargets,omitempty"`
+	NicTargets      []NicTarget            `json:"nicTargets,omitempty"`
 }
 
 func (p *Target) MarshalJSON() ([]byte, error) {
@@ -29992,19 +28629,14 @@ func (e TargetHealth) Ref() *TargetHealth {
 REST response for all response codes in API path /networking/v4.4/config/vpn-connections/{extId} Put operation
 */
 type TaskReferenceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfTaskReferenceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfTaskReferenceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *TaskReferenceApiResponse) MarshalJSON() ([]byte, error) {
@@ -30199,67 +28831,50 @@ func (e TrafficForwardingMode) Ref() *TrafficForwardingMode {
 Mirror network traffic from a set of source ports, to a set of destination ports.
 */
 type TrafficMirror struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of cluster UUIDs that are configured for this session. Currently, only 1 cluster is allowed to participate in a session.
-	*/
-	ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
+	*/ClusterReferenceList []string `json:"clusterReferenceList,omitempty"`
 	/*
 	  Description of the session.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  List of destination ports of the session. Maximum of 2 destination ports are allowed per session. Each session should have at least 1 destination port.
-	*/
-	DestinationList []TrafficMirrorPort `json:"destinationList,omitempty"`
+	*/DestinationList []TrafficMirrorPort `json:"destinationList,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of host UUIDs that are configured for this session. Currently, only 1 host is allowed to participate in a session.
-	*/
-	HostReferenceList []string `json:"hostReferenceList,omitempty"`
+	*/HostReferenceList []string `json:"hostReferenceList,omitempty"`
 	/*
 	  Indicates whether the port mirroring session is enabled or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the session.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  List of source ports of the session. Maximum of 4 source ports are allowed per session. Each session should have at least 1 source port.
-	*/
-	SourceList []TrafficMirrorSourcePort `json:"sourceList,omitempty"`
-
-	State *TrafficMirrorState `json:"state,omitempty"`
+	*/SourceList []TrafficMirrorSourcePort `json:"sourceList,omitempty"`
+	State        *TrafficMirrorState       `json:"state,omitempty"`
 	/*
 	  Traffic mirror state message.
-	*/
-	StateMessage *string `json:"stateMessage,omitempty"`
+	*/StateMessage *string `json:"stateMessage,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Traffic mirror virtual switch reference to use for Remote SPAN.
-	*/
-	VirtualSwitchReference *string `json:"virtualSwitchReference,omitempty"`
+	*/VirtualSwitchReference *string `json:"virtualSwitchReference,omitempty"`
 }
 
 func (p *TrafficMirror) MarshalJSON() ([]byte, error) {
@@ -30405,21 +29020,17 @@ func NewTrafficMirror() *TrafficMirror {
 Traffic mirror session port description.
 */
 type TrafficMirrorPort struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether the port is up.
-	*/
-	IsUp *bool `json:"isUp,omitempty"`
-
+	*/IsUp *bool `json:"isUp,omitempty"`
+	// (Required)
 	NicType *TrafficMirrorPortNicType `json:"nicType"`
 	/*
-	  UUID of the NIC that this port belongs to.
-	*/
-	NicUuid *string `json:"nicUuid"`
+	  UUID of the NIC that this port belongs to. (Required)
+	*/NicUuid *string `json:"nicUuid"`
 }
 
 func (p *TrafficMirrorPort) MarshalJSON() ([]byte, error) {
@@ -30602,23 +29213,19 @@ func (e TrafficMirrorPortNicType) Ref() *TrafficMirrorPortNicType {
 Traffic mirror session source port to mirror traffic from.
 */
 type TrafficMirrorSourcePort struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Direction *TrafficMirrorSourcePortDirection `json:"direction"`
 	/*
 	  Indicates whether the port is up.
-	*/
-	IsUp *bool `json:"isUp,omitempty"`
-
+	*/IsUp *bool `json:"isUp,omitempty"`
+	// (Required)
 	NicType *TrafficMirrorPortNicType `json:"nicType"`
 	/*
-	  UUID of the NIC that this port belongs to.
-	*/
-	NicUuid *string `json:"nicUuid"`
+	  UUID of the NIC that this port belongs to. (Required)
+	*/NicUuid *string `json:"nicUuid"`
 }
 
 func (p *TrafficMirrorSourcePort) MarshalJSON() ([]byte, error) {
@@ -30977,50 +29584,36 @@ func (e UnreserveType) Ref() *UnreserveType {
 Group host-NICs to function as a singular entity
 */
 type UplinkBond struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of Prism Element cluster that the host belongs to
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of host-NIC UUIDs in this bond
-	*/
-	HostNicReferences []string `json:"hostNicReferences,omitempty"`
+	*/HostNicReferences []string `json:"hostNicReferences,omitempty"`
 	/*
 	  Host UUID for the bond
-	*/
-	HostReference *string `json:"hostReference,omitempty"`
-
-	LacpStatus *UplinkBondLacpStatus `json:"lacpStatus,omitempty"`
+	*/HostReference *string               `json:"hostReference,omitempty"`
+	LacpStatus      *UplinkBondLacpStatus `json:"lacpStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the bond
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *UplinkBondType `json:"type,omitempty"`
-
+	*/TenantId        *string                      `json:"tenantId,omitempty"`
+	Type              *UplinkBondType              `json:"type,omitempty"`
 	VirtualSwitchInfo *UplinkBondVirtualSwitchInfo `json:"virtualSwitchInfo,omitempty"`
 }
 
@@ -31318,19 +29911,15 @@ func (e UplinkBondType) Ref() *UplinkBondType {
 Virtual Switch info associated with bond (if any)
 */
 type UplinkBondVirtualSwitchInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the Virtual Switch that this bond is a part of
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the Virtual Switch this bond is a part of
-	*/
-	Reference *string `json:"reference,omitempty"`
+	*/Reference *string `json:"reference,omitempty"`
 }
 
 func (p *UplinkBondVirtualSwitchInfo) MarshalJSON() ([]byte, error) {
@@ -31421,19 +30010,15 @@ func NewUplinkBondVirtualSwitchInfo() *UplinkBondVirtualSwitchInfo {
 Virtual IP configuration for the load balancer session listener.
 */
 type VirtualIP struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AssignmentType *AssignmentType `json:"assignmentType"`
-
-	IpAddress *import1.IPAddress `json:"ipAddress,omitempty"`
+	// (Required)
+	AssignmentType *AssignmentType    `json:"assignmentType"`
+	IpAddress      *import1.IPAddress `json:"ipAddress,omitempty"`
 	/*
-	  UUID of the subnet from which virtual IP address is allocated.
-	*/
-	SubnetReference *string `json:"subnetReference"`
+	  UUID of the subnet from which virtual IP address is allocated. (Required)
+	*/SubnetReference *string `json:"subnetReference"`
 }
 
 func (p *VirtualIP) MarshalJSON() ([]byte, error) {
@@ -31537,71 +30122,53 @@ func NewVirtualIP() *VirtualIP {
 Schema to configure a virtual switch
 */
 type VirtualSwitch struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	BondMode *BondModeType `json:"bondMode"`
 	/*
-	  Cluster configuration list
-	*/
-	Clusters []Cluster `json:"clusters"`
+	  Cluster configuration list (Required)
+	*/Clusters []Cluster `json:"clusters"`
 	/*
 	  Input body to configure a Virtual Switch
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the virtual switch's delete is being processed
-	*/
-	HasDeleteInProgress *bool `json:"hasDeleteInProgress,omitempty"`
+	*/HasDeleteInProgress *bool `json:"hasDeleteInProgress,omitempty"`
 	/*
 	  When true, virtual switch configuration is not deployed on every node.
-	*/
-	HasDeploymentError *bool `json:"hasDeploymentError,omitempty"`
+	*/HasDeploymentError *bool `json:"hasDeploymentError,omitempty"`
 	/*
 	  Indicates whether the virtual switch's update is being processed
-	*/
-	HasUpdateInProgress *bool `json:"hasUpdateInProgress,omitempty"`
-
-	IgmpSpec *IgmpSpec `json:"igmpSpec,omitempty"`
+	*/HasUpdateInProgress *bool     `json:"hasUpdateInProgress,omitempty"`
+	IgmpSpec              *IgmpSpec `json:"igmpSpec,omitempty"`
 	/*
 	  Indicates whether it is a default Virtual Switch which cannot be deleted
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
 	  When true, the node is not put in maintenance mode during the Virtual Switch update operation. This may briefly interrupt cluster workloads.
-	*/
-	IsQuickMode *bool `json:"isQuickMode,omitempty"`
+	*/IsQuickMode *bool `json:"isQuickMode,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  MTU
-	*/
-	Mtu *int64 `json:"mtu,omitempty"`
+	*/Mtu *int64 `json:"mtu,omitempty"`
 	/*
-	  User-visible Virtual Switch name
-	*/
-	Name *string `json:"name"`
-
+	  User-visible Virtual Switch name (Required)
+	*/Name    *string    `json:"name"`
 	OwnerType *OwnerType `json:"ownerType,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VirtualSwitch) MarshalJSON() ([]byte, error) {
@@ -31767,71 +30334,53 @@ func NewVirtualSwitch() *VirtualSwitch {
 }
 
 type VirtualSwitchProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	BondMode *BondModeType `json:"bondMode"`
 	/*
-	  Cluster configuration list
-	*/
-	Clusters []Cluster `json:"clusters"`
+	  Cluster configuration list (Required)
+	*/Clusters []Cluster `json:"clusters"`
 	/*
 	  Input body to configure a Virtual Switch
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the virtual switch's delete is being processed
-	*/
-	HasDeleteInProgress *bool `json:"hasDeleteInProgress,omitempty"`
+	*/HasDeleteInProgress *bool `json:"hasDeleteInProgress,omitempty"`
 	/*
 	  When true, virtual switch configuration is not deployed on every node.
-	*/
-	HasDeploymentError *bool `json:"hasDeploymentError,omitempty"`
+	*/HasDeploymentError *bool `json:"hasDeploymentError,omitempty"`
 	/*
 	  Indicates whether the virtual switch's update is being processed
-	*/
-	HasUpdateInProgress *bool `json:"hasUpdateInProgress,omitempty"`
-
-	IgmpSpec *IgmpSpec `json:"igmpSpec,omitempty"`
+	*/HasUpdateInProgress *bool     `json:"hasUpdateInProgress,omitempty"`
+	IgmpSpec              *IgmpSpec `json:"igmpSpec,omitempty"`
 	/*
 	  Indicates whether it is a default Virtual Switch which cannot be deleted
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
 	  When true, the node is not put in maintenance mode during the Virtual Switch update operation. This may briefly interrupt cluster workloads.
-	*/
-	IsQuickMode *bool `json:"isQuickMode,omitempty"`
+	*/IsQuickMode *bool `json:"isQuickMode,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  MTU
-	*/
-	Mtu *int64 `json:"mtu,omitempty"`
+	*/Mtu *int64 `json:"mtu,omitempty"`
 	/*
-	  User-visible Virtual Switch name
-	*/
-	Name *string `json:"name"`
-
+	  User-visible Virtual Switch name (Required)
+	*/Name    *string    `json:"name"`
 	OwnerType *OwnerType `json:"ownerType,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VirtualSwitchProjection) MarshalJSON() ([]byte, error) {
@@ -32000,15 +30549,12 @@ func NewVirtualSwitchProjection() *VirtualSwitchProjection {
 Schema for VLAN subnet migration.
 */
 type VlanSubnetMigrationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  VLAN subnet details that need to be migrated.
-	*/
-	Subnets []SubnetInfo `json:"subnets"`
+	  VLAN subnet details that need to be migrated. (Required)
+	*/Subnets []SubnetInfo `json:"subnets"`
 }
 
 func (p *VlanSubnetMigrationSpec) MarshalJSON() ([]byte, error) {
@@ -32102,15 +30648,12 @@ func NewVlanSubnetMigrationSpec() *VlanSubnetMigrationSpec {
 Virtual Machine properties
 */
 type Vm struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Virtual Machine name
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *Vm) MarshalJSON() ([]byte, error) {
@@ -32197,15 +30740,12 @@ func NewVm() *Vm {
 Virtal NIC for projections.
 */
 type VmNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Private IP value in string
-	*/
-	PrivateIp *string `json:"privateIp,omitempty"`
+	*/PrivateIp *string `json:"privateIp,omitempty"`
 }
 
 func (p *VmNic) MarshalJSON() ([]byte, error) {
@@ -32292,21 +30832,16 @@ func NewVmNic() *VmNic {
 VM NIC and VPC to which the VM NIC subnet belongs.
 */
 type VmNicAssociation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	PrivateIp *import1.IPAddress `json:"privateIp,omitempty"`
+	PrivateIp      *import1.IPAddress     `json:"privateIp,omitempty"`
 	/*
-	  VM NIC reference.
-	*/
-	VmNicReference *string `json:"vmNicReference"`
+	  VM NIC reference. (Required)
+	*/VmNicReference *string `json:"vmNicReference"`
 	/*
 	  VPC reference to which the VM NIC subnet belongs.
-	*/
-	VpcReference *string `json:"vpcReference,omitempty"`
+	*/VpcReference *string `json:"vpcReference,omitempty"`
 }
 
 func (p *VmNicAssociation) MarshalJSON() ([]byte, error) {
@@ -32405,15 +30940,12 @@ func NewVmNicAssociation() *VmNicAssociation {
 }
 
 type VmNicProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Private IP value in string
-	*/
-	PrivateIp *string `json:"privateIp,omitempty"`
+	*/PrivateIp *string `json:"privateIp,omitempty"`
 }
 
 func (p *VmNicProjection) MarshalJSON() ([]byte, error) {
@@ -32497,15 +31029,12 @@ func NewVmNicProjection() *VmNicProjection {
 }
 
 type VmProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Virtual Machine name
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *VmProjection) MarshalJSON() ([]byte, error) {
@@ -32592,49 +31121,37 @@ func NewVmProjection() *VmProjection {
 Virtual NIC object.
 */
 type Vnic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The assigned IPv4 addresses on the virtual NIC.
-	*/
-	AssignedIpv4Addresses []import1.IPAddress `json:"assignedIpv4Addresses,omitempty"`
+	*/AssignedIpv4Addresses []import1.IPAddress `json:"assignedIpv4Addresses,omitempty"`
 	/*
 	  The assigned secondary IPv4 addresses on the virtual NIC.
-	*/
-	AssignedSecondaryIpv4Addresses []import1.IPAddress `json:"assignedSecondaryIpv4Addresses,omitempty"`
+	*/AssignedSecondaryIpv4Addresses []import1.IPAddress `json:"assignedSecondaryIpv4Addresses,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The learned IPv4 addresses on the virtual NIC.
-	*/
-	LearnedIpv4Addresses []import1.IPAddress `json:"learnedIpv4Addresses,omitempty"`
+	*/LearnedIpv4Addresses []import1.IPAddress `json:"learnedIpv4Addresses,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The MAC address assigned to the virtual NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	*/MacAddress *string           `json:"macAddress,omitempty"`
+	Metadata     *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The VM UUID of the virtual NIC.
-	*/
-	VmReference *string `json:"vmReference,omitempty"`
+	*/VmReference *string `json:"vmReference,omitempty"`
 }
 
 func (p *Vnic) MarshalJSON() ([]byte, error) {
@@ -32754,35 +31271,26 @@ func NewVnic() *Vnic {
 }
 
 type VnicMigrationItemSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  NIC network UUID for the destination subnet.
-	*/
-	NetworkUuid *string `json:"networkUuid,omitempty"`
+	*/NetworkUuid *string `json:"networkUuid,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId       *string             `json:"projectExtId,omitempty"`
 	RequestedIpAddresses []import1.IPAddress `json:"requestedIpAddresses,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VnicMigrationItemSpec) MarshalJSON() ([]byte, error) {
@@ -32893,73 +31401,53 @@ func NewVnicMigrationItemSpec() *VnicMigrationItemSpec {
 Schema for Virtual Private Cloud (VPC).
 */
 type Vpc struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CommonDhcpOptions *VpcDhcpOptions `json:"commonDhcpOptions,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	CommonDhcpOptions *VpcDhcpOptions        `json:"commonDhcpOptions,omitempty"`
 	/*
 	  Description of the VPC.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External routing domain associated with this route table
-	*/
-	ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
+	*/ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
 	/*
 	  List of external subnets that the VPC is attached to.
-	*/
-	ExternalSubnets []ExternalSubnet `json:"externalSubnets,omitempty"`
+	*/ExternalSubnets []ExternalSubnet `json:"externalSubnets,omitempty"`
 	/*
 	  CIDR blocks from the VPC which can talk externally without performing NAT. This is applicable when connecting to external subnets which have disabled NAT.
-	*/
-	ExternallyRoutablePrefixes []IPSubnet `json:"externallyRoutablePrefixes,omitempty"`
+	*/ExternallyRoutablePrefixes []IPSubnet `json:"externallyRoutablePrefixes,omitempty"`
 	/*
 	  List of Kubernetes clusters associated with the VPC.
-	*/
-	KubernetesClusters []KubernetesCluster `json:"kubernetesClusters,omitempty"`
+	*/KubernetesClusters []KubernetesCluster `json:"kubernetesClusters,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the VPC.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	Scope *VpcScope `json:"scope,omitempty"`
+	*/ProjectExtId *string   `json:"projectExtId,omitempty"`
+	Scope          *VpcScope `json:"scope,omitempty"`
 	/*
 	  List of project UUIDs this VPC is shared with.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  When set to True, the system advertises all connected subnet prefixes that are subsets of the VPC's externally routable prefixes (ERPs), instead of the VPC ERPs themselves. When set to False or unset, only the VPC ERPs are advertised which is the default behavior.
-	*/
-	ShouldAdvertiseConnectedSubnets *bool `json:"shouldAdvertiseConnectedSubnets,omitempty"`
+	*/ShouldAdvertiseConnectedSubnets *bool `json:"shouldAdvertiseConnectedSubnets,omitempty"`
 	/*
 	  List of IP Addresses used for SNAT.
-	*/
-	SnatIps []import1.IPAddress `json:"snatIps,omitempty"`
-
+	*/SnatIps                           []import1.IPAddress                  `json:"snatIps,omitempty"`
 	SupportedMultipleExternalSubnetType *SupportedMultipleExternalSubnetType `json:"supportedMultipleExternalSubnetType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	VpcType *VpcType `json:"vpcType,omitempty"`
+	*/TenantId *string  `json:"tenantId,omitempty"`
+	VpcType    *VpcType `json:"vpcType,omitempty"`
 }
 
 func (p *Vpc) MarshalJSON() ([]byte, error) {
@@ -33114,15 +31602,12 @@ func NewVpc() *Vpc {
 List of DHCP options to be configured.
 */
 type VpcDhcpOptions struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of Domain Name Server addresses (option 6).
-	*/
-	DomainNameServers []import1.IPAddress `json:"domainNameServers,omitempty"`
+	*/DomainNameServers []import1.IPAddress `json:"domainNameServers,omitempty"`
 }
 
 func (p *VpcDhcpOptions) MarshalJSON() ([]byte, error) {
@@ -33209,15 +31694,12 @@ func NewVpcDhcpOptions() *VpcDhcpOptions {
 Global settings for all VPCs within the network controller.
 */
 type VpcGlobalConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Option to enable or disable overlapping ERPs (External Routable Prefixes) across VPCs.
-	*/
-	IsOverlappingErpsEnabled *bool `json:"isOverlappingErpsEnabled,omitempty"`
+	*/IsOverlappingErpsEnabled *bool `json:"isOverlappingErpsEnabled,omitempty"`
 }
 
 func (p *VpcGlobalConfig) MarshalJSON() ([]byte, error) {
@@ -33307,15 +31789,12 @@ func NewVpcGlobalConfig() *VpcGlobalConfig {
 VPC name for projections.
 */
 type VpcName struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  VPC name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *VpcName) MarshalJSON() ([]byte, error) {
@@ -33399,15 +31878,12 @@ func NewVpcName() *VpcName {
 }
 
 type VpcNameProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  VPC name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *VpcNameProjection) MarshalJSON() ([]byte, error) {
@@ -33491,73 +31967,53 @@ func NewVpcNameProjection() *VpcNameProjection {
 }
 
 type VpcProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CommonDhcpOptions *VpcDhcpOptions `json:"commonDhcpOptions,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	CommonDhcpOptions *VpcDhcpOptions        `json:"commonDhcpOptions,omitempty"`
 	/*
 	  Description of the VPC.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External routing domain associated with this route table
-	*/
-	ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
+	*/ExternalRoutingDomainReference *string `json:"externalRoutingDomainReference,omitempty"`
 	/*
 	  List of external subnets that the VPC is attached to.
-	*/
-	ExternalSubnets []ExternalSubnet `json:"externalSubnets,omitempty"`
+	*/ExternalSubnets []ExternalSubnet `json:"externalSubnets,omitempty"`
 	/*
 	  CIDR blocks from the VPC which can talk externally without performing NAT. This is applicable when connecting to external subnets which have disabled NAT.
-	*/
-	ExternallyRoutablePrefixes []IPSubnet `json:"externallyRoutablePrefixes,omitempty"`
+	*/ExternallyRoutablePrefixes []IPSubnet `json:"externallyRoutablePrefixes,omitempty"`
 	/*
 	  List of Kubernetes clusters associated with the VPC.
-	*/
-	KubernetesClusters []KubernetesCluster `json:"kubernetesClusters,omitempty"`
+	*/KubernetesClusters []KubernetesCluster `json:"kubernetesClusters,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  Name of the VPC.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	Scope *VpcScope `json:"scope,omitempty"`
+	*/ProjectExtId *string   `json:"projectExtId,omitempty"`
+	Scope          *VpcScope `json:"scope,omitempty"`
 	/*
 	  List of project UUIDs this VPC is shared with.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  When set to True, the system advertises all connected subnet prefixes that are subsets of the VPC's externally routable prefixes (ERPs), instead of the VPC ERPs themselves. When set to False or unset, only the VPC ERPs are advertised which is the default behavior.
-	*/
-	ShouldAdvertiseConnectedSubnets *bool `json:"shouldAdvertiseConnectedSubnets,omitempty"`
+	*/ShouldAdvertiseConnectedSubnets *bool `json:"shouldAdvertiseConnectedSubnets,omitempty"`
 	/*
 	  List of IP Addresses used for SNAT.
-	*/
-	SnatIps []import1.IPAddress `json:"snatIps,omitempty"`
-
+	*/SnatIps                           []import1.IPAddress                  `json:"snatIps,omitempty"`
 	SupportedMultipleExternalSubnetType *SupportedMultipleExternalSubnetType `json:"supportedMultipleExternalSubnetType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	VpcType *VpcType `json:"vpcType,omitempty"`
+	*/TenantId *string  `json:"tenantId,omitempty"`
+	VpcType    *VpcType `json:"vpcType,omitempty"`
 }
 
 func (p *VpcProjection) MarshalJSON() ([]byte, error) {
@@ -33871,41 +32327,31 @@ func (e VpcType) Ref() *VpcType {
 }
 
 type VpcVirtualSwitchMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterUuids []string `json:"clusterUuids,omitempty"`
+	*/ClusterUuids []string `json:"clusterUuids,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Whether to permit all traffic through virtual switch or only the ICMP and statistics collection requests.
-	*/
-	IsAllTrafficPermitted *bool `json:"isAllTrafficPermitted,omitempty"`
+	*/IsAllTrafficPermitted *bool `json:"isAllTrafficPermitted,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
-	  UUID of the virtual switch.
-	*/
-	VirtualSwitchUuid *string `json:"virtualSwitchUuid"`
+	  UUID of the virtual switch. (Required)
+	*/VirtualSwitchUuid *string `json:"virtualSwitchUuid"`
 }
 
 func (p *VpcVirtualSwitchMapping) MarshalJSON() ([]byte, error) {
@@ -34027,37 +32473,28 @@ func NewVpcVirtualSwitchMapping() *VpcVirtualSwitchMapping {
 Third-party VPN appliance.
 */
 type VpnAppliance struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  VPN appliance name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VPN appliance version.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *VpnAppliance) MarshalJSON() ([]byte, error) {
@@ -34168,69 +32605,51 @@ func NewVpnAppliance() *VpnAppliance {
 VPN connection
 */
 type VpnConnection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  IP prefixes advertised to the remote gateway over BGP.
-	*/
-	AdvertisedPrefixes []IPSubnet `json:"advertisedPrefixes,omitempty"`
+	*/AdvertisedPrefixes []IPSubnet `json:"advertisedPrefixes,omitempty"`
 	/*
 	  VPN connection description
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DpdConfig *DpdConfig `json:"dpdConfig,omitempty"`
+	*/Description *string    `json:"description,omitempty"`
+	DpdConfig     *DpdConfig `json:"dpdConfig,omitempty"`
 	/*
 	  Priority assigned to routes received on this connection over eBGP. A higher priority value indicates that the routes are more preferred
-	*/
-	DynamicRoutePriority *int `json:"dynamicRoutePriority,omitempty"`
-
-	EbgpStatus *Status `json:"ebgpStatus,omitempty"`
+	*/DynamicRoutePriority *int    `json:"dynamicRoutePriority,omitempty"`
+	EbgpStatus             *Status `json:"ebgpStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	IpsecConfig *IpsecConfig `json:"ipsecConfig"`
-
-	IpsecTunnelStatus *Status `json:"ipsecTunnelStatus,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
+	IpsecConfig       *IpsecConfig `json:"ipsecConfig"`
+	IpsecTunnelStatus *Status      `json:"ipsecTunnelStatus,omitempty"`
 	/*
 	  IP prefixes learned from the remote gateway over BGP.
-	*/
-	LearnedPrefixes []IPSubnet `json:"learnedPrefixes,omitempty"`
+	*/LearnedPrefixes []IPSubnet `json:"learnedPrefixes,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  The local VPN gateway reference
-	*/
-	LocalGatewayReference *string `json:"localGatewayReference"`
-
-	LocalGatewayRole *GatewayRole `json:"localGatewayRole"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	  The local VPN gateway reference (Required)
+	*/LocalGatewayReference *string `json:"localGatewayReference"`
+	// (Required)
+	LocalGatewayRole *GatewayRole      `json:"localGatewayRole"`
+	Metadata         *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  VPN connection name
-	*/
-	Name *string `json:"name"`
+	  VPN connection name (Required)
+	*/Name *string `json:"name"`
 	/*
 	  UUID of the project that owns this entity
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	QosConfig *QosConfig `json:"qosConfig,omitempty"`
+	*/ProjectExtId *string    `json:"projectExtId,omitempty"`
+	QosConfig      *QosConfig `json:"qosConfig,omitempty"`
 	/*
-	  The remote VPN gateway reference
-	*/
-	RemoteGatewayReference *string `json:"remoteGatewayReference"`
+	  The remote VPN gateway reference (Required)
+	*/RemoteGatewayReference *string `json:"remoteGatewayReference"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VpnConnection) MarshalJSON() ([]byte, error) {
@@ -34400,13 +32819,10 @@ func NewVpnConnection() *VpnConnection {
 VXLAN Tunnel Endpoint.
 */
 type Vtep struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Address *import1.IPAddress `json:"address,omitempty"`
+	Address        *import1.IPAddress     `json:"address,omitempty"`
 }
 
 func (p *Vtep) MarshalJSON() ([]byte, error) {

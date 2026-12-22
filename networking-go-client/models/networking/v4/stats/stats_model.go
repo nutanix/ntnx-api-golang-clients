@@ -1,7 +1,7 @@
 /*
  * Generated file models/networking/v4/stats/stats_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Networking APIs
  *
@@ -28,19 +28,14 @@ import (
 REST response for all response codes in API path /networking/v4.4/stats/layer2-stretches/{extId} Get operation
 */
 type GetLayer2StretchStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLayer2StretchStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLayer2StretchStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetLayer2StretchStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -156,19 +151,14 @@ func (p *GetLayer2StretchStatsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/stats/traffic-mirrors/{extId} Get operation
 */
 type GetTrafficMirrorStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTrafficMirrorStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTrafficMirrorStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetTrafficMirrorStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -284,19 +274,14 @@ func (p *GetTrafficMirrorStatsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/stats/vpc/{vpcExtId}/external-subnets/{extId} Get operation
 */
 type GetVpcNsStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVpcNsStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVpcNsStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetVpcNsStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -412,19 +397,14 @@ func (p *GetVpcNsStatsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /networking/v4.4/stats/vpn-connections/{extId} Get operation
 */
 type GetVpnConnectionStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVpnConnectionStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVpnConnectionStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetVpnConnectionStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -540,37 +520,28 @@ func (p *GetVpnConnectionStatsApiResponse) SetData(v interface{}) error {
 Layer2 stretch statistics description
 */
 type Layer2StretchStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Layer2Stretch string array of round-trip-time.
-	*/
-	Rtt []string `json:"rtt,omitempty"`
-
+	*/Rtt    []string                      `json:"rtt,omitempty"`
 	StatType *import3.DownSamplingOperator `json:"statType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VPN connection string array of ingress kilobits per second values
-	*/
-	ThroughputRxKbps []string `json:"throughputRxKbps,omitempty"`
+	*/ThroughputRxKbps []string `json:"throughputRxKbps,omitempty"`
 	/*
 	  VPN connection string array of egress kilobits per second values
-	*/
-	ThroughputTxKbps []string `json:"throughputTxKbps,omitempty"`
+	*/ThroughputTxKbps []string `json:"throughputTxKbps,omitempty"`
 }
 
 func (p *Layer2StretchStats) MarshalJSON() ([]byte, error) {
@@ -678,27 +649,21 @@ func NewLayer2StretchStats() *Layer2StretchStats {
 }
 
 type ListenerStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  String array of number of bytes received.
-	*/
-	NumBytes []string `json:"numBytes,omitempty"`
+	*/NumBytes []string `json:"numBytes,omitempty"`
 	/*
 	  String array of number of requests received.
-	*/
-	NumPackets []string `json:"numPackets,omitempty"`
+	*/NumPackets []string `json:"numPackets,omitempty"`
 	/*
 	  String array of number of packets received.
-	*/
-	NumRequests []string `json:"numRequests,omitempty"`
+	*/NumRequests []string `json:"numRequests,omitempty"`
 	/*
 	  Load balancer session listener virtual IP address
-	*/
-	VirtualIpAddress *string `json:"virtualIpAddress,omitempty"`
+	*/VirtualIpAddress *string `json:"virtualIpAddress,omitempty"`
 }
 
 func (p *ListenerStats) MarshalJSON() ([]byte, error) {
@@ -797,33 +762,25 @@ func NewListenerStats() *ListenerStats {
 Load balancer session statistics description
 */
 type LoadBalancerSessionStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  List of listener stats associated with the load balancer session.
-	*/
-	ListenerStats []ListenerStats `json:"listenerStats,omitempty"`
-
-	StatType *import3.DownSamplingOperator `json:"statType,omitempty"`
+	*/ListenerStats []ListenerStats               `json:"listenerStats,omitempty"`
+	StatType        *import3.DownSamplingOperator `json:"statType,omitempty"`
 	/*
 	  List of target stats associated with the load balancer session.
-	*/
-	TargetStats []TargetStats `json:"targetStats,omitempty"`
+	*/TargetStats []TargetStats `json:"targetStats,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *LoadBalancerSessionStats) MarshalJSON() ([]byte, error) {
@@ -930,19 +887,14 @@ func NewLoadBalancerSessionStats() *LoadBalancerSessionStats {
 REST response for all response codes in API path /networking/v4.4/stats/load-balancer-sessions/{extId} Get operation
 */
 type LoadBalancerSessionStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfLoadBalancerSessionStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfLoadBalancerSessionStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *LoadBalancerSessionStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -1058,19 +1010,15 @@ func (p *LoadBalancerSessionStatsApiResponse) SetData(v interface{}) error {
 VPC UUID to reset all routing policy counters to zero.
 */
 type RoutingPolicyClearCountersSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the policy for which the counters need to be cleared.
-	*/
-	RoutingPolicyExtId *string `json:"routingPolicyExtId,omitempty"`
+	*/RoutingPolicyExtId *string `json:"routingPolicyExtId,omitempty"`
 	/*
-	  ExtId of the VPC extId to which the routing policy belongs.
-	*/
-	VpcExtId *string `json:"vpcExtId"`
+	  ExtId of the VPC extId to which the routing policy belongs. (Required)
+	*/VpcExtId *string `json:"vpcExtId"`
 }
 
 func (p *RoutingPolicyClearCountersSpec) MarshalJSON() ([]byte, error) {
@@ -1168,25 +1116,19 @@ func NewRoutingPolicyClearCountersSpec() *RoutingPolicyClearCountersSpec {
 Response of statistics query.
 */
 type StatsQueryResponseBase struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink             `json:"links,omitempty"`
 	StatType *import3.DownSamplingOperator `json:"statType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *StatsQueryResponseBase) MarshalJSON() ([]byte, error) {
@@ -1282,27 +1224,21 @@ func NewStatsQueryResponseBase() *StatsQueryResponseBase {
 }
 
 type TargetStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  String array of number of bytes received.
-	*/
-	NumBytes []string `json:"numBytes,omitempty"`
+	*/NumBytes []string `json:"numBytes,omitempty"`
 	/*
 	  String array of number of requests received.
-	*/
-	NumPackets []string `json:"numPackets,omitempty"`
+	*/NumPackets []string `json:"numPackets,omitempty"`
 	/*
 	  String array of number of packets received.
-	*/
-	NumRequests []string `json:"numRequests,omitempty"`
+	*/NumRequests []string `json:"numRequests,omitempty"`
 	/*
 	  Load balancer session Target vNIC UUID
-	*/
-	VirtualNicReference *string `json:"virtualNicReference,omitempty"`
+	*/VirtualNicReference *string `json:"virtualNicReference,omitempty"`
 }
 
 func (p *TargetStats) MarshalJSON() ([]byte, error) {
@@ -1401,19 +1337,14 @@ func NewTargetStats() *TargetStats {
 REST response for all response codes in API path /networking/v4.4/stats/routing-policies/$actions/clear Post operation
 */
 type TaskReferenceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfTaskReferenceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfTaskReferenceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *TaskReferenceApiResponse) MarshalJSON() ([]byte, error) {
@@ -1529,33 +1460,25 @@ func (p *TaskReferenceApiResponse) SetData(v interface{}) error {
 Traffic mirror stats description.
 */
 type TrafficMirrorStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink             `json:"links,omitempty"`
 	StatType *import3.DownSamplingOperator `json:"statType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Traffic mirror bytes transmitted.
-	*/
-	TransmitByteCount []int64 `json:"transmitByteCount,omitempty"`
+	*/TransmitByteCount []int64 `json:"transmitByteCount,omitempty"`
 	/*
 	  Traffic mirror number of packets transmitted.
-	*/
-	TransmitPacketCount []int64 `json:"transmitPacketCount,omitempty"`
+	*/TransmitPacketCount []int64 `json:"transmitPacketCount,omitempty"`
 }
 
 func (p *TrafficMirrorStats) MarshalJSON() ([]byte, error) {
@@ -1662,57 +1585,43 @@ func NewTrafficMirrorStats() *TrafficMirrorStats {
 VPC North-South statistics description
 */
 type VpcNsStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  VPC North-South string array of egress absolute bytes values
-	*/
-	NorthSouthEgressBytesAbs []string `json:"northSouthEgressBytesAbs,omitempty"`
+	*/NorthSouthEgressBytesAbs []string `json:"northSouthEgressBytesAbs,omitempty"`
 	/*
 	  VPC North-South string array of egress BPS values
-	*/
-	NorthSouthEgressBytesPerSec []string `json:"northSouthEgressBytesPerSec,omitempty"`
+	*/NorthSouthEgressBytesPerSec []string `json:"northSouthEgressBytesPerSec,omitempty"`
 	/*
 	  VPC North-South string array of egress absolute packets values
-	*/
-	NorthSouthEgressPacketsAbs []string `json:"northSouthEgressPacketsAbs,omitempty"`
+	*/NorthSouthEgressPacketsAbs []string `json:"northSouthEgressPacketsAbs,omitempty"`
 	/*
 	  VPC North-South string array of egress PPS values
-	*/
-	NorthSouthEgressPacketsPerSec []string `json:"northSouthEgressPacketsPerSec,omitempty"`
+	*/NorthSouthEgressPacketsPerSec []string `json:"northSouthEgressPacketsPerSec,omitempty"`
 	/*
 	  VPC North-South string array of ingress absolute bytes values
-	*/
-	NorthSouthIngressBytesAbs []string `json:"northSouthIngressBytesAbs,omitempty"`
+	*/NorthSouthIngressBytesAbs []string `json:"northSouthIngressBytesAbs,omitempty"`
 	/*
 	  VPC North-South string array of ingress BPS values
-	*/
-	NorthSouthIngressBytesPerSec []string `json:"northSouthIngressBytesPerSec,omitempty"`
+	*/NorthSouthIngressBytesPerSec []string `json:"northSouthIngressBytesPerSec,omitempty"`
 	/*
 	  VPC North-South string array of ingress absolute packets values
-	*/
-	NorthSouthIngressPacketsAbs []string `json:"northSouthIngressPacketsAbs,omitempty"`
+	*/NorthSouthIngressPacketsAbs []string `json:"northSouthIngressPacketsAbs,omitempty"`
 	/*
 	  VPC North-South string array of ingress PPS values
-	*/
-	NorthSouthIngressPacketsPerSec []string `json:"northSouthIngressPacketsPerSec,omitempty"`
-
-	StatType *import3.DownSamplingOperator `json:"statType,omitempty"`
+	*/NorthSouthIngressPacketsPerSec []string                      `json:"northSouthIngressPacketsPerSec,omitempty"`
+	StatType                         *import3.DownSamplingOperator `json:"statType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VpcNsStats) MarshalJSON() ([]byte, error) {
@@ -1843,33 +1752,25 @@ func NewVpcNsStats() *VpcNsStats {
 VPN connection statistics description
 */
 type VpnConnectionStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink             `json:"links,omitempty"`
 	StatType *import3.DownSamplingOperator `json:"statType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VPN connection string array of ingress kilobits per second values
-	*/
-	ThroughputRxKbps []string `json:"throughputRxKbps,omitempty"`
+	*/ThroughputRxKbps []string `json:"throughputRxKbps,omitempty"`
 	/*
 	  VPN connection string array of egress kilobits per second values
-	*/
-	ThroughputTxKbps []string `json:"throughputTxKbps,omitempty"`
+	*/ThroughputTxKbps []string `json:"throughputTxKbps,omitempty"`
 }
 
 func (p *VpnConnectionStats) MarshalJSON() ([]byte, error) {
