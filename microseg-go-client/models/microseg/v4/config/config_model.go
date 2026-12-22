@@ -1,7 +1,7 @@
 /*
  * Generated file models/microseg/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Flow Management APIs
  *
@@ -30,25 +30,19 @@ import (
 A mapping to an object in Active Directory.
 */
 type AdInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The ExtID of the directory service that will be used for mapping.
-	*/
-	DirectoryServiceReference *string `json:"directoryServiceReference"`
+	  The ExtID of the directory service that will be used for mapping. (Required)
+	*/DirectoryServiceReference *string `json:"directoryServiceReference"`
 	/*
-	  The objectGUID for the object in AD.
-	*/
-	ObjectIdentifier *string `json:"objectIdentifier"`
+	  The objectGUID for the object in AD. (Required)
+	*/ObjectIdentifier *string `json:"objectIdentifier"`
 	/*
 	  The path for the mapped object in AD.
-	*/
-	ObjectPath *string `json:"objectPath,omitempty"`
-
-	Status *AdStatus `json:"status,omitempty"`
+	*/ObjectPath *string   `json:"objectPath,omitempty"`
+	Status       *AdStatus `json:"status,omitempty"`
 }
 
 func (p *AdInfo) MarshalJSON() ([]byte, error) {
@@ -236,71 +230,54 @@ func (e AdStatus) Ref() *AdStatus {
 }
 
 type AddressGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the user who created the Address Group.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The timestamp when the Address Group was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A user defined annotation for an Address Group.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of IP range containing start and end IP.
-	*/
-	IpRanges []IPv4Range `json:"ipRanges,omitempty"`
+	*/IpRanges []IPv4Range `json:"ipRanges,omitempty"`
 	/*
 	  List of CIDR blocks in the Address Group.
-	*/
-	Ipv4Addresses []import1.IPv4Address `json:"ipv4Addresses,omitempty"`
+	*/Ipv4Addresses []import1.IPv4Address `json:"ipv4Addresses,omitempty"`
 	/*
 	  List of Ipv6 CIDR blocks in the Address Group.
-	*/
-	Ipv6Addresses []import1.IPv6Address `json:"ipv6Addresses,omitempty"`
+	*/Ipv6Addresses []import1.IPv6Address `json:"ipv6Addresses,omitempty"`
 	/*
 	  List of IPv6 range containing start and end IP.
-	*/
-	Ipv6Ranges []IPv6Range `json:"ipv6Ranges,omitempty"`
+	*/Ipv6Ranges []IPv6Range `json:"ipv6Ranges,omitempty"`
 	/*
 	  Indicates whether the Address Group is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  The timestamp when the Address Group was last updated.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  A short identifier for an Address Group.
-	*/
-	Name *string `json:"name"`
+	  A short identifier for an Address Group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Reference to policy associated with Address Group.
-	*/
-	PolicyReferences []string `json:"policyReferences,omitempty"`
+	*/PolicyReferences []string `json:"policyReferences,omitempty"`
 	/*
 	  The external identifier of the project associated with the Address Group.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AddressGroup) MarshalJSON() ([]byte, error) {
@@ -450,15 +427,12 @@ func NewAddressGroup() *AddressGroup {
 List of IP addresses in the Address Group.
 */
 type Addresses struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of CIDR blocks in the Address Group.
-	*/
-	Ipv4Addresses []import1.IPv4Address `json:"ipv4Addresses,omitempty"`
+	*/Ipv4Addresses []import1.IPv4Address `json:"ipv4Addresses,omitempty"`
 }
 
 func (p *Addresses) MarshalJSON() ([]byte, error) {
@@ -545,15 +519,12 @@ func NewAddresses() *Addresses {
 Denotes the isolation groups that will be used in All to All mutual isolation.
 */
 type AllToAllIsolationGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Denotes the list of secured groups that will be used in All to All mutual isolation.
-	*/
-	IsolationGroups []IsolationGroup `json:"isolationGroups"`
+	  Denotes the list of secured groups that will be used in All to All mutual isolation. (Required)
+	*/IsolationGroups []IsolationGroup `json:"isolationGroups"`
 }
 
 func (p *AllToAllIsolationGroup) MarshalJSON() ([]byte, error) {
@@ -726,10 +697,8 @@ func (e AllowType) Ref() *AllowType {
 Configuration of the allowed entities in the Entity Group.
 */
 type AllowedConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of allowed entities in the Entity Group. An allowed entity is a collection of acceptable entities.
@@ -757,8 +726,7 @@ type AllowedConfig struct {
 	  - ADDRESS_GROUP BY EXT_ID
 	  - ADDRESS_GROUP BY IP_VALUES
 	  - ADDRESS_GROUP BY FQDN_VALUES
-	*/
-	Entities []AllowedEntity `json:"entities,omitempty"`
+	*/Entities []AllowedEntity `json:"entities,omitempty"`
 }
 
 func (p *AllowedConfig) MarshalJSON() ([]byte, error) {
@@ -845,37 +813,26 @@ func NewAllowedConfig() *AllowedConfig {
 A collection of acceptable entities in the Entity Group.
 */
 type AllowedEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Addresses *Addresses `json:"addresses,omitempty"`
+	Addresses      *Addresses             `json:"addresses,omitempty"`
 	/*
 	  List of FQDNs in an allowed entity. If the selection type is FQDN by values, then it is necessary to specify the fqdns.
-	*/
-	Fqdns []string `json:"fqdns,omitempty"`
-
+	*/Fqdns  []string `json:"fqdns,omitempty"`
 	IpRanges *IpRange `json:"ipRanges,omitempty"`
 	/*
 	  List of kube entities in an allowed entity. If the selection type is kube fields, then it is necessary to specify the kubeEntities.
-	*/
-	KubeEntities []string `json:"kubeEntities,omitempty"`
-
-	MatchCriteria *MatchCriteria `json:"matchCriteria,omitempty"`
+	*/KubeEntities []string       `json:"kubeEntities,omitempty"`
+	MatchCriteria  *MatchCriteria `json:"matchCriteria,omitempty"`
 	/*
 	  List of reference external identifiers in an allowed entity. If the selection type is an external identifier, then it is necessary to specify the referenceExtIds.
-	*/
-	ReferenceExtIds []string `json:"referenceExtIds,omitempty"`
+	*/ReferenceExtIds []string `json:"referenceExtIds,omitempty"`
 	/*
 	  String pattern for matching entities in an allowed entity. If the selection type is REGEX, then it is necessary to specify the referenceString pattern for VM entity identification.
-	*/
-	ReferenceString *string `json:"referenceString,omitempty"`
-
-	SelectBy *AllowedSelectBy `json:"selectBy,omitempty"`
-
-	Type *AllowedType `json:"type,omitempty"`
+	*/ReferenceString *string          `json:"referenceString,omitempty"`
+	SelectBy          *AllowedSelectBy `json:"selectBy,omitempty"`
+	Type              *AllowedType     `json:"type,omitempty"`
 }
 
 func (p *AllowedEntity) MarshalJSON() ([]byte, error) {
@@ -1196,89 +1153,62 @@ func (e AllowedType) Ref() *AllowedType {
 A rule for specifying allowed traffic for an application.
 */
 type ApplicationRuleSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A list of address group references.
-	*/
-	DestAddressGroupReferences []string `json:"destAddressGroupReferences,omitempty"`
-
-	DestAllowSpec *AllowType `json:"destAllowSpec,omitempty"`
-
+	*/DestAddressGroupReferences     []string                      `json:"destAddressGroupReferences,omitempty"`
+	DestAllowSpec                    *AllowType                    `json:"destAllowSpec,omitempty"`
 	DestCategoryAssociatedEntityType *CategoryAssociatedEntityType `json:"destCategoryAssociatedEntityType,omitempty"`
 	/*
 	  List of categories that define a set of network endpoints as outbound.
-	*/
-	DestCategoryReferences []string `json:"destCategoryReferences,omitempty"`
+	*/DestCategoryReferences []string `json:"destCategoryReferences,omitempty"`
 	/*
 	  External identifier of the entity group belonging to the destination group.
-	*/
-	DestEntityGroupReference *string `json:"destEntityGroupReference,omitempty"`
-
-	DestIpv6Subnet *import1.IPv6Address `json:"destIpv6Subnet,omitempty"`
-
-	DestSubnet *import1.IPv4Address `json:"destSubnet,omitempty"`
+	*/DestEntityGroupReference *string              `json:"destEntityGroupReference,omitempty"`
+	DestIpv6Subnet             *import1.IPv6Address `json:"destIpv6Subnet,omitempty"`
+	DestSubnet                 *import1.IPv4Address `json:"destSubnet,omitempty"`
 	/*
 	  ICMP Type Code List.
-	*/
-	IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
+	*/IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
 	/*
 	  ICMPv6 Type Code List.
-	*/
-	IcmpV6Services []IcmpV6TypeCodeSpec `json:"icmpV6Services,omitempty"`
+	*/IcmpV6Services []IcmpV6TypeCodeSpec `json:"icmpV6Services,omitempty"`
 	/*
 	  Denotes whether the rule allows traffic for all protocols. If set to true, the rule allows traffic for all protocols. If set to false or not specified, specifying at least one protocol service or service group is mandatory.
-	*/
-	IsAllProtocolAllowed *bool `json:"isAllProtocolAllowed,omitempty"`
+	*/IsAllProtocolAllowed *bool `json:"isAllProtocolAllowed,omitempty"`
 	/*
 	  A reference to the network function chain in the rule.
-	*/
-	NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
+	*/NetworkFunctionChainReference *string `json:"networkFunctionChainReference,omitempty"`
 	/*
 	  A reference to the network function in the rule.
-	*/
-	NetworkFunctionReference *string `json:"networkFunctionReference,omitempty"`
-
+	*/NetworkFunctionReference               *string                       `json:"networkFunctionReference,omitempty"`
 	SecuredGroupCategoryAssociatedEntityType *CategoryAssociatedEntityType `json:"securedGroupCategoryAssociatedEntityType,omitempty"`
 	/*
 	  A set of network endpoints which is protected by a Network Security Policy and defined as a list of categories.
-	*/
-	SecuredGroupCategoryReferences []string `json:"securedGroupCategoryReferences,omitempty"`
+	*/SecuredGroupCategoryReferences []string `json:"securedGroupCategoryReferences,omitempty"`
 	/*
 	  External identifier of the entity group belonging to the secured group.
-	*/
-	SecuredGroupEntityGroupReference *string `json:"securedGroupEntityGroupReference,omitempty"`
+	*/SecuredGroupEntityGroupReference *string `json:"securedGroupEntityGroupReference,omitempty"`
 	/*
 	  A list of service group references.
-	*/
-	ServiceGroupReferences []string `json:"serviceGroupReferences,omitempty"`
+	*/ServiceGroupReferences []string `json:"serviceGroupReferences,omitempty"`
 	/*
 	  A list of address group references.
-	*/
-	SrcAddressGroupReferences []string `json:"srcAddressGroupReferences,omitempty"`
-
-	SrcAllowSpec *AllowType `json:"srcAllowSpec,omitempty"`
-
+	*/SrcAddressGroupReferences     []string                      `json:"srcAddressGroupReferences,omitempty"`
+	SrcAllowSpec                    *AllowType                    `json:"srcAllowSpec,omitempty"`
 	SrcCategoryAssociatedEntityType *CategoryAssociatedEntityType `json:"srcCategoryAssociatedEntityType,omitempty"`
 	/*
 	  List of categories that define a set of network endpoints as inbound.
-	*/
-	SrcCategoryReferences []string `json:"srcCategoryReferences,omitempty"`
+	*/SrcCategoryReferences []string `json:"srcCategoryReferences,omitempty"`
 	/*
 	  External identifier of the entity group belonging to the source group.
-	*/
-	SrcEntityGroupReference *string `json:"srcEntityGroupReference,omitempty"`
-
-	SrcIpv6Subnet *import1.IPv6Address `json:"srcIpv6Subnet,omitempty"`
-
-	SrcSubnet *import1.IPv4Address `json:"srcSubnet,omitempty"`
-
-	TcpServices []TcpPortRangeSpec `json:"tcpServices,omitempty"`
-
-	UdpServices []UdpPortRangeSpec `json:"udpServices,omitempty"`
+	*/SrcEntityGroupReference *string              `json:"srcEntityGroupReference,omitempty"`
+	SrcIpv6Subnet             *import1.IPv6Address `json:"srcIpv6Subnet,omitempty"`
+	SrcSubnet                 *import1.IPv4Address `json:"srcSubnet,omitempty"`
+	TcpServices               []TcpPortRangeSpec   `json:"tcpServices,omitempty"`
+	UdpServices               []UdpPortRangeSpec   `json:"udpServices,omitempty"`
 }
 
 func (p *ApplicationRuleSpec) MarshalJSON() ([]byte, error) {
@@ -1541,41 +1471,32 @@ func (e CategoryAssociatedEntityType) Ref() *CategoryAssociatedEntityType {
 }
 
 type CategoryMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	AdInfo *AdInfo `json:"adInfo"`
 	/*
-	  The name for the category that this mapping is for.
-	*/
-	CategoryName *string `json:"categoryName"`
+	  The name for the category that this mapping is for. (Required)
+	*/CategoryName *string `json:"categoryName"`
 	/*
-	  The value for the category that this mapping is for.
-	*/
-	CategoryValue *string `json:"categoryValue"`
+	  The value for the category that this mapping is for. (Required)
+	*/CategoryValue *string `json:"categoryValue"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of Category Mapping.
-	*/
-	Name *string `json:"name"`
+	  Name of Category Mapping. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  The external identifier of the project associated with the Category Mapping.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CategoryMapping) MarshalJSON() ([]byte, error) {
@@ -1703,19 +1624,14 @@ func NewCategoryMapping() *CategoryMapping {
 REST response for all response codes in API path /microseg/v4.3/config/address-groups Post operation
 */
 type CreateAddressGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateAddressGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateAddressGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *CreateAddressGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -1831,19 +1747,14 @@ func (p *CreateAddressGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/directory-server-configs Post operation
 */
 type CreateDirectoryServerConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDirectoryServerConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDirectoryServerConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *CreateDirectoryServerConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -1959,19 +1870,14 @@ func (p *CreateDirectoryServerConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/category-mappings Post operation
 */
 type CreateDsCategoryMappingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDsCategoryMappingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDsCategoryMappingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *CreateDsCategoryMappingApiResponse) MarshalJSON() ([]byte, error) {
@@ -2087,19 +1993,14 @@ func (p *CreateDsCategoryMappingApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/entity-groups Post operation
 */
 type CreateEntityGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateEntityGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateEntityGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *CreateEntityGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -2215,19 +2116,14 @@ func (p *CreateEntityGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/policies Post operation
 */
 type CreateNetworkSecurityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *CreateNetworkSecurityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2343,19 +2239,14 @@ func (p *CreateNetworkSecurityPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/policies/$actions/prepare-export Post operation
 */
 type CreateNetworkSecurityPolicyExportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateNetworkSecurityPolicyExportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateNetworkSecurityPolicyExportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *CreateNetworkSecurityPolicyExportApiResponse) MarshalJSON() ([]byte, error) {
@@ -2471,19 +2362,14 @@ func (p *CreateNetworkSecurityPolicyExportApiResponse) SetData(v interface{}) er
 REST response for all response codes in API path /microseg/v4.3/config/policies/{extId}/$actions/import Post operation
 */
 type CreateNetworkSecurityPolicyImportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateNetworkSecurityPolicyImportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateNetworkSecurityPolicyImportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *CreateNetworkSecurityPolicyImportApiResponse) MarshalJSON() ([]byte, error) {
@@ -2599,19 +2485,14 @@ func (p *CreateNetworkSecurityPolicyImportApiResponse) SetData(v interface{}) er
 REST response for all response codes in API path /microseg/v4.3/config/service-groups Post operation
 */
 type CreateServiceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateServiceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateServiceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *CreateServiceGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -2727,19 +2608,14 @@ func (p *CreateServiceGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/address-groups/{extId} Delete operation
 */
 type DeleteAddressGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteAddressGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteAddressGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *DeleteAddressGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -2855,19 +2731,14 @@ func (p *DeleteAddressGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/directory-server-configs/{extId} Delete operation
 */
 type DeleteDirectoryServerConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteDirectoryServerConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteDirectoryServerConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *DeleteDirectoryServerConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -2983,19 +2854,14 @@ func (p *DeleteDirectoryServerConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/category-mappings/{extId} Delete operation
 */
 type DeleteDsCategoryMappingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteDsCategoryMappingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteDsCategoryMappingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *DeleteDsCategoryMappingApiResponse) MarshalJSON() ([]byte, error) {
@@ -3111,19 +2977,14 @@ func (p *DeleteDsCategoryMappingApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/entity-groups/{extId} Delete operation
 */
 type DeleteEntityGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteEntityGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteEntityGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *DeleteEntityGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -3239,19 +3100,14 @@ func (p *DeleteEntityGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/policies/{extId} Delete operation
 */
 type DeleteNetworkSecurityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *DeleteNetworkSecurityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -3367,19 +3223,14 @@ func (p *DeleteNetworkSecurityPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/service-groups/{extId} Delete operation
 */
 type DeleteServiceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteServiceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteServiceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *DeleteServiceGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -3492,47 +3343,36 @@ func (p *DeleteServiceGroupApiResponse) SetData(v interface{}) error {
 }
 
 type DirectoryServerConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The ExtID of the directory service that will be used for mapping.
-	*/
-	DirectoryServiceReference *string `json:"directoryServiceReference,omitempty"`
+	*/DirectoryServiceReference *string `json:"directoryServiceReference,omitempty"`
 	/*
 	  List of domain controllers to be used for event scraping.
-	*/
-	DomainControllers []import1.IPAddressOrFQDN `json:"domainControllers,omitempty"`
+	*/DomainControllers []import1.IPAddressOrFQDN `json:"domainControllers,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Enablement status of the default category.
-	*/
-	IsDefaultCategoryEnabled *bool `json:"isDefaultCategoryEnabled,omitempty"`
+	*/IsDefaultCategoryEnabled *bool `json:"isDefaultCategoryEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The matching criteria used to determine whether an entity will be categorized by identity categorization. If match type is ALL, all the entities will be categorized.
-	*/
-	MatchingCriterias []MatchingCriteria `json:"matchingCriterias,omitempty"`
+	*/MatchingCriterias []MatchingCriteria `json:"matchingCriterias,omitempty"`
 	/*
 	  The external identifier of the project associated with the Address Group.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Retain default category on user login.
-	*/
-	ShouldKeepDefaultCategoryOnLogin *bool `json:"shouldKeepDefaultCategoryOnLogin,omitempty"`
+	*/ShouldKeepDefaultCategoryOnLogin *bool `json:"shouldKeepDefaultCategoryOnLogin,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DirectoryServerConfig) MarshalJSON() ([]byte, error) {
@@ -3648,63 +3488,47 @@ func NewDirectoryServerConfig() *DirectoryServerConfig {
 }
 
 type EntityGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AllowedConfig *AllowedConfig `json:"allowedConfig,omitempty"`
+	AllowedConfig  *AllowedConfig         `json:"allowedConfig,omitempty"`
 	/*
 	  The timestamp when the Entity Group was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A user defined annotation for an Entity Group.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	ExceptConfig *ExceptConfig `json:"exceptConfig,omitempty"`
+	*/Description *string       `json:"description,omitempty"`
+	ExceptConfig  *ExceptConfig `json:"exceptConfig,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the Address Group is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  A flag indicating whether the entity group is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The timestamp when the Entity Group was last updated.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  A short identifier of an Entity Group.
-	*/
-	Name *string `json:"name"`
+	  A short identifier of an Entity Group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  The external identifier of the user who created the Entity Group.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Mapping an external identifier of an entity group to the list of policy external identifiers.
-	*/
-	PolicyExtIds []string `json:"policyExtIds,omitempty"`
+	*/PolicyExtIds []string `json:"policyExtIds,omitempty"`
 	/*
 	  The external identifier of the project associated with the Address Group.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *EntityGroup) MarshalJSON() ([]byte, error) {
@@ -3850,10 +3674,8 @@ func NewEntityGroup() *EntityGroup {
 Configuration of except entities in the Entity Group.
 */
 type ExceptConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of except entities in the Entity Group. An except entity is a collection of entities that are excluded from the entity group.
@@ -3867,8 +3689,7 @@ type ExceptConfig struct {
 	Supported type BY selectBy combinations include:
 	  - ADDRESS_GROUP BY EXT_ID
 	  - ADDRESS_GROUP BY IP_VALUES
-	*/
-	Entities []ExceptEntity `json:"entities,omitempty"`
+	*/Entities []ExceptEntity `json:"entities,omitempty"`
 }
 
 func (p *ExceptConfig) MarshalJSON() ([]byte, error) {
@@ -3955,23 +3776,16 @@ func NewExceptConfig() *ExceptConfig {
 An except entity is a collection of entities that are excluded from the Entity Group.
 */
 type ExceptEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Addresses *Addresses `json:"addresses,omitempty"`
-
-	IpRanges *IpRange `json:"ipRanges,omitempty"`
+	Addresses      *Addresses             `json:"addresses,omitempty"`
+	IpRanges       *IpRange               `json:"ipRanges,omitempty"`
 	/*
 	  List of reference external identifiers in an except entity. If the selection type is an external identifier, then it is necessary to specify the referenceExtIds.
-	*/
-	ReferenceExtIds []string `json:"referenceExtIds,omitempty"`
-
-	SelectBy *ExceptSelectBy `json:"selectBy,omitempty"`
-
-	Type *ExceptType `json:"type,omitempty"`
+	*/ReferenceExtIds []string        `json:"referenceExtIds,omitempty"`
+	SelectBy          *ExceptSelectBy `json:"selectBy,omitempty"`
+	Type              *ExceptType     `json:"type,omitempty"`
 }
 
 func (p *ExceptEntity) MarshalJSON() ([]byte, error) {
@@ -4394,73 +4208,54 @@ func (e FlexRuleDirection) Ref() *FlexRuleDirection {
 A rule for FLEX policies allowing fine-grained traffic control with explicit source/destination selectors.
 */
 type FlexRuleSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Action *FlexRuleAction `json:"action"`
 	/*
 	  Reference to the entity group to which the flex rule is applied.
-	*/
-	AppliedToEntityGroupReferences []string `json:"appliedToEntityGroupReferences,omitempty"`
+	*/AppliedToEntityGroupReferences []string `json:"appliedToEntityGroupReferences,omitempty"`
 	/*
 	  External identifier of the entity group belonging to the destination group.
-	*/
-	DestEntityGroupReferences []string `json:"destEntityGroupReferences,omitempty"`
-
-	DestSubnet *import1.IPv4Address `json:"destSubnet,omitempty"`
-
+	*/DestEntityGroupReferences []string             `json:"destEntityGroupReferences,omitempty"`
+	DestSubnet                  *import1.IPv4Address `json:"destSubnet,omitempty"`
+	// (Required)
 	Direction *FlexRuleDirection `json:"direction"`
 	/*
 	  ICMP Type Code List.
-	*/
-	IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
+	*/IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
 	/*
 	  ICMPv6 Type Code List.
-	*/
-	IcmpV6Services []IcmpV6TypeCodeSpec `json:"icmpV6Services,omitempty"`
-
-	IpVersion *import1.IPAddressScope `json:"ipVersion,omitempty"`
+	*/IcmpV6Services []IcmpV6TypeCodeSpec    `json:"icmpV6Services,omitempty"`
+	IpVersion        *import1.IPAddressScope `json:"ipVersion,omitempty"`
 	/*
 	  Denotes whether the rule allows traffic for all protocols. If set to true, the rule allows traffic for all protocols. If set to false or not specified, specifying at least one protocol service or service group is mandatory.
-	*/
-	IsAllProtocolAllowed *bool `json:"isAllProtocolAllowed,omitempty"`
+	*/IsAllProtocolAllowed *bool `json:"isAllProtocolAllowed,omitempty"`
 	/*
 	  A flag indicating whether the flex rule is system-defined or not.
-	*/
-	IsSystemRule *bool `json:"isSystemRule,omitempty"`
+	*/IsSystemRule *bool `json:"isSystemRule,omitempty"`
 	/*
 	  A reference to the network function in the rule.
-	*/
-	NetworkFunctionReference *string `json:"networkFunctionReference,omitempty"`
+	*/NetworkFunctionReference *string `json:"networkFunctionReference,omitempty"`
 	/*
 	  Priority for the flex rule. Lower number indicates higher priority.
-	*/
-	Priority *int `json:"priority,omitempty"`
+	*/Priority *int `json:"priority,omitempty"`
 	/*
 	  A list of service group references.
-	*/
-	ServiceGroupReferences []string `json:"serviceGroupReferences,omitempty"`
+	*/ServiceGroupReferences []string `json:"serviceGroupReferences,omitempty"`
 	/*
 	  Indicates whether the flex rule should consider all possible destinations.
-	*/
-	ShouldAllowAnyDst *bool `json:"shouldAllowAnyDst,omitempty"`
+	*/ShouldAllowAnyDst *bool `json:"shouldAllowAnyDst,omitempty"`
 	/*
 	  Indicates whether the flex rule should consider all possible sources.
-	*/
-	ShouldAllowAnySrc *bool `json:"shouldAllowAnySrc,omitempty"`
+	*/ShouldAllowAnySrc *bool `json:"shouldAllowAnySrc,omitempty"`
 	/*
 	  External identifier of the entity group belonging to the source group.
-	*/
-	SrcEntityGroupReferences []string `json:"srcEntityGroupReferences,omitempty"`
-
-	SrcSubnet *import1.IPv4Address `json:"srcSubnet,omitempty"`
-
-	TcpServices []TcpPortRangeSpec `json:"tcpServices,omitempty"`
-
-	UdpServices []UdpPortRangeSpec `json:"udpServices,omitempty"`
+	*/SrcEntityGroupReferences []string             `json:"srcEntityGroupReferences,omitempty"`
+	SrcSubnet                  *import1.IPv4Address `json:"srcSubnet,omitempty"`
+	TcpServices                []TcpPortRangeSpec   `json:"tcpServices,omitempty"`
+	UdpServices                []UdpPortRangeSpec   `json:"udpServices,omitempty"`
 }
 
 func (p *FlexRuleSpec) MarshalJSON() ([]byte, error) {
@@ -4633,19 +4428,14 @@ func NewFlexRuleSpec() *FlexRuleSpec {
 REST response for all response codes in API path /microseg/v4.3/config/address-groups/{extId} Get operation
 */
 type GetAddressGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetAddressGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetAddressGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetAddressGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -4761,19 +4551,14 @@ func (p *GetAddressGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/directory-server-configs/{extId} Get operation
 */
 type GetDirectoryServerConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDirectoryServerConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDirectoryServerConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *GetDirectoryServerConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -4889,19 +4674,14 @@ func (p *GetDirectoryServerConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/category-mappings/{extId} Get operation
 */
 type GetDsCategoryMappingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDsCategoryMappingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDsCategoryMappingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetDsCategoryMappingApiResponse) MarshalJSON() ([]byte, error) {
@@ -5017,19 +4797,14 @@ func (p *GetDsCategoryMappingApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/entity-groups/{extId} Get operation
 */
 type GetEntityGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetEntityGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetEntityGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetEntityGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -5145,19 +4920,14 @@ func (p *GetEntityGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/policies/{extId} Get operation
 */
 type GetNetworkSecurityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *GetNetworkSecurityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -5273,19 +5043,14 @@ func (p *GetNetworkSecurityPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/service-groups/{extId} Get operation
 */
 type GetServiceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetServiceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetServiceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetServiceGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -5401,19 +5166,15 @@ func (p *GetServiceGroupApiResponse) SetData(v interface{}) error {
 IP range containing start and end IP.
 */
 type IPv4Range struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  End address of the IP range.
-	*/
-	EndIp *string `json:"endIp"`
+	  End address of the IP range. (Required)
+	*/EndIp *string `json:"endIp"`
 	/*
-	  Start address of the IP range.
-	*/
-	StartIp *string `json:"startIp"`
+	  Start address of the IP range. (Required)
+	*/StartIp *string `json:"startIp"`
 }
 
 func (p *IPv4Range) MarshalJSON() ([]byte, error) {
@@ -5513,19 +5274,15 @@ func NewIPv4Range() *IPv4Range {
 IPv6 range containing start and end IP.
 */
 type IPv6Range struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  End address of the IPv6 range.
-	*/
-	EndIp *string `json:"endIp"`
+	  End address of the IPv6 range. (Required)
+	*/EndIp *string `json:"endIp"`
 	/*
-	  Start address of the IPv6 range.
-	*/
-	StartIp *string `json:"startIp"`
+	  Start address of the IPv6 range. (Required)
+	*/StartIp *string `json:"startIp"`
 }
 
 func (p *IPv6Range) MarshalJSON() ([]byte, error) {
@@ -5625,23 +5382,18 @@ func NewIPv6Range() *IPv6Range {
 ICMP Type Code Object. This object contains values for Icmp type and Icmp code.
 */
 type IcmpTypeCodeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ICMP service Code. Ignore this field if Code has to be ANY.
-	*/
-	Code *int `json:"code,omitempty"`
+	*/Code *int `json:"code,omitempty"`
 	/*
 	  Set this field to true if both Type and Code is ANY.
-	*/
-	IsAllAllowed *bool `json:"isAllAllowed,omitempty"`
+	*/IsAllAllowed *bool `json:"isAllAllowed,omitempty"`
 	/*
 	  ICMP service Type. Ignore this field if Type has to be ANY.
-	*/
-	Type *int `json:"type,omitempty"`
+	*/Type *int `json:"type,omitempty"`
 }
 
 func (p *IcmpTypeCodeSpec) MarshalJSON() ([]byte, error) {
@@ -5739,23 +5491,18 @@ func NewIcmpTypeCodeSpec() *IcmpTypeCodeSpec {
 ICMPv6 Type Code Object. This object contains values for Icmpv6 type and Icmpv6 code.
 */
 type IcmpV6TypeCodeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ICMP service Code. Ignore this field if Code has to be ANY.
-	*/
-	Code *int `json:"code,omitempty"`
+	*/Code *int `json:"code,omitempty"`
 	/*
 	  Set this field to true if both Type and Code is ANY.
-	*/
-	IsAllAllowed *bool `json:"isAllAllowed,omitempty"`
+	*/IsAllAllowed *bool `json:"isAllAllowed,omitempty"`
 	/*
 	  ICMP service Type. Ignore this field if Type has to be ANY.
-	*/
-	Type *int `json:"type,omitempty"`
+	*/Type *int `json:"type,omitempty"`
 }
 
 func (p *IcmpV6TypeCodeSpec) MarshalJSON() ([]byte, error) {
@@ -5932,39 +5679,29 @@ func (e IntraEntityGroupRuleAction) Ref() *IntraEntityGroupRuleAction {
 A rule for specifying allowed traffic inside a secured entity group.
 */
 type IntraEntityGroupRuleSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ICMP Type Code List.
-	*/
-	IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
+	*/IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
 	/*
 	  ICMPv6 Type Code List.
-	*/
-	IcmpV6Services []IcmpV6TypeCodeSpec `json:"icmpV6Services,omitempty"`
-
-	SecuredGroupAction *IntraEntityGroupRuleAction `json:"securedGroupAction"`
-
+	*/IcmpV6Services []IcmpV6TypeCodeSpec `json:"icmpV6Services,omitempty"`
+	// (Required)
+	SecuredGroupAction                       *IntraEntityGroupRuleAction   `json:"securedGroupAction"`
 	SecuredGroupCategoryAssociatedEntityType *CategoryAssociatedEntityType `json:"securedGroupCategoryAssociatedEntityType,omitempty"`
 	/*
 	  A set of network endpoints which is protected by a Network Security Policy and defined as a list of categories.
-	*/
-	SecuredGroupCategoryReferences []string `json:"securedGroupCategoryReferences,omitempty"`
+	*/SecuredGroupCategoryReferences []string `json:"securedGroupCategoryReferences,omitempty"`
 	/*
 	  External identifier of the entity group belonging to the secured group.
-	*/
-	SecuredGroupEntityGroupReference *string `json:"securedGroupEntityGroupReference,omitempty"`
+	*/SecuredGroupEntityGroupReference *string `json:"securedGroupEntityGroupReference,omitempty"`
 	/*
 	  A list of service group references.
-	*/
-	SecuredGroupServiceReferences []string `json:"securedGroupServiceReferences,omitempty"`
-
-	TcpServices []TcpPortRangeSpec `json:"tcpServices,omitempty"`
-
-	UdpServices []UdpPortRangeSpec `json:"udpServices,omitempty"`
+	*/SecuredGroupServiceReferences []string           `json:"securedGroupServiceReferences,omitempty"`
+	TcpServices                     []TcpPortRangeSpec `json:"tcpServices,omitempty"`
+	UdpServices                     []UdpPortRangeSpec `json:"udpServices,omitempty"`
 }
 
 func (p *IntraEntityGroupRuleSpec) MarshalJSON() ([]byte, error) {
@@ -6090,15 +5827,12 @@ func NewIntraEntityGroupRuleSpec() *IntraEntityGroupRuleSpec {
 IP range containing start and end IP.
 */
 type IpRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of IP range containing start and end IP.
-	*/
-	Ipv4Ranges []IPv4Range `json:"ipv4Ranges,omitempty"`
+	*/Ipv4Ranges []IPv4Range `json:"ipv4Ranges,omitempty"`
 }
 
 func (p *IpRange) MarshalJSON() ([]byte, error) {
@@ -6185,21 +5919,16 @@ func NewIpRange() *IpRange {
 A set of network endpoints which is protected by an isolation policy and defined as a list of categories.
 */
 type IsolationGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                       *string                       `json:"$objectType,omitempty"`
+	Reserved_                         map[string]interface{}        `json:"$reserved,omitempty"`
+	UnknownFields_                    map[string]interface{}        `json:"$unknownFields,omitempty"`
 	GroupCategoryAssociatedEntityType *CategoryAssociatedEntityType `json:"groupCategoryAssociatedEntityType,omitempty"`
 	/*
 	  External identifiers of categories belonging to the isolation group.
-	*/
-	GroupCategoryReferences []string `json:"groupCategoryReferences,omitempty"`
+	*/GroupCategoryReferences []string `json:"groupCategoryReferences,omitempty"`
 	/*
 	  External identifier of the entity group belonging to the secured group.
-	*/
-	GroupEntityGroupReference *string `json:"groupEntityGroupReference,omitempty"`
+	*/GroupEntityGroupReference *string `json:"groupEntityGroupReference,omitempty"`
 }
 
 func (p *IsolationGroup) MarshalJSON() ([]byte, error) {
@@ -6294,19 +6023,14 @@ func NewIsolationGroup() *IsolationGroup {
 REST response for all response codes in API path /microseg/v4.3/config/address-groups Get operation
 */
 type ListAddressGroupsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListAddressGroupsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListAddressGroupsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListAddressGroupsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6422,19 +6146,14 @@ func (p *ListAddressGroupsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/directory-server-configs Get operation
 */
 type ListDirectoryServerConfigsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDirectoryServerConfigsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDirectoryServerConfigsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *ListDirectoryServerConfigsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6550,19 +6269,14 @@ func (p *ListDirectoryServerConfigsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/category-mappings Get operation
 */
 type ListDsCategoryMappingsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDsCategoryMappingsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDsCategoryMappingsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *ListDsCategoryMappingsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6678,19 +6392,14 @@ func (p *ListDsCategoryMappingsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/entity-groups Get operation
 */
 type ListEntityGroupsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListEntityGroupsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListEntityGroupsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListEntityGroupsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6806,19 +6515,14 @@ func (p *ListEntityGroupsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/policies Get operation
 */
 type ListNetworkSecurityPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNetworkSecurityPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNetworkSecurityPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *ListNetworkSecurityPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6934,19 +6638,14 @@ func (p *ListNetworkSecurityPoliciesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/policies/{policyExtId}/rules Get operation
 */
 type ListNetworkSecurityPolicyRulesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNetworkSecurityPolicyRulesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNetworkSecurityPolicyRulesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                        `json:"metadata,omitempty"`
 }
 
 func (p *ListNetworkSecurityPolicyRulesApiResponse) MarshalJSON() ([]byte, error) {
@@ -7062,19 +6761,14 @@ func (p *ListNetworkSecurityPolicyRulesApiResponse) SetData(v interface{}) error
 REST response for all response codes in API path /microseg/v4.3/config/service-groups Get operation
 */
 type ListServiceGroupsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListServiceGroupsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListServiceGroupsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListServiceGroupsApiResponse) MarshalJSON() ([]byte, error) {
@@ -7506,20 +7200,17 @@ func (e MatchType) Ref() *MatchType {
 The matching criteria used to determine whether an entity will be categorized by identity categorization. If match type is ALL, all the entities will be categorized.
 */
 type MatchingCriteria struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The criteria to use for matching entities to be categorized. Note that depending on the match type, the usage of this value may differ.
-	*/
-	Criteria *string `json:"criteria,omitempty"`
-
+	*/Criteria *string `json:"criteria,omitempty"`
+	// (Required)
 	MatchEntity *MatchEntity `json:"matchEntity"`
-
+	// (Required)
 	MatchField *MatchField `json:"matchField"`
-
+	// (Required)
 	MatchType *MatchType `json:"matchType"`
 }
 
@@ -7630,19 +7321,15 @@ func NewMatchingCriteria() *MatchingCriteria {
 A rule for specifying that multiple environments should be isolated from each other.
 */
 type MultiEnvIsolationRuleSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
+	 */SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
 	/*
-	  Multi environment isolation rule spec.
-	*/
-	Spec *OneOfMultiEnvIsolationRuleSpecSpec `json:"spec"`
+	  Multi environment isolation rule spec. (Required)
+	*/Spec *OneOfMultiEnvIsolationRuleSpecSpec `json:"spec"`
 }
 
 func (p *MultiEnvIsolationRuleSpec) MarshalJSON() ([]byte, error) {
@@ -7761,118 +7448,89 @@ func (p *MultiEnvIsolationRuleSpec) SetSpec(v interface{}) error {
 A policy that contains rules for specifying security posture.
 */
 type NetworkSecurityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifiers for entity groups to which the Network Security Policy rules are applied.
-	*/
-	AppliedToEntityGroupReferences []string `json:"appliedToEntityGroupReferences,omitempty"`
+	*/AppliedToEntityGroupReferences []string `json:"appliedToEntityGroupReferences,omitempty"`
 	/*
 	  The extId of the user responsible for creating the Network Security Policy.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The timestamp when the Flow Network Security policy was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A user defined annotation for a policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  External identifiers for entity groups used as destinations in the Network Security Policy rules.
-	*/
-	DestinationEntityGroupReferences []string `json:"destinationEntityGroupReferences,omitempty"`
+	*/DestinationEntityGroupReferences []string `json:"destinationEntityGroupReferences,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  If Hitlog is enabled.
-	*/
-	IsHitlogEnabled *bool `json:"isHitlogEnabled,omitempty"`
+	*/IsHitlogEnabled *bool `json:"isHitlogEnabled,omitempty"`
 	/*
 	  If policy supports Ipv4 based rules
-	*/
-	IsIpv4AddressScope *bool `json:"isIpv4AddressScope,omitempty"`
+	*/IsIpv4AddressScope *bool `json:"isIpv4AddressScope,omitempty"`
 	/*
 	  If policy support Ipv6 based rules
-	*/
-	IsIpv6AddressScope *bool `json:"isIpv6AddressScope,omitempty"`
+	*/IsIpv6AddressScope *bool `json:"isIpv6AddressScope,omitempty"`
 	/*
 	  If enabled, IPv6 traffic is allowed regardless of policy configuration. If disabled, IPv6 traffic will follow the policy configuration (if isIpv6AddressScope is enabled).
-	*/
-	IsIpv6TrafficAllowed *bool `json:"isIpv6TrafficAllowed,omitempty"`
+	*/IsIpv6TrafficAllowed *bool `json:"isIpv6TrafficAllowed,omitempty"`
 	/*
 	  Indicates whether the Address Group is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  A flag indicating whether the Flow Network Security policy is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The timestamp when the Flow Network Security policy was last updated.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the Flow Network Security Policy.<br>
-	It can have a maximum length of 63 characters.
-	*/
-	Name *string `json:"name"`
+	It can have a maximum length of 63 characters. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of network function external identifiers referenced in the policy.
-	*/
-	NetworkFunctionReferences []string `json:"networkFunctionReferences,omitempty"`
+	*/NetworkFunctionReferences []string `json:"networkFunctionReferences,omitempty"`
 	/*
 	  Priority for the policy. Lower numbers indicate higher priority.
-	*/
-	Priority *int `json:"priority,omitempty"`
+	*/Priority *int `json:"priority,omitempty"`
 	/*
 	  The external identifier of the project associated with the Address Group.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A list of rules that form a policy. For isolation policies, use isolation rules; for application or quarantine policies, use application rules.
-	*/
-	Rules []NetworkSecurityPolicyRule `json:"rules,omitempty"`
-
-	Scope *SecurityPolicyScope `json:"scope,omitempty"`
+	*/Rules []NetworkSecurityPolicyRule `json:"rules,omitempty"`
+	Scope   *SecurityPolicyScope        `json:"scope,omitempty"`
 	/*
 	  A list of external identifiers, used only when the scope of policy is VPC as a category.
-	*/
-	ScopeReferences []string `json:"scopeReferences,omitempty"`
+	*/ScopeReferences []string `json:"scopeReferences,omitempty"`
 	/*
 	  External identifiers for entity groups within secured entities in the Network Security Policy.
-	*/
-	SecuredEntityGroupReferences []string `json:"securedEntityGroupReferences,omitempty"`
+	*/SecuredEntityGroupReferences []string `json:"securedEntityGroupReferences,omitempty"`
 	/*
 	  External identifiers of the categories in the secured groups in the Network Security Policy.
-	*/
-	SecuredGroups []string `json:"securedGroups,omitempty"`
+	*/SecuredGroups []string `json:"securedGroups,omitempty"`
 	/*
 	  External identifiers for entity groups used as sources in the Network Security Policy rules.
-	*/
-	SourceEntityGroupReferences []string `json:"sourceEntityGroupReferences,omitempty"`
-
-	State *SecurityPolicyState `json:"state,omitempty"`
+	*/SourceEntityGroupReferences []string             `json:"sourceEntityGroupReferences,omitempty"`
+	State                         *SecurityPolicyState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *SecurityPolicyType `json:"type"`
 	/*
 	  A list of external identifiers for VPCs, used only when the policy scope is a list of VPCs.
-	*/
-	VpcReferences []string `json:"vpcReferences,omitempty"`
+	*/VpcReferences []string `json:"vpcReferences,omitempty"`
 }
 
 func (p *NetworkSecurityPolicy) MarshalJSON() ([]byte, error) {
@@ -8076,19 +7734,15 @@ func NewNetworkSecurityPolicy() *NetworkSecurityPolicy {
 Network Security Policy Export that provides the capability to export only the selected Network Security Policies.
 */
 type NetworkSecurityPolicyExportSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of Network Security Policy external identifiers for export.
-	*/
-	PolicyReferences []string `json:"policyReferences,omitempty"`
+	*/PolicyReferences []string `json:"policyReferences,omitempty"`
 	/*
 	  The external identifier of the project associated with the Address Group.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 }
 
 func (p *NetworkSecurityPolicyExportSpec) MarshalJSON() ([]byte, error) {
@@ -8176,42 +7830,32 @@ func NewNetworkSecurityPolicyExportSpec() *NetworkSecurityPolicyExportSpec {
 }
 
 type NetworkSecurityPolicyRule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A user defined annotation for a rule.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Specifies whether hit log is enabled for the rule.
-	*/
-	IsLoggingEnabled *bool `json:"isLoggingEnabled,omitempty"`
+	*/IsLoggingEnabled *bool `json:"isLoggingEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A user-defined name for the rule. This field is primarily used for Flex policy rules to provide a human-readable identifier.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name                 *string `json:"name,omitempty"`
 	SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
 	/*
-	  The type of the Flow Network Security policy rule spec.
-	*/
-	Spec *OneOfNetworkSecurityPolicyRuleSpec `json:"spec"`
+	  The type of the Flow Network Security policy rule spec. (Required)
+	*/Spec *OneOfNetworkSecurityPolicyRuleSpec `json:"spec"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *RuleType `json:"type"`
 }
 
@@ -8734,75 +8378,57 @@ func (e SecurityPolicyType) Ref() *SecurityPolicyType {
 }
 
 type ServiceGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the user responsible for creating the Service Group.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The timestamp when the Service Group was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A user defined annotation for a Service Group.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  ICMP Type Code List.
-	*/
-	IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
+	*/IcmpServices []IcmpTypeCodeSpec `json:"icmpServices,omitempty"`
 	/*
 	  ICMPv6 Type Code List.
-	*/
-	IcmpV6Services []IcmpV6TypeCodeSpec `json:"icmpV6Services,omitempty"`
+	*/IcmpV6Services []IcmpV6TypeCodeSpec `json:"icmpV6Services,omitempty"`
 	/*
 	  Indicates whether the Address Group is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Service Group is system defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The timestamp when the Service Group was last updated.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  A short identifier for a Service Group.
-	*/
-	Name *string `json:"name"`
+	  A short identifier for a Service Group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Reference to policy associated with Service Group.
-	*/
-	PolicyReferences []string `json:"policyReferences,omitempty"`
+	*/PolicyReferences []string `json:"policyReferences,omitempty"`
 	/*
 	  The external identifier of the project associated with the Address Group.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  List of TCP ports in the service.
-	*/
-	TcpServices []TcpPortRangeSpec `json:"tcpServices,omitempty"`
+	*/TcpServices []TcpPortRangeSpec `json:"tcpServices,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  List of UDP ports in the service.
-	*/
-	UdpServices []UdpPortRangeSpec `json:"udpServices,omitempty"`
+	*/UdpServices []UdpPortRangeSpec `json:"udpServices,omitempty"`
 }
 
 func (p *ServiceGroup) MarshalJSON() ([]byte, error) {
@@ -8953,39 +8579,30 @@ func NewServiceGroup() *ServiceGroup {
 }
 
 type SyncPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  State of the Prism Central pair that determines its capability to synchronize security policies.
-	*/
-	HasSyncCompatibility *bool `json:"hasSyncCompatibility,omitempty"`
+	*/HasSyncCompatibility *bool `json:"hasSyncCompatibility,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  List of security policies that are synchronized across a Prism Central pair.
-	*/
-	PolicyExtIds []string `json:"policyExtIds,omitempty"`
+	*/PolicyExtIds []string `json:"policyExtIds,omitempty"`
 	/*
-	  Prism Central from which security policies are being synchronized.
-	*/
-	SourceDomainManagerExtId *string `json:"sourceDomainManagerExtId"`
+	  Prism Central from which security policies are being synchronized. (Required)
+	*/SourceDomainManagerExtId *string `json:"sourceDomainManagerExtId"`
 	/*
-	  Prism Central to which security policies are synchronized.
-	*/
-	TargetDomainManagerExtId *string `json:"targetDomainManagerExtId"`
+	  Prism Central to which security policies are synchronized. (Required)
+	*/TargetDomainManagerExtId *string `json:"targetDomainManagerExtId"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *SyncPolicy) MarshalJSON() ([]byte, error) {
@@ -9105,19 +8722,15 @@ func NewSyncPolicy() *SyncPolicy {
 Range of TCP/UDP ports.
 */
 type TcpPortRangeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The end of the port number of the TCP/UDP port range.
-	*/
-	EndPort *int `json:"endPort"`
+	  The end of the port number of the TCP/UDP port range. (Required)
+	*/EndPort *int `json:"endPort"`
 	/*
-	  The beginning of the port number of the TCP/UDP port range.
-	*/
-	StartPort *int `json:"startPort"`
+	  The beginning of the port number of the TCP/UDP port range. (Required)
+	*/StartPort *int `json:"startPort"`
 }
 
 func (p *TcpPortRangeSpec) MarshalJSON() ([]byte, error) {
@@ -9217,19 +8830,15 @@ func NewTcpPortRangeSpec() *TcpPortRangeSpec {
 A rule for specifying that two environments should be isolated from each other. Specify both 'firstIsolationGroup' and 'secondIsolationGroup'.
 */
 type TwoEnvIsolationRuleSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Denotes the first group of category uuids that will be used in an isolation policy.
-	*/
-	FirstIsolationGroup []string `json:"firstIsolationGroup"`
+	  Denotes the first group of category uuids that will be used in an isolation policy. (Required)
+	*/FirstIsolationGroup []string `json:"firstIsolationGroup"`
 	/*
-	  Denotes the second group of category uuids that will be used in an isolation policy.
-	*/
-	SecondIsolationGroup []string `json:"secondIsolationGroup"`
+	  Denotes the second group of category uuids that will be used in an isolation policy. (Required)
+	*/SecondIsolationGroup []string `json:"secondIsolationGroup"`
 }
 
 func (p *TwoEnvIsolationRuleSpec) MarshalJSON() ([]byte, error) {
@@ -9329,19 +8938,15 @@ func NewTwoEnvIsolationRuleSpec() *TwoEnvIsolationRuleSpec {
 Range of TCP/UDP ports.
 */
 type UdpPortRangeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The end of the port number of the TCP/UDP port range.
-	*/
-	EndPort *int `json:"endPort"`
+	  The end of the port number of the TCP/UDP port range. (Required)
+	*/EndPort *int `json:"endPort"`
 	/*
-	  The beginning of the port number of the TCP/UDP port range.
-	*/
-	StartPort *int `json:"startPort"`
+	  The beginning of the port number of the TCP/UDP port range. (Required)
+	*/StartPort *int `json:"startPort"`
 }
 
 func (p *UdpPortRangeSpec) MarshalJSON() ([]byte, error) {
@@ -9441,19 +9046,14 @@ func NewUdpPortRangeSpec() *UdpPortRangeSpec {
 REST response for all response codes in API path /microseg/v4.3/config/address-groups/{extId} Put operation
 */
 type UpdateAddressGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateAddressGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateAddressGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *UpdateAddressGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -9569,19 +9169,14 @@ func (p *UpdateAddressGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/directory-server-configs/{extId} Put operation
 */
 type UpdateDirectoryServerConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateDirectoryServerConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateDirectoryServerConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *UpdateDirectoryServerConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -9697,19 +9292,14 @@ func (p *UpdateDirectoryServerConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/category-mappings/{extId} Put operation
 */
 type UpdateDsCategoryMappingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateDsCategoryMappingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateDsCategoryMappingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *UpdateDsCategoryMappingApiResponse) MarshalJSON() ([]byte, error) {
@@ -9825,19 +9415,14 @@ func (p *UpdateDsCategoryMappingApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/entity-groups/{extId} Put operation
 */
 type UpdateEntityGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateEntityGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateEntityGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *UpdateEntityGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -9953,19 +9538,14 @@ func (p *UpdateEntityGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/policies/{extId} Put operation
 */
 type UpdateNetworkSecurityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateNetworkSecurityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *UpdateNetworkSecurityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -10081,19 +9661,14 @@ func (p *UpdateNetworkSecurityPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /microseg/v4.3/config/service-groups/{extId} Put operation
 */
 type UpdateServiceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateServiceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateServiceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *UpdateServiceGroupApiResponse) MarshalJSON() ([]byte, error) {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/microseg/v4/operation/operation_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Flow Management APIs
  *
@@ -33,20 +33,16 @@ It contains two fields:
   - shouldIncludeSecureSubnetsInfo
 */
 type DryRunSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of FNS policies selected for upgrade.
-	*/
-	PolicyNames []string `json:"policyNames,omitempty"`
+	*/PolicyNames []string `json:"policyNames,omitempty"`
 	/*
 	  If set to true, displays upgrade information only for subnets with VMs secured by NSPs.<br>
 	Else, the upgrade information is displayed for all the subnets.
-	*/
-	ShouldIncludeSecureSubnetsInfo *bool `json:"shouldIncludeSecureSubnetsInfo,omitempty"`
+	*/ShouldIncludeSecureSubnetsInfo *bool `json:"shouldIncludeSecureSubnetsInfo,omitempty"`
 }
 
 func (p *DryRunSpec) MarshalJSON() ([]byte, error) {
@@ -134,33 +130,24 @@ func NewDryRunSpec() *DryRunSpec {
 }
 
 type DryRunSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CountSummary *TotalPolicyCount `json:"countSummary,omitempty"`
+	CountSummary   *TotalPolicyCount      `json:"countSummary,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links         []import1.ApiLink      `json:"links,omitempty"`
 	PolicySummaries []PolicyUpgradeSummary `json:"policySummaries,omitempty"`
-
 	SubnetSummaries []SubnetUpgradeSummary `json:"subnetSummaries,omitempty"`
 	/*
 	  Summary of failures from the flow upgrade dry-run summary report.
-	*/
-	SummaryFailures []import2.Message `json:"summaryFailures,omitempty"`
+	*/SummaryFailures []import2.Message `json:"summaryFailures,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DryRunSummary) MarshalJSON() ([]byte, error) {
@@ -274,23 +261,18 @@ total count of FNS policies before upgrade and the total count of FNS Next-Gen p
 which were system generated as a result of FNS to FNS Next-Gen conversion.<br>
 */
 type PolicyCount struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Number of policies after the upgrade.
-	*/
-	NewPoliciesCount *int `json:"newPoliciesCount"`
+	  Number of policies after the upgrade. (Required)
+	*/NewPoliciesCount *int `json:"newPoliciesCount"`
 	/*
-	  Number of policies before the migration.
-	*/
-	OldPoliciesCount *int `json:"oldPoliciesCount"`
+	  Number of policies before the migration. (Required)
+	*/OldPoliciesCount *int `json:"oldPoliciesCount"`
 	/*
-	  Count of isolation policies that would be generated post upgrade to FNS Next-Gen.
-	*/
-	SystemDefinedPoliciesCount *int `json:"systemDefinedPoliciesCount"`
+	  Count of isolation policies that would be generated post upgrade to FNS Next-Gen. (Required)
+	*/SystemDefinedPoliciesCount *int `json:"systemDefinedPoliciesCount"`
 }
 
 func (p *PolicyCount) MarshalJSON() ([]byte, error) {
@@ -396,15 +378,11 @@ func NewPolicyCount() *PolicyCount {
 Count statistics for number of policies before and after the upgrade as well as type of policy.
 */
 type PolicyCountByType struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CountSummary *PolicyCount `json:"countSummary,omitempty"`
-
-	Type *SecurityPolicyType `json:"type,omitempty"`
+	CountSummary   *PolicyCount           `json:"countSummary,omitempty"`
+	Type           *SecurityPolicyType    `json:"type,omitempty"`
 }
 
 func (p *PolicyCountByType) MarshalJSON() ([]byte, error) {
@@ -502,24 +480,18 @@ A sample call would look like
 ```
 */
 type PolicyMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A user defined annotation for a policy metadata during upgrade.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Last update time for the network security policy.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  Name of the network security policy.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name  *string                `json:"name,omitempty"`
 	Options *SecurityPolicyOptions `json:"options,omitempty"`
 	/*
 	  This is a system generated identifier which can be used to preview the complete FNS Next-Gen
@@ -528,16 +500,13 @@ type PolicyMetadata struct {
 	```
 	/microseg/v4.0.a1/operation/policy-preview/8f094d6c-d7b2-32c2-8223-462c6c5e06db
 	```
-	*/
-	PreviewReference *string `json:"previewReference,omitempty"`
+	*/PreviewReference *string `json:"previewReference,omitempty"`
 	/*
 	  List of categories external IDs being secured by the Flow Network Security Policy.
-	*/
-	SecuredGroupCategoryReferences []string `json:"securedGroupCategoryReferences,omitempty"`
-
+	*/SecuredGroupCategoryReferences []string `json:"securedGroupCategoryReferences,omitempty"`
+	// (Required)
 	State *import3.SecurityPolicyState `json:"state"`
-
-	Type *SecurityPolicyType `json:"type,omitempty"`
+	Type  *SecurityPolicyType          `json:"type,omitempty"`
 }
 
 func (p *PolicyMetadata) MarshalJSON() ([]byte, error) {
@@ -656,30 +625,23 @@ func NewPolicyMetadata() *PolicyMetadata {
 }
 
 type PolicyPreview struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links       []import1.ApiLink              `json:"links,omitempty"`
 	NewPolicySpec *import3.NetworkSecurityPolicy `json:"newPolicySpec,omitempty"`
 	/*
 	  This field corresponds to a list of policy specifications which captures the system generated FNS Next-Gen policies
 	as a result of a single FNS policy upgrade.
-	*/
-	SystemGeneratedPolicies []import3.NetworkSecurityPolicy `json:"systemGeneratedPolicies,omitempty"`
+	*/SystemGeneratedPolicies []import3.NetworkSecurityPolicy `json:"systemGeneratedPolicies,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *PolicyPreview) MarshalJSON() ([]byte, error) {
@@ -784,23 +746,19 @@ For cases where a single FNS policy conversion results in multiple FNS Next-Gen 
 it also contains a list of policy metadata corresponding to those system generated policies.
 */
 type PolicyUpgradeSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	PolicyMetadata *PolicyMetadata `json:"policyMetadata"`
 	/*
 	  Name of the Flow Network Security Policy.<br>
-	It can have a maximum length of 63 characters.
-	*/
-	PolicyName *string `json:"policyName"`
+	It can have a maximum length of 63 characters. (Required)
+	*/PolicyName *string `json:"policyName"`
 	/*
 	  A list of Policy metadata of system generated isolation policies that would get created as part of
 	a successful Flow upgrade.
-	*/
-	SystemGenPolicyMetadata []PolicyMetadata `json:"systemGenPolicyMetadata,omitempty"`
+	*/SystemGenPolicyMetadata []PolicyMetadata `json:"systemGenPolicyMetadata,omitempty"`
 }
 
 func (p *PolicyUpgradeSummary) MarshalJSON() ([]byte, error) {
@@ -904,19 +862,15 @@ func NewPolicyUpgradeSummary() *PolicyUpgradeSummary {
 Policy-wide options for a security policy.
 */
 type SecurityPolicyOptions struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If Hitlog is enabled.
-	*/
-	IsHitlogEnabled *bool `json:"isHitlogEnabled,omitempty"`
+	*/IsHitlogEnabled *bool `json:"isHitlogEnabled,omitempty"`
 	/*
 	  If enabled, IPv6 traffic is allowed regardless of policy configuration. If disabled, IPv6 traffic will follow the policy configuration (if isIpv6AddressScope is enabled).
-	*/
-	IsIpv6TrafficAllowed *bool `json:"isIpv6TrafficAllowed,omitempty"`
+	*/IsIpv6TrafficAllowed *bool `json:"isIpv6TrafficAllowed,omitempty"`
 }
 
 func (p *SecurityPolicyOptions) MarshalJSON() ([]byte, error) {
@@ -1105,23 +1059,18 @@ Subnet information to be communicated for subnet upgrade as part of Flow upgrade
 The info includes vlanID, vlanName and subnetUuid.
 */
 type SubnetUpgradeSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Subnet ExtID used in upgrade.
-	*/
-	SubnetReference *string `json:"subnetReference,omitempty"`
+	*/SubnetReference *string `json:"subnetReference,omitempty"`
 	/*
-	  Vlan id used in the upgrade.
-	*/
-	VlanID *int `json:"vlanID"`
+	  Vlan id used in the upgrade. (Required)
+	*/VlanID *int `json:"vlanID"`
 	/*
 	  Vlan name in the upgrade.
-	*/
-	VlanName *string `json:"vlanName,omitempty"`
+	*/VlanName *string `json:"vlanName,omitempty"`
 }
 
 func (p *SubnetUpgradeSummary) MarshalJSON() ([]byte, error) {
@@ -1224,14 +1173,11 @@ Cumulative and type based policy counts pre and post Flow upgrade to FNS Next-Ge
 Contains the summary total policy counts and the policy counts grouped by policy type.
 */
 type TotalPolicyCount struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	PolicyTypeCountsSummary []PolicyCountByType `json:"policyTypeCountsSummary,omitempty"`
-
+	ObjectType_             *string                `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{} `json:"$unknownFields,omitempty"`
+	PolicyTypeCountsSummary []PolicyCountByType    `json:"policyTypeCountsSummary,omitempty"`
+	// (Required)
 	TotalCountsSummary *PolicyCount `json:"totalCountsSummary"`
 }
 
@@ -1355,19 +1301,15 @@ A sample request body with the $dryrun not set as part of query parameter would 
 ```
 */
 type UpgradeJob struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
+	 */SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
 	/*
-	  Specifies the type of upgradeJobSpec (UpgradeSpec or DryRunSpec).
-	*/
-	Spec *OneOfUpgradeJobSpec `json:"spec"`
+	  Specifies the type of upgradeJobSpec (UpgradeSpec or DryRunSpec). (Required)
+	*/Spec *OneOfUpgradeJobSpec `json:"spec"`
 }
 
 func (p *UpgradeJob) MarshalJSON() ([]byte, error) {
@@ -1490,21 +1432,17 @@ It contains two required fields:
 - upgradeSecuredSubnets
 */
 type UpgradeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If set to true, it forces all the policies to be in monitor mode after the upgrade completes.
-	For the default false case, all the policies would remain in the same pre-upgrade state.
-	*/
-	ShouldSetMonitorMode *bool `json:"shouldSetMonitorMode"`
+	For the default false case, all the policies would remain in the same pre-upgrade state. (Required)
+	*/ShouldSetMonitorMode *bool `json:"shouldSetMonitorMode"`
 	/*
 	  If set to true, only the subnets with NSP secured VMs are upgraded. For the value set to false, all the subnets are
 	upgraded.
-	*/
-	ShouldUpgradeSecuredSubnetsOnly *bool `json:"shouldUpgradeSecuredSubnetsOnly,omitempty"`
+	*/ShouldUpgradeSecuredSubnetsOnly *bool `json:"shouldUpgradeSecuredSubnetsOnly,omitempty"`
 }
 
 func (p *UpgradeSpec) MarshalJSON() ([]byte, error) {
