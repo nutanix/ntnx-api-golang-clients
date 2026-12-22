@@ -1,7 +1,7 @@
 /*
  * Generated file models/lifecycle/v4/operations/operations_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -26,22 +26,17 @@ import (
 )
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/operations/$actions/compute-notifications Post operation
+REST response for all response codes in API path /lifecycle/v4.4/operations/$actions/compute-notifications Post operation
 */
 type ComputeNotificationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfComputeNotificationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfComputeNotificationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ComputeNotificationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -126,7 +121,7 @@ func NewComputeNotificationsApiResponse() *ComputeNotificationsApiResponse {
 	p := new(ComputeNotificationsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.operations.ComputeNotificationsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -154,22 +149,17 @@ func (p *ComputeNotificationsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/operations/$actions/compute-recommendations Post operation
+REST response for all response codes in API path /lifecycle/v4.4/operations/$actions/compute-recommendations Post operation
 */
 type ComputeRecommendationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfComputeRecommendationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfComputeRecommendationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *ComputeRecommendationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -254,7 +244,7 @@ func NewComputeRecommendationsApiResponse() *ComputeRecommendationsApiResponse {
 	p := new(ComputeRecommendationsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.operations.ComputeRecommendationsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -282,22 +272,17 @@ func (p *ComputeRecommendationsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/operations/$actions/inventory Post operation
+REST response for all response codes in API path /lifecycle/v4.4/operations/$actions/inventory Post operation
 */
 type InventoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfInventoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfInventoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *InventoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -382,7 +367,7 @@ func NewInventoryApiResponse() *InventoryApiResponse {
 	p := new(InventoryApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.operations.InventoryApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -413,21 +398,16 @@ func (p *InventoryApiResponse) SetData(v interface{}) error {
 Optional specification for the inventory operation. When omitted, a full inventory is performed. Use inventoryType to select a specific scan scope (FULL, SOFTWARE, NODE, or RESCAN). Supply credentials for clusters with third-party vendor management (ESX vCenter, Cisco Intersight/UCS) so that LCM can discover firmware entities managed by those platforms. For NODE inventory type, also provide the nodeList with the UUIDs of nodes to scan.
 */
 type InventorySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Credentials to be provided by the user for LCM operations that require authentication with external systems such as vCenter or Intersight.
-	*/
-	Credentials []import4.Credential `json:"credentials,omitempty"`
-
-	InventoryType *InventoryType `json:"inventoryType,omitempty"`
+	*/Credentials []import4.Credential `json:"credentials,omitempty"`
+	InventoryType *InventoryType       `json:"inventoryType,omitempty"`
 	/*
 	  List of node UUIDs to inventory. Required when inventoryType is set to NODE; ignored for other inventory types.
-	*/
-	NodeList []string `json:"nodeList,omitempty"`
+	*/NodeList []string `json:"nodeList,omitempty"`
 }
 
 func (p *InventorySpec) MarshalJSON() ([]byte, error) {
@@ -512,7 +492,7 @@ func NewInventorySpec() *InventorySpec {
 	p := new(InventorySpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.operations.InventorySpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -606,22 +586,17 @@ func (e InventoryType) Ref() *InventoryType {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/operations/$actions/prechecks Post operation
+REST response for all response codes in API path /lifecycle/v4.4/operations/$actions/prechecks Post operation
 */
 type PrechecksApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPrechecksApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPrechecksApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *PrechecksApiResponse) MarshalJSON() ([]byte, error) {
@@ -706,7 +681,7 @@ func NewPrechecksApiResponse() *PrechecksApiResponse {
 	p := new(PrechecksApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.operations.PrechecksApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -734,22 +709,17 @@ func (p *PrechecksApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/operations/$actions/preload-artifacts Post operation
+REST response for all response codes in API path /lifecycle/v4.4/operations/$actions/preload-artifacts Post operation
 */
 type PreloadArtifactsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPreloadArtifactsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPreloadArtifactsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *PreloadArtifactsApiResponse) MarshalJSON() ([]byte, error) {
@@ -834,7 +804,7 @@ func NewPreloadArtifactsApiResponse() *PreloadArtifactsApiResponse {
 	p := new(PreloadArtifactsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.operations.PreloadArtifactsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -862,22 +832,17 @@ func (p *PreloadArtifactsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/operations/$actions/upgrade Post operation
+REST response for all response codes in API path /lifecycle/v4.4/operations/$actions/upgrade Post operation
 */
 type UpgradeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpgradeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpgradeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *UpgradeApiResponse) MarshalJSON() ([]byte, error) {
@@ -962,7 +927,7 @@ func NewUpgradeApiResponse() *UpgradeApiResponse {
 	p := new(UpgradeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.operations.UpgradeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

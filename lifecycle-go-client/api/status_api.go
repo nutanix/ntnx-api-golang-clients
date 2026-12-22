@@ -77,7 +77,7 @@ func (api *StatusServiceApi) GetStatus(ctx context.Context, request *import22.Ge
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/status"
+	uri := "/api/lifecycle/v4.4/resources/status"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

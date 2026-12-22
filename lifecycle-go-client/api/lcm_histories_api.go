@@ -77,7 +77,7 @@ func (api *LcmHistoriesServiceApi) ExportHistories(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/lcm-histories/$actions/export"
+	uri := "/api/lifecycle/v4.4/resources/lcm-histories/$actions/export"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *LcmHistoriesServiceApi) GetLcmHistoryById(ctx context.Context, reques
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/lcm-histories/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/lcm-histories/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -211,7 +211,7 @@ func (api *LcmHistoriesServiceApi) ListLcmHistories(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/lcm-histories"
+	uri := "/api/lifecycle/v4.4/resources/lcm-histories"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

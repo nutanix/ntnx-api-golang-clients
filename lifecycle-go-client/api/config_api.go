@@ -77,7 +77,7 @@ func (api *ConfigServiceApi) GetConfig(ctx context.Context, request *import5.Get
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/config"
+	uri := "/api/lifecycle/v4.4/resources/config"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -140,7 +140,7 @@ func (api *ConfigServiceApi) UpdateConfig(ctx context.Context, request *import5.
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/config"
+	uri := "/api/lifecycle/v4.4/resources/config"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/lifecycle/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -30,12 +30,10 @@ import (
 Active-Backup bonding configuration where one NIC is active and others provide failover redundancy
 */
 type ActiveBackupBond struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Nics *Nics `json:"nics"`
 }
 
@@ -120,7 +118,7 @@ func NewActiveBackupBond() *ActiveBackupBond {
 	p := new(ActiveBackupBond)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ActiveBackupBond"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -130,33 +128,26 @@ func NewActiveBackupBond() *ActiveBackupBond {
 AOS installation details for the node
 */
 type AosInstallationDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AosImageDetailsItemDiscriminator_ *string `json:"$aosImageDetailsItemDiscriminator,omitempty"`
+	 */AosImageDetailsItemDiscriminator_ *string `json:"$aosImageDetailsItemDiscriminator,omitempty"`
 	/*
-	  Details of the AOS image
-	*/
-	AosImageDetails *OneOfAosInstallationDetailsAosImageDetails `json:"aosImageDetails"`
+	  Details of the AOS image (Required)
+	*/AosImageDetails *OneOfAosInstallationDetailsAosImageDetails `json:"aosImageDetails"`
 	/*
 	  Memory allocation for the CVM in GB. This value will be overridden by FC if it does not fall within the range expected by Foundation Central for the given node
-	*/
-	CvmMemoryGB *int64 `json:"cvmMemoryGB,omitempty"`
+	*/CvmMemoryGB *int64 `json:"cvmMemoryGB,omitempty"`
 	/*
 	  List of DNS servers for the CVM
-	*/
-	NameServers []import1.IPAddress `json:"nameServers,omitempty"`
-
+	*/NameServers []import1.IPAddress `json:"nameServers,omitempty"`
+	// (Required)
 	NetworkDetails *AosNetworking `json:"networkDetails"`
 	/*
 	  List of NTP servers for the CVM
-	*/
-	NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *AosInstallationDetails) MarshalJSON() ([]byte, error) {
@@ -262,7 +253,7 @@ func NewAosInstallationDetails() *AosInstallationDetails {
 	p := new(AosInstallationDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.AosInstallationDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -293,12 +284,10 @@ func (p *AosInstallationDetails) SetAosImageDetails(v interface{}) error {
 Networking configuration for AOS including management interface
 */
 type AosNetworking struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Management *NetworkDetails `json:"management"`
 }
 
@@ -383,7 +372,7 @@ func NewAosNetworking() *AosNetworking {
 	p := new(AosNetworking)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.AosNetworking"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -393,19 +382,15 @@ func NewAosNetworking() *AosNetworking {
 Authentication details of hardware provider pertaining to API key and API secret
 */
 type ApiKeyAuth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  API key ID for authentication
-	*/
-	ApiKeyId *string `json:"apiKeyId"`
+	  API key ID for authentication (Required)
+	*/ApiKeyId *string `json:"apiKeyId"`
 	/*
 	  API key secret for authentication
-	*/
-	ApiKeySecret *string `json:"apiKeySecret,omitempty"`
+	*/ApiKeySecret *string `json:"apiKeySecret,omitempty"`
 }
 
 func (p *ApiKeyAuth) MarshalJSON() ([]byte, error) {
@@ -493,7 +478,7 @@ func NewApiKeyAuth() *ApiKeyAuth {
 	p := new(ApiKeyAuth)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ApiKeyAuth"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -582,19 +567,15 @@ func (e AuthType) Ref() *AuthType {
 Basic authentication details using username and password
 */
 type BasicAuth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Password for authentication
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
-	  Username for authentication
-	*/
-	Username *string `json:"username"`
+	  Username for authentication (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *BasicAuth) MarshalJSON() ([]byte, error) {
@@ -682,7 +663,7 @@ func NewBasicAuth() *BasicAuth {
 	p := new(BasicAuth)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.BasicAuth"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -692,27 +673,21 @@ func NewBasicAuth() *BasicAuth {
 BMC IP configuration containing IPv4 and IPv6 addressing options
 */
 type BmcIPConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	Ipv4ItemDiscriminator_ *string `json:"$ipv4ItemDiscriminator,omitempty"`
+	 */Ipv4ItemDiscriminator_ *string `json:"$ipv4ItemDiscriminator,omitempty"`
 	/*
 	  IPv4 configuration for the BMC
-	*/
-	Ipv4 *OneOfBmcIPConfigIpv4 `json:"ipv4,omitempty"`
+	*/Ipv4 *OneOfBmcIPConfigIpv4 `json:"ipv4,omitempty"`
 	/*
 
-	 */
-	Ipv6ItemDiscriminator_ *string `json:"$ipv6ItemDiscriminator,omitempty"`
+	 */Ipv6ItemDiscriminator_ *string `json:"$ipv6ItemDiscriminator,omitempty"`
 	/*
 	  IPv6 configuration for the BMC
-	*/
-	Ipv6 *OneOfBmcIPConfigIpv6 `json:"ipv6,omitempty"`
+	*/Ipv6 *OneOfBmcIPConfigIpv6 `json:"ipv6,omitempty"`
 }
 
 func (p *BmcIPConfig) MarshalJSON() ([]byte, error) {
@@ -801,7 +776,7 @@ func NewBmcIPConfig() *BmcIPConfig {
 	p := new(BmcIPConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.BmcIPConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -832,19 +807,15 @@ func (p *BmcIPConfig) SetIpv6(v interface{}) error {
 Network bonding configuration. Choose either Active-Backup bonding for simple failover or LACP bonding for dynamic link aggregation
 */
 type BondSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BondConfigItemDiscriminator_ *string `json:"$bondConfigItemDiscriminator,omitempty"`
+	 */BondConfigItemDiscriminator_ *string `json:"$bondConfigItemDiscriminator,omitempty"`
 	/*
-	  Bond configuration type
-	*/
-	BondConfig *OneOfBondSettingsBondConfig `json:"bondConfig"`
+	  Bond configuration type (Required)
+	*/BondConfig *OneOfBondSettingsBondConfig `json:"bondConfig"`
 }
 
 func (p *BondSettings) MarshalJSON() ([]byte, error) {
@@ -932,7 +903,7 @@ func NewBondSettings() *BondSettings {
 	p := new(BondSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.BondSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1042,47 +1013,36 @@ func (e ChecksumType) Ref() *ChecksumType {
 A secure token used for node authentication and registration with Foundation Central during onboarding
 */
 type ClaimToken struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Time when the claim token was created
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Number of times the claim token has been used for registering nodes
-	*/
-	CurrentUsageCount *int `json:"currentUsageCount,omitempty"`
+	*/CurrentUsageCount *int `json:"currentUsageCount,omitempty"`
 	/*
-	  Expiry time of the claim token
-	*/
-	ExpiryTime *time.Time `json:"expiryTime"`
+	  Expiry time of the claim token (Required)
+	*/ExpiryTime *time.Time `json:"expiryTime"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Maximum number of times the claim token can be used for registering nodes
-	*/
-	MaxUsageCount *int `json:"maxUsageCount"`
+	  Maximum number of times the claim token can be used for registering nodes (Required)
+	*/MaxUsageCount *int `json:"maxUsageCount"`
 	/*
-	  Name of the claim token
-	*/
-	Name *string `json:"name"`
+	  Name of the claim token (Required)
+	*/Name *string `json:"name"`
 	/*
 	  External ID of the owner
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClaimToken) MarshalJSON() ([]byte, error) {
@@ -1202,7 +1162,7 @@ func NewClaimToken() *ClaimToken {
 	p := new(ClaimToken)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ClaimToken"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1212,57 +1172,42 @@ func NewClaimToken() *ClaimToken {
 A node registered with Foundation Central via a claim token, with essential properties captured at registration
 */
 type ClaimTokenNode struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CpuInfo *CpuInfo `json:"cpuInfo,omitempty"`
+	CpuInfo        *CpuInfo               `json:"cpuInfo,omitempty"`
 	/*
 	  Time when the node was discovered in Foundation Central
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId  *string   `json:"extId,omitempty"`
 	HostType *HostType `json:"hostType,omitempty"`
 	/*
 	  Version of the host installed on the node
-	*/
-	HostVersion *string `json:"hostVersion,omitempty"`
+	*/HostVersion *string `json:"hostVersion,omitempty"`
 	/*
-	  Unique identifier array for the node (currently limited to 1 item with NODE_SERIAL type)
-	*/
-	Identifiers []NodeIdentifier `json:"identifiers"`
+	  Unique identifier array for the node (currently limited to 1 item with NODE_SERIAL type) (Required)
+	*/Identifiers []NodeIdentifier `json:"identifiers"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Systems that manage the node
-	*/
-	ManagedBy []ClaimTokenNodeManager `json:"managedBy,omitempty"`
+	*/ManagedBy []ClaimTokenNodeManager `json:"managedBy,omitempty"`
 	/*
-	  Manufacturer of the node hardware
-	*/
-	Manufacturer *string `json:"manufacturer"`
+	  Manufacturer of the node hardware (Required)
+	*/Manufacturer *string `json:"manufacturer"`
 	/*
 	  Total memory available in the node (in GB)
-	*/
-	MemoryGB *int `json:"memoryGB,omitempty"`
+	*/MemoryGB *int `json:"memoryGB,omitempty"`
 	/*
 	  Model of the node
-	*/
-	Model *string `json:"model,omitempty"`
-
+	*/Model        *string             `json:"model,omitempty"`
 	NetworkDetails *NodeNetworkDetails `json:"networkDetails,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClaimTokenNode) MarshalJSON() ([]byte, error) {
@@ -1396,7 +1341,7 @@ func NewClaimTokenNode() *ClaimTokenNode {
 	p := new(ClaimTokenNode)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ClaimTokenNode"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1481,15 +1426,12 @@ func (e ClaimTokenNodeManager) Ref() *ClaimTokenNodeManager {
 Claim token secret details
 */
 type ClaimTokenSecret struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Claim token secret data
-	*/
-	Secret *string `json:"secret"`
+	  Claim token secret data (Required)
+	*/Secret *string `json:"secret"`
 }
 
 func (p *ClaimTokenSecret) MarshalJSON() ([]byte, error) {
@@ -1573,7 +1515,7 @@ func NewClaimTokenSecret() *ClaimTokenSecret {
 	p := new(ClaimTokenSecret)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ClaimTokenSecret"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1583,13 +1525,10 @@ func NewClaimTokenSecret() *ClaimTokenSecret {
 Network details of the component(host or CVM)
 */
 type ComponentNetworkDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ManagementNetwork *NetworkDetails `json:"managementNetwork,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	ManagementNetwork *NetworkDetails        `json:"managementNetwork,omitempty"`
 }
 
 func (p *ComponentNetworkDetails) MarshalJSON() ([]byte, error) {
@@ -1666,29 +1605,24 @@ func NewComponentNetworkDetails() *ComponentNetworkDetails {
 	p := new(ComponentNetworkDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ComponentNetworkDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes/$actions/configure Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes/$actions/configure Post operation
 */
 type ConfigureNodeResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfConfigureNodeResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfConfigureNodeResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ConfigureNodeResponse) MarshalJSON() ([]byte, error) {
@@ -1773,7 +1707,7 @@ func NewConfigureNodeResponse() *ConfigureNodeResponse {
 	p := new(ConfigureNodeResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ConfigureNodeResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1804,19 +1738,15 @@ func (p *ConfigureNodeResponse) SetData(v interface{}) error {
 Details required to apply node-specific configurations in the hardware provider
 */
 type ConfigureNodeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigurationItemDiscriminator_ *string `json:"$configurationItemDiscriminator,omitempty"`
+	 */ConfigurationItemDiscriminator_ *string `json:"$configurationItemDiscriminator,omitempty"`
 	/*
-	  Configuration for configuring a node
-	*/
-	Configuration *OneOfConfigureNodeSpecConfiguration `json:"configuration"`
+	  Configuration for configuring a node (Required)
+	*/Configuration *OneOfConfigureNodeSpecConfiguration `json:"configuration"`
 }
 
 func (p *ConfigureNodeSpec) MarshalJSON() ([]byte, error) {
@@ -1904,7 +1834,7 @@ func NewConfigureNodeSpec() *ConfigureNodeSpec {
 	p := new(ConfigureNodeSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ConfigureNodeSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1935,31 +1865,23 @@ func (p *ConfigureNodeSpec) SetConfiguration(v interface{}) error {
 Configuration details for setting up a server node in the hardware provider
 */
 type ConfigureServerDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BmcIPAddressingConfigItemDiscriminator_ *string `json:"$bmcIPAddressingConfigItemDiscriminator,omitempty"`
+	 */BmcIPAddressingConfigItemDiscriminator_ *string `json:"$bmcIPAddressingConfigItemDiscriminator,omitempty"`
 	/*
 	  BMC IP addressing configuration for the node
-	*/
-	BmcIPAddressingConfig *OneOfConfigureServerDetailsBmcIPAddressingConfig `json:"bmcIPAddressingConfig,omitempty"`
+	*/BmcIPAddressingConfig *OneOfConfigureServerDetailsBmcIPAddressingConfig `json:"bmcIPAddressingConfig,omitempty"`
 	/*
 	  Identifier of the group (e.g., organization or tenant) to which the node belongs. This field is required for Cisco nodes
-	*/
-	GroupId *string `json:"groupId,omitempty"`
+	*/GroupId *string `json:"groupId,omitempty"`
 	/*
-	  External ID of the node
-	*/
-	NodeExtId *string `json:"nodeExtId"`
-
+	  External ID of the node (Required)
+	*/NodeExtId                  *string                       `json:"nodeExtId"`
 	PhysicalNetworkAdapterConfig *PhysicalNetworkAdapterConfig `json:"physicalNetworkAdapterConfig,omitempty"`
-
-	ServerSettingsConfig *ServerSettingsConfig `json:"serverSettingsConfig,omitempty"`
+	ServerSettingsConfig         *ServerSettingsConfig         `json:"serverSettingsConfig,omitempty"`
 }
 
 func (p *ConfigureServerDetails) MarshalJSON() ([]byte, error) {
@@ -2063,7 +1985,7 @@ func NewConfigureServerDetails() *ConfigureServerDetails {
 	p := new(ConfigureServerDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ConfigureServerDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2094,41 +2016,31 @@ func (p *ConfigureServerDetails) SetBmcIPAddressingConfig(v interface{}) error {
 Details of a connection to a hardware provider endpoint, enabling node discovery and management
 */
 type Connection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Access details including endpoint and authentication information
-	*/
-	AccessDetails []ConnectionDetail `json:"accessDetails"`
+	  Access details including endpoint and authentication information (Required)
+	*/AccessDetails []ConnectionDetail `json:"accessDetails"`
 	/*
 	  Creation time of the connection
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
+	*/CreatedTime  *time.Time                `json:"createdTime,omitempty"`
 	DeploymentType *ConnectionDeploymentType `json:"deploymentType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the connection
-	*/
-	Name *string `json:"name"`
+	  Name of the connection (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Region for the connection
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Connection) MarshalJSON() ([]byte, error) {
@@ -2242,7 +2154,7 @@ func NewConnection() *Connection {
 	p := new(Connection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.Connection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2335,27 +2247,21 @@ func (e ConnectionDeploymentType) Ref() *ConnectionDeploymentType {
 Details of a connection including endpoint and authentication
 */
 type ConnectionDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AuthItemDiscriminator_ *string `json:"$authItemDiscriminator,omitempty"`
+	 */AuthItemDiscriminator_ *string `json:"$authItemDiscriminator,omitempty"`
 	/*
-	  Authentication configuration for the connection
-	*/
-	Auth *OneOfConnectionDetailAuth `json:"auth"`
+	  Authentication configuration for the connection (Required)
+	*/Auth *OneOfConnectionDetailAuth `json:"auth"`
 	/*
 
-	 */
-	EndpointItemDiscriminator_ *string `json:"$endpointItemDiscriminator,omitempty"`
+	 */EndpointItemDiscriminator_ *string `json:"$endpointItemDiscriminator,omitempty"`
 	/*
-	  Endpoint configuration for the connection
-	*/
-	Endpoint *OneOfConnectionDetailEndpoint `json:"endpoint"`
+	  Endpoint configuration for the connection (Required)
+	*/Endpoint *OneOfConnectionDetailEndpoint `json:"endpoint"`
 }
 
 func (p *ConnectionDetail) MarshalJSON() ([]byte, error) {
@@ -2453,7 +2359,7 @@ func NewConnectionDetail() *ConnectionDetail {
 	p := new(ConnectionDetail)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ConnectionDetail"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2481,41 +2387,31 @@ func (p *ConnectionDetail) SetAuth(v interface{}) error {
 }
 
 type ConnectionProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Access details including endpoint and authentication information
-	*/
-	AccessDetails []ConnectionDetail `json:"accessDetails"`
+	  Access details including endpoint and authentication information (Required)
+	*/AccessDetails []ConnectionDetail `json:"accessDetails"`
 	/*
 	  Creation time of the connection
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
+	*/CreatedTime  *time.Time                `json:"createdTime,omitempty"`
 	DeploymentType *ConnectionDeploymentType `json:"deploymentType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the connection
-	*/
-	Name *string `json:"name"`
+	  Name of the connection (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Region for the connection
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ConnectionProjection) MarshalJSON() ([]byte, error) {
@@ -2629,7 +2525,7 @@ func NewConnectionProjection() *ConnectionProjection {
 	p := new(ConnectionProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ConnectionProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2639,31 +2535,24 @@ func NewConnectionProjection() *ConnectionProjection {
 CPU hardware details
 */
 type CpuInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  CPU clock speed in GHz
-	*/
-	CapacityGHz *float32 `json:"capacityGHz,omitempty"`
+	*/CapacityGHz *float32 `json:"capacityGHz,omitempty"`
 	/*
 	  Number of logical CPU cores
-	*/
-	LogicalCoreCount *int `json:"logicalCoreCount,omitempty"`
+	*/LogicalCoreCount *int `json:"logicalCoreCount,omitempty"`
 	/*
 	  Manufacturer of the CPU (e.g., Intel, AMD)
-	*/
-	Manufacturer *string `json:"manufacturer,omitempty"`
+	*/Manufacturer *string `json:"manufacturer,omitempty"`
 	/*
 	  Model name of the CPU
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  Number of CPU sockets in the node
-	*/
-	SocketCount *int `json:"socketCount,omitempty"`
+	*/SocketCount *int `json:"socketCount,omitempty"`
 }
 
 func (p *CpuInfo) MarshalJSON() ([]byte, error) {
@@ -2756,29 +2645,24 @@ func NewCpuInfo() *CpuInfo {
 	p := new(CpuInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.CpuInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens Post operation
 */
 type CreateClaimTokenApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateClaimTokenApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateClaimTokenApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CreateClaimTokenApiResponse) MarshalJSON() ([]byte, error) {
@@ -2863,7 +2747,7 @@ func NewCreateClaimTokenApiResponse() *CreateClaimTokenApiResponse {
 	p := new(CreateClaimTokenApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.CreateClaimTokenApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2891,22 +2775,17 @@ func (p *CreateClaimTokenApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections Post operation
 */
 type CreateConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CreateConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -2991,7 +2870,7 @@ func NewCreateConnectionApiResponse() *CreateConnectionApiResponse {
 	p := new(CreateConnectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.CreateConnectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3019,22 +2898,17 @@ func (p *CreateConnectionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/images Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/images Post operation
 */
 type CreateImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *CreateImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -3119,7 +2993,7 @@ func NewCreateImageApiResponse() *CreateImageApiResponse {
 	p := new(CreateImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.CreateImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3147,22 +3021,17 @@ func (p *CreateImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes Post operation
 */
 type CreateNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *CreateNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -3247,7 +3116,7 @@ func NewCreateNodeApiResponse() *CreateNodeApiResponse {
 	p := new(CreateNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.CreateNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3275,22 +3144,17 @@ func (p *CreateNodeApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/patched-images Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/patched-images Post operation
 */
 type CreatePatchedImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreatePatchedImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreatePatchedImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *CreatePatchedImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -3375,7 +3239,7 @@ func NewCreatePatchedImageApiResponse() *CreatePatchedImageApiResponse {
 	p := new(CreatePatchedImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.CreatePatchedImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3406,21 +3270,16 @@ func (p *CreatePatchedImageApiResponse) SetData(v interface{}) error {
 Configuration details for the CVM (Controller VM) layer. Includes network settings (IP, gateway, VLAN), DNS servers, and NTP servers
 */
 type CvmReconfigurationDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of DNS servers for the CVM
-	*/
-	NameServers []import1.IPAddress `json:"nameServers,omitempty"`
-
-	NetworkDetails *AosNetworking `json:"networkDetails,omitempty"`
+	*/NameServers  []import1.IPAddress `json:"nameServers,omitempty"`
+	NetworkDetails *AosNetworking      `json:"networkDetails,omitempty"`
 	/*
 	  List of NTP servers for the CVM
-	*/
-	NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *CvmReconfigurationDetails) MarshalJSON() ([]byte, error) {
@@ -3505,29 +3364,24 @@ func NewCvmReconfigurationDetails() *CvmReconfigurationDetails {
 	p := new(CvmReconfigurationDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.CvmReconfigurationDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens/{extId} Delete operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens/{extId} Delete operation
 */
 type DeleteClaimTokenApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteClaimTokenApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteClaimTokenApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteClaimTokenApiResponse) MarshalJSON() ([]byte, error) {
@@ -3612,7 +3466,7 @@ func NewDeleteClaimTokenApiResponse() *DeleteClaimTokenApiResponse {
 	p := new(DeleteClaimTokenApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DeleteClaimTokenApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3640,22 +3494,17 @@ func (p *DeleteClaimTokenApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId} Delete operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId} Delete operation
 */
 type DeleteConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -3740,7 +3589,7 @@ func NewDeleteConnectionApiResponse() *DeleteConnectionApiResponse {
 	p := new(DeleteConnectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DeleteConnectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3768,22 +3617,17 @@ func (p *DeleteConnectionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/images/{extId} Delete operation
+REST response for all response codes in API path /lifecycle/v4.4/config/images/{extId} Delete operation
 */
 type DeleteImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *DeleteImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -3868,7 +3712,7 @@ func NewDeleteImageApiResponse() *DeleteImageApiResponse {
 	p := new(DeleteImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DeleteImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3896,22 +3740,17 @@ func (p *DeleteImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes/{extId} Delete operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes/{extId} Delete operation
 */
 type DeleteNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -3996,7 +3835,7 @@ func NewDeleteNodeApiResponse() *DeleteNodeApiResponse {
 	p := new(DeleteNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DeleteNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4024,22 +3863,17 @@ func (p *DeleteNodeApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/patched-images/{extId} Delete operation
+REST response for all response codes in API path /lifecycle/v4.4/config/patched-images/{extId} Delete operation
 */
 type DeletePatchedImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeletePatchedImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeletePatchedImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *DeletePatchedImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -4124,7 +3958,7 @@ func NewDeletePatchedImageApiResponse() *DeletePatchedImageApiResponse {
 	p := new(DeletePatchedImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DeletePatchedImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4155,15 +3989,12 @@ func (p *DeletePatchedImageApiResponse) SetData(v interface{}) error {
 Specification for discovering nodes from a hardware provider connection
 */
 type DiscoverNodesSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of group IDs to refresh resources for. Mandatory param if it's cisco connection
-	*/
-	GroupIds []string `json:"groupIds,omitempty"`
+	*/GroupIds []string `json:"groupIds,omitempty"`
 }
 
 func (p *DiscoverNodesSpec) MarshalJSON() ([]byte, error) {
@@ -4240,7 +4071,7 @@ func NewDiscoverNodesSpec() *DiscoverNodesSpec {
 	p := new(DiscoverNodesSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DiscoverNodesSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4250,53 +4081,39 @@ func NewDiscoverNodesSpec() *DiscoverNodesSpec {
 Information about a discovered node from a hardware provider
 */
 type DiscoveredNode struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BmcIp *import1.IPAddress `json:"bmcIp,omitempty"`
-
-	CpuInfo *CpuInfo `json:"cpuInfo,omitempty"`
+	BmcIp          *import1.IPAddress     `json:"bmcIp,omitempty"`
+	CpuInfo        *CpuInfo               `json:"cpuInfo,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Unique identifier array for the discovered node (currently limited to 1 item with NODE_SERIAL type)
-	*/
-	Identifiers []NodeIdentifier `json:"identifiers,omitempty"`
+	*/Identifiers []NodeIdentifier `json:"identifiers,omitempty"`
 	/*
-	  Time when the discovered node was last refreshed
-	*/
-	LastRefreshedTime *time.Time `json:"lastRefreshedTime"`
+	  Time when the discovered node was last refreshed (Required)
+	*/LastRefreshedTime *time.Time `json:"lastRefreshedTime"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Systems that manage this node
-	*/
-	ManagedBy []ManagedBy `json:"managedBy,omitempty"`
+	*/ManagedBy []ManagedBy `json:"managedBy,omitempty"`
 	/*
 	  Manufacturer of the discovered node
-	*/
-	Manufacturer *string `json:"manufacturer,omitempty"`
+	*/Manufacturer *string `json:"manufacturer,omitempty"`
 	/*
 	  Memory capacity in GB
-	*/
-	MemoryGB *int `json:"memoryGB,omitempty"`
+	*/MemoryGB *int `json:"memoryGB,omitempty"`
 	/*
 	  Model of the discovered node
-	*/
-	Model *string `json:"model,omitempty"`
-
+	*/Model      *string           `json:"model,omitempty"`
 	ProviderData *NodeProviderData `json:"providerData,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DiscoveredNode) MarshalJSON() ([]byte, error) {
@@ -4424,7 +4241,7 @@ func NewDiscoveredNode() *DiscoveredNode {
 	p := new(DiscoveredNode)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DiscoveredNode"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4434,27 +4251,21 @@ func NewDiscoveredNode() *DiscoveredNode {
 Mapping between unified attribute names and vendor-specific attribute names
 */
 type DisplayNameMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Vendor-specific attribute name for domain
-	*/
-	Domain *string `json:"domain,omitempty"`
+	*/Domain *string `json:"domain,omitempty"`
 	/*
 	  Vendor-specific attribute name for groups
-	*/
-	Groups *string `json:"groups,omitempty"`
+	*/Groups *string `json:"groups,omitempty"`
 	/*
 	  Vendor-specific attribute name for mode
-	*/
-	Mode *string `json:"mode,omitempty"`
+	*/Mode *string `json:"mode,omitempty"`
 	/*
 	  Vendor-specific attribute name for tags
-	*/
-	Tags *string `json:"tags,omitempty"`
+	*/Tags *string `json:"tags,omitempty"`
 }
 
 func (p *DisplayNameMapping) MarshalJSON() ([]byte, error) {
@@ -4543,7 +4354,7 @@ func NewDisplayNameMapping() *DisplayNameMapping {
 	p := new(DisplayNameMapping)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.DisplayNameMapping"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4553,47 +4364,35 @@ func NewDisplayNameMapping() *DisplayNameMapping {
 Extended provider-specific data for the node including recommended network groups and node position
 */
 type ExtendedNodeProviderData struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DisplayNameMapping *DisplayNameMapping `json:"displayNameMapping,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	DisplayNameMapping *DisplayNameMapping    `json:"displayNameMapping,omitempty"`
 	/*
 	  Domain of the discovered node
-	*/
-	Domain *string `json:"domain,omitempty"`
+	*/Domain *string `json:"domain,omitempty"`
 	/*
 	  Groups associated with the discovered node
-	*/
-	Groups []Group `json:"groups,omitempty"`
+	*/Groups []Group `json:"groups,omitempty"`
 	/*
 	  Indicates if the node is available
-	*/
-	IsAvailable *bool `json:"isAvailable,omitempty"`
+	*/IsAvailable *bool `json:"isAvailable,omitempty"`
 	/*
 	  Indicates if the node is configured
-	*/
-	IsConfigured *bool `json:"isConfigured,omitempty"`
+	*/IsConfigured *bool `json:"isConfigured,omitempty"`
 	/*
 	  Mode of the discovered node
-	*/
-	Mode *string `json:"mode,omitempty"`
+	*/Mode *string `json:"mode,omitempty"`
 	/*
 	  Name of the discovered node
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Physical position of the node in the hardware provider
-	*/
-	NodePosition *string `json:"nodePosition,omitempty"`
-
+	*/NodePosition          *string                  `json:"nodePosition,omitempty"`
 	PhysicalNetworkAdapters *PhysicalNetworkAdapters `json:"physicalNetworkAdapters,omitempty"`
 	/*
 	  Tags associated with the discovered node
-	*/
-	Tags []import1.KVStringPair `json:"tags,omitempty"`
+	*/Tags []import1.KVStringPair `json:"tags,omitempty"`
 }
 
 func (p *ExtendedNodeProviderData) MarshalJSON() ([]byte, error) {
@@ -4706,7 +4505,7 @@ func NewExtendedNodeProviderData() *ExtendedNodeProviderData {
 	p := new(ExtendedNodeProviderData)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ExtendedNodeProviderData"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4804,22 +4603,17 @@ func (e FileStatus) Ref() *FileStatus {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens/{extId} Get operation
 */
 type GetClaimTokenApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetClaimTokenApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetClaimTokenApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetClaimTokenApiResponse) MarshalJSON() ([]byte, error) {
@@ -4904,7 +4698,7 @@ func NewGetClaimTokenApiResponse() *GetClaimTokenApiResponse {
 	p := new(GetClaimTokenApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetClaimTokenApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4932,22 +4726,17 @@ func (p *GetClaimTokenApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens/{extId}/secret Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens/{extId}/secret Get operation
 */
 type GetClaimTokenSecretApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetClaimTokenSecretApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetClaimTokenSecretApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetClaimTokenSecretApiResponse) MarshalJSON() ([]byte, error) {
@@ -5032,7 +4821,7 @@ func NewGetClaimTokenSecretApiResponse() *GetClaimTokenSecretApiResponse {
 	p := new(GetClaimTokenSecretApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetClaimTokenSecretApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5060,22 +4849,17 @@ func (p *GetClaimTokenSecretApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId} Get operation
 */
 type GetConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -5160,7 +4944,7 @@ func NewGetConnectionApiResponse() *GetConnectionApiResponse {
 	p := new(GetConnectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetConnectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5188,22 +4972,17 @@ func (p *GetConnectionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes/{extId} Get operation
 */
 type GetConnectionNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetConnectionNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetConnectionNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetConnectionNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -5288,7 +5067,7 @@ func NewGetConnectionNodeApiResponse() *GetConnectionNodeApiResponse {
 	p := new(GetConnectionNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetConnectionNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5316,22 +5095,17 @@ func (p *GetConnectionNodeApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{extId} Get operation
 */
 type GetHardwareProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetHardwareProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetHardwareProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetHardwareProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -5416,7 +5190,7 @@ func NewGetHardwareProviderApiResponse() *GetHardwareProviderApiResponse {
 	p := new(GetHardwareProviderApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetHardwareProviderApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5444,22 +5218,17 @@ func (p *GetHardwareProviderApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/images/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/images/{extId} Get operation
 */
 type GetImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -5544,7 +5313,7 @@ func NewGetImageApiResponse() *GetImageApiResponse {
 	p := new(GetImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5572,22 +5341,17 @@ func (p *GetImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools/{extId} Get operation
 */
 type GetIpPoolApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetIpPoolApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetIpPoolApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetIpPoolApiResponse) MarshalJSON() ([]byte, error) {
@@ -5672,7 +5436,7 @@ func NewGetIpPoolApiResponse() *GetIpPoolApiResponse {
 	p := new(GetIpPoolApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetIpPoolApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5700,22 +5464,17 @@ func (p *GetIpPoolApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools/{extId} Get operation
 */
 type GetMacPoolApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetMacPoolApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetMacPoolApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetMacPoolApiResponse) MarshalJSON() ([]byte, error) {
@@ -5800,7 +5559,7 @@ func NewGetMacPoolApiResponse() *GetMacPoolApiResponse {
 	p := new(GetMacPoolApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetMacPoolApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5828,22 +5587,17 @@ func (p *GetMacPoolApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes/{extId} Get operation
 */
 type GetNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -5928,7 +5682,7 @@ func NewGetNodeApiResponse() *GetNodeApiResponse {
 	p := new(GetNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5956,22 +5710,17 @@ func (p *GetNodeApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens/{claimTokenExtId}/nodes/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens/{claimTokenExtId}/nodes/{extId} Get operation
 */
 type GetNodeByClaimTokenApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNodeByClaimTokenApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNodeByClaimTokenApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetNodeByClaimTokenApiResponse) MarshalJSON() ([]byte, error) {
@@ -6056,7 +5805,7 @@ func NewGetNodeByClaimTokenApiResponse() *GetNodeByClaimTokenApiResponse {
 	p := new(GetNodeByClaimTokenApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetNodeByClaimTokenApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6084,22 +5833,17 @@ func (p *GetNodeByClaimTokenApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/patched-images/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/patched-images/{extId} Get operation
 */
 type GetPatchedImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetPatchedImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetPatchedImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetPatchedImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -6184,7 +5928,7 @@ func NewGetPatchedImageApiResponse() *GetPatchedImageApiResponse {
 	p := new(GetPatchedImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetPatchedImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6212,22 +5956,17 @@ func (p *GetPatchedImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools/{extId} Get operation
 */
 type GetServerIdentityPoolApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetServerIdentityPoolApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetServerIdentityPoolApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetServerIdentityPoolApiResponse) MarshalJSON() ([]byte, error) {
@@ -6312,7 +6051,7 @@ func NewGetServerIdentityPoolApiResponse() *GetServerIdentityPoolApiResponse {
 	p := new(GetServerIdentityPoolApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.GetServerIdentityPoolApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6343,19 +6082,15 @@ func (p *GetServerIdentityPoolApiResponse) SetData(v interface{}) error {
 Group information
 */
 type Group struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ID of the group
-	*/
-	Id *string `json:"id,omitempty"`
+	*/Id *string `json:"id,omitempty"`
 	/*
 	  Name of the group
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *Group) MarshalJSON() ([]byte, error) {
@@ -6436,7 +6171,7 @@ func NewGroup() *Group {
 	p := new(Group)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.Group"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6446,41 +6181,32 @@ func NewGroup() *Group {
 Details of a hardware provider integration, such as a bare-metal or data center management system
 */
 type HardwareProvider struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Supported authentication types for the hardware provider
-	*/
-	AuthTypes []AuthType `json:"authTypes"`
+	  Supported authentication types for the hardware provider (Required)
+	*/AuthTypes []AuthType `json:"authTypes"`
 	/*
-	  Number of available connections for the hardware provider
-	*/
-	AvailableConnectionCount *int `json:"availableConnectionCount"`
+	  Number of available connections for the hardware provider (Required)
+	*/AvailableConnectionCount *int `json:"availableConnectionCount"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the hardware provider
-	*/
-	Name *string `json:"name"`
+	  Name of the hardware provider (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *HardwareProviderType `json:"type"`
 	/*
-	  Vendor of the hardware provider
-	*/
-	Vendor *string `json:"vendor"`
+	  Vendor of the hardware provider (Required)
+	*/Vendor *string `json:"vendor"`
 }
 
 func (p *HardwareProvider) MarshalJSON() ([]byte, error) {
@@ -6600,7 +6326,7 @@ func NewHardwareProvider() *HardwareProvider {
 	p := new(HardwareProvider)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HardwareProvider"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6689,33 +6415,26 @@ func (e HardwareProviderType) Ref() *HardwareProviderType {
 Hypervisor installation details for HCI configuration
 */
 type HciHypervisorDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Hostname of the hypervisor or host OS
-	*/
-	Hostname *string `json:"hostname"`
+	  Hostname of the hypervisor or host OS (Required)
+	*/Hostname *string `json:"hostname"`
 	/*
 
-	 */
-	ImageDetailsItemDiscriminator_ *string `json:"$imageDetailsItemDiscriminator,omitempty"`
+	 */ImageDetailsItemDiscriminator_ *string `json:"$imageDetailsItemDiscriminator,omitempty"`
 	/*
-	  Details of the hypervisor image to be installed on the node
-	*/
-	ImageDetails *OneOfHciHypervisorDetailsImageDetails `json:"imageDetails"`
+	  Details of the hypervisor image to be installed on the node (Required)
+	*/ImageDetails *OneOfHciHypervisorDetailsImageDetails `json:"imageDetails"`
 	/*
 	  List of nameserver IP addresses to be used by the host
-	*/
-	NameServers []import1.IPAddress `json:"nameServers,omitempty"`
-
+	*/NameServers []import1.IPAddress `json:"nameServers,omitempty"`
+	// (Required)
 	NetworkDetails *HciHypervisorNetworking `json:"networkDetails"`
 	/*
 	  List of NTP server IP addresses to be used by the host
-	*/
-	NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *HciHypervisorDetails) MarshalJSON() ([]byte, error) {
@@ -6823,7 +6542,7 @@ func NewHciHypervisorDetails() *HciHypervisorDetails {
 	p := new(HciHypervisorDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HciHypervisorDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6854,12 +6573,10 @@ func (p *HciHypervisorDetails) SetImageDetails(v interface{}) error {
 Networking configuration for HCI hypervisor including management interface
 */
 type HciHypervisorNetworking struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Management *ManagementNetwork `json:"management"`
 }
 
@@ -6944,7 +6661,7 @@ func NewHciHypervisorNetworking() *HciHypervisorNetworking {
 	p := new(HciHypervisorNetworking)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HciHypervisorNetworking"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6954,14 +6671,12 @@ func NewHciHypervisorNetworking() *HciHypervisorNetworking {
 Hyper Converged Infrastructure imaging configuration including hypervisor and AOS details
 */
 type HciImagingDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	AosDetails *AosInstallationDetails `json:"aosDetails"`
-
+	// (Required)
 	HypervisorDetails *HciHypervisorDetails `json:"hypervisorDetails"`
 }
 
@@ -7052,7 +6767,7 @@ func NewHciImagingDetails() *HciImagingDetails {
 	p := new(HciImagingDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HciImagingDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7062,25 +6777,20 @@ func NewHciImagingDetails() *HciImagingDetails {
 Configuration of the hypervisor or host OS used for patching
 */
 type HostConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Hostname of the hypervisor or host OS
-	*/
-	Hostname *string `json:"hostname"`
+	  Hostname of the hypervisor or host OS (Required)
+	*/Hostname *string `json:"hostname"`
 	/*
 	  List of nameserver IP addresses to be used by the host
-	*/
-	Nameservers []import1.IPAddress `json:"nameservers,omitempty"`
-
+	*/Nameservers []import1.IPAddress `json:"nameservers,omitempty"`
+	// (Required)
 	NetworkDetails *HostNetworkDetails `json:"networkDetails"`
 	/*
 	  List of NTP server IP addresses to be used by the host
-	*/
-	Ntpservers []import1.IPAddressOrFQDN `json:"ntpservers,omitempty"`
+	*/Ntpservers []import1.IPAddressOrFQDN `json:"ntpservers,omitempty"`
 }
 
 func (p *HostConfiguration) MarshalJSON() ([]byte, error) {
@@ -7178,7 +6888,7 @@ func NewHostConfiguration() *HostConfiguration {
 	p := new(HostConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HostConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7188,19 +6898,15 @@ func NewHostConfiguration() *HostConfiguration {
 Hypervisor or host OS installation details of the node
 */
 type HostInstallationDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External ID of a patched hypervisor or host OS image
-	*/
-	PatchedImageExtId *string `json:"patchedImageExtId"`
+	  External ID of a patched hypervisor or host OS image (Required)
+	*/PatchedImageExtId *string `json:"patchedImageExtId"`
 	/*
 	  URL of the patched image to be installed on the node. If the URL is provided, nodes download the image from the given URL instead of downloading it from Foundation Central
-	*/
-	PatchedImageUrl *string `json:"patchedImageUrl,omitempty"`
+	*/PatchedImageUrl *string `json:"patchedImageUrl,omitempty"`
 }
 
 func (p *HostInstallationDetails) MarshalJSON() ([]byte, error) {
@@ -7288,7 +6994,7 @@ func NewHostInstallationDetails() *HostInstallationDetails {
 	p := new(HostInstallationDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HostInstallationDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7298,29 +7004,21 @@ func NewHostInstallationDetails() *HostInstallationDetails {
 Details of the management network for the workflow
 */
 type HostManagementNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of physical adapters of a server
-	*/
-	Adapters []PhysicalAdapter `json:"adapters,omitempty"`
-
-	BondSettings *BondSettings `json:"bondSettings,omitempty"`
-
-	Gateway *import1.IPAddress `json:"gateway,omitempty"`
-
-	Ip *import1.IPAddress `json:"ip,omitempty"`
+	*/Adapters   []PhysicalAdapter  `json:"adapters,omitempty"`
+	BondSettings *BondSettings      `json:"bondSettings,omitempty"`
+	Gateway      *import1.IPAddress `json:"gateway,omitempty"`
+	Ip           *import1.IPAddress `json:"ip,omitempty"`
 	/*
 	  Maximum transmission unit of the management network
-	*/
-	MtuBytes *int `json:"mtuBytes,omitempty"`
+	*/MtuBytes *int `json:"mtuBytes,omitempty"`
 	/*
 	  VLAN ID of the network
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *HostManagementNetwork) MarshalJSON() ([]byte, error) {
@@ -7417,7 +7115,7 @@ func NewHostManagementNetwork() *HostManagementNetwork {
 	p := new(HostManagementNetwork)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HostManagementNetwork"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7427,13 +7125,10 @@ func NewHostManagementNetwork() *HostManagementNetwork {
 Details of the host network
 */
 type HostNetworkDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Management *ManagementNetwork `json:"management,omitempty"`
+	Management     *ManagementNetwork     `json:"management,omitempty"`
 }
 
 func (p *HostNetworkDetails) MarshalJSON() ([]byte, error) {
@@ -7510,7 +7205,7 @@ func NewHostNetworkDetails() *HostNetworkDetails {
 	p := new(HostNetworkDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HostNetworkDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7520,25 +7215,19 @@ func NewHostNetworkDetails() *HostNetworkDetails {
 Configuration details for the host layer (hypervisor). Includes network settings (IP, gateway, VLAN, bond), DNS servers, NTP servers, and hostname
 */
 type HostReconfigurationDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Hostname of the hypervisor or host OS
-	*/
-	Hostname *string `json:"hostname,omitempty"`
+	*/Hostname *string `json:"hostname,omitempty"`
 	/*
 	  List of nameserver IP addresses to be used by the host
-	*/
-	NameServers []import1.IPAddress `json:"nameServers,omitempty"`
-
+	*/NameServers  []import1.IPAddress `json:"nameServers,omitempty"`
 	NetworkDetails *HostNetworkDetails `json:"networkDetails,omitempty"`
 	/*
 	  List of NTP server IP addresses to be used by the host
-	*/
-	NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *HostReconfigurationDetails) MarshalJSON() ([]byte, error) {
@@ -7627,7 +7316,7 @@ func NewHostReconfigurationDetails() *HostReconfigurationDetails {
 	p := new(HostReconfigurationDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.HostReconfigurationDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7716,19 +7405,15 @@ func (e HostType) Ref() *HostType {
 IP configuration using a pool of IP addresses from the hardware provider
 */
 type IPPoolConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Unique identifier (UUID) of the IP pool
-	*/
-	IpPoolExtId *string `json:"ipPoolExtId,omitempty"`
+	*/IpPoolExtId *string `json:"ipPoolExtId,omitempty"`
 	/*
 	  Configuration for a single VLAN identifier
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *IPPoolConfig) MarshalJSON() ([]byte, error) {
@@ -7809,7 +7494,7 @@ func NewIPPoolConfig() *IPPoolConfig {
 	p := new(IPPoolConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.IPPoolConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7819,63 +7504,48 @@ func NewIPPoolConfig() *IPPoolConfig {
 Details of an installer image containing AOS and hypervisor software for node provisioning
 */
 type Image struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Certificate chain for the image URL
-	*/
-	CertificateChain *string `json:"certificateChain,omitempty"`
+	*/CertificateChain *string `json:"certificateChain,omitempty"`
 	/*
 
-	 */
-	ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
+	 */ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
 	/*
 	  Checksum value of the image. This is required and applicable only for AHV images
-	*/
-	Checksum *OneOfImageChecksum `json:"checksum,omitempty"`
+	*/Checksum *OneOfImageChecksum `json:"checksum,omitempty"`
 	/*
 	  Time when the image entity was created
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId    *string     `json:"extId,omitempty"`
 	FileStatus *FileStatus `json:"fileStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  URL from where the image metadata can be downloaded for an AOS image
-	*/
-	MetadataDownloadUrl *string `json:"metadataDownloadUrl,omitempty"`
-
-	MetadataStatus *MetadataStatus `json:"metadataStatus,omitempty"`
+	*/MetadataDownloadUrl *string         `json:"metadataDownloadUrl,omitempty"`
+	MetadataStatus        *MetadataStatus `json:"metadataStatus,omitempty"`
 	/*
-	  Name of the image. This field is required when creating an image
-	*/
-	Name *string `json:"name"`
-
+	  Name of the image. This field is required when creating an image (Required)
+	*/Name *string `json:"name"`
+	// (Required)
 	Source *ImageSource `json:"source"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *ImageType `json:"type"`
 	/*
 	  URL from where the image can be downloaded. This can be provided only through the update operation and only for images with REMOTE_URL as the source type
-	*/
-	Url *string `json:"url,omitempty"`
+	*/Url *string `json:"url,omitempty"`
 	/*
 	  Version of the image
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *Image) MarshalJSON() ([]byte, error) {
@@ -8019,7 +7689,7 @@ func NewImage() *Image {
 	p := new(Image)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.Image"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8050,15 +7720,12 @@ func (p *Image) SetChecksum(v interface{}) error {
 MD5 checksum for the image. This is required and applicable only for AHV images
 */
 type ImageMd5Checksum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  MD5 checksum value in hexadecimal format (32 characters)
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  MD5 checksum value in hexadecimal format (32 characters) (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *ImageMd5Checksum) MarshalJSON() ([]byte, error) {
@@ -8142,29 +7809,24 @@ func NewImageMd5Checksum() *ImageMd5Checksum {
 	p := new(ImageMd5Checksum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ImageMd5Checksum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes/{extId}/$actions/image Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes/{extId}/$actions/image Post operation
 */
 type ImageNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfImageNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfImageNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ImageNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -8249,7 +7911,7 @@ func NewImageNodeApiResponse() *ImageNodeApiResponse {
 	p := new(ImageNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ImageNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8280,19 +7942,15 @@ func (p *ImageNodeApiResponse) SetData(v interface{}) error {
 Request specification to image a node
 */
 type ImageNodeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigurationItemDiscriminator_ *string `json:"$configurationItemDiscriminator,omitempty"`
+	 */ConfigurationItemDiscriminator_ *string `json:"$configurationItemDiscriminator,omitempty"`
 	/*
-	  Configuration for imaging a node
-	*/
-	Configuration *OneOfImageNodeSpecConfiguration `json:"configuration"`
+	  Configuration for imaging a node (Required)
+	*/Configuration *OneOfImageNodeSpecConfiguration `json:"configuration"`
 }
 
 func (p *ImageNodeSpec) MarshalJSON() ([]byte, error) {
@@ -8380,7 +8038,7 @@ func NewImageNodeSpec() *ImageNodeSpec {
 	p := new(ImageNodeSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ImageNodeSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8411,15 +8069,12 @@ func (p *ImageNodeSpec) SetConfiguration(v interface{}) error {
 SHA-256 checksum for the image. This is required and applicable only for AHV images
 */
 type ImageSha256Checksum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  SHA-256 checksum value in hexadecimal format (64 characters)
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  SHA-256 checksum value in hexadecimal format (64 characters) (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *ImageSha256Checksum) MarshalJSON() ([]byte, error) {
@@ -8503,7 +8158,7 @@ func NewImageSha256Checksum() *ImageSha256Checksum {
 	p := new(ImageSha256Checksum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ImageSha256Checksum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8675,15 +8330,11 @@ func (e ImageType) Ref() *ImageType {
 BMC IP addressing configuration with separate in-band and out-of-band options
 */
 type InOutBandBmcIPConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	InBand *BmcIPConfig `json:"inBand,omitempty"`
-
-	OutOfBand *BmcIPConfig `json:"outOfBand,omitempty"`
+	InBand         *BmcIPConfig           `json:"inBand,omitempty"`
+	OutOfBand      *BmcIPConfig           `json:"outOfBand,omitempty"`
 }
 
 func (p *InOutBandBmcIPConfig) MarshalJSON() ([]byte, error) {
@@ -8764,7 +8415,7 @@ func NewInOutBandBmcIPConfig() *InOutBandBmcIPConfig {
 	p := new(InOutBandBmcIPConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.InOutBandBmcIPConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8774,15 +8425,12 @@ func NewInOutBandBmcIPConfig() *InOutBandBmcIPConfig {
 Endpoint configuration using IP addresses
 */
 type IpAddressEndpoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of IP addresses for the endpoint
-	*/
-	IpAddresses []import1.IPAddressOrFQDN `json:"ipAddresses"`
+	  List of IP addresses for the endpoint (Required)
+	*/IpAddresses []import1.IPAddressOrFQDN `json:"ipAddresses"`
 }
 
 func (p *IpAddressEndpoint) MarshalJSON() ([]byte, error) {
@@ -8866,7 +8514,7 @@ func NewIpAddressEndpoint() *IpAddressEndpoint {
 	p := new(IpAddressEndpoint)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.IpAddressEndpoint"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8876,49 +8524,37 @@ func NewIpAddressEndpoint() *IpAddressEndpoint {
 Details of a IP address pool available in the hardware provider
 */
 type IpPool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_        *string                   `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{}    `json:"$unknownFields,omitempty"`
 	DisplayNameMapping *IpPoolDisplayNameMapping `json:"displayNameMapping,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of groups this IP address pool belongs to
-	*/
-	Groups []PoolGroup `json:"groups,omitempty"`
+	*/Groups []PoolGroup `json:"groups,omitempty"`
 	/*
 	  Number of available IPv4 addresses in the IP address pool
-	*/
-	Ipv4AvailableCount *int `json:"ipv4AvailableCount,omitempty"`
+	*/Ipv4AvailableCount *int `json:"ipv4AvailableCount,omitempty"`
 	/*
 	  Number of available IPv6 addresses in the IP address pool
-	*/
-	Ipv6AvailableCount *int `json:"ipv6AvailableCount,omitempty"`
+	*/Ipv6AvailableCount *int `json:"ipv6AvailableCount,omitempty"`
 	/*
-	  Time when the IP address pool was last updated
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime"`
+	  Time when the IP address pool was last updated (Required)
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the IP address pool
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Reference ID of the IP address pool in the hardware provider
-	*/
-	ReferenceId *string `json:"referenceId,omitempty"`
+	*/ReferenceId *string `json:"referenceId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *IpPool) MarshalJSON() ([]byte, error) {
@@ -9038,7 +8674,7 @@ func NewIpPool() *IpPool {
 	p := new(IpPool)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.IpPool"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9048,15 +8684,12 @@ func NewIpPool() *IpPool {
 Mapping between unified attribute names and vendor-specific attribute names for IP address pools
 */
 type IpPoolDisplayNameMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Vendor-specific attribute name for the group of the IP address pool
-	*/
-	Group *string `json:"group,omitempty"`
+	*/Group *string `json:"group,omitempty"`
 }
 
 func (p *IpPoolDisplayNameMapping) MarshalJSON() ([]byte, error) {
@@ -9133,7 +8766,7 @@ func NewIpPoolDisplayNameMapping() *IpPoolDisplayNameMapping {
 	p := new(IpPoolDisplayNameMapping)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.IpPoolDisplayNameMapping"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9143,14 +8776,12 @@ func NewIpPoolDisplayNameMapping() *IpPoolDisplayNameMapping {
 Range of IP addresses
 */
 type IpRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndIp *import1.IPAddress `json:"endIp"`
-
+	// (Required)
 	StartIp *import1.IPAddress `json:"startIp"`
 }
 
@@ -9241,7 +8872,7 @@ func NewIpRange() *IpRange {
 	p := new(IpRange)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.IpRange"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9251,15 +8882,12 @@ func NewIpRange() *IpRange {
 Endpoint configuration using IP ranges
 */
 type IpRangeEndpoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of IP ranges for the endpoint
-	*/
-	IpRanges []IpRange `json:"ipRanges"`
+	  List of IP ranges for the endpoint (Required)
+	*/IpRanges []IpRange `json:"ipRanges"`
 }
 
 func (p *IpRangeEndpoint) MarshalJSON() ([]byte, error) {
@@ -9343,7 +8971,7 @@ func NewIpRangeEndpoint() *IpRangeEndpoint {
 	p := new(IpRangeEndpoint)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.IpRangeEndpoint"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9353,14 +8981,12 @@ func NewIpRangeEndpoint() *IpRangeEndpoint {
 LACP (Link Aggregation Control Protocol) bonding configuration for dynamic link aggregation
 */
 type LacpBond struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	LacpSettings *LacpSettings `json:"lacpSettings"`
-
+	// (Required)
 	Nics *Nics `json:"nics"`
 }
 
@@ -9451,7 +9077,7 @@ func NewLacpBond() *LacpBond {
 	p := new(LacpBond)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.LacpBond"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9540,13 +9166,10 @@ func (e LacpRate) Ref() *LacpRate {
 Details of the LACP settings
 */
 type LacpSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Rate *LacpRate `json:"rate,omitempty"`
+	Rate           *LacpRate              `json:"rate,omitempty"`
 }
 
 func (p *LacpSettings) MarshalJSON() ([]byte, error) {
@@ -9623,29 +9246,24 @@ func NewLacpSettings() *LacpSettings {
 	p := new(LacpSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.LacpSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens Get operation
 */
 type ListClaimTokensApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListClaimTokensApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListClaimTokensApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListClaimTokensApiResponse) MarshalJSON() ([]byte, error) {
@@ -9730,7 +9348,7 @@ func NewListClaimTokensApiResponse() *ListClaimTokensApiResponse {
 	p := new(ListClaimTokensApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListClaimTokensApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9758,22 +9376,17 @@ func (p *ListClaimTokensApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes Get operation
 */
 type ListConnectionNodesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListConnectionNodesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListConnectionNodesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListConnectionNodesApiResponse) MarshalJSON() ([]byte, error) {
@@ -9858,7 +9471,7 @@ func NewListConnectionNodesApiResponse() *ListConnectionNodesApiResponse {
 	p := new(ListConnectionNodesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListConnectionNodesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9886,22 +9499,17 @@ func (p *ListConnectionNodesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections Get operation
 */
 type ListConnectionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListConnectionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListConnectionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListConnectionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -9986,7 +9594,7 @@ func NewListConnectionsApiResponse() *ListConnectionsApiResponse {
 	p := new(ListConnectionsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListConnectionsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10014,22 +9622,17 @@ func (p *ListConnectionsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers Get operation
 */
 type ListHardwareProvidersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListHardwareProvidersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListHardwareProvidersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListHardwareProvidersApiResponse) MarshalJSON() ([]byte, error) {
@@ -10114,7 +9717,7 @@ func NewListHardwareProvidersApiResponse() *ListHardwareProvidersApiResponse {
 	p := new(ListHardwareProvidersApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListHardwareProvidersApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10142,22 +9745,17 @@ func (p *ListHardwareProvidersApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/images Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/images Get operation
 */
 type ListImagesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListImagesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListImagesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListImagesApiResponse) MarshalJSON() ([]byte, error) {
@@ -10242,7 +9840,7 @@ func NewListImagesApiResponse() *ListImagesApiResponse {
 	p := new(ListImagesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListImagesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10270,22 +9868,17 @@ func (p *ListImagesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools Get operation
 */
 type ListIpPoolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListIpPoolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListIpPoolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListIpPoolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -10370,7 +9963,7 @@ func NewListIpPoolsApiResponse() *ListIpPoolsApiResponse {
 	p := new(ListIpPoolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListIpPoolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10398,22 +9991,17 @@ func (p *ListIpPoolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools Get operation
 */
 type ListMacPoolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListMacPoolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListMacPoolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListMacPoolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -10498,7 +10086,7 @@ func NewListMacPoolsApiResponse() *ListMacPoolsApiResponse {
 	p := new(ListMacPoolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListMacPoolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10526,22 +10114,17 @@ func (p *ListMacPoolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes Get operation
 */
 type ListNodesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNodesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNodesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListNodesApiResponse) MarshalJSON() ([]byte, error) {
@@ -10626,7 +10209,7 @@ func NewListNodesApiResponse() *ListNodesApiResponse {
 	p := new(ListNodesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListNodesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10654,22 +10237,17 @@ func (p *ListNodesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens/{claimTokenExtId}/nodes Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens/{claimTokenExtId}/nodes Get operation
 */
 type ListNodesByClaimTokenApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNodesByClaimTokenApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNodesByClaimTokenApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListNodesByClaimTokenApiResponse) MarshalJSON() ([]byte, error) {
@@ -10754,7 +10332,7 @@ func NewListNodesByClaimTokenApiResponse() *ListNodesByClaimTokenApiResponse {
 	p := new(ListNodesByClaimTokenApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListNodesByClaimTokenApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10782,22 +10360,17 @@ func (p *ListNodesByClaimTokenApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/patched-images Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/patched-images Get operation
 */
 type ListPatchedImagesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListPatchedImagesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListPatchedImagesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListPatchedImagesApiResponse) MarshalJSON() ([]byte, error) {
@@ -10882,7 +10455,7 @@ func NewListPatchedImagesApiResponse() *ListPatchedImagesApiResponse {
 	p := new(ListPatchedImagesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListPatchedImagesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10910,22 +10483,17 @@ func (p *ListPatchedImagesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools Get operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools Get operation
 */
 type ListServerIdentityPoolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListServerIdentityPoolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListServerIdentityPoolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListServerIdentityPoolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -11010,7 +10578,7 @@ func NewListServerIdentityPoolsApiResponse() *ListServerIdentityPoolsApiResponse
 	p := new(ListServerIdentityPoolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ListServerIdentityPoolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11041,15 +10609,12 @@ func (p *ListServerIdentityPoolsApiResponse) SetData(v interface{}) error {
 Details of the AOS image managed by Foundation Central
 */
 type LocalAOSImageDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External ID of the AOS image managed by Foundation Central
-	*/
-	ExtId *string `json:"extId"`
+	  External ID of the AOS image managed by Foundation Central (Required)
+	*/ExtId *string `json:"extId"`
 }
 
 func (p *LocalAOSImageDetails) MarshalJSON() ([]byte, error) {
@@ -11133,7 +10698,7 @@ func NewLocalAOSImageDetails() *LocalAOSImageDetails {
 	p := new(LocalAOSImageDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.LocalAOSImageDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11143,15 +10708,12 @@ func NewLocalAOSImageDetails() *LocalAOSImageDetails {
 Details of the uploaded host image
 */
 type LocalHostImageDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External ID of the uploaded host image
-	*/
-	ExtId *string `json:"extId"`
+	  External ID of the uploaded host image (Required)
+	*/ExtId *string `json:"extId"`
 }
 
 func (p *LocalHostImageDetails) MarshalJSON() ([]byte, error) {
@@ -11235,7 +10797,7 @@ func NewLocalHostImageDetails() *LocalHostImageDetails {
 	p := new(LocalHostImageDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.LocalHostImageDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11245,45 +10807,34 @@ func NewLocalHostImageDetails() *LocalHostImageDetails {
 Details of a MAC address pool available in the hardware provider
 */
 type MacPool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of available MAC addresses in the MAC address pool
-	*/
-	AvailableCount *int `json:"availableCount,omitempty"`
-
+	*/AvailableCount   *int                       `json:"availableCount,omitempty"`
 	DisplayNameMapping *MacPoolDisplayNameMapping `json:"displayNameMapping,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of groups this MAC address pool belongs to
-	*/
-	Groups []PoolGroup `json:"groups,omitempty"`
+	*/Groups []PoolGroup `json:"groups,omitempty"`
 	/*
-	  Time when the MAC address pool was last updated
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime"`
+	  Time when the MAC address pool was last updated (Required)
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the MAC address pool
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Reference ID of the MAC address pool in the hardware provider
-	*/
-	ReferenceId *string `json:"referenceId,omitempty"`
+	*/ReferenceId *string `json:"referenceId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *MacPool) MarshalJSON() ([]byte, error) {
@@ -11399,7 +10950,7 @@ func NewMacPool() *MacPool {
 	p := new(MacPool)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.MacPool"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11409,15 +10960,12 @@ func NewMacPool() *MacPool {
 Mapping between unified attribute names and vendor-specific attribute names for MAC address pools
 */
 type MacPoolDisplayNameMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Vendor-specific attribute name for the group of the MAC address pool
-	*/
-	Group *string `json:"group,omitempty"`
+	*/Group *string `json:"group,omitempty"`
 }
 
 func (p *MacPoolDisplayNameMapping) MarshalJSON() ([]byte, error) {
@@ -11494,7 +11042,7 @@ func NewMacPoolDisplayNameMapping() *MacPoolDisplayNameMapping {
 	p := new(MacPoolDisplayNameMapping)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.MacPoolDisplayNameMapping"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11579,25 +11127,18 @@ func (e ManagedBy) Ref() *ManagedBy {
 Details of the management network
 */
 type ManagementNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BondSettings *BondSettings `json:"bondSettings,omitempty"`
-
-	Gateway *import1.IPAddress `json:"gateway,omitempty"`
-
-	Ip *import1.IPAddress `json:"ip,omitempty"`
+	BondSettings   *BondSettings          `json:"bondSettings,omitempty"`
+	Gateway        *import1.IPAddress     `json:"gateway,omitempty"`
+	Ip             *import1.IPAddress     `json:"ip,omitempty"`
 	/*
 	  Maximum transmission unit of the management network
-	*/
-	MtuBytes *int `json:"mtuBytes,omitempty"`
+	*/MtuBytes *int `json:"mtuBytes,omitempty"`
 	/*
 	  VLAN ID of the network
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *ManagementNetwork) MarshalJSON() ([]byte, error) {
@@ -11690,7 +11231,7 @@ func NewManagementNetwork() *ManagementNetwork {
 	p := new(ManagementNetwork)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ManagementNetwork"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11870,19 +11411,14 @@ func (e NetworkAdaptorFecMode) Ref() *NetworkAdaptorFecMode {
 Details of the network
 */
 type NetworkDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Gateway *import1.IPAddress `json:"gateway,omitempty"`
-
-	Ip *import1.IPAddress `json:"ip,omitempty"`
+	Gateway        *import1.IPAddress     `json:"gateway,omitempty"`
+	Ip             *import1.IPAddress     `json:"ip,omitempty"`
 	/*
 	  VLAN ID of the network
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *NetworkDetails) MarshalJSON() ([]byte, error) {
@@ -11967,7 +11503,7 @@ func NewNetworkDetails() *NetworkDetails {
 	p := new(NetworkDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NetworkDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11977,29 +11513,23 @@ func NewNetworkDetails() *NetworkDetails {
 A network group that defines network segmentation with VLANs and physical port mappings
 */
 type NetworkGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Maximum Transmission Unit (MTU) size for the network group
-	*/
-	MtuBytes *int `json:"mtuBytes,omitempty"`
+	*/MtuBytes *int `json:"mtuBytes,omitempty"`
 	/*
-	  Name of the network group
-	*/
-	Name *string `json:"name"`
+	  Name of the network group (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of physical port mappings by MAC address
-	*/
-	PortMappings []PortMapping `json:"portMappings,omitempty"`
-
+	*/PortMappings []PortMapping `json:"portMappings,omitempty"`
+	// (Required)
 	Type *NetworkGroupType `json:"type"`
 	/*
 	  VLAN IDs or VLAN ranges assigned to the network group (e.g., '100' or '100-200')
-	*/
-	Vlans []VlanInfo `json:"vlans,omitempty"`
+	*/Vlans []VlanInfo `json:"vlans,omitempty"`
 }
 
 func (p *NetworkGroup) MarshalJSON() ([]byte, error) {
@@ -12101,7 +11631,7 @@ func NewNetworkGroup() *NetworkGroup {
 	p := new(NetworkGroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NetworkGroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12186,15 +11716,12 @@ func (e NetworkGroupType) Ref() *NetworkGroupType {
 Details of the NICs
 */
 type Nics struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  MAC address of the NIC
-	*/
-	MacAddress []string `json:"macAddress,omitempty"`
+	*/MacAddress []string `json:"macAddress,omitempty"`
 }
 
 func (p *Nics) MarshalJSON() ([]byte, error) {
@@ -12271,7 +11798,7 @@ func NewNics() *Nics {
 	p := new(Nics)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.Nics"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12281,89 +11808,64 @@ func NewNics() *Nics {
 Details of a node managed by Foundation Central, including hardware, network, and lifecycle state
 */
 type Node struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Version of the AOS installed on the node
-	*/
-	AosVersion *string `json:"aosVersion,omitempty"`
+	*/AosVersion *string `json:"aosVersion,omitempty"`
 	/*
 	  Block serial number of the node
-	*/
-	BlockSerialNumber *string `json:"blockSerialNumber,omitempty"`
-
-	CpuInfo *CpuInfo `json:"cpuInfo,omitempty"`
+	*/BlockSerialNumber *string  `json:"blockSerialNumber,omitempty"`
+	CpuInfo             *CpuInfo `json:"cpuInfo,omitempty"`
 	/*
 	  Time when the node was discovered in Foundation Central
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  User tags of the node
-	*/
-	CustomAttributes []string `json:"customAttributes,omitempty"`
-
+	*/CustomAttributes    []string                `json:"customAttributes,omitempty"`
 	CvmConnectivityStatus *NodeConnectivityStatus `json:"cvmConnectivityStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId                *string                 `json:"extId,omitempty"`
 	HostConnectivityStatus *NodeConnectivityStatus `json:"hostConnectivityStatus,omitempty"`
-
-	HostType *HostType `json:"hostType,omitempty"`
+	HostType               *HostType               `json:"hostType,omitempty"`
 	/*
 	  Version of the host installed on the node
-	*/
-	HostVersion *string `json:"hostVersion,omitempty"`
+	*/HostVersion *string `json:"hostVersion,omitempty"`
 	/*
 	  Hostname of the node
-	*/
-	Hostname *string `json:"hostname,omitempty"`
+	*/Hostname *string `json:"hostname,omitempty"`
 	/*
-	  Unique identifier array for the node (currently limited to 1 item with NODE_SERIAL type)
-	*/
-	Identifiers []NodeIdentifier `json:"identifiers"`
+	  Unique identifier array for the node (currently limited to 1 item with NODE_SERIAL type) (Required)
+	*/Identifiers []NodeIdentifier `json:"identifiers"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Manufacturer of the node
-	*/
-	Manufacturer *string `json:"manufacturer"`
+	  Manufacturer of the node (Required)
+	*/Manufacturer *string `json:"manufacturer"`
 	/*
 	  Total memory available in the node (in GB)
-	*/
-	MemoryGB *int `json:"memoryGB,omitempty"`
+	*/MemoryGB *int `json:"memoryGB,omitempty"`
 	/*
 	  Model of the node
-	*/
-	Model *string `json:"model,omitempty"`
-
+	*/Model        *string             `json:"model,omitempty"`
 	NetworkDetails *NodeNetworkDetails `json:"networkDetails,omitempty"`
 	/*
 	  External ID of the owner
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  External ID of the provider connection of the node
-	*/
-	ProviderConnectionExtId *string `json:"providerConnectionExtId,omitempty"`
-
-	ProviderData *ExtendedNodeProviderData `json:"providerData,omitempty"`
+	*/ProviderConnectionExtId *string                   `json:"providerConnectionExtId,omitempty"`
+	ProviderData              *ExtendedNodeProviderData `json:"providerData,omitempty"`
 	/*
 	  External ID of the provider of the node
-	*/
-	ProviderExtId *string `json:"providerExtId,omitempty"`
-
-	State *NodeState `json:"state,omitempty"`
+	*/ProviderExtId *string    `json:"providerExtId,omitempty"`
+	State           *NodeState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Node) MarshalJSON() ([]byte, error) {
@@ -12537,7 +12039,7 @@ func NewNode() *Node {
 	p := new(Node)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.Node"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12547,17 +12049,13 @@ func NewNode() *Node {
 Configuration of the node imaged using the patched image
 */
 type NodeConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	HostConfiguration *HostConfiguration `json:"hostConfiguration,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	HostConfiguration *HostConfiguration     `json:"hostConfiguration,omitempty"`
 	/*
-	  External ID of the node
-	*/
-	NodeExtId *string `json:"nodeExtId"`
+	  External ID of the node (Required)
+	*/NodeExtId *string `json:"nodeExtId"`
 }
 
 func (p *NodeConfiguration) MarshalJSON() ([]byte, error) {
@@ -12645,7 +12143,7 @@ func NewNodeConfiguration() *NodeConfiguration {
 	p := new(NodeConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NodeConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12742,17 +12240,14 @@ func (e NodeConnectivityStatus) Ref() *NodeConnectivityStatus {
 Node unique identifier object containing type and value
 */
 type NodeIdentifier struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Type *NodeIdentifierType `json:"type"`
 	/*
-	  Unique identifier value of the node
-	*/
-	Value *string `json:"value"`
+	  Unique identifier value of the node (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *NodeIdentifier) MarshalJSON() ([]byte, error) {
@@ -12842,7 +12337,7 @@ func NewNodeIdentifier() *NodeIdentifier {
 	p := new(NodeIdentifier)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NodeIdentifier"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12927,15 +12422,12 @@ func (e NodeIdentifierType) Ref() *NodeIdentifierType {
 Reference to a node by its external ID
 */
 type NodeInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External ID of the node
-	*/
-	ExtId *string `json:"extId"`
+	  External ID of the node (Required)
+	*/ExtId *string `json:"extId"`
 }
 
 func (p *NodeInfo) MarshalJSON() ([]byte, error) {
@@ -13019,7 +12511,7 @@ func NewNodeInfo() *NodeInfo {
 	p := new(NodeInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NodeInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13029,17 +12521,12 @@ func NewNodeInfo() *NodeInfo {
 Network details of the host and CVM present on the node, if installed
 */
 type NodeNetworkDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Bmc *NetworkDetails `json:"bmc,omitempty"`
-
-	Cvm *ComponentNetworkDetails `json:"cvm,omitempty"`
-
-	Host *ComponentNetworkDetails `json:"host,omitempty"`
+	ObjectType_    *string                  `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}   `json:"$unknownFields,omitempty"`
+	Bmc            *NetworkDetails          `json:"bmc,omitempty"`
+	Cvm            *ComponentNetworkDetails `json:"cvm,omitempty"`
+	Host           *ComponentNetworkDetails `json:"host,omitempty"`
 }
 
 func (p *NodeNetworkDetails) MarshalJSON() ([]byte, error) {
@@ -13124,98 +12611,72 @@ func NewNodeNetworkDetails() *NodeNetworkDetails {
 	p := new(NodeNetworkDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NodeNetworkDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type NodeProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Version of the AOS installed on the node
-	*/
-	AosVersion *string `json:"aosVersion,omitempty"`
+	*/AosVersion *string `json:"aosVersion,omitempty"`
 	/*
 	  Block serial number of the node
-	*/
-	BlockSerialNumber *string `json:"blockSerialNumber,omitempty"`
-
+	*/BlockSerialNumber  *string               `json:"blockSerialNumber,omitempty"`
 	ConnectionProjection *ConnectionProjection `json:"connectionProjection,omitempty"`
-
-	CpuInfo *CpuInfo `json:"cpuInfo,omitempty"`
+	CpuInfo              *CpuInfo              `json:"cpuInfo,omitempty"`
 	/*
 	  Time when the node was discovered in Foundation Central
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  User tags of the node
-	*/
-	CustomAttributes []string `json:"customAttributes,omitempty"`
-
+	*/CustomAttributes    []string                `json:"customAttributes,omitempty"`
 	CvmConnectivityStatus *NodeConnectivityStatus `json:"cvmConnectivityStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId                *string                 `json:"extId,omitempty"`
 	HostConnectivityStatus *NodeConnectivityStatus `json:"hostConnectivityStatus,omitempty"`
-
-	HostType *HostType `json:"hostType,omitempty"`
+	HostType               *HostType               `json:"hostType,omitempty"`
 	/*
 	  Version of the host installed on the node
-	*/
-	HostVersion *string `json:"hostVersion,omitempty"`
+	*/HostVersion *string `json:"hostVersion,omitempty"`
 	/*
 	  Hostname of the node
-	*/
-	Hostname *string `json:"hostname,omitempty"`
+	*/Hostname *string `json:"hostname,omitempty"`
 	/*
-	  Unique identifier array for the node (currently limited to 1 item with NODE_SERIAL type)
-	*/
-	Identifiers []NodeIdentifier `json:"identifiers"`
+	  Unique identifier array for the node (currently limited to 1 item with NODE_SERIAL type) (Required)
+	*/Identifiers []NodeIdentifier `json:"identifiers"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Manufacturer of the node
-	*/
-	Manufacturer *string `json:"manufacturer"`
+	  Manufacturer of the node (Required)
+	*/Manufacturer *string `json:"manufacturer"`
 	/*
 	  Total memory available in the node (in GB)
-	*/
-	MemoryGB *int `json:"memoryGB,omitempty"`
+	*/MemoryGB *int `json:"memoryGB,omitempty"`
 	/*
 	  Model of the node
-	*/
-	Model *string `json:"model,omitempty"`
-
+	*/Model        *string             `json:"model,omitempty"`
 	NetworkDetails *NodeNetworkDetails `json:"networkDetails,omitempty"`
 	/*
 	  External ID of the owner
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  External ID of the provider connection of the node
-	*/
-	ProviderConnectionExtId *string `json:"providerConnectionExtId,omitempty"`
-
-	ProviderData *ExtendedNodeProviderData `json:"providerData,omitempty"`
+	*/ProviderConnectionExtId *string                   `json:"providerConnectionExtId,omitempty"`
+	ProviderData              *ExtendedNodeProviderData `json:"providerData,omitempty"`
 	/*
 	  External ID of the provider of the node
-	*/
-	ProviderExtId *string `json:"providerExtId,omitempty"`
-
-	State *NodeState `json:"state,omitempty"`
+	*/ProviderExtId *string    `json:"providerExtId,omitempty"`
+	State           *NodeState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NodeProjection) MarshalJSON() ([]byte, error) {
@@ -13393,7 +12854,7 @@ func NewNodeProjection() *NodeProjection {
 	p := new(NodeProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NodeProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13403,41 +12864,31 @@ func NewNodeProjection() *NodeProjection {
 Provider-specific data for the node
 */
 type NodeProviderData struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DisplayNameMapping *DisplayNameMapping `json:"displayNameMapping,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	DisplayNameMapping *DisplayNameMapping    `json:"displayNameMapping,omitempty"`
 	/*
 	  Domain of the discovered node
-	*/
-	Domain *string `json:"domain,omitempty"`
+	*/Domain *string `json:"domain,omitempty"`
 	/*
 	  Groups associated with the discovered node
-	*/
-	Groups []Group `json:"groups,omitempty"`
+	*/Groups []Group `json:"groups,omitempty"`
 	/*
 	  Indicates if the node is available
-	*/
-	IsAvailable *bool `json:"isAvailable,omitempty"`
+	*/IsAvailable *bool `json:"isAvailable,omitempty"`
 	/*
 	  Indicates if the node is configured
-	*/
-	IsConfigured *bool `json:"isConfigured,omitempty"`
+	*/IsConfigured *bool `json:"isConfigured,omitempty"`
 	/*
 	  Mode of the discovered node
-	*/
-	Mode *string `json:"mode,omitempty"`
+	*/Mode *string `json:"mode,omitempty"`
 	/*
 	  Name of the discovered node
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Tags associated with the discovered node
-	*/
-	Tags []import1.KVStringPair `json:"tags,omitempty"`
+	*/Tags []import1.KVStringPair `json:"tags,omitempty"`
 }
 
 func (p *NodeProviderData) MarshalJSON() ([]byte, error) {
@@ -13542,7 +12993,7 @@ func NewNodeProviderData() *NodeProviderData {
 	p := new(NodeProviderData)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.NodeProviderData"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13687,65 +13138,50 @@ func (e NodeState) Ref() *NodeState {
 A customized hypervisor image combining a base image with patches for specific node deployments
 */
 type PatchedImage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  ExtId of the claim token used in the patched image
-	*/
-	ClaimTokenExtId *string `json:"claimTokenExtId"`
+	  ExtId of the claim token used in the patched image (Required)
+	*/ClaimTokenExtId *string `json:"claimTokenExtId"`
 	/*
 	  Timestamp when the patched image was created
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	HostType *HostType `json:"hostType"`
 	/*
 
-	 */
-	ImageDetailsItemDiscriminator_ *string `json:"$imageDetailsItemDiscriminator,omitempty"`
+	 */ImageDetailsItemDiscriminator_ *string `json:"$imageDetailsItemDiscriminator,omitempty"`
 	/*
-	  Details of the image used for patching
-	*/
-	ImageDetails *OneOfPatchedImageImageDetails `json:"imageDetails"`
+	  Details of the image used for patching (Required)
+	*/ImageDetails *OneOfPatchedImageImageDetails `json:"imageDetails"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Patched image name
-	*/
-	Name *string `json:"name"`
+	  Patched image name (Required)
+	*/Name *string `json:"name"`
 	/*
-	  List of node configurations used for patching the image
-	*/
-	NodeConfigurations []NodeConfiguration `json:"nodeConfigurations"`
+	  List of node configurations used for patching the image (Required)
+	*/NodeConfigurations []NodeConfiguration `json:"nodeConfigurations"`
 	/*
 	  External ID of the owner
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
-	  SHA-256 checksum of the patched image
-	*/
-	PatchedIsoSha256Checksum *string `json:"patchedIsoSha256Checksum"`
+	  SHA-256 checksum of the patched image (Required)
+	*/PatchedIsoSha256Checksum *string `json:"patchedIsoSha256Checksum"`
 	/*
-	  URL for downloading the patched image
-	*/
-	PatchedIsoUrl *string `json:"patchedIsoUrl"`
+	  URL for downloading the patched image (Required)
+	*/PatchedIsoUrl *string `json:"patchedIsoUrl"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Version of the base hypervisor or host OS image used for patching
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *PatchedImage) MarshalJSON() ([]byte, error) {
@@ -13893,7 +13329,7 @@ func NewPatchedImage() *PatchedImage {
 	p := new(PatchedImage)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PatchedImage"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13924,31 +13360,24 @@ func (p *PatchedImage) SetImageDetails(v interface{}) error {
 Details of a physical network adapter of a server
 */
 type PhysicalAdapter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Vendor and model information for the physical network adapter, identifying the exact NIC hardware installed
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  Name of the physical network adapter
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Count of ports on the physical network adapter
-	*/
-	PortCount *int `json:"portCount,omitempty"`
+	*/PortCount *int `json:"portCount,omitempty"`
 	/*
 	  List of physical ports on the network adapter
-	*/
-	Ports []PhysicalNetworkAdapterPort `json:"ports,omitempty"`
+	*/Ports []PhysicalNetworkAdapterPort `json:"ports,omitempty"`
 	/*
 	  Slot identifier of the physical network adapter. Empty value indicates that the slot could not be determined
-	*/
-	Slot *string `json:"slot,omitempty"`
+	*/Slot *string `json:"slot,omitempty"`
 }
 
 func (p *PhysicalAdapter) MarshalJSON() ([]byte, error) {
@@ -14041,7 +13470,7 @@ func NewPhysicalAdapter() *PhysicalAdapter {
 	p := new(PhysicalAdapter)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PhysicalAdapter"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14051,15 +13480,12 @@ func NewPhysicalAdapter() *PhysicalAdapter {
 Configuration for physical network adapters with network groups and port mappings
 */
 type PhysicalNetworkAdapterConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of network groups defining network segments with their associated VLANs and port mappings
-	*/
-	NetworkGroups []NetworkGroup `json:"networkGroups,omitempty"`
+	*/NetworkGroups []NetworkGroup `json:"networkGroups,omitempty"`
 }
 
 func (p *PhysicalNetworkAdapterConfig) MarshalJSON() ([]byte, error) {
@@ -14136,7 +13562,7 @@ func NewPhysicalNetworkAdapterConfig() *PhysicalNetworkAdapterConfig {
 	p := new(PhysicalNetworkAdapterConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PhysicalNetworkAdapterConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14146,28 +13572,22 @@ func NewPhysicalNetworkAdapterConfig() *PhysicalNetworkAdapterConfig {
 Physical network adapter port of the discovered node
 */
 type PhysicalNetworkAdapterPort struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  MAC address associated with this physical port
-	*/
-	MacAddress *string `json:"macAddress"`
+	  MAC address associated with this physical port (Required)
+	*/MacAddress *string `json:"macAddress"`
 	/*
-	  Name of the physical port
-	*/
-	Name *string `json:"name"`
+	  Name of the physical port (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Position of the port on the physical network adapter
-	*/
-	Position *int `json:"position"`
+	  Position of the port on the physical network adapter (Required)
+	*/Position *int `json:"position"`
 	/*
-	  Link speed of the physical port. 0 value indicates that the speed could not be determined
-	*/
-	SpeedGbps *float32 `json:"speedGbps"`
-
+	  Link speed of the physical port. 0 value indicates that the speed could not be determined (Required)
+	*/SpeedGbps *float32 `json:"speedGbps"`
+	// (Required)
 	Status *PhysicalNetworkAdaptorPortStatus `json:"status"`
 }
 
@@ -14276,7 +13696,7 @@ func NewPhysicalNetworkAdapterPort() *PhysicalNetworkAdapterPort {
 	p := new(PhysicalNetworkAdapterPort)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PhysicalNetworkAdapterPort"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14286,19 +13706,15 @@ func NewPhysicalNetworkAdapterPort() *PhysicalNetworkAdapterPort {
 Physical network adapter of the discovered node
 */
 type PhysicalNetworkAdapters struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of physical adapters of a server
-	*/
-	Adapters []PhysicalAdapter `json:"adapters,omitempty"`
+	*/Adapters []PhysicalAdapter `json:"adapters,omitempty"`
 	/*
 	  List of recommended network groups for the node
-	*/
-	RecommendedSettings []RecommendedNetworkGroup `json:"recommendedSettings,omitempty"`
+	*/RecommendedSettings []RecommendedNetworkGroup `json:"recommendedSettings,omitempty"`
 }
 
 func (p *PhysicalNetworkAdapters) MarshalJSON() ([]byte, error) {
@@ -14379,7 +13795,7 @@ func NewPhysicalNetworkAdapters() *PhysicalNetworkAdapters {
 	p := new(PhysicalNetworkAdapters)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PhysicalNetworkAdapters"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14468,15 +13884,12 @@ func (e PhysicalNetworkAdaptorPortStatus) Ref() *PhysicalNetworkAdaptorPortStatu
 Group reference for resource pools containing only the group ID
 */
 type PoolGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ID of the group
-	*/
-	Id *string `json:"id,omitempty"`
+	*/Id *string `json:"id,omitempty"`
 }
 
 func (p *PoolGroup) MarshalJSON() ([]byte, error) {
@@ -14553,7 +13966,7 @@ func NewPoolGroup() *PoolGroup {
 	p := new(PoolGroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PoolGroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14563,15 +13976,12 @@ func NewPoolGroup() *PoolGroup {
 Physical port mapping configuration identifying network interfaces by MAC address
 */
 type PortMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  MAC address of the physical network interface to be mapped to this network group
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 }
 
 func (p *PortMapping) MarshalJSON() ([]byte, error) {
@@ -14648,7 +14058,7 @@ func NewPortMapping() *PortMapping {
 	p := new(PortMapping)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PortMapping"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14658,19 +14068,15 @@ func NewPortMapping() *PortMapping {
 Configuration details for post-cluster operations on nodes after cluster creation
 */
 type PostClusterConfigDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External ID of the cluster
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  External ID of the cluster (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
-	  List of nodes to perform post-cluster operations on
-	*/
-	Nodes []NodeInfo `json:"nodes"`
+	  List of nodes to perform post-cluster operations on (Required)
+	*/Nodes []NodeInfo `json:"nodes"`
 }
 
 func (p *PostClusterConfigDetails) MarshalJSON() ([]byte, error) {
@@ -14760,7 +14166,7 @@ func NewPostClusterConfigDetails() *PostClusterConfigDetails {
 	p := new(PostClusterConfigDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PostClusterConfigDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14770,15 +14176,12 @@ func NewPostClusterConfigDetails() *PostClusterConfigDetails {
 Configuration details for pre-cluster operations on nodes before cluster creation or expansion
 */
 type PreClusterConfigDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of nodes to perform pre-cluster operations on
-	*/
-	Nodes []NodeInfo `json:"nodes"`
+	  List of nodes to perform pre-cluster operations on (Required)
+	*/Nodes []NodeInfo `json:"nodes"`
 }
 
 func (p *PreClusterConfigDetails) MarshalJSON() ([]byte, error) {
@@ -14862,7 +14265,7 @@ func NewPreClusterConfigDetails() *PreClusterConfigDetails {
 	p := new(PreClusterConfigDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.PreClusterConfigDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14872,20 +14275,16 @@ func NewPreClusterConfigDetails() *PreClusterConfigDetails {
 Recommended network group configuration for the node
 */
 type RecommendedNetworkGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the network group
-	*/
-	Name *string `json:"name"`
+	  Name of the network group (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of physical port mappings by MAC address
-	*/
-	PortMappings []PortMapping `json:"portMappings,omitempty"`
-
+	*/PortMappings []PortMapping `json:"portMappings,omitempty"`
+	// (Required)
 	Type *NetworkGroupType `json:"type"`
 }
 
@@ -14980,7 +14379,7 @@ func NewRecommendedNetworkGroup() *RecommendedNetworkGroup {
 	p := new(RecommendedNetworkGroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.RecommendedNetworkGroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14990,15 +14389,11 @@ func NewRecommendedNetworkGroup() *RecommendedNetworkGroup {
 Configuration for updating network settings, hostname, DNS, and NTP on nodes with existing installations without reimaging
 */
 type ReconfigurationDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CvmDetails *CvmReconfigurationDetails `json:"cvmDetails,omitempty"`
-
-	HostDetails *HostReconfigurationDetails `json:"hostDetails,omitempty"`
+	ObjectType_    *string                     `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}      `json:"$unknownFields,omitempty"`
+	CvmDetails     *CvmReconfigurationDetails  `json:"cvmDetails,omitempty"`
+	HostDetails    *HostReconfigurationDetails `json:"hostDetails,omitempty"`
 }
 
 func (p *ReconfigurationDetails) MarshalJSON() ([]byte, error) {
@@ -15079,29 +14474,24 @@ func NewReconfigurationDetails() *ReconfigurationDetails {
 	p := new(ReconfigurationDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ReconfigurationDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}/$actions/refresh Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}/$actions/refresh Post operation
 */
 type RefreshConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRefreshConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRefreshConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *RefreshConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -15186,7 +14576,7 @@ func NewRefreshConnectionApiResponse() *RefreshConnectionApiResponse {
 	p := new(RefreshConnectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.RefreshConnectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15217,19 +14607,15 @@ func (p *RefreshConnectionApiResponse) SetData(v interface{}) error {
 Request to refresh nodes or resources from a hardware provider connection
 */
 type RefreshConnectionSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigurationItemDiscriminator_ *string `json:"$configurationItemDiscriminator,omitempty"`
+	 */ConfigurationItemDiscriminator_ *string `json:"$configurationItemDiscriminator,omitempty"`
 	/*
-	  Configuration for refreshing nodes or resources from a hardware provider connection
-	*/
-	Configuration *OneOfRefreshConnectionSpecConfiguration `json:"configuration"`
+	  Configuration for refreshing nodes or resources from a hardware provider connection (Required)
+	*/Configuration *OneOfRefreshConnectionSpecConfiguration `json:"configuration"`
 }
 
 func (p *RefreshConnectionSpec) MarshalJSON() ([]byte, error) {
@@ -15317,7 +14703,7 @@ func NewRefreshConnectionSpec() *RefreshConnectionSpec {
 	p := new(RefreshConnectionSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.RefreshConnectionSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15345,22 +14731,17 @@ func (p *RefreshConnectionSpec) SetConfiguration(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes/{extId}/$actions/refresh Post operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes/{extId}/$actions/refresh Post operation
 */
 type RefreshNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRefreshNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRefreshNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *RefreshNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -15445,7 +14826,7 @@ func NewRefreshNodeApiResponse() *RefreshNodeApiResponse {
 	p := new(RefreshNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.RefreshNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15476,27 +14857,21 @@ func (p *RefreshNodeApiResponse) SetData(v interface{}) error {
 Specification for refreshing resources from a hardware provider connection
 */
 type RefreshResourcesSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of group IDs to refresh resources for. Mandatory param if it's cisco connection
-	*/
-	GroupIds []string `json:"groupIds,omitempty"`
+	*/GroupIds []string `json:"groupIds,omitempty"`
 	/*
 	  Whether to refresh IP pools from the hardware provider. Default is true
-	*/
-	ShouldRefreshIpPools *bool `json:"shouldRefreshIpPools,omitempty"`
+	*/ShouldRefreshIpPools *bool `json:"shouldRefreshIpPools,omitempty"`
 	/*
 	  Whether to refresh MAC pools from the hardware provider. Default is true
-	*/
-	ShouldRefreshMacPools *bool `json:"shouldRefreshMacPools,omitempty"`
+	*/ShouldRefreshMacPools *bool `json:"shouldRefreshMacPools,omitempty"`
 	/*
 	  Whether to refresh server identity pools from the hardware provider. Default is true
-	*/
-	ShouldRefreshServerIdentityPools *bool `json:"shouldRefreshServerIdentityPools,omitempty"`
+	*/ShouldRefreshServerIdentityPools *bool `json:"shouldRefreshServerIdentityPools,omitempty"`
 }
 
 func (p *RefreshResourcesSpec) MarshalJSON() ([]byte, error) {
@@ -15585,7 +14960,7 @@ func NewRefreshResourcesSpec() *RefreshResourcesSpec {
 	p := new(RefreshResourcesSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.RefreshResourcesSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldRefreshIpPools = new(bool)
@@ -15602,45 +14977,34 @@ func NewRefreshResourcesSpec() *RefreshResourcesSpec {
 Details of a server identity pool available in the hardware provider
 */
 type ServerIdentityPool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of available identities in the server identity pool
-	*/
-	AvailableCount *int `json:"availableCount,omitempty"`
-
+	*/AvailableCount   *int                                  `json:"availableCount,omitempty"`
 	DisplayNameMapping *ServerIdentityPoolDisplayNameMapping `json:"displayNameMapping,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of groups this server identity pool belongs to
-	*/
-	Groups []PoolGroup `json:"groups,omitempty"`
+	*/Groups []PoolGroup `json:"groups,omitempty"`
 	/*
-	  Time when the server identity pool was last updated
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime"`
+	  Time when the server identity pool was last updated (Required)
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the server identity pool
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Reference ID of the server identity pool in the hardware provider
-	*/
-	ReferenceId *string `json:"referenceId,omitempty"`
+	*/ReferenceId *string `json:"referenceId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ServerIdentityPool) MarshalJSON() ([]byte, error) {
@@ -15756,7 +15120,7 @@ func NewServerIdentityPool() *ServerIdentityPool {
 	p := new(ServerIdentityPool)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ServerIdentityPool"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15766,15 +15130,12 @@ func NewServerIdentityPool() *ServerIdentityPool {
 Mapping between unified attribute names and vendor-specific attribute names for server identity pools
 */
 type ServerIdentityPoolDisplayNameMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Vendor-specific attribute name for the group of the server identity pool
-	*/
-	Group *string `json:"group,omitempty"`
+	*/Group *string `json:"group,omitempty"`
 }
 
 func (p *ServerIdentityPoolDisplayNameMapping) MarshalJSON() ([]byte, error) {
@@ -15851,7 +15212,7 @@ func NewServerIdentityPoolDisplayNameMapping() *ServerIdentityPoolDisplayNameMap
 	p := new(ServerIdentityPoolDisplayNameMapping)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ServerIdentityPoolDisplayNameMapping"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15861,17 +15222,13 @@ func NewServerIdentityPoolDisplayNameMapping() *ServerIdentityPoolDisplayNameMap
 Configuration settings for the server hardware
 */
 type ServerSettingsConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_           *string                `json:"$objectType,omitempty"`
+	Reserved_             map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_        map[string]interface{} `json:"$unknownFields,omitempty"`
 	NetworkAdaptorFecMode *NetworkAdaptorFecMode `json:"networkAdaptorFecMode,omitempty"`
 	/*
 	  UUID of the server identity pool to be used for server configuration
-	*/
-	ServerIdentityPoolExtId *string `json:"serverIdentityPoolExtId,omitempty"`
+	*/ServerIdentityPoolExtId *string `json:"serverIdentityPoolExtId,omitempty"`
 }
 
 func (p *ServerSettingsConfig) MarshalJSON() ([]byte, error) {
@@ -15952,7 +15309,7 @@ func NewServerSettingsConfig() *ServerSettingsConfig {
 	p := new(ServerSettingsConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.ServerSettingsConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15962,19 +15319,14 @@ func NewServerSettingsConfig() *ServerSettingsConfig {
 IP configuration using a static IP address
 */
 type StaticIPConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Gateway *import1.IPAddress `json:"gateway,omitempty"`
-
-	IpAddress *import1.IPAddress `json:"ipAddress,omitempty"`
+	Gateway        *import1.IPAddress     `json:"gateway,omitempty"`
+	IpAddress      *import1.IPAddress     `json:"ipAddress,omitempty"`
 	/*
 	  Configuration for a single VLAN identifier
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *StaticIPConfig) MarshalJSON() ([]byte, error) {
@@ -16059,7 +15411,7 @@ func NewStaticIPConfig() *StaticIPConfig {
 	p := new(StaticIPConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.StaticIPConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16069,15 +15421,12 @@ func NewStaticIPConfig() *StaticIPConfig {
 Configuration to unconfigure a node and optionally clean up policies
 */
 type UnConfigureServerDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External ID of the node
-	*/
-	NodeExtId *string `json:"nodeExtId"`
+	  External ID of the node (Required)
+	*/NodeExtId *string `json:"nodeExtId"`
 }
 
 func (p *UnConfigureServerDetails) MarshalJSON() ([]byte, error) {
@@ -16161,7 +15510,7 @@ func NewUnConfigureServerDetails() *UnConfigureServerDetails {
 	p := new(UnConfigureServerDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.UnConfigureServerDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16171,27 +15520,21 @@ func NewUnConfigureServerDetails() *UnConfigureServerDetails {
 Unified BMC IP addressing configuration with direct IPv4 and IPv6 settings
 */
 type UnifiedBmcIPConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	Ipv4ItemDiscriminator_ *string `json:"$ipv4ItemDiscriminator,omitempty"`
+	 */Ipv4ItemDiscriminator_ *string `json:"$ipv4ItemDiscriminator,omitempty"`
 	/*
 	  IPv4 configuration for the BMC
-	*/
-	Ipv4 *OneOfUnifiedBmcIPConfigIpv4 `json:"ipv4,omitempty"`
+	*/Ipv4 *OneOfUnifiedBmcIPConfigIpv4 `json:"ipv4,omitempty"`
 	/*
 
-	 */
-	Ipv6ItemDiscriminator_ *string `json:"$ipv6ItemDiscriminator,omitempty"`
+	 */Ipv6ItemDiscriminator_ *string `json:"$ipv6ItemDiscriminator,omitempty"`
 	/*
 	  IPv6 configuration for the BMC
-	*/
-	Ipv6 *OneOfUnifiedBmcIPConfigIpv6 `json:"ipv6,omitempty"`
+	*/Ipv6 *OneOfUnifiedBmcIPConfigIpv6 `json:"ipv6,omitempty"`
 }
 
 func (p *UnifiedBmcIPConfig) MarshalJSON() ([]byte, error) {
@@ -16280,29 +15623,24 @@ func NewUnifiedBmcIPConfig() *UnifiedBmcIPConfig {
 	p := new(UnifiedBmcIPConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.UnifiedBmcIPConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/claim-tokens/{extId} Put operation
+REST response for all response codes in API path /lifecycle/v4.4/config/claim-tokens/{extId} Put operation
 */
 type UpdateClaimTokenApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateClaimTokenApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateClaimTokenApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateClaimTokenApiResponse) MarshalJSON() ([]byte, error) {
@@ -16387,7 +15725,7 @@ func NewUpdateClaimTokenApiResponse() *UpdateClaimTokenApiResponse {
 	p := new(UpdateClaimTokenApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.UpdateClaimTokenApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16415,22 +15753,17 @@ func (p *UpdateClaimTokenApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId} Put operation
+REST response for all response codes in API path /lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId} Put operation
 */
 type UpdateConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -16515,7 +15848,7 @@ func NewUpdateConnectionApiResponse() *UpdateConnectionApiResponse {
 	p := new(UpdateConnectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.UpdateConnectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16543,22 +15876,17 @@ func (p *UpdateConnectionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/images/{extId} Put operation
+REST response for all response codes in API path /lifecycle/v4.4/config/images/{extId} Put operation
 */
 type UpdateImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *UpdateImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -16643,7 +15971,7 @@ func NewUpdateImageApiResponse() *UpdateImageApiResponse {
 	p := new(UpdateImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.UpdateImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16671,22 +15999,17 @@ func (p *UpdateImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/config/nodes/{extId} Put operation
+REST response for all response codes in API path /lifecycle/v4.4/config/nodes/{extId} Put operation
 */
 type UpdateNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -16771,7 +16094,7 @@ func NewUpdateNodeApiResponse() *UpdateNodeApiResponse {
 	p := new(UpdateNodeApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.UpdateNodeApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16802,15 +16125,12 @@ func (p *UpdateNodeApiResponse) SetData(v interface{}) error {
 Endpoint configuration using URL
 */
 type UrlEndpoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  URL for the endpoint
-	*/
-	Url *string `json:"url"`
+	  URL for the endpoint (Required)
+	*/Url *string `json:"url"`
 }
 
 func (p *UrlEndpoint) MarshalJSON() ([]byte, error) {
@@ -16894,7 +16214,7 @@ func NewUrlEndpoint() *UrlEndpoint {
 	p := new(UrlEndpoint)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.UrlEndpoint"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16904,15 +16224,12 @@ func NewUrlEndpoint() *UrlEndpoint {
 Configuration for a single VLAN identifier
 */
 type VlanId struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Configuration for a single VLAN identifier
-	*/
-	Id *int `json:"id"`
+	  Configuration for a single VLAN identifier (Required)
+	*/Id *int `json:"id"`
 }
 
 func (p *VlanId) MarshalJSON() ([]byte, error) {
@@ -16996,7 +16313,7 @@ func NewVlanId() *VlanId {
 	p := new(VlanId)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.VlanId"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17006,19 +16323,15 @@ func NewVlanId() *VlanId {
 VLAN configuration that can be either a single VLAN ID or a VLAN range
 */
 type VlanInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
+	 */ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
 	/*
-	  Value of the VLAN configuration that can be either a single VLAN ID or a VLAN range
-	*/
-	Value *OneOfVlanInfoValue `json:"value"`
+	  Value of the VLAN configuration that can be either a single VLAN ID or a VLAN range (Required)
+	*/Value *OneOfVlanInfoValue `json:"value"`
 }
 
 func (p *VlanInfo) MarshalJSON() ([]byte, error) {
@@ -17106,7 +16419,7 @@ func NewVlanInfo() *VlanInfo {
 	p := new(VlanInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.VlanInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17137,19 +16450,15 @@ func (p *VlanInfo) SetValue(v interface{}) error {
 Configuration for a range of VLAN identifiers
 */
 type VlanRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Ending VLAN ID for the range (inclusive)
-	*/
-	EndId *int `json:"endId"`
+	  Ending VLAN ID for the range (inclusive) (Required)
+	*/EndId *int `json:"endId"`
 	/*
-	  Starting VLAN ID for the range (inclusive)
-	*/
-	StartId *int `json:"startId"`
+	  Starting VLAN ID for the range (inclusive) (Required)
+	*/StartId *int `json:"startId"`
 }
 
 func (p *VlanRange) MarshalJSON() ([]byte, error) {
@@ -17239,7 +16548,7 @@ func NewVlanRange() *VlanRange {
 	p := new(VlanRange)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.config.VlanRange"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

@@ -77,7 +77,7 @@ func (api *NodesServiceApi) ConfigureNode(ctx context.Context, request *import17
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes/$actions/configure"
+	uri := "/api/lifecycle/v4.4/config/nodes/$actions/configure"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *NodesServiceApi) CreateNode(ctx context.Context, request *import17.Cr
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes"
+	uri := "/api/lifecycle/v4.4/config/nodes"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -205,7 +205,7 @@ func (api *NodesServiceApi) DeleteNodeById(ctx context.Context, request *import1
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes/{extId}"
+	uri := "/api/lifecycle/v4.4/config/nodes/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -271,7 +271,7 @@ func (api *NodesServiceApi) GetNodeById(ctx context.Context, request *import17.G
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes/{extId}"
+	uri := "/api/lifecycle/v4.4/config/nodes/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -338,7 +338,7 @@ func (api *NodesServiceApi) ImageNode(ctx context.Context, request *import17.Ima
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes/{extId}/$actions/image"
+	uri := "/api/lifecycle/v4.4/config/nodes/{extId}/$actions/image"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -413,7 +413,7 @@ func (api *NodesServiceApi) ListNodes(ctx context.Context, request *import17.Lis
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes"
+	uri := "/api/lifecycle/v4.4/config/nodes"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -491,7 +491,7 @@ func (api *NodesServiceApi) RefreshNode(ctx context.Context, request *import17.R
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes/{extId}/$actions/refresh"
+	uri := "/api/lifecycle/v4.4/config/nodes/{extId}/$actions/refresh"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -558,7 +558,7 @@ func (api *NodesServiceApi) UpdateNodeById(ctx context.Context, request *import1
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/nodes/{extId}"
+	uri := "/api/lifecycle/v4.4/config/nodes/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

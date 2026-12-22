@@ -1,7 +1,7 @@
 /*
  * Generated file models/lifecycle/v4/mgmt/mgmt_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -27,31 +27,24 @@ import (
 Configuration of Foundation Central service
 */
 type FoundationCentralConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Timeout in minutes for AHV installation
-	*/
-	AhvInstallationTimeoutMinutes *int `json:"ahvInstallationTimeoutMinutes,omitempty"`
+	*/AhvInstallationTimeoutMinutes *int `json:"ahvInstallationTimeoutMinutes,omitempty"`
 	/*
 	  Timeout in minutes for AOS download
-	*/
-	AosDownloadTimeoutMinutes *int `json:"aosDownloadTimeoutMinutes,omitempty"`
+	*/AosDownloadTimeoutMinutes *int `json:"aosDownloadTimeoutMinutes,omitempty"`
 	/*
 	  Foundation Central Commit ID
-	*/
-	CommitId *string `json:"commitId,omitempty"`
+	*/CommitId *string `json:"commitId,omitempty"`
 	/*
 	  SHA-256 fingerprint of the TLS certificate used by Foundation Central service
-	*/
-	TlsCertificateFingerprint *string `json:"tlsCertificateFingerprint,omitempty"`
+	*/TlsCertificateFingerprint *string `json:"tlsCertificateFingerprint,omitempty"`
 	/*
 	  Foundation Central Version
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *FoundationCentralConfig) MarshalJSON() ([]byte, error) {
@@ -144,29 +137,24 @@ func NewFoundationCentralConfig() *FoundationCentralConfig {
 	p := new(FoundationCentralConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.mgmt.FoundationCentralConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/mgmt/foundation-central-config Get operation
+REST response for all response codes in API path /lifecycle/v4.4/mgmt/foundation-central-config Get operation
 */
 type GetFoundationCentralConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetFoundationCentralConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetFoundationCentralConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *GetFoundationCentralConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -251,7 +239,7 @@ func NewGetFoundationCentralConfigApiResponse() *GetFoundationCentralConfigApiRe
 	p := new(GetFoundationCentralConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.mgmt.GetFoundationCentralConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -279,22 +267,17 @@ func (p *GetFoundationCentralConfigApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/mgmt/foundation-central-config Put operation
+REST response for all response codes in API path /lifecycle/v4.4/mgmt/foundation-central-config Put operation
 */
 type UpdateFoundationCentralConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateFoundationCentralConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateFoundationCentralConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *UpdateFoundationCentralConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -379,7 +362,7 @@ func NewUpdateFoundationCentralConfigApiResponse() *UpdateFoundationCentralConfi
 	p := new(UpdateFoundationCentralConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.mgmt.UpdateFoundationCentralConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

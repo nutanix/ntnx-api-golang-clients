@@ -79,7 +79,7 @@ func (api *EntitiesServiceApi) ExportInventory(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/entities/$actions/export"
+	uri := "/api/lifecycle/v4.4/resources/entities/$actions/export"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -143,7 +143,7 @@ func (api *EntitiesServiceApi) GetEntityById(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/entities/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/entities/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -213,7 +213,7 @@ func (api *EntitiesServiceApi) ListEntities(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/entities"
+	uri := "/api/lifecycle/v4.4/resources/entities"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -289,7 +289,7 @@ func (api *EntitiesServiceApi) PreloadArtifacts(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/operations/$actions/preload-artifacts"
+	uri := "/api/lifecycle/v4.4/operations/$actions/preload-artifacts"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {

@@ -15,9 +15,11 @@ import (
 	"github.com/sirupsen/logrus"
 	"io"
 	"mime"
+	"mime/multipart"
 	"net"
 	"net/http"
 	"net/http/httputil"
+	"net/textproto"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -32,7 +34,7 @@ const (
 	basic      = "basic"
 	eTag       = "ETag"
 	ifMatch    = "If-Match"
-	sdkVersion = "v4.3"
+	sdkVersion = "v4.4"
 )
 
 var (
@@ -41,7 +43,7 @@ var (
 	uriCheck                = regexp.MustCompile(`/(?P<namespace>[-\w]+)/v\d+\.\d+(\.[a|b]\d+)?/(?P<suffix>.*)`)
 	contentDispositionCheck = regexp.MustCompile("attachment;\\s*filename=\"(.*)\"")
 	retryStatusList         = []int{408, 429, 503, 504}
-	userAgent               = "Nutanix-lifecycle/v4.3.2"
+	userAgent               = "Nutanix-lifecycle/v4.4.1"
 )
 
 /*
@@ -61,7 +63,7 @@ var (
     RetryInterval (optional) : Interval between successive retry attempts (default: 3 sec)
     DownloadDirectory (optional) : Directory location on local for files to download (default: Current Directory)
     DownloadChunkSize (optional) : Chunk size in bytes for files to download (default: 8*1024 bytes)
-    LoggerFile (optional) : Log file to write activity logs
+    LoggerFile (optional) : Log file to write activity logs. Has no effect while a custom logger is in use (set via SetLogger).
     AllowVersionNegotiation (optional) : Flag to enable version negotiation
 */
 type ApiClient struct {
@@ -93,7 +95,8 @@ type ApiClient struct {
 	refreshCookie           bool
 	previousAuth            string
 	basicAuth               *BasicAuth
-	logger                  *logrus.Logger
+	logger                  Logger
+	customLoggerSet         bool
 
 	// maxIdleConns controls the maximum number of idle (keep-alive)
 	// connections across all hosts. Zero means no limit.
@@ -183,11 +186,19 @@ func (a *ApiClient) AddDefaultHeader(headerName string, headerValue string) {
 	a.defaultHeaders[headerName] = headerValue
 }
 
-// Makes the HTTP request with given options which returns response body as byte array.
+// CallApi makes the HTTP request with given options and returns the response body as a byte array.
+//
+// For multipart/form-data operations, the request body is pre-built and
+// passed here as the body argument. In this case formParams is empty.
+//
+// For application/x-www-form-urlencoded operations, the body is nil and
+// formParams holds the key/value pairs that this function URL-encodes.
+//
+// For application/json and other content types, the body is the raw
+// request DTO and gets JSON-encoded internally.
 func (a *ApiClient) CallApi(uri *string, httpMethod string, body interface{},
 	queryParams url.Values, headerParams map[string]string, formParams url.Values,
 	accepts []string, contentType []string, authNames []string) (interface{}, error) {
-
 	return a.CallApiWithContext(context.Background(), uri, httpMethod, body, queryParams, headerParams,
 		formParams, accepts, contentType, authNames)
 }
@@ -358,7 +369,11 @@ func (a *ApiClient) callApiInternal(ctx context.Context, uri *string, httpMethod
 		return &EmptyResponse{}, nil
 	}
 
-	if isBinaryResponse || isTextResponse {
+	// Only hand back the raw *http.Response for binary/text content on successful
+	// responses. Error responses (e.g. a 401 returned as text/plain by an upstream
+	// proxy) must fall through to the status-code check below so they are surfaced
+	// as a GenericOpenAPIError instead of being mistaken for a successful payload.
+	if (isBinaryResponse || isTextResponse) && response.StatusCode >= 200 && response.StatusCode <= 209 {
 		return response, nil
 	}
 
@@ -372,8 +387,9 @@ func (a *ApiClient) callApiInternal(ctx context.Context, uri *string, httpMethod
 
 	if !(200 <= response.StatusCode && response.StatusCode <= 209) {
 		return nil, GenericOpenAPIError{
-			Body:   responseBody,
-			Status: response.Status,
+			Body:        responseBody,
+			Status:      response.Status,
+			ContentType: responseContentType,
 		}
 	} else {
 		responseBody := addEtagReferenceToResponse(response.Header, responseBody)
@@ -512,6 +528,28 @@ func (a *ApiClient) SetAccessToken(accessToken string) error {
 		}
 	}
 	return ReportError("no OAuth2 authentication configured!")
+}
+
+// SetLogger replaces the default logrus-based logger with any Logger-compatible implementation.
+// Once called, LoggerFile and the Debug flag no longer control log output — the provided
+// logger is fully in charge of its own destination, format, and level filtering.
+// Use NopLogger{} to silence all SDK log output; passing nil is a no-op.
+// SetLogger is not safe for concurrent use — call it before issuing requests.
+func (a *ApiClient) SetLogger(logger Logger) {
+	if logger == nil {
+		return
+	}
+	a.logger = logger
+	a.customLoggerSet = true
+}
+
+// ResetLogger removes the custom logger and restores the default logrus-based logger.
+// LoggerFile and the Debug flag resume control of log output after this call.
+// ResetLogger is not safe for concurrent use — call it before issuing requests.
+func (a *ApiClient) ResetLogger() {
+	a.customLoggerSet = false
+	a.logger = nil
+	configureLogger(a)
 }
 
 // Helper method to set maximum retry attempts.
@@ -692,7 +730,16 @@ func (a *ApiClient) setupClient() {
 
 func configureLogger(a *ApiClient) {
 	if a.retryClient != nil {
-		a.retryClient.Logger = nil
+		if a.customLoggerSet {
+			// Route retryablehttp retry/backoff messages through the custom logger.
+			a.retryClient.Logger = &leveledAdapter{l: a.logger}
+		} else {
+			a.retryClient.Logger = nil
+		}
+	}
+
+	if a.customLoggerSet {
+		return
 	}
 
 	logLevel := logrus.InfoLevel
@@ -722,8 +769,10 @@ func configureLogger(a *ApiClient) {
 			},
 		}
 	} else {
-		a.logger.Out = output
-		a.logger.Level = logLevel
+		if l, ok := a.logger.(*logrus.Logger); ok {
+			l.Out = output
+			l.Level = logLevel
+		}
 	}
 }
 
@@ -822,6 +871,8 @@ func (a *ApiClient) prepareRequest(
 		if body != nil {
 			return nil, errors.New("Cannot specify postBody and x-www-form-urlencoded form at the same time.")
 		}
+		// For application/x-www-form-urlencoded, complex form values are raw
+		// JSON strings that get URL-encoded as-is.
 		body = &bytes.Buffer{}
 		body.WriteString(formParams.Encode())
 		// Set Content-Length
@@ -1267,16 +1318,24 @@ type OAuth struct {
 	AccessToken string
 }
 
-// Provides access to the body (error), status and model on returned errors.
+// Provides access to the body (error), status, content type and model on returned errors.
 type GenericOpenAPIError struct {
-	Body   []byte
-	Model  interface{}
-	Status string
+	Body        []byte
+	Model       interface{}
+	Status      string
+	ContentType string
 }
 
 // Returns non-empty string if there was an error.
 func (e GenericOpenAPIError) Error() string {
 	return string(e.Body)
+}
+
+// Returns the response content type of the error body (e.g. "application/json",
+// "text/plain", "text/html"). May be empty if the response had no parsable
+// Content-Type header.
+func (e GenericOpenAPIError) GetContentType() string {
+	return e.ContentType
 }
 
 // Returns deserialized response body if compatible with GenericOpenAPIError.Model
@@ -1342,7 +1401,7 @@ func isEnumType(v interface{}) bool {
 	return false
 }
 
-// Helper for converting interface{} parameters to json strings
+// Helper for converting interface{} parameters to json strings.
 func ParameterToJson(obj interface{}) (string, error) {
 	jsonBuf, err := json.Marshal(obj)
 	if err != nil {
@@ -1351,47 +1410,132 @@ func ParameterToJson(obj interface{}) (string, error) {
 	return string(jsonBuf), err
 }
 
+// MultipartFile bundles the bytes and filename of a file form field
+type MultipartFile struct {
+	FileName string
+	Content  []byte
+}
+
+// BuildMultipartBody assembles a multipart/form-data request body from three
+// kinds of fields:
+//   - textFields: plain text form fields (primitives, enums, etc.)
+//   - jsonFields: complex values that are sent as JSON parts with
+//     Content-Type: application/json
+//   - fileFields: file uploads
+//
+// It returns the assembled body and the full Content-Type header value
+// (including the boundary directive).
+func BuildMultipartBody(
+	textFields map[string]string,
+	jsonFields map[string]interface{},
+	fileFields map[string]MultipartFile,
+) (*bytes.Buffer, string, error) {
+	body := &bytes.Buffer{}
+	w := multipart.NewWriter(body)
+
+	for name, value := range textFields {
+		if err := w.WriteField(name, value); err != nil {
+			return nil, "", err
+		}
+	}
+
+	for name, value := range jsonFields {
+		jsonStr, err := ParameterToJson(value)
+		if err != nil {
+			return nil, "", err
+		}
+		h := make(textproto.MIMEHeader)
+		h.Set("Content-Disposition", fmt.Sprintf(`form-data; name=%q`, name))
+		h.Set("Content-Type", "application/json")
+		pw, err := w.CreatePart(h)
+		if err != nil {
+			return nil, "", err
+		}
+		if _, err := pw.Write([]byte(jsonStr)); err != nil {
+			return nil, "", err
+		}
+	}
+
+	for name, file := range fileFields {
+		pw, err := w.CreateFormFile(name, file.FileName)
+		if err != nil {
+			return nil, "", err
+		}
+		if _, err := pw.Write(file.Content); err != nil {
+			return nil, "", err
+		}
+	}
+
+	if err := w.Close(); err != nil {
+		return nil, "", err
+	}
+	return body, w.FormDataContentType(), nil
+}
+
 // Prevent trying to import "fmt"
 func ReportError(format string, b ...interface{}) error {
 	return fmt.Errorf(format, b...)
 }
 
-type LeveledLogrus struct {
-	*logrus.Logger
+// Logger is the interface for SDK log output. Any implementation that provides these
+// eight methods is compatible. github.com/sirupsen/logrus (*logrus.Logger) satisfies
+// this interface directly with no adapter required.
+//
+// For libraries that use a different API, write a thin adapter:
+//
+//	type myAdapter struct{ l *zap.SugaredLogger }
+//	func (a *myAdapter) Debug(args ...interface{})                 { a.l.Debug(args...) }
+//	func (a *myAdapter) Info(args ...interface{})                  { a.l.Info(args...) }
+//	func (a *myAdapter) Warn(args ...interface{})                  { a.l.Warn(args...) }
+//	func (a *myAdapter) Error(args ...interface{})                 { a.l.Error(args...) }
+//	func (a *myAdapter) Debugf(f string, args ...interface{})      { a.l.Debugf(f, args...) }
+//	func (a *myAdapter) Infof(f string, args ...interface{})       { a.l.Infof(f, args...) }
+//	func (a *myAdapter) Warnf(f string, args ...interface{})       { a.l.Warnf(f, args...) }
+//	func (a *myAdapter) Errorf(f string, args ...interface{})      { a.l.Errorf(f, args...) }
+type Logger interface {
+	Debug(args ...interface{})
+	Info(args ...interface{})
+	Warn(args ...interface{})
+	Error(args ...interface{})
+	Debugf(format string, args ...interface{})
+	Infof(format string, args ...interface{})
+	Warnf(format string, args ...interface{})
+	Errorf(format string, args ...interface{})
 }
 
-func (l *LeveledLogrus) Error(msg string, keysAndValues ...interface{}) {
-	l.WithFields(fields(keysAndValues)).Error(msg)
+// Compile-time assertion: *logrus.Logger must always satisfy Logger.
+var _ Logger = (*logrus.Logger)(nil)
+
+// NopLogger is a Logger implementation that silently discards all log output.
+// Pass it to SetLogger to suppress all SDK logging.
+type NopLogger struct{}
+
+func (NopLogger) Debug(args ...interface{})                 {}
+func (NopLogger) Info(args ...interface{})                  {}
+func (NopLogger) Warn(args ...interface{})                  {}
+func (NopLogger) Error(args ...interface{})                 {}
+func (NopLogger) Debugf(format string, args ...interface{}) {}
+func (NopLogger) Infof(format string, args ...interface{})  {}
+func (NopLogger) Warnf(format string, args ...interface{})  {}
+func (NopLogger) Errorf(format string, args ...interface{}) {}
+
+// leveledAdapter bridges the Logger interface to retryablehttp's LeveledLogger so that
+// retry and backoff messages flow through the custom logger when one is set.
+type leveledAdapter struct{ l Logger }
+
+func (a *leveledAdapter) Error(msg string, keysAndValues ...interface{}) {
+	a.l.Error(append([]interface{}{msg}, keysAndValues...)...)
+}
+func (a *leveledAdapter) Info(msg string, keysAndValues ...interface{}) {
+	a.l.Info(append([]interface{}{msg}, keysAndValues...)...)
+}
+func (a *leveledAdapter) Debug(msg string, keysAndValues ...interface{}) {
+	a.l.Debug(append([]interface{}{msg}, keysAndValues...)...)
+}
+func (a *leveledAdapter) Warn(msg string, keysAndValues ...interface{}) {
+	a.l.Warn(append([]interface{}{msg}, keysAndValues...)...)
 }
 
-func (l *LeveledLogrus) Info(msg string, keysAndValues ...interface{}) {
-	l.WithFields(fields(keysAndValues)).Info(msg)
-}
-func (l *LeveledLogrus) Debug(msg string, keysAndValues ...interface{}) {
-	l.WithFields(fields(keysAndValues)).Debug(msg)
-}
-
-func (l *LeveledLogrus) Warn(msg string, keysAndValues ...interface{}) {
-	l.WithFields(fields(keysAndValues)).Warn(msg)
-}
-
-func fields(keysAndValues []interface{}) map[string]interface{} {
-	fields := make(map[string]interface{})
-	for i := 0; i < len(keysAndValues)-1; i += 2 {
-		fields[keysAndValues[i].(string)] = keysAndValues[i+1]
-	}
-
-	return fields
-}
-
-func (l *LeveledLogrus) setLoggerFilePath(filename string) error {
-	logFile, err := os.OpenFile(filename, os.O_APPEND|os.O_CREATE|os.O_RDWR, 0666)
-	if err != nil {
-		l.Error("Error opening log file", "error", err)
-		return err
-	}
-
-	l.SetOutput(logFile)
-	l.SetReportCaller(true)
-	return nil
-}
+// Compile-time assertions: This will check if leveledAdapter implements all required methods
+//	for logger interfaces.
+var _ retryablehttp.LeveledLogger = (*leveledAdapter)(nil)

@@ -1,7 +1,7 @@
 /*
  * Generated file models/security/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -23,12 +23,10 @@ import (
 )
 
 type BasicAuthCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *import1.BasicAuth `json:"credential"`
 }
 
@@ -199,23 +197,19 @@ func (e IntersightConnectionType) Ref() *IntersightConnectionType {
 }
 
 type IntersightCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *KeyBasedAuth `json:"credential"`
-
+	// (Required)
 	DeploymentType *IntersightConnectionType `json:"deploymentType"`
 	/*
 	  Pre-defined type of credential.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 	/*
-	  Intersight connection url
-	*/
-	Url *string `json:"url"`
+	  Intersight connection url (Required)
+	*/Url *string `json:"url"`
 }
 
 func (p *IntersightCredential) MarshalJSON() ([]byte, error) {
@@ -325,19 +319,15 @@ func NewIntersightCredential() *IntersightCredential {
 Secret fields of a Key based Authencation credential.
 */
 type KeyBasedAuth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Intersight connection API key.
-	*/
-	ApiKey *string `json:"apiKey"`
+	  Intersight connection API key. (Required)
+	*/ApiKey *string `json:"apiKey"`
 	/*
-	  Secret key of the Intersight connection.
-	*/
-	SecretKey *string `json:"secretKey"`
+	  Secret key of the Intersight connection. (Required)
+	*/SecretKey *string `json:"secretKey"`
 }
 
 func (p *KeyBasedAuth) MarshalJSON() ([]byte, error) {
@@ -434,12 +424,10 @@ func NewKeyBasedAuth() *KeyBasedAuth {
 }
 
 type KeyBasedAuthCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *KeyBasedAuth `json:"credential"`
 }
 
@@ -531,19 +519,16 @@ func NewKeyBasedAuthCredential() *KeyBasedAuthCredential {
 }
 
 type VcenterCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Address *import1.IPAddressOrFQDN `json:"address"`
-
+	// (Required)
 	Credential *import1.BasicAuth `json:"credential"`
 	/*
 	  Pre-defined type of credential.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 }
 
 func (p *VcenterCredential) MarshalJSON() ([]byte, error) {

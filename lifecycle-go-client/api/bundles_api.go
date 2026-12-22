@@ -77,7 +77,7 @@ func (api *BundlesServiceApi) CreateBundle(ctx context.Context, request *import2
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/bundles"
+	uri := "/api/lifecycle/v4.4/resources/bundles"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *BundlesServiceApi) DeleteBundleById(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/bundles/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/bundles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *BundlesServiceApi) GetBundleById(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/bundles/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/bundles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *BundlesServiceApi) ListBundles(ctx context.Context, request *import2.
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/bundles"
+	uri := "/api/lifecycle/v4.4/resources/bundles"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -117,25 +117,19 @@ func (e ClusterFaultToleranceRef) Ref() *ClusterFaultToleranceRef {
 Non-migratable VM details.
 */
 type NonMigratableVmInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	HostIp *import1.IPAddress `json:"hostIp,omitempty"`
+	HostIp         *import1.IPAddress     `json:"hostIp,omitempty"`
 	/*
 	  Reason for a VM to be non-migratable.
-	*/
-	NonMigratableVmReason *string `json:"nonMigratableVmReason,omitempty"`
+	*/NonMigratableVmReason *string `json:"nonMigratableVmReason,omitempty"`
 	/*
 	  Name of the VM.
-	*/
-	VmName *string `json:"vmName,omitempty"`
+	*/VmName *string `json:"vmName,omitempty"`
 	/*
 	  UUID of the VM.
-	*/
-	VmUuid *string `json:"vmUuid,omitempty"`
+	*/VmUuid *string `json:"vmUuid,omitempty"`
 }
 
 func (p *NonMigratableVmInfo) MarshalJSON() ([]byte, error) {

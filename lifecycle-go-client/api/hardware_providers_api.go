@@ -78,7 +78,7 @@ func (api *HardwareProvidersServiceApi) CreateConnectionByHardwareProviderId(ctx
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -149,7 +149,7 @@ func (api *HardwareProvidersServiceApi) DeleteConnectionById(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -221,7 +221,7 @@ func (api *HardwareProvidersServiceApi) GetConnectionById(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -294,7 +294,7 @@ func (api *HardwareProvidersServiceApi) GetConnectionNodeById(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes/{extId}"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -370,7 +370,7 @@ func (api *HardwareProvidersServiceApi) GetHardwareProviderById(ctx context.Cont
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -438,7 +438,7 @@ func (api *HardwareProvidersServiceApi) GetIpPoolById(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools/{extId}"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -516,7 +516,7 @@ func (api *HardwareProvidersServiceApi) GetMacPoolById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools/{extId}"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -594,7 +594,7 @@ func (api *HardwareProvidersServiceApi) GetServerIdentityPoolById(ctx context.Co
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools/{extId}"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -675,7 +675,7 @@ func (api *HardwareProvidersServiceApi) ListConnectionsByHardwareProviderId(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -761,7 +761,7 @@ func (api *HardwareProvidersServiceApi) ListHardwareProviders(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -842,7 +842,7 @@ func (api *HardwareProvidersServiceApi) ListIpPoolsByConnectionId(ctx context.Co
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/ip-pools"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -935,7 +935,7 @@ func (api *HardwareProvidersServiceApi) ListMacPoolsByConnectionId(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/mac-pools"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -1028,7 +1028,7 @@ func (api *HardwareProvidersServiceApi) ListNodesByConnectionId(ctx context.Cont
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/nodes"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -1121,7 +1121,7 @@ func (api *HardwareProvidersServiceApi) ListServerIdentityPoolsByConnectionId(ct
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{connectionExtId}/server-identity-pools"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -1210,7 +1210,7 @@ func (api *HardwareProvidersServiceApi) RefreshConnection(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}/$actions/refresh"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}/$actions/refresh"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {
@@ -1287,7 +1287,7 @@ func (api *HardwareProvidersServiceApi) UpdateConnectionById(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}"
+	uri := "/api/lifecycle/v4.4/config/hardware-providers/{hardwareProviderExtId}/connections/{extId}"
 
 	// verify the required parameter 'hardwareProviderExtId' is set
 	if nil == request.HardwareProviderExtId {

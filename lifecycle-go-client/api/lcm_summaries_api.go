@@ -77,7 +77,7 @@ func (api *LcmSummariesServiceApi) GetLcmSummaryById(ctx context.Context, reques
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/lcm-summaries/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/lcm-summaries/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -147,7 +147,7 @@ func (api *LcmSummariesServiceApi) ListLcmSummaries(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/lcm-summaries"
+	uri := "/api/lifecycle/v4.4/resources/lcm-summaries"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

@@ -77,7 +77,7 @@ func (api *ClaimTokensServiceApi) CreateClaimToken(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *ClaimTokensServiceApi) DeleteClaimTokenById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens/{extId}"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *ClaimTokensServiceApi) GetClaimTokenById(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens/{extId}"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -274,7 +274,7 @@ func (api *ClaimTokensServiceApi) GetNodeByClaimTokenId(ctx context.Context, req
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens/{claimTokenExtId}/nodes/{extId}"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens/{claimTokenExtId}/nodes/{extId}"
 
 	// verify the required parameter 'claimTokenExtId' is set
 	if nil == request.ClaimTokenExtId {
@@ -345,7 +345,7 @@ func (api *ClaimTokensServiceApi) GetSecretByClaimTokenId(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens/{extId}/secret"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens/{extId}/secret"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -415,7 +415,7 @@ func (api *ClaimTokensServiceApi) ListClaimTokens(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -495,7 +495,7 @@ func (api *ClaimTokensServiceApi) ListNodesByClaimTokenId(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens/{claimTokenExtId}/nodes"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens/{claimTokenExtId}/nodes"
 
 	// verify the required parameter 'claimTokenExtId' is set
 	if nil == request.ClaimTokenExtId {
@@ -578,7 +578,7 @@ func (api *ClaimTokensServiceApi) UpdateClaimTokenById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/claim-tokens/{extId}"
+	uri := "/api/lifecycle/v4.4/config/claim-tokens/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

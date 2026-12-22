@@ -77,7 +77,7 @@ func (api *PatchedImagesServiceApi) CreatePatchedImage(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/patched-images"
+	uri := "/api/lifecycle/v4.4/config/patched-images"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *PatchedImagesServiceApi) DeletePatchedImageById(ctx context.Context, 
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/patched-images/{extId}"
+	uri := "/api/lifecycle/v4.4/config/patched-images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *PatchedImagesServiceApi) GetPatchedImageById(ctx context.Context, req
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/patched-images/{extId}"
+	uri := "/api/lifecycle/v4.4/config/patched-images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *PatchedImagesServiceApi) ListPatchedImages(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/patched-images"
+	uri := "/api/lifecycle/v4.4/config/patched-images"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

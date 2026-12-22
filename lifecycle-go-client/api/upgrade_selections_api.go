@@ -77,7 +77,7 @@ func (api *UpgradeSelectionsServiceApi) CreateUpgradeSelection(ctx context.Conte
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/upgrade-selections"
+	uri := "/api/lifecycle/v4.4/resources/upgrade-selections"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *UpgradeSelectionsServiceApi) DeleteUpgradeSelectionById(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/upgrade-selections/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/upgrade-selections/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *UpgradeSelectionsServiceApi) ExportUpgradeSelection(ctx context.Conte
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/upgrade-selections/{extId}/$actions/export"
+	uri := "/api/lifecycle/v4.4/resources/upgrade-selections/{extId}/$actions/export"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -273,7 +273,7 @@ func (api *UpgradeSelectionsServiceApi) GetUpgradeSelectionById(ctx context.Cont
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/upgrade-selections/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/upgrade-selections/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -343,7 +343,7 @@ func (api *UpgradeSelectionsServiceApi) ListUpgradeSelections(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/upgrade-selections"
+	uri := "/api/lifecycle/v4.4/resources/upgrade-selections"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

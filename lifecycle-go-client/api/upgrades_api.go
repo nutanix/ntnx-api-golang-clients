@@ -80,7 +80,7 @@ func (api *UpgradesServiceApi) PerformUpgrade(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/operations/$actions/upgrade"
+	uri := "/api/lifecycle/v4.4/operations/$actions/upgrade"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {

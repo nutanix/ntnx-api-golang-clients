@@ -79,7 +79,7 @@ func (api *NotificationsServiceApi) ComputeNotifications(ctx context.Context, re
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/operations/$actions/compute-notifications"
+	uri := "/api/lifecycle/v4.4/operations/$actions/compute-notifications"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -146,7 +146,7 @@ func (api *NotificationsServiceApi) GetNotificationById(ctx context.Context, req
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/notifications/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/notifications/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/lifecycle/v4/common/common_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -367,19 +367,15 @@ func (e ComponentType) Ref() *ComponentType {
 A credential used for performing LCM operations that require authentication with external systems. Can be either a reference to a pre-created credential in the credential store or raw vendor management credentials.
 */
 type Credential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	CredentialDetailItemDiscriminator_ *string `json:"$credentialDetailItemDiscriminator,omitempty"`
+	 */CredentialDetailItemDiscriminator_ *string `json:"$credentialDetailItemDiscriminator,omitempty"`
 	/*
-	  The credential details, provided as either a reference to a pre-created credential in the credential store (CredentialReference) or raw vendor management credentials (VendorManagementCredential).
-	*/
-	CredentialDetail *OneOfCredentialCredentialDetail `json:"credentialDetail"`
+	  The credential details, provided as either a reference to a pre-created credential in the credential store (CredentialReference) or raw vendor management credentials (VendorManagementCredential). (Required)
+	*/CredentialDetail *OneOfCredentialCredentialDetail `json:"credentialDetail"`
 }
 
 func (p *Credential) MarshalJSON() ([]byte, error) {
@@ -467,7 +463,7 @@ func NewCredential() *Credential {
 	p := new(Credential)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.Credential"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -498,15 +494,12 @@ func (p *Credential) SetCredentialDetail(v interface{}) error {
 A reference to a pre-created credential in the Nutanix credential store, identified by its UUID.
 */
 type CredentialReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The UUID of the credential stored in the credential store.
-	*/
-	CredentialExtId *string `json:"credentialExtId"`
+	  The UUID of the credential stored in the credential store. (Required)
+	*/CredentialExtId *string `json:"credentialExtId"`
 }
 
 func (p *CredentialReference) MarshalJSON() ([]byte, error) {
@@ -590,7 +583,7 @@ func NewCredentialReference() *CredentialReference {
 	p := new(CredentialReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.CredentialReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -600,27 +593,21 @@ func NewCredentialReference() *CredentialReference {
 Specification for deploying (pre-staging) upgrade artifacts on a cluster. Contains a list of entity deploy specifications and optional flags for controlling image deployment behavior (e.g. copying to Objects Lite, downloading only sub-entity images).
 */
 type DeploySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  When true, deployed images are also copied to Objects Lite storage. The default value is false.
-	*/
-	CopyToObjectsLite *bool `json:"copyToObjectsLite,omitempty"`
+	*/CopyToObjectsLite *bool `json:"copyToObjectsLite,omitempty"`
 	/*
 	  When true, only the base (parent) entity images are downloaded, skipping sub-entity images. The default value is false.
-	*/
-	DownloadBaseImagesOnly *bool `json:"downloadBaseImagesOnly,omitempty"`
+	*/DownloadBaseImagesOnly *bool `json:"downloadBaseImagesOnly,omitempty"`
 	/*
 	  When true, only sub-entity images are downloaded to the catalog, skipping the parent entity image. The default value is false.
-	*/
-	DownloadSubEntityImagesOnly *bool `json:"downloadSubEntityImagesOnly,omitempty"`
+	*/DownloadSubEntityImagesOnly *bool `json:"downloadSubEntityImagesOnly,omitempty"`
 	/*
-	  List of entity deploy specifications identifying which entities' images should be deployed to the cluster.
-	*/
-	EntityDeploySpecs []EntityDeploySpec `json:"entityDeploySpecs"`
+	  List of entity deploy specifications identifying which entities' images should be deployed to the cluster. (Required)
+	*/EntityDeploySpecs []EntityDeploySpec `json:"entityDeploySpecs"`
 }
 
 func (p *DeploySpec) MarshalJSON() ([]byte, error) {
@@ -716,7 +703,7 @@ func NewDeploySpec() *DeploySpec {
 	p := new(DeploySpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.DeploySpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.CopyToObjectsLite = new(bool)
@@ -733,41 +720,31 @@ func NewDeploySpec() *DeploySpec {
 Base model for LCM entities, containing the common properties shared across all entity types: entity class, model, type, current version, and hardware family. This model is extended by the full Entity model and is used as a building block in recommendations, notifications, history, and other contexts.
 */
 type EntityBaseModel struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string     `json:"entityModel,omitempty"`
+	EntityType    *EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *EntityBaseModel) MarshalJSON() ([]byte, error) {
@@ -872,7 +849,7 @@ func NewEntityBaseModel() *EntityBaseModel {
 	p := new(EntityBaseModel)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.EntityBaseModel"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -882,12 +859,10 @@ func NewEntityBaseModel() *EntityBaseModel {
 Specifies an entity to deploy (pre-stage) on the cluster, identified by its base model properties (class, model, type, version, hardware family).
 */
 type EntityDeploySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EntityIdentifier *EntityBaseModel `json:"entityIdentifier"`
 }
 
@@ -972,7 +947,7 @@ func NewEntityDeploySpec() *EntityDeploySpec {
 	p := new(EntityDeploySpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.EntityDeploySpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1061,19 +1036,15 @@ func (e EntityType) Ref() *EntityType {
 Specifies a single entity to upgrade and its target version. Used as the primary input element for prechecks (POST /$actions/prechecks), upgrades (POST /$actions/upgrade), recommendations (POST /$actions/compute-recommendations), and notifications (POST /$actions/compute-notifications).
 */
 type EntityUpdateSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  UUID of the LCM entity.
-	*/
-	EntityUuid *string `json:"entityUuid"`
+	  UUID of the LCM entity. (Required)
+	*/EntityUuid *string `json:"entityUuid"`
 	/*
-	  The target version that the entity will be upgraded to.
-	*/
-	ToVersion *string `json:"toVersion"`
+	  The target version that the entity will be upgraded to. (Required)
+	*/ToVersion *string `json:"toVersion"`
 }
 
 func (p *EntityUpdateSpec) MarshalJSON() ([]byte, error) {
@@ -1163,7 +1134,7 @@ func NewEntityUpdateSpec() *EntityUpdateSpec {
 	p := new(EntityUpdateSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.EntityUpdateSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1331,17 +1302,13 @@ func (e HypervisorType) Ref() *HypervisorType {
 Details of an LCM operation currently in progress on a cluster, including the operation type and the task identifier.
 */
 type InProgressOpDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	OperationType *OperationType `json:"operationType,omitempty"`
+	OperationType  *OperationType         `json:"operationType,omitempty"`
 	/*
 	  The task UUID of the in-progress LCM operation. Use this UUID to monitor progress via the Prism tasks API.
-	*/
-	TaskExtId *string `json:"taskExtId,omitempty"`
+	*/TaskExtId *string `json:"taskExtId,omitempty"`
 }
 
 func (p *InProgressOpDetails) MarshalJSON() ([]byte, error) {
@@ -1422,7 +1389,7 @@ func NewInProgressOpDetails() *InProgressOpDetails {
 	p := new(InProgressOpDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.InProgressOpDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1432,15 +1399,12 @@ func NewInProgressOpDetails() *InProgressOpDetails {
 An MD5 checksum value used to verify the integrity of a bundle or image file.
 */
 type LcmMd5Sum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The hex-encoded digest of the MD5 checksum.
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  The hex-encoded digest of the MD5 checksum. (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *LcmMd5Sum) MarshalJSON() ([]byte, error) {
@@ -1524,7 +1488,7 @@ func NewLcmMd5Sum() *LcmMd5Sum {
 	p := new(LcmMd5Sum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.LcmMd5Sum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1534,15 +1498,12 @@ func NewLcmMd5Sum() *LcmMd5Sum {
 A SHA-256 checksum value used to verify the integrity of a bundle or image file.
 */
 type LcmSha256Sum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The hex-encoded digest of the SHA-256 checksum.
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  The hex-encoded digest of the SHA-256 checksum. (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *LcmSha256Sum) MarshalJSON() ([]byte, error) {
@@ -1626,7 +1587,7 @@ func NewLcmSha256Sum() *LcmSha256Sum {
 	p := new(LcmSha256Sum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.LcmSha256Sum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1636,21 +1597,16 @@ func NewLcmSha256Sum() *LcmSha256Sum {
 Describes the location of an entity as a tuple of location type (NODE, CLUSTER, or PC) and the corresponding UUID.
 */
 type LocationInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The display name of the location (e.g. the hostname of a node).
-	*/
-	LocationName *string `json:"locationName,omitempty"`
-
-	LocationType *LocationType `json:"locationType,omitempty"`
+	*/LocationName *string       `json:"locationName,omitempty"`
+	LocationType   *LocationType `json:"locationType,omitempty"`
 	/*
 	  The UUID of the location (node, cluster, or Prism Central) where the resource resides.
-	*/
-	Uuid *string `json:"uuid,omitempty"`
+	*/Uuid *string `json:"uuid,omitempty"`
 }
 
 func (p *LocationInfo) MarshalJSON() ([]byte, error) {
@@ -1735,7 +1691,7 @@ func NewLocationInfo() *LocationInfo {
 	p := new(LocationInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.LocationInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1828,25 +1784,20 @@ func (e LocationType) Ref() *LocationType {
 Configuration for the cluster management server, required when performing upgrades on clusters running ESX or Hyper-V hypervisors. Provides the credentials LCM needs to interact with vCenter or SCVMM during the upgrade process.
 */
 type ManagementServer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	HypervisorType *HypervisorType `json:"hypervisorType"`
 	/*
-	  The IP address of the management server (vCenter for ESX, SCVMM for Hyper-V).
-	*/
-	Ip *string `json:"ip"`
+	  The IP address of the management server (vCenter for ESX, SCVMM for Hyper-V). (Required)
+	*/Ip *string `json:"ip"`
 	/*
-	  The password for authenticating with the management server.
-	*/
-	Password *string `json:"password"`
+	  The password for authenticating with the management server. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  The username for authenticating with the management server.
-	*/
-	Username *string `json:"username"`
+	  The username for authenticating with the management server. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *ManagementServer) MarshalJSON() ([]byte, error) {
@@ -1948,7 +1899,7 @@ func NewManagementServer() *ManagementServer {
 	p := new(ManagementServer)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.ManagementServer"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2037,16 +1988,12 @@ func (e NotificationType) Ref() *NotificationType {
 Describes a credential configured for a cluster, including its reference in the credential store, the vendor management platform it authenticates with, and which operation types it supports.
 */
 type OperationCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the credential stored in the credential store.
-	*/
-	CredentialExtId *string `json:"credentialExtId,omitempty"`
-
+	*/CredentialExtId    *string               `json:"credentialExtId,omitempty"`
 	VendorManagementName *VendorManagementName `json:"vendorManagementName,omitempty"`
 }
 
@@ -2128,7 +2075,7 @@ func NewOperationCredential() *OperationCredential {
 	p := new(OperationCredential)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.OperationCredential"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2336,23 +2283,17 @@ func (e OperationType) Ref() *OperationType {
 Specification for running a prechecks operation. Contains the list of entityUpdateSpecs (entity UUID and target version pairs) describing the intended upgrade, optional management server credentials for ESX/Hyper-V clusters, optional flags to skip specific prechecks (e.g. pinned-VM check), and optional vendor management credentials for third-party hardware.
 */
 type PrechecksSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Credentials []Credential `json:"credentials,omitempty"`
+	Credentials    []Credential           `json:"credentials,omitempty"`
 	/*
-	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations.
-	*/
-	EntityUpdateSpecs []EntityUpdateSpec `json:"entityUpdateSpecs"`
-
-	ManagementServer *ManagementServer `json:"managementServer,omitempty"`
+	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations. (Required)
+	*/EntityUpdateSpecs []EntityUpdateSpec `json:"entityUpdateSpecs"`
+	ManagementServer    *ManagementServer  `json:"managementServer,omitempty"`
 	/*
 	  List of precheck flags to skip during the prechecks operation. The allowed value is 'POWER_OFF_UVMS' which skips the pinned-VM precheck that verifies all VMs can be migrated off a host before it enters maintenance mode.
-	*/
-	SkippedPrecheckFlags []SystemAutoMgmtFlag `json:"skippedPrecheckFlags,omitempty"`
+	*/SkippedPrecheckFlags []SystemAutoMgmtFlag `json:"skippedPrecheckFlags,omitempty"`
 }
 
 func (p *PrechecksSpec) MarshalJSON() ([]byte, error) {
@@ -2448,7 +2389,7 @@ func NewPrechecksSpec() *PrechecksSpec {
 	p := new(PrechecksSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.PrechecksSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2458,15 +2399,12 @@ func NewPrechecksSpec() *PrechecksSpec {
 Specification for preloading upgrade artifacts. Contains a list of entity update specifications identifying which entities' images to download to the cluster ahead of an upgrade.
 */
 type PreloadSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations.
-	*/
-	EntityUpdateSpecs []EntityUpdateSpec `json:"entityUpdateSpecs"`
+	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations. (Required)
+	*/EntityUpdateSpecs []EntityUpdateSpec `json:"entityUpdateSpecs"`
 }
 
 func (p *PreloadSpec) MarshalJSON() ([]byte, error) {
@@ -2550,7 +2488,7 @@ func NewPreloadSpec() *PreloadSpec {
 	p := new(PreloadSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.PreloadSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2639,31 +2577,23 @@ func (e SystemAutoMgmtFlag) Ref() *SystemAutoMgmtFlag {
 Specification for performing an upgrade operation. Extends PrechecksSpec with additional fields for automatic VM management during host maintenance mode. Contains the entityUpdateSpecs (entity UUID and target version pairs), optional management server credentials for ESX/Hyper-V clusters, optional autoHandleFlags for automatic VM power management, and maxWaitTimeInSecs for post-upgrade VM startup.
 */
 type UpgradeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of automated system operations that LCM should perform during the upgrade to avoid precheck failures and restore state after the update completes. Allowed flags: - POWER_OFF_UVMS: Allows LCM to automatically power off user VMs that cannot be live-migrated to other hosts when a node enters maintenance mode, and power them back on when the update is done. - MIGRATE_POWERED_OFF_UVMS: Allows LCM to migrate powered-off VMs to other hosts in the cluster while entering maintenance mode during the upgrade.
-	*/
-	AutoHandleFlags []SystemAutoMgmtFlag `json:"autoHandleFlags,omitempty"`
-
-	Credentials []Credential `json:"credentials,omitempty"`
+	*/AutoHandleFlags []SystemAutoMgmtFlag `json:"autoHandleFlags,omitempty"`
+	Credentials       []Credential         `json:"credentials,omitempty"`
 	/*
-	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations.
-	*/
-	EntityUpdateSpecs []EntityUpdateSpec `json:"entityUpdateSpecs"`
-
-	ManagementServer *ManagementServer `json:"managementServer,omitempty"`
+	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations. (Required)
+	*/EntityUpdateSpecs []EntityUpdateSpec `json:"entityUpdateSpecs"`
+	ManagementServer    *ManagementServer  `json:"managementServer,omitempty"`
 	/*
 	  Maximum number of seconds LCM waits for VMs to come up after a host exits maintenance mode following an upgrade. Must be between 60 and 86400 seconds (1 minute to 24 hours).
-	*/
-	MaxWaitTimeInSecs *int `json:"maxWaitTimeInSecs,omitempty"`
+	*/MaxWaitTimeInSecs *int `json:"maxWaitTimeInSecs,omitempty"`
 	/*
 	  List of precheck flags to skip during the prechecks operation. The allowed value is 'POWER_OFF_UVMS' which skips the pinned-VM precheck that verifies all VMs can be migrated off a host before it enters maintenance mode.
-	*/
-	SkippedPrecheckFlags []SystemAutoMgmtFlag `json:"skippedPrecheckFlags,omitempty"`
+	*/SkippedPrecheckFlags []SystemAutoMgmtFlag `json:"skippedPrecheckFlags,omitempty"`
 }
 
 func (p *UpgradeSpec) MarshalJSON() ([]byte, error) {
@@ -2767,7 +2697,7 @@ func NewUpgradeSpec() *UpgradeSpec {
 	p := new(UpgradeSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.UpgradeSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2777,19 +2707,15 @@ func NewUpgradeSpec() *UpgradeSpec {
 Credentials for third-party vendor management platforms (e.g. vCenter, Intersight, UCS) required during inventory to discover firmware entities managed by those platforms.
 */
 type VendorManagementCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	CredentialSpecItemDiscriminator_ *string `json:"$credentialSpecItemDiscriminator,omitempty"`
+	 */CredentialSpecItemDiscriminator_ *string `json:"$credentialSpecItemDiscriminator,omitempty"`
 	/*
-	  Credentials to be provided by the user for LCM operations that require authentication with external systems such as vCenter or Intersight.
-	*/
-	CredentialSpec *OneOfVendorManagementCredentialCredentialSpec `json:"credentialSpec"`
+	  Credentials to be provided by the user for LCM operations that require authentication with external systems such as vCenter or Intersight. (Required)
+	*/CredentialSpec *OneOfVendorManagementCredentialCredentialSpec `json:"credentialSpec"`
 }
 
 func (p *VendorManagementCredential) MarshalJSON() ([]byte, error) {
@@ -2877,7 +2803,7 @@ func NewVendorManagementCredential() *VendorManagementCredential {
 	p := new(VendorManagementCredential)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.common.VendorManagementCredential"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

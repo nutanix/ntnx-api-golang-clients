@@ -81,7 +81,7 @@ func (api *ImagesServiceApi) ListImages(ctx context.Context, request *import12.L
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/images"
+	uri := "/api/lifecycle/v4.4/resources/images"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

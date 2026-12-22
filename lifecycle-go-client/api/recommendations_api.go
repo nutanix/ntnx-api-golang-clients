@@ -79,7 +79,7 @@ func (api *RecommendationsServiceApi) ComputeRecommendations(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/operations/$actions/compute-recommendations"
+	uri := "/api/lifecycle/v4.4/operations/$actions/compute-recommendations"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -146,7 +146,7 @@ func (api *RecommendationsServiceApi) GetRecommendationById(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/resources/recommendations/{extId}"
+	uri := "/api/lifecycle/v4.4/resources/recommendations/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

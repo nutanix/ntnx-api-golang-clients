@@ -77,7 +77,7 @@ func (api *InstallerImagesServiceApi) CreateImage(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/images"
+	uri := "/api/lifecycle/v4.4/config/images"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *InstallerImagesServiceApi) DeleteImageById(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/images/{extId}"
+	uri := "/api/lifecycle/v4.4/config/images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *InstallerImagesServiceApi) GetImageById(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/images/{extId}"
+	uri := "/api/lifecycle/v4.4/config/images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *InstallerImagesServiceApi) ListImages(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/images"
+	uri := "/api/lifecycle/v4.4/config/images"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -353,7 +353,7 @@ func (api *InstallerImagesServiceApi) UpdateImageById(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/config/images/{extId}"
+	uri := "/api/lifecycle/v4.4/config/images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

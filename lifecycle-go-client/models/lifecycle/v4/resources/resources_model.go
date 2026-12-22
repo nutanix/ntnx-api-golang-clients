@@ -1,7 +1,7 @@
 /*
  * Generated file models/lifecycle/v4/resources/resources_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -31,61 +31,46 @@ import (
 The latest LCM framework version available in the configured LCM repository URL. Compare with currentVersion to determine if a framework update is needed.
 */
 type AvailableVersion struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the available version entry.
-	*/
-	AvailableVersionUuid *string `json:"availableVersionUuid,omitempty"`
+	*/AvailableVersionUuid *string `json:"availableVersionUuid,omitempty"`
 	/*
 	  Component information for payload-based entities. Lists the child entity identifiers that are bundled within this entity's upgrade payload.
-	*/
-	ChildEntities []string `json:"childEntities,omitempty"`
+	*/ChildEntities []string `json:"childEntities,omitempty"`
 	/*
 	  A custom message from the vendor about this available version, separate from the release notes. May include advisory notices or special instructions.
-	*/
-	CustomMessage *string `json:"customMessage,omitempty"`
+	*/CustomMessage *string `json:"customMessage,omitempty"`
 	/*
 	  List of entity dependencies that must be satisfied before upgrading to this version. Each dependency identifies another entity and the version range it must be at.
-	*/
-	Dependencies []DependentEntity `json:"dependencies,omitempty"`
+	*/Dependencies []DependentEntity `json:"dependencies,omitempty"`
 	/*
 	  A human-readable explanation of why this available version is disabled. Only present when isEnabled is false.
-	*/
-	DisablementReason *string `json:"disablementReason,omitempty"`
+	*/DisablementReason *string `json:"disablementReason,omitempty"`
 	/*
 	  UUID of the entity group that this entity belongs to. Entities in the same group are logically related and may share upgrade dependencies or ordering constraints.
-	*/
-	GroupUuid *string `json:"groupUuid,omitempty"`
+	*/GroupUuid *string `json:"groupUuid,omitempty"`
 	/*
 	  Indicates whether this available version is enabled for upgrade. A version may be disabled if the cluster does not meet the requirements for the update.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Indicates whether the upgrade image for this entity is already present on the cluster. When true, the upgrade can proceed without downloading. When false, images must be downloaded or preloaded (POST /$actions/preload-artifacts) before upgrading.
-	*/
-	IsImagePresent *bool `json:"isImagePresent,omitempty"`
+	*/IsImagePresent *bool `json:"isImagePresent,omitempty"`
 	/*
 	  The display priority of this available version when multiple versions are present. Lower values indicate higher priority (1 = highest, up to 10000). Useful for ordering version options in a UI.
-	*/
-	Order *int64 `json:"order,omitempty"`
+	*/Order *int64 `json:"order,omitempty"`
 	/*
 	  The release date of this available version, in ISO 8601 date format.
-	*/
-	ReleaseDate *time.Time `json:"releaseDate,omitempty"`
+	*/ReleaseDate *time.Time `json:"releaseDate,omitempty"`
 	/*
 	  Release notes for this available version, describing the changes, fixes, and improvements included in the update.
-	*/
-	ReleaseNotes *string `json:"releaseNotes,omitempty"`
-
-	Status *import1.AvailableVersionStatus `json:"status,omitempty"`
+	*/ReleaseNotes *string                         `json:"releaseNotes,omitempty"`
+	Status         *import1.AvailableVersionStatus `json:"status,omitempty"`
 	/*
 	  The latest LCM framework version available in the configured LCM repository URL. Compare with currentVersion to determine if a framework update is needed.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *AvailableVersion) MarshalJSON() ([]byte, error) {
@@ -279,7 +264,7 @@ func NewAvailableVersion() *AvailableVersion {
 	p := new(AvailableVersion)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.AvailableVersion"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsEnabled = new(bool)
@@ -294,62 +279,46 @@ func NewAvailableVersion() *AvailableVersion {
 Represents an LCM upgrade bundle containing one or more upgrade images. Bundles package software and firmware update payloads for delivery to clusters, primarily used in dark-site environments. Each bundle has a vendor (NUTANIX or THIRD_PARTY), a type, and may contain multiple images for different entities.
 */
 type Bundle struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
+	 */ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
 	/*
 	  SHA-256 checksum algorithm.
-	*/
-	Checksum *OneOfBundleChecksum `json:"checksum,omitempty"`
+	*/Checksum *OneOfBundleChecksum `json:"checksum,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  The timestamp (in ISO 8601 format) when the bundle was created or uploaded to the cluster.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of LCM images contained within this bundle. Each image represents an upgrade payload for a specific entity class and model.
-	*/
-	Images []Image `json:"images,omitempty"`
+	*/Images []Image `json:"images,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The display name of the bundle (e.g. "lcm_nos_6.10.tar.gz"). When creating a bundle via the 2-step upload flow, this must be the object key used in the S3 PUT request to the objects-lite service in Step 1.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The total size of the bundle in bytes.
-	*/
-	SizeBytes *int64 `json:"sizeBytes,omitempty"`
+	*/SizeBytes *int64 `json:"sizeBytes,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *BundleType `json:"type,omitempty"`
+	*/TenantId *string     `json:"tenantId,omitempty"`
+	Type       *BundleType `json:"type,omitempty"`
 	/*
 	  List of entities within the bundle that were not applicable to the cluster during upload. Each entry explains which entity was unqualified and why.
-	*/
-	UnqualifiedEntitiesDetail []UnqualifiedEntitiesDetail `json:"unqualifiedEntitiesDetail,omitempty"`
-
-	UploadMode *BundleUploadMode `json:"uploadMode,omitempty"`
-
-	UrlSource *BundleUrlSource `json:"urlSource,omitempty"`
-
+	*/UnqualifiedEntitiesDetail []UnqualifiedEntitiesDetail `json:"unqualifiedEntitiesDetail,omitempty"`
+	UploadMode                  *BundleUploadMode           `json:"uploadMode,omitempty"`
+	UrlSource                   *BundleUrlSource            `json:"urlSource,omitempty"`
+	// (Required)
 	Vendor *BundleVendor `json:"vendor"`
 }
 
@@ -490,7 +459,7 @@ func NewBundle() *Bundle {
 	p := new(Bundle)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.Bundle"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -691,15 +660,12 @@ func (e BundleUploadMode) Ref() *BundleUploadMode {
 Specifies a URL from which LCM should download the bundle content. Use this as an alternative to Step 1 (streaming via S3 PUT) when the bundle is hosted somewhere accessible, such as an external server or the Nutanix Portal.
 */
 type BundleUrlSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The URL from which to download the bundle. For Nutanix bundles, this is typically a pre-signed URL from the Nutanix Portal.
-	*/
-	Url *string `json:"url,omitempty"`
+	*/Url *string `json:"url,omitempty"`
 }
 
 func (p *BundleUrlSource) MarshalJSON() ([]byte, error) {
@@ -776,7 +742,7 @@ func NewBundleUrlSource() *BundleUrlSource {
 	p := new(BundleUrlSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.BundleUrlSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -952,63 +918,46 @@ func (e Capability) Ref() *Capability {
 Per-component results for the operation, showing which entities were affected and their individual statuses.
 */
 type ComponentDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A unique device identifier for the entity, such as a hard drive serial number, NIC serial number, or other hardware-specific identifier.
-	*/
-	DeviceId *string `json:"deviceId,omitempty"`
+	*/DeviceId *string `json:"deviceId,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  UUID of the entity group that this entity belongs to. Entities in the same group are logically related and may share upgrade dependencies or ordering constraints.
-	*/
-	GroupUuid *string `json:"groupUuid,omitempty"`
+	*/GroupUuid *string `json:"groupUuid,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  The hardware vendor of the cluster (e.g. "Dell", "HPE", "Lenovo").
-	*/
-	HardwareVendor *string `json:"hardwareVendor,omitempty"`
-
-	InventoryStatus *import1.OperationStatus `json:"inventoryStatus,omitempty"`
+	*/HardwareVendor *string                  `json:"hardwareVendor,omitempty"`
+	InventoryStatus  *import1.OperationStatus `json:"inventoryStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links      []import2.ApiLink     `json:"links,omitempty"`
 	LocationInfo *import1.LocationInfo `json:"locationInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId    *string                  `json:"tenantId,omitempty"`
 	UpgradeStatus *import1.OperationStatus `json:"upgradeStatus,omitempty"`
 	/*
 	  The version to which the component was upgraded.
-	*/
-	UpgradedVersion *string `json:"upgradedVersion,omitempty"`
+	*/UpgradedVersion *string `json:"upgradedVersion,omitempty"`
 }
 
 func (p *ComponentDetails) MarshalJSON() ([]byte, error) {
@@ -1141,7 +1090,7 @@ func NewComponentDetails() *ComponentDetails {
 	p := new(ComponentDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ComponentDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1151,33 +1100,25 @@ func NewComponentDetails() *ComponentDetails {
 Represents a specific version of a software component and the list of target versions it can be upgraded to. Used to determine valid upgrade paths for components such as AHV hypervisor.
 */
 type ComponentVersion struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Component *import1.ComponentType `json:"component,omitempty"`
+	Component      *import1.ComponentType `json:"component,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  List of version strings that this component version can be upgraded to. Each entry represents a valid upgrade target.
-	*/
-	UpgradeTargets []string `json:"upgradeTargets,omitempty"`
+	*/UpgradeTargets []string `json:"upgradeTargets,omitempty"`
 	/*
 	  The version string of this component version (e.g. "20230302.211").
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *ComponentVersion) MarshalJSON() ([]byte, error) {
@@ -1274,7 +1215,7 @@ func NewComponentVersion() *ComponentVersion {
 	p := new(ComponentVersion)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ComponentVersion"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1284,65 +1225,49 @@ func NewComponentVersion() *ComponentVersion {
 Represents the full configuration of the LCM framework on a cluster, including the repository URL, auto-inventory settings, framework version information, connectivity mode, and feature flags.
 */
 type Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The scheduled time for automatic inventory execution in 24-hour "%H:%M" format (e.g. "03:00" for 3:00 AM). This field is only relevant when isAutoInventoryEnabled is set to true. The default schedule is 03:00.
-	*/
-	AutoInventorySchedule *string `json:"autoInventorySchedule,omitempty"`
-
-	ConnectivityType *ConnectivityType `json:"connectivityType,omitempty"`
+	*/AutoInventorySchedule *string           `json:"autoInventorySchedule,omitempty"`
+	ConnectivityType        *ConnectivityType `json:"connectivityType,omitempty"`
 	/*
 	  Read-only list of software entity names for which One-Click upgrades are no longer available on this cluster.
-	*/
-	DeprecatedSoftwareEntities []string `json:"deprecatedSoftwareEntities,omitempty"`
+	*/DeprecatedSoftwareEntities []string `json:"deprecatedSoftwareEntities,omitempty"`
 	/*
 	  A user-friendly display version of the LCM framework (e.g. "3.1"), suitable for presentation in dashboards and reports. This is a read-only field.
-	*/
-	DisplayVersion *string `json:"displayVersion,omitempty"`
+	*/DisplayVersion *string `json:"displayVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Controls whether LCM is allowed to automatically upgrade products when updates are available. The default value is false.
-	*/
-	HasModuleAutoUpgradeEnabled *bool `json:"hasModuleAutoUpgradeEnabled,omitempty"`
+	*/HasModuleAutoUpgradeEnabled *bool `json:"hasModuleAutoUpgradeEnabled,omitempty"`
 	/*
 	  Controls whether LCM automatically runs a periodic inventory operation. When set to true, LCM will execute inventory at the time specified by autoInventorySchedule. The default value is false.
-	*/
-	IsAutoInventoryEnabled *bool `json:"isAutoInventoryEnabled,omitempty"`
+	*/IsAutoInventoryEnabled *bool `json:"isAutoInventoryEnabled,omitempty"`
 	/*
 	  Indicates whether an LCM framework bundle has been uploaded to the cluster. This is a read-only field relevant for dark-site deployments.
-	*/
-	IsFrameworkBundleUploaded *bool `json:"isFrameworkBundleUploaded,omitempty"`
+	*/IsFrameworkBundleUploaded *bool `json:"isFrameworkBundleUploaded,omitempty"`
 	/*
 	  Controls whether HTTPS is enforced for communication with the LCM repository URL. The default value is true. Set to false only if the repository does not support HTTPS.
-	*/
-	IsHttpsEnabled *bool `json:"isHttpsEnabled,omitempty"`
+	*/IsHttpsEnabled *bool `json:"isHttpsEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Read-only list of software entity names for which One-Click upgrades are supported on this cluster.
-	*/
-	SupportedSoftwareEntities []string `json:"supportedSoftwareEntities,omitempty"`
+	*/SupportedSoftwareEntities []string `json:"supportedSoftwareEntities,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The URL of the LCM repository from which update metadata and images are fetched. For connected-site deployments, this is typically the Nutanix portal URL. For dark-site deployments, this points to a local web server hosting the LCM artifacts.
-	*/
-	Url *string `json:"url,omitempty"`
+	*/Url *string `json:"url,omitempty"`
 	/*
 	  The full build version string of the LCM framework installed on the cluster (e.g. "3.1.45678"). This is a read-only field.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *Config) MarshalJSON() ([]byte, error) {
@@ -1471,7 +1396,7 @@ func NewConfig() *Config {
 	p := new(Config)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.Config"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.HasModuleAutoUpgradeEnabled = new(bool)
@@ -1487,65 +1412,49 @@ func NewConfig() *Config {
 }
 
 type ConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The scheduled time for automatic inventory execution in 24-hour "%H:%M" format (e.g. "03:00" for 3:00 AM). This field is only relevant when isAutoInventoryEnabled is set to true. The default schedule is 03:00.
-	*/
-	AutoInventorySchedule *string `json:"autoInventorySchedule,omitempty"`
-
-	ConnectivityType *ConnectivityType `json:"connectivityType,omitempty"`
+	*/AutoInventorySchedule *string           `json:"autoInventorySchedule,omitempty"`
+	ConnectivityType        *ConnectivityType `json:"connectivityType,omitempty"`
 	/*
 	  Read-only list of software entity names for which One-Click upgrades are no longer available on this cluster.
-	*/
-	DeprecatedSoftwareEntities []string `json:"deprecatedSoftwareEntities,omitempty"`
+	*/DeprecatedSoftwareEntities []string `json:"deprecatedSoftwareEntities,omitempty"`
 	/*
 	  A user-friendly display version of the LCM framework (e.g. "3.1"), suitable for presentation in dashboards and reports. This is a read-only field.
-	*/
-	DisplayVersion *string `json:"displayVersion,omitempty"`
+	*/DisplayVersion *string `json:"displayVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Controls whether LCM is allowed to automatically upgrade products when updates are available. The default value is false.
-	*/
-	HasModuleAutoUpgradeEnabled *bool `json:"hasModuleAutoUpgradeEnabled,omitempty"`
+	*/HasModuleAutoUpgradeEnabled *bool `json:"hasModuleAutoUpgradeEnabled,omitempty"`
 	/*
 	  Controls whether LCM automatically runs a periodic inventory operation. When set to true, LCM will execute inventory at the time specified by autoInventorySchedule. The default value is false.
-	*/
-	IsAutoInventoryEnabled *bool `json:"isAutoInventoryEnabled,omitempty"`
+	*/IsAutoInventoryEnabled *bool `json:"isAutoInventoryEnabled,omitempty"`
 	/*
 	  Indicates whether an LCM framework bundle has been uploaded to the cluster. This is a read-only field relevant for dark-site deployments.
-	*/
-	IsFrameworkBundleUploaded *bool `json:"isFrameworkBundleUploaded,omitempty"`
+	*/IsFrameworkBundleUploaded *bool `json:"isFrameworkBundleUploaded,omitempty"`
 	/*
 	  Controls whether HTTPS is enforced for communication with the LCM repository URL. The default value is true. Set to false only if the repository does not support HTTPS.
-	*/
-	IsHttpsEnabled *bool `json:"isHttpsEnabled,omitempty"`
+	*/IsHttpsEnabled *bool `json:"isHttpsEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Read-only list of software entity names for which One-Click upgrades are supported on this cluster.
-	*/
-	SupportedSoftwareEntities []string `json:"supportedSoftwareEntities,omitempty"`
+	*/SupportedSoftwareEntities []string `json:"supportedSoftwareEntities,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The URL of the LCM repository from which update metadata and images are fetched. For connected-site deployments, this is typically the Nutanix portal URL. For dark-site deployments, this points to a local web server hosting the LCM artifacts.
-	*/
-	Url *string `json:"url,omitempty"`
+	*/Url *string `json:"url,omitempty"`
 	/*
 	  The full build version string of the LCM framework installed on the cluster (e.g. "3.1.45678"). This is a read-only field.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *ConfigProjection) MarshalJSON() ([]byte, error) {
@@ -1674,7 +1583,7 @@ func NewConfigProjection() *ConfigProjection {
 	p := new(ConfigProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ConfigProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.HasModuleAutoUpgradeEnabled = new(bool)
@@ -1773,22 +1682,17 @@ func (e ConnectivityType) Ref() *ConnectivityType {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/bundles Post operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/bundles Post operation
 */
 type CreateBundleApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateBundleApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateBundleApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *CreateBundleApiResponse) MarshalJSON() ([]byte, error) {
@@ -1873,7 +1777,7 @@ func NewCreateBundleApiResponse() *CreateBundleApiResponse {
 	p := new(CreateBundleApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.CreateBundleApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1901,22 +1805,17 @@ func (p *CreateBundleApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/upgrade-selections Post operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/upgrade-selections Post operation
 */
 type CreateUpgradeSelectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateUpgradeSelectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateUpgradeSelectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *CreateUpgradeSelectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -2001,7 +1900,7 @@ func NewCreateUpgradeSelectionApiResponse() *CreateUpgradeSelectionApiResponse {
 	p := new(CreateUpgradeSelectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.CreateUpgradeSelectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2029,22 +1928,17 @@ func (p *CreateUpgradeSelectionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/bundles/{extId} Delete operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/bundles/{extId} Delete operation
 */
 type DeleteBundleByIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteBundleByIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteBundleByIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteBundleByIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -2129,7 +2023,7 @@ func NewDeleteBundleByIdApiResponse() *DeleteBundleByIdApiResponse {
 	p := new(DeleteBundleByIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.DeleteBundleByIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2157,22 +2051,17 @@ func (p *DeleteBundleByIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/upgrade-selections/{extId} Delete operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/upgrade-selections/{extId} Delete operation
 */
 type DeleteUpgradeSelectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteUpgradeSelectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteUpgradeSelectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DeleteUpgradeSelectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -2257,7 +2146,7 @@ func NewDeleteUpgradeSelectionApiResponse() *DeleteUpgradeSelectionApiResponse {
 	p := new(DeleteUpgradeSelectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.DeleteUpgradeSelectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2288,45 +2177,34 @@ func (p *DeleteUpgradeSelectionApiResponse) SetData(v interface{}) error {
 A dependency of an available version, identifying another entity that must be at a compatible version before the parent available version can be applied.
 */
 type DependentEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Version information for the dependent entity, specifying which versions of the dependency are compatible with this available version.
-	*/
-	DependentVersions []import5.KVPair `json:"dependentVersions,omitempty"`
+	*/DependentVersions []import5.KVPair `json:"dependentVersions,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DependentEntity) MarshalJSON() ([]byte, error) {
@@ -2435,7 +2313,7 @@ func NewDependentEntity() *DependentEntity {
 	p := new(DependentEntity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.DependentEntity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2445,46 +2323,34 @@ func NewDependentEntity() *DependentEntity {
 Represents an entity version that can be deployed (pre-staged) on the cluster, along with its update dependencies.
 */
 type DeployableVersion struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The target version for the entity upgrade.
-	*/
-	TargetVersion *string `json:"targetVersion,omitempty"`
+	*/TargetVersion *string `json:"targetVersion,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId         *string                    `json:"tenantId,omitempty"`
 	UpdateDependencies []import1.EntityUpdateSpec `json:"updateDependencies,omitempty"`
 }
 
@@ -2598,7 +2464,7 @@ func NewDeployableVersion() *DeployableVersion {
 	p := new(DeployableVersion)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.DeployableVersion"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2608,91 +2474,68 @@ func NewDeployableVersion() *DeployableVersion {
 Represents an upgradable software or firmware component discovered by LCM on a cluster. Each entity has a class (e.g. "Core Cluster"), model (e.g. "AOS"), type (SOFTWARE or FIRMWARE), current version, and zero or more available versions for upgrade. The entity also includes location information indicating whether it is scoped to a specific node or the entire cluster.
 */
 type Entity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of available versions that this entity can be upgraded to. Each entry includes the version string, status, enablement state, dependencies, and release notes. Empty if no updates are available.
-	*/
-	AvailableVersions []AvailableVersion `json:"availableVersions,omitempty"`
+	*/AvailableVersions []AvailableVersion `json:"availableVersions,omitempty"`
 	/*
 	  Component information for payload-based entities. Lists the child entity identifiers that are bundled within this entity's upgrade payload.
-	*/
-	ChildEntities []string `json:"childEntities,omitempty"`
+	*/ChildEntities []string `json:"childEntities,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A unique device identifier for the entity, such as a hard drive serial number, NIC serial number, or other hardware-specific identifier.
-	*/
-	DeviceId *string `json:"deviceId,omitempty"`
+	*/DeviceId *string `json:"deviceId,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  A human-readable description of the LCM entity, providing additional context about the component.
-	*/
-	EntityDescription *string `json:"entityDescription,omitempty"`
+	*/EntityDescription *string `json:"entityDescription,omitempty"`
 	/*
 	  Additional key-value metadata specific to the entity type. For example, firmware entities may include NIC vendor, slot number, or PCI address information.
-	*/
-	EntityDetails []import5.KVPair `json:"entityDetails,omitempty"`
+	*/EntityDetails []import5.KVPair `json:"entityDetails,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  UUID of the entity group that this entity belongs to. Entities in the same group are logically related and may share upgrade dependencies or ordering constraints.
-	*/
-	GroupUuid *string `json:"groupUuid,omitempty"`
+	*/GroupUuid *string `json:"groupUuid,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  The hardware vendor of the cluster (e.g. "Dell", "HPE", "Lenovo").
-	*/
-	HardwareVendor *string `json:"hardwareVendor,omitempty"`
+	*/HardwareVendor *string `json:"hardwareVendor,omitempty"`
 	/*
 	  Indicates whether the most recent inventory operation failed for this entity. When true, the entity's version or available-version data may be stale. Re-run inventory (POST /$actions/inventory) to refresh.
-	*/
-	HasPreviousInventoryFailed *bool `json:"hasPreviousInventoryFailed,omitempty"`
+	*/HasPreviousInventoryFailed *bool `json:"hasPreviousInventoryFailed,omitempty"`
 	/*
 	  The UTC date and time (in RFC-3339 format) when the task was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links      []import2.ApiLink     `json:"links,omitempty"`
 	LocationInfo *import1.LocationInfo `json:"locationInfo,omitempty"`
 	/*
 	  A list of sub-entities associated with this entity. Sub-entities represent components that are logically part of the parent entity (e.g. individual firmware components within a composite firmware entity).
-	*/
-	SubEntities []import1.EntityBaseModel `json:"subEntities,omitempty"`
+	*/SubEntities []import1.EntityBaseModel `json:"subEntities,omitempty"`
 	/*
 	  The target version that this entity has been selected to upgrade to. This field is set when an upgrade selection or upgrade operation has designated a specific version for this entity. Unset if no upgrade target has been chosen.
-	*/
-	TargetVersion *string `json:"targetVersion,omitempty"`
+	*/TargetVersion *string `json:"targetVersion,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Entity) MarshalJSON() ([]byte, error) {
@@ -2849,7 +2692,7 @@ func NewEntity() *Entity {
 	p := new(Entity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.Entity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.HasPreviousInventoryFailed = new(bool)
@@ -2859,22 +2702,17 @@ func NewEntity() *Entity {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/lcm-histories/$actions/export Post operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/lcm-histories/$actions/export Post operation
 */
 type ExportHistoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfExportHistoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfExportHistoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ExportHistoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -2959,7 +2797,7 @@ func NewExportHistoriesApiResponse() *ExportHistoriesApiResponse {
 	p := new(ExportHistoriesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ExportHistoriesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2990,12 +2828,10 @@ func (p *ExportHistoriesApiResponse) SetData(v interface{}) error {
 Specification for exporting LCM operation history data. Requires the file format to be specified (CSV).
 */
 type ExportHistorySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	FileFormat *import1.FileFormat `json:"fileFormat"`
 }
 
@@ -3080,29 +2916,24 @@ func NewExportHistorySpec() *ExportHistorySpec {
 	p := new(ExportHistorySpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ExportHistorySpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/entities/$actions/export Post operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/entities/$actions/export Post operation
 */
 type ExportInventoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfExportInventoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfExportInventoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ExportInventoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -3187,7 +3018,7 @@ func NewExportInventoryApiResponse() *ExportInventoryApiResponse {
 	p := new(ExportInventoryApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ExportInventoryApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3218,12 +3049,10 @@ func (p *ExportInventoryApiResponse) SetData(v interface{}) error {
 Specification for exporting entity inventory data. Requires the file format to be specified (CSV).
 */
 type ExportInventorySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	FileFormat *import1.FileFormat `json:"fileFormat"`
 }
 
@@ -3308,29 +3137,24 @@ func NewExportInventorySpec() *ExportInventorySpec {
 	p := new(ExportInventorySpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ExportInventorySpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/upgrade-selections/{extId}/$actions/export Post operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/upgrade-selections/{extId}/$actions/export Post operation
 */
 type ExportUpgradeSelectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfExportUpgradeSelectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfExportUpgradeSelectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *ExportUpgradeSelectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -3415,7 +3239,7 @@ func NewExportUpgradeSelectionApiResponse() *ExportUpgradeSelectionApiResponse {
 	p := new(ExportUpgradeSelectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ExportUpgradeSelectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3446,23 +3270,18 @@ func (p *ExportUpgradeSelectionApiResponse) SetData(v interface{}) error {
 Version information for the LCM framework, including the currently installed version, the latest available version in the repository, and whether an update is needed.
 */
 type FrameworkVersionInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The latest LCM framework version available in the configured LCM repository URL. Compare with currentVersion to determine if a framework update is needed.
-	*/
-	AvailableVersion *string `json:"availableVersion,omitempty"`
+	*/AvailableVersion *string `json:"availableVersion,omitempty"`
 	/*
 	  The version string of the LCM framework currently installed on the cluster.
-	*/
-	CurrentVersion *string `json:"currentVersion,omitempty"`
+	*/CurrentVersion *string `json:"currentVersion,omitempty"`
 	/*
 	  Indicates whether the LCM framework needs to be updated to a newer version before performing entity upgrades. When true, update the framework first by running an upgrade operation.
-	*/
-	IsUpdateNeeded *bool `json:"isUpdateNeeded,omitempty"`
+	*/IsUpdateNeeded *bool `json:"isUpdateNeeded,omitempty"`
 }
 
 func (p *FrameworkVersionInfo) MarshalJSON() ([]byte, error) {
@@ -3547,7 +3366,7 @@ func NewFrameworkVersionInfo() *FrameworkVersionInfo {
 	p := new(FrameworkVersionInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.FrameworkVersionInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsUpdateNeeded = new(bool)
@@ -3557,22 +3376,17 @@ func NewFrameworkVersionInfo() *FrameworkVersionInfo {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/bundles/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/bundles/{extId} Get operation
 */
 type GetBundleByIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetBundleByIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetBundleByIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetBundleByIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -3657,7 +3471,7 @@ func NewGetBundleByIdApiResponse() *GetBundleByIdApiResponse {
 	p := new(GetBundleByIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetBundleByIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3685,22 +3499,17 @@ func (p *GetBundleByIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/config Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/config Get operation
 */
 type GetConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -3785,7 +3594,7 @@ func NewGetConfigApiResponse() *GetConfigApiResponse {
 	p := new(GetConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3813,22 +3622,17 @@ func (p *GetConfigApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/entities/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/entities/{extId} Get operation
 */
 type GetEntityByIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetEntityByIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetEntityByIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetEntityByIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -3913,7 +3717,7 @@ func NewGetEntityByIdApiResponse() *GetEntityByIdApiResponse {
 	p := new(GetEntityByIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetEntityByIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3941,22 +3745,17 @@ func (p *GetEntityByIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/lcm-histories/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/lcm-histories/{extId} Get operation
 */
 type GetLcmHistoryByIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLcmHistoryByIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLcmHistoryByIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetLcmHistoryByIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -4041,7 +3840,7 @@ func NewGetLcmHistoryByIdApiResponse() *GetLcmHistoryByIdApiResponse {
 	p := new(GetLcmHistoryByIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetLcmHistoryByIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4069,22 +3868,17 @@ func (p *GetLcmHistoryByIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/lcm-summaries/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/lcm-summaries/{extId} Get operation
 */
 type GetLcmSummaryByIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLcmSummaryByIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLcmSummaryByIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetLcmSummaryByIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -4169,7 +3963,7 @@ func NewGetLcmSummaryByIdApiResponse() *GetLcmSummaryByIdApiResponse {
 	p := new(GetLcmSummaryByIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetLcmSummaryByIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4197,22 +3991,17 @@ func (p *GetLcmSummaryByIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/notifications/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/notifications/{extId} Get operation
 */
 type GetNotificationsByIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNotificationsByIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNotificationsByIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetNotificationsByIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -4297,7 +4086,7 @@ func NewGetNotificationsByIdApiResponse() *GetNotificationsByIdApiResponse {
 	p := new(GetNotificationsByIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetNotificationsByIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4325,22 +4114,17 @@ func (p *GetNotificationsByIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/recommendations/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/recommendations/{extId} Get operation
 */
 type GetRecommendationByIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRecommendationByIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRecommendationByIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetRecommendationByIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -4425,7 +4209,7 @@ func NewGetRecommendationByIdApiResponse() *GetRecommendationByIdApiResponse {
 	p := new(GetRecommendationByIdApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetRecommendationByIdApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4453,22 +4237,17 @@ func (p *GetRecommendationByIdApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/status Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/status Get operation
 */
 type GetStatusApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetStatusApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetStatusApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetStatusApiResponse) MarshalJSON() ([]byte, error) {
@@ -4553,7 +4332,7 @@ func NewGetStatusApiResponse() *GetStatusApiResponse {
 	p := new(GetStatusApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetStatusApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4581,22 +4360,17 @@ func (p *GetStatusApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/upgrade-selections/{extId} Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/upgrade-selections/{extId} Get operation
 */
 type GetUpgradeSelectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetUpgradeSelectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetUpgradeSelectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetUpgradeSelectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -4681,7 +4455,7 @@ func NewGetUpgradeSelectionApiResponse() *GetUpgradeSelectionApiResponse {
 	p := new(GetUpgradeSelectionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.GetUpgradeSelectionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4712,19 +4486,15 @@ func (p *GetUpgradeSelectionApiResponse) SetData(v interface{}) error {
 The timestamp of the last inventory operation for a specific host (node) in the cluster.
 */
 type HostInventoryTime struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the host (node) for which this inventory time is recorded.
-	*/
-	NodeExtId *string `json:"nodeExtId,omitempty"`
+	*/NodeExtId *string `json:"nodeExtId,omitempty"`
 	/*
 	  The date and time (in ISO 8601 format) when inventory was last performed on this host.
-	*/
-	Time *time.Time `json:"time,omitempty"`
+	*/Time *time.Time `json:"time,omitempty"`
 }
 
 func (p *HostInventoryTime) MarshalJSON() ([]byte, error) {
@@ -4805,7 +4575,7 @@ func NewHostInventoryTime() *HostInventoryTime {
 	p := new(HostInventoryTime)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.HostInventoryTime"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4815,63 +4585,47 @@ func NewHostInventoryTime() *HostInventoryTime {
 An LCM image consisting of one or more binary files associated with a specific entity class, model, and version. Includes metadata such as release notes, file checksums, and qualification status.
 */
 type Image struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of individual binary files contained in this image. Each file entry includes the filename, size, checksum, and storage location.
-	*/
-	Files []ImageFile `json:"files,omitempty"`
+	*/Files []ImageFile `json:"files,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  Indicates whether this third-party image version has been qualified (validated) for use with the current cluster configuration.
-	*/
-	IsQualified *bool `json:"isQualified,omitempty"`
+	*/IsQualified *bool `json:"isQualified,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Release notes for this image, describing the changes, fixes, and improvements included in the update.
-	*/
-	ReleaseNotes *string `json:"releaseNotes,omitempty"`
+	*/ReleaseNotes *string `json:"releaseNotes,omitempty"`
 	/*
-	  The version of the image metadata specification used to describe this image.
-	*/
-	SpecVersion *string `json:"specVersion"`
-
-	Status *import1.AvailableVersionStatus `json:"status,omitempty"`
+	  The version of the image metadata specification used to describe this image. (Required)
+	*/SpecVersion *string                         `json:"specVersion"`
+	Status        *import1.AvailableVersionStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Image) MarshalJSON() ([]byte, error) {
@@ -5007,7 +4761,7 @@ func NewImage() *Image {
 	p := new(Image)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.Image"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsQualified = new(bool)
@@ -5020,33 +4774,26 @@ func NewImage() *Image {
 Represents a single binary file within an LCM image. Each file has a name, size, checksum, and catalog location identifier.
 */
 type ImageFile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The checksum value of the image file, in the format specified by the checksumType field.
-	*/
-	Checksum *string `json:"checksum"`
-
+	  The checksum value of the image file, in the format specified by the checksumType field. (Required)
+	*/Checksum *string `json:"checksum"`
+	// (Required)
 	ChecksumType *import1.CheckSumType `json:"checksumType"`
 	/*
 	  The global catalog item UUID for this image file. Used internally by LCM to locate the file in the Nutanix catalog. This is a read-only field.
-	*/
-	FileLocationId *string `json:"fileLocationId,omitempty"`
+	*/FileLocationId *string `json:"fileLocationId,omitempty"`
 	/*
 	  The local file path of the image on the cluster. This is a read-only field populated after the image has been downloaded.
-	*/
-	FilePath *string `json:"filePath,omitempty"`
+	*/FilePath *string `json:"filePath,omitempty"`
 	/*
 	  The filename of the image file (e.g. "nos_update.tar.gz", "bmc_fw.bin").
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
-	  The size of the image file in bytes.
-	*/
-	SizeBytes *int64 `json:"sizeBytes"`
+	  The size of the image file in bytes. (Required)
+	*/SizeBytes *int64 `json:"sizeBytes"`
 }
 
 func (p *ImageFile) MarshalJSON() ([]byte, error) {
@@ -5154,7 +4901,7 @@ func NewImageFile() *ImageFile {
 	p := new(ImageFile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ImageFile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5164,16 +4911,12 @@ func NewImageFile() *ImageFile {
 Information about any LCM operation currently in progress on the cluster, including the operation type and the root task UUID.
 */
 type InProgressOpInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The root task UUID of the in-progress operation. Use this UUID to monitor the operation via the Prism tasks API.
-	*/
-	OperationId *string `json:"operationId,omitempty"`
-
+	*/OperationId *string                `json:"operationId,omitempty"`
 	OperationType *import1.OperationType `json:"operationType,omitempty"`
 }
 
@@ -5255,7 +4998,7 @@ func NewInProgressOpInfo() *InProgressOpInfo {
 	p := new(InProgressOpInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.InProgressOpInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5265,15 +5008,12 @@ func NewInProgressOpInfo() *InProgressOpInfo {
 Detailed information about an inventory operation, including per-component discovery results showing which entities were found and their statuses.
 */
 type InventoryInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Per-component results for the operation, showing which entities were affected and their individual statuses.
-	*/
-	ComponentDetails []ComponentDetails `json:"componentDetails,omitempty"`
+	*/ComponentDetails []ComponentDetails `json:"componentDetails,omitempty"`
 }
 
 func (p *InventoryInfo) MarshalJSON() ([]byte, error) {
@@ -5350,7 +5090,7 @@ func NewInventoryInfo() *InventoryInfo {
 	p := new(InventoryInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.InventoryInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5360,61 +5100,45 @@ func NewInventoryInfo() *InventoryInfo {
 Represents a single LCM operation history entry, recording the operation type, start and end times, overall status, the user who initiated the operation, the LCM framework version at execution time, compatibility bundle version, cluster information, and detailed per-component results.
 */
 type LcmHistory struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  The display name of the cluster on which the operation was performed.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  The version of the Nutanix Compatibility (Product Meta) bundle installed on the cluster.
-	*/
-	CompatibilityBundleVersion *string `json:"compatibilityBundleVersion,omitempty"`
+	*/CompatibilityBundleVersion *string `json:"compatibilityBundleVersion,omitempty"`
 	/*
 	  The date and time (in ISO 8601 format) when the operation completed.
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
+	*/EndTime *time.Time `json:"endTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The LCM framework version that was installed on the cluster when the operation was performed.
-	*/
-	FrameworkVersion *string `json:"frameworkVersion,omitempty"`
+	*/FrameworkVersion *string `json:"frameworkVersion,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 
-	 */
-	OperationInfoItemDiscriminator_ *string `json:"$operationInfoItemDiscriminator,omitempty"`
+	 */OperationInfoItemDiscriminator_ *string `json:"$operationInfoItemDiscriminator,omitempty"`
 	/*
 	  Detailed information about the operation, varying by operation type. For upgrades, this contains per-component upgrade details (UpgradeInfo). For uploads, this contains bundle upload details (UploadInfo). For inventory operations, this contains component discovery details (InventoryInfo).
-	*/
-	OperationInfo *OneOfLcmHistoryOperationInfo `json:"operationInfo,omitempty"`
-
-	OperationStatus *import1.OperationStatus `json:"operationStatus,omitempty"`
-
-	OperationType *import1.OperationType `json:"operationType,omitempty"`
+	*/OperationInfo *OneOfLcmHistoryOperationInfo `json:"operationInfo,omitempty"`
+	OperationStatus *import1.OperationStatus      `json:"operationStatus,omitempty"`
+	OperationType   *import1.OperationType        `json:"operationType,omitempty"`
 	/*
 	  The date and time (in ISO 8601 format) when the operation started.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	UserInfo *UserInfo `json:"userInfo,omitempty"`
+	*/TenantId *string   `json:"tenantId,omitempty"`
+	UserInfo   *UserInfo `json:"userInfo,omitempty"`
 }
 
 func (p *LcmHistory) MarshalJSON() ([]byte, error) {
@@ -5543,7 +5267,7 @@ func NewLcmHistory() *LcmHistory {
 	p := new(LcmHistory)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.LcmHistory"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5574,59 +5298,43 @@ func (p *LcmHistory) SetOperationInfo(v interface{}) error {
 A high-level summary of the LCM state on a cluster, including framework version, hardware vendor, connectivity type, capabilities, and upgrade availability indicators.
 */
 type LcmSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The latest LCM framework version available in the configured LCM repository URL. Compare with currentVersion to determine if a framework update is needed.
-	*/
-	AvailableVersion *string `json:"availableVersion,omitempty"`
+	*/AvailableVersion *string `json:"availableVersion,omitempty"`
 	/*
 	  List of capabilities supported by LCM on this cluster. Capabilities indicate which advanced features are available, such as multi-cluster lifecycle (MCL) inventory, MCL upgrades, unified uploads, and targeted inventory.
-	*/
-	Capabilities []Capability `json:"capabilities,omitempty"`
+	*/Capabilities []Capability `json:"capabilities,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
-	ClusterType *import1.ClusterType `json:"clusterType,omitempty"`
+	*/ClusterExtId *string              `json:"clusterExtId,omitempty"`
+	ClusterType    *import1.ClusterType `json:"clusterType,omitempty"`
 	/*
 	  The version of the Nutanix Compatibility (Product Meta) bundle installed on the cluster.
-	*/
-	CompatibilityBundleVersion *string `json:"compatibilityBundleVersion,omitempty"`
-
-	ConnectivityType *ConnectivityType `json:"connectivityType,omitempty"`
+	*/CompatibilityBundleVersion *string           `json:"compatibilityBundleVersion,omitempty"`
+	ConnectivityType             *ConnectivityType `json:"connectivityType,omitempty"`
 	/*
 	  The version string of the LCM framework currently installed on the cluster.
-	*/
-	CurrentVersion *string `json:"currentVersion,omitempty"`
+	*/CurrentVersion *string `json:"currentVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The hardware vendor of the cluster (e.g. "Dell", "HPE", "Lenovo").
-	*/
-	HardwareVendor *string `json:"hardwareVendor,omitempty"`
-
+	*/HardwareVendor    *string                      `json:"hardwareVendor,omitempty"`
 	InProgressOperation *import1.InProgressOpDetails `json:"inProgressOperation,omitempty"`
 	/*
 	  Indicates whether the configured LCM repository URL is currently accessible from the cluster. When false, check network connectivity and the URL configuration (GET /config).
-	*/
-	IsUrlAccessible *bool `json:"isUrlAccessible,omitempty"`
+	*/IsUrlAccessible *bool `json:"isUrlAccessible,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links            []import2.ApiLink   `json:"links,omitempty"`
 	RestrictedModeType *RestrictedModeType `json:"restrictedModeType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *LcmSummary) MarshalJSON() ([]byte, error) {
@@ -5755,7 +5463,7 @@ func NewLcmSummary() *LcmSummary {
 	p := new(LcmSummary)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.LcmSummary"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsUrlAccessible = new(bool)
@@ -5765,22 +5473,17 @@ func NewLcmSummary() *LcmSummary {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/bundles Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/bundles Get operation
 */
 type ListBundlesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListBundlesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListBundlesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListBundlesApiResponse) MarshalJSON() ([]byte, error) {
@@ -5865,7 +5568,7 @@ func NewListBundlesApiResponse() *ListBundlesApiResponse {
 	p := new(ListBundlesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ListBundlesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5893,22 +5596,17 @@ func (p *ListBundlesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/entities Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/entities Get operation
 */
 type ListEntitiesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListEntitiesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListEntitiesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListEntitiesApiResponse) MarshalJSON() ([]byte, error) {
@@ -5993,7 +5691,7 @@ func NewListEntitiesApiResponse() *ListEntitiesApiResponse {
 	p := new(ListEntitiesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ListEntitiesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6021,22 +5719,17 @@ func (p *ListEntitiesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/images Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/images Get operation
 */
 type ListImagesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListImagesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListImagesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListImagesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6121,7 +5814,7 @@ func NewListImagesApiResponse() *ListImagesApiResponse {
 	p := new(ListImagesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ListImagesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6149,22 +5842,17 @@ func (p *ListImagesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/lcm-histories Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/lcm-histories Get operation
 */
 type ListLcmHistoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLcmHistoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLcmHistoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListLcmHistoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6249,7 +5937,7 @@ func NewListLcmHistoriesApiResponse() *ListLcmHistoriesApiResponse {
 	p := new(ListLcmHistoriesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ListLcmHistoriesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6277,22 +5965,17 @@ func (p *ListLcmHistoriesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/lcm-summaries Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/lcm-summaries Get operation
 */
 type ListLcmSummariesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLcmSummariesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLcmSummariesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListLcmSummariesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6377,7 +6060,7 @@ func NewListLcmSummariesApiResponse() *ListLcmSummariesApiResponse {
 	p := new(ListLcmSummariesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ListLcmSummariesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6405,22 +6088,17 @@ func (p *ListLcmSummariesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/upgrade-selections Get operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/upgrade-selections Get operation
 */
 type ListUpgradeSelectionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListUpgradeSelectionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListUpgradeSelectionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListUpgradeSelectionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6505,7 +6183,7 @@ func NewListUpgradeSelectionsApiResponse() *ListUpgradeSelectionsApiResponse {
 	p := new(ListUpgradeSelectionsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.ListUpgradeSelectionsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6536,29 +6214,22 @@ func (p *ListUpgradeSelectionsApiResponse) SetData(v interface{}) error {
 The computed upgrade notification result containing notification items grouped by entity and location. Each item includes the entity details, notification type, severity, and descriptive messages about the upgrade impact.
 */
 type Notification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links       []import2.ApiLink  `json:"links,omitempty"`
 	Notifications []NotificationItem `json:"notifications,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Notification) MarshalJSON() ([]byte, error) {
@@ -6651,7 +6322,7 @@ func NewNotification() *Notification {
 	p := new(Notification)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.Notification"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6661,16 +6332,12 @@ func NewNotification() *Notification {
 A single notification detail entry describing a specific impact of the planned upgrade, with a severity level (INFO, WARNING, or NOTICE) and a message.
 */
 type NotificationDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A message describing the specific impact, such as the most disruptive action that will occur on the node or cluster during the upgrade.
-	*/
-	Message *string `json:"message,omitempty"`
-
+	*/Message     *string        `json:"message,omitempty"`
 	SeverityLevel *SeverityLevel `json:"severityLevel,omitempty"`
 }
 
@@ -6752,7 +6419,7 @@ func NewNotificationDetail() *NotificationDetail {
 	p := new(NotificationDetail)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.NotificationDetail"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6762,55 +6429,40 @@ func NewNotificationDetail() *NotificationDetail {
 Specification for computing upgrade notifications. Contains the list of entity update specifications (entity UUID and target version pairs) describing the intended upgrade, along with optional credentials for third-party vendor management platforms.
 */
 type NotificationItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Detailed notification entries for this item, each containing a severity level and a descriptive message about the upgrade impact.
-	*/
-	Details []NotificationDetail `json:"details,omitempty"`
+	*/Details []NotificationDetail `json:"details,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
-
-	HypervisorType *import1.HypervisorType `json:"hypervisorType,omitempty"`
+	*/HardwareFamily *string                 `json:"hardwareFamily,omitempty"`
+	HypervisorType   *import1.HypervisorType `json:"hypervisorType,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	LocationInfo *import1.LocationInfo `json:"locationInfo,omitempty"`
-
+	*/Links          []import2.ApiLink         `json:"links,omitempty"`
+	LocationInfo     *import1.LocationInfo     `json:"locationInfo,omitempty"`
 	NotificationType *import1.NotificationType `json:"notificationType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The target version that the entity will be upgraded to.
-	*/
-	ToVersion *string `json:"toVersion,omitempty"`
+	*/ToVersion *string `json:"toVersion,omitempty"`
 }
 
 func (p *NotificationItem) MarshalJSON() ([]byte, error) {
@@ -6935,36 +6587,29 @@ func NewNotificationItem() *NotificationItem {
 	p := new(NotificationItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.NotificationItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type NotificationProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links       []import2.ApiLink  `json:"links,omitempty"`
 	Notifications []NotificationItem `json:"notifications,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NotificationProjection) MarshalJSON() ([]byte, error) {
@@ -7057,7 +6702,7 @@ func NewNotificationProjection() *NotificationProjection {
 	p := new(NotificationProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.NotificationProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7067,19 +6712,15 @@ func NewNotificationProjection() *NotificationProjection {
 Specification for computing upgrade notifications. Contains the list of entity update specifications (entity UUID and target version pairs) describing the intended upgrade, along with optional credentials for third-party vendor management platforms.
 */
 type NotificationsSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Credentials to be provided by the user for LCM operations that require authentication with external systems such as vCenter or Intersight.
-	*/
-	Credentials []import1.Credential `json:"credentials,omitempty"`
+	*/Credentials []import1.Credential `json:"credentials,omitempty"`
 	/*
-	  The computed upgrade notification result containing notification items grouped by entity and location. Each item includes the entity details, notification type, severity, and descriptive messages about the upgrade impact.
-	*/
-	NotificationsSpec []import1.EntityUpdateSpec `json:"notificationsSpec"`
+	  The computed upgrade notification result containing notification items grouped by entity and location. Each item includes the entity details, notification type, severity, and descriptive messages about the upgrade impact. (Required)
+	*/NotificationsSpec []import1.EntityUpdateSpec `json:"notificationsSpec"`
 }
 
 func (p *NotificationsSpec) MarshalJSON() ([]byte, error) {
@@ -7167,7 +6808,7 @@ func NewNotificationsSpec() *NotificationsSpec {
 	p := new(NotificationsSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.NotificationsSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7177,47 +6818,36 @@ func NewNotificationsSpec() *NotificationsSpec {
 The computed upgrade recommendation result containing the resolved set of entity update specifications, information about entities that were skipped, modified, or added during dependency resolution, and deployable version details.
 */
 type RecommendationResult struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of additional entities that must be upgraded alongside the requested entities to satisfy dependency requirements. These entities were not in the original input but are required for a valid upgrade plan.
-	*/
-	AddableEntities []UpdatedTargetEntityResult `json:"addableEntities,omitempty"`
+	*/AddableEntities []UpdatedTargetEntityResult `json:"addableEntities,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  List of deployable entity versions and their dependencies, indicating which images need to be staged on the cluster for the recommended upgrades.
-	*/
-	DeployableVersions []DeployableVersion `json:"deployableVersions,omitempty"`
+	*/DeployableVersions []DeployableVersion `json:"deployableVersions,omitempty"`
 	/*
 	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations.
-	*/
-	EntityUpdateSpecs []import1.EntityUpdateSpec `json:"entityUpdateSpecs,omitempty"`
+	*/EntityUpdateSpecs []import1.EntityUpdateSpec `json:"entityUpdateSpecs,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  List of entities from the input specification whose target versions were modified during dependency resolution. Each entry includes the adjusted entity information and an explanation message.
-	*/
-	ModifiableEntities []UpdatedTargetEntityResult `json:"modifiableEntities,omitempty"`
+	*/ModifiableEntities []UpdatedTargetEntityResult `json:"modifiableEntities,omitempty"`
 	/*
 	  List of entities from the input specification that were skipped during recommendation computation, along with the reason for skipping (e.g. entity already at the target version, or incompatible configuration).
-	*/
-	SkippedEntities []UpdatedTargetEntityResult `json:"skippedEntities,omitempty"`
+	*/SkippedEntities []UpdatedTargetEntityResult `json:"skippedEntities,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecommendationResult) MarshalJSON() ([]byte, error) {
@@ -7326,54 +6956,43 @@ func NewRecommendationResult() *RecommendationResult {
 	p := new(RecommendationResult)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.RecommendationResult"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type RecommendationResultProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of additional entities that must be upgraded alongside the requested entities to satisfy dependency requirements. These entities were not in the original input but are required for a valid upgrade plan.
-	*/
-	AddableEntities []UpdatedTargetEntityResult `json:"addableEntities,omitempty"`
+	*/AddableEntities []UpdatedTargetEntityResult `json:"addableEntities,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  List of deployable entity versions and their dependencies, indicating which images need to be staged on the cluster for the recommended upgrades.
-	*/
-	DeployableVersions []DeployableVersion `json:"deployableVersions,omitempty"`
+	*/DeployableVersions []DeployableVersion `json:"deployableVersions,omitempty"`
 	/*
 	  List of entity update specifications (entity UUID and target version pairs) for which to compute recommendations.
-	*/
-	EntityUpdateSpecs []import1.EntityUpdateSpec `json:"entityUpdateSpecs,omitempty"`
+	*/EntityUpdateSpecs []import1.EntityUpdateSpec `json:"entityUpdateSpecs,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  List of entities from the input specification whose target versions were modified during dependency resolution. Each entry includes the adjusted entity information and an explanation message.
-	*/
-	ModifiableEntities []UpdatedTargetEntityResult `json:"modifiableEntities,omitempty"`
+	*/ModifiableEntities []UpdatedTargetEntityResult `json:"modifiableEntities,omitempty"`
 	/*
 	  List of entities from the input specification that were skipped during recommendation computation, along with the reason for skipping (e.g. entity already at the target version, or incompatible configuration).
-	*/
-	SkippedEntities []UpdatedTargetEntityResult `json:"skippedEntities,omitempty"`
+	*/SkippedEntities []UpdatedTargetEntityResult `json:"skippedEntities,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecommendationResultProjection) MarshalJSON() ([]byte, error) {
@@ -7482,7 +7101,7 @@ func NewRecommendationResultProjection() *RecommendationResultProjection {
 	p := new(RecommendationResultProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.RecommendationResultProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7492,19 +7111,15 @@ func NewRecommendationResultProjection() *RecommendationResultProjection {
 Specification for computing upgrade recommendations. Accepts one of four input types: an array of entity types (SOFTWARE/FIRMWARE) for broad recommendations, an array of target entities identified by class/model/version, an array of entity update specs with specific UUID-to-version mappings, or an array of deploy specs for pre-deployment planning.
 */
 type RecommendationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	RecommendationSpecItemDiscriminator_ *string `json:"$recommendationSpecItemDiscriminator,omitempty"`
+	 */RecommendationSpecItemDiscriminator_ *string `json:"$recommendationSpecItemDiscriminator,omitempty"`
 	/*
-	  Specification for computing upgrade recommendations. Accepts one of four input types: an array of entity types (SOFTWARE/FIRMWARE) for broad recommendations, an array of target entities identified by class/model/version, an array of entity update specs with specific UUID-to-version mappings, or an array of deploy specs for pre-deployment planning.
-	*/
-	RecommendationSpec *OneOfRecommendationSpecRecommendationSpec `json:"recommendationSpec"`
+	  Specification for computing upgrade recommendations. Accepts one of four input types: an array of entity types (SOFTWARE/FIRMWARE) for broad recommendations, an array of target entities identified by class/model/version, an array of entity update specs with specific UUID-to-version mappings, or an array of deploy specs for pre-deployment planning. (Required)
+	*/RecommendationSpec *OneOfRecommendationSpecRecommendationSpec `json:"recommendationSpec"`
 }
 
 func (p *RecommendationSpec) MarshalJSON() ([]byte, error) {
@@ -7592,7 +7207,7 @@ func NewRecommendationSpec() *RecommendationSpec {
 	p := new(RecommendationSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.RecommendationSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7789,47 +7404,34 @@ func (e SeverityLevel) Ref() *SeverityLevel {
 Represents the current operational status of the LCM framework on a cluster, including framework version information, any in-progress operation, cancel intent state, URL accessibility, connectivity type, and restricted-mode indicators.
 */
 type StatusInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ConnectivityType *ConnectivityType `json:"connectivityType,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	ConnectivityType *ConnectivityType      `json:"connectivityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	FrameworkVersion *FrameworkVersionInfo `json:"frameworkVersion,omitempty"`
-
-	InProgressOperation *InProgressOpInfo `json:"inProgressOperation,omitempty"`
+	*/ExtId             *string               `json:"extId,omitempty"`
+	FrameworkVersion    *FrameworkVersionInfo `json:"frameworkVersion,omitempty"`
+	InProgressOperation *InProgressOpInfo     `json:"inProgressOperation,omitempty"`
 	/*
 	  Indicates whether a cancel intent has been set for the current LCM upgrade. When true, LCM will attempt to cancel the ongoing upgrade at the next safe checkpoint.
-	*/
-	IsCancelIntentSet *bool `json:"isCancelIntentSet,omitempty"`
+	*/IsCancelIntentSet *bool `json:"isCancelIntentSet,omitempty"`
 	/*
 	  Indicates whether the LCM framework is operating in restricted mode. In restricted mode, only a subset of operations may be available. See restrictedModeType for the specific restriction reason.
-	*/
-	IsRestrictedMode *bool `json:"isRestrictedMode,omitempty"`
+	*/IsRestrictedMode *bool `json:"isRestrictedMode,omitempty"`
 	/*
 	  Indicates whether the configured LCM repository URL is currently accessible from the cluster. When false, check network connectivity and the URL configuration (GET /config).
-	*/
-	IsUrlAccessible *bool `json:"isUrlAccessible,omitempty"`
+	*/IsUrlAccessible *bool `json:"isUrlAccessible,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links            []import2.ApiLink   `json:"links,omitempty"`
 	RestrictedModeType *RestrictedModeType `json:"restrictedModeType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The task UUID of the in-progress bundle upload operation, if any.
-	*/
-	UploadTaskUuid *string `json:"uploadTaskUuid,omitempty"`
+	*/UploadTaskUuid *string `json:"uploadTaskUuid,omitempty"`
 }
 
 func (p *StatusInfo) MarshalJSON() ([]byte, error) {
@@ -7946,7 +7548,7 @@ func NewStatusInfo() *StatusInfo {
 	p := new(StatusInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.StatusInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsCancelIntentSet = new(bool)
@@ -7963,51 +7565,38 @@ func NewStatusInfo() *StatusInfo {
 Identifies a specific entity for recommendation computation using its class, model, and desired target version. Optionally includes location information and device identifier for disambiguation when multiple instances of the same entity exist.
 */
 type TargetEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A unique device identifier for the entity, such as a hard drive serial number, NIC serial number, or other hardware-specific identifier.
-	*/
-	DeviceId *string `json:"deviceId,omitempty"`
+	*/DeviceId *string `json:"deviceId,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links      []import2.ApiLink     `json:"links,omitempty"`
 	LocationInfo *import1.LocationInfo `json:"locationInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
-	  The target version that this entity has been selected to upgrade to. This field is set when an upgrade selection or upgrade operation has designated a specific version for this entity. Unset if no upgrade target has been chosen.
-	*/
-	Version *string `json:"version"`
+	  The target version that this entity has been selected to upgrade to. This field is set when an upgrade selection or upgrade operation has designated a specific version for this entity. Unset if no upgrade target has been chosen. (Required)
+	*/Version *string `json:"version"`
 }
 
 func (p *TargetEntity) MarshalJSON() ([]byte, error) {
@@ -8131,7 +7720,7 @@ func NewTargetEntity() *TargetEntity {
 	p := new(TargetEntity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.TargetEntity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8141,27 +7730,21 @@ func NewTargetEntity() *TargetEntity {
 List of entities within the bundle that were not applicable to the cluster during upload. Each entry explains which entity was unqualified and why.
 */
 type UnqualifiedEntitiesDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The reason why the upgrade from this bundle is not applicable for the entity on this cluster.
-	*/
-	DeletedReason *string `json:"deletedReason,omitempty"`
+	*/DeletedReason *string `json:"deletedReason,omitempty"`
 	/*
 	  The name of the entity that was not applicable to the cluster.
-	*/
-	EntityName *string `json:"entityName,omitempty"`
+	*/EntityName *string `json:"entityName,omitempty"`
 	/*
 	  The location (node or cluster) of the unqualified entity.
-	*/
-	Location *string `json:"location,omitempty"`
+	*/Location *string `json:"location,omitempty"`
 	/*
 	  The version of the entity that was not applicable to the cluster.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *UnqualifiedEntitiesDetail) MarshalJSON() ([]byte, error) {
@@ -8250,29 +7833,24 @@ func NewUnqualifiedEntitiesDetail() *UnqualifiedEntitiesDetail {
 	p := new(UnqualifiedEntitiesDetail)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UnqualifiedEntitiesDetail"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /lifecycle/v4.3/resources/config Put operation
+REST response for all response codes in API path /lifecycle/v4.4/resources/config Put operation
 */
 type UpdateConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *UpdateConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -8357,7 +7935,7 @@ func NewUpdateConfigApiResponse() *UpdateConfigApiResponse {
 	p := new(UpdateConfigApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UpdateConfigApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8388,43 +7966,32 @@ func (p *UpdateConfigApiResponse) SetData(v interface{}) error {
 An entity whose target version or inclusion was adjusted during recommendation computation.
 */
 type UpdatedTargetEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The class or category of the entity (e.g. "Core Cluster", "Foundation", "Firmware"). The class groups related entity models together.
-	*/
-	EntityClass *string `json:"entityClass,omitempty"`
+	*/EntityClass *string `json:"entityClass,omitempty"`
 	/*
 	  The model or product name of the entity (e.g. "AOS", "NCC", "BMC", "AHV"). Uniquely identifies the specific component within its entity class.
-	*/
-	EntityModel *string `json:"entityModel,omitempty"`
-
-	EntityType *import1.EntityType `json:"entityType,omitempty"`
+	*/EntityModel *string             `json:"entityModel,omitempty"`
+	EntityType    *import1.EntityType `json:"entityType,omitempty"`
 	/*
 	  The currently installed version of the entity on the cluster or node.
-	*/
-	EntityVersion *string `json:"entityVersion,omitempty"`
+	*/EntityVersion *string `json:"entityVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The hardware family designation for an entity (e.g. "dell_gen_12"), identifying the hardware generation and vendor platform the entity is compatible with.
-	*/
-	HardwareFamily *string `json:"hardwareFamily,omitempty"`
+	*/HardwareFamily *string `json:"hardwareFamily,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links      []import2.ApiLink     `json:"links,omitempty"`
 	LocationInfo *import1.LocationInfo `json:"locationInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *UpdatedTargetEntity) MarshalJSON() ([]byte, error) {
@@ -8533,7 +8100,7 @@ func NewUpdatedTargetEntity() *UpdatedTargetEntity {
 	p := new(UpdatedTargetEntity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UpdatedTargetEntity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8543,16 +8110,12 @@ func NewUpdatedTargetEntity() *UpdatedTargetEntity {
 Result entry for a target entity in the recommendation computation, including a message explaining why the entity was skipped, modified, or added.
 */
 type UpdatedTargetEntityResult struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  A message explaining the reason for skipping, modifying, or adding the entity during recommendation computation.
-	*/
-	Message *string `json:"message"`
-
+	  A message explaining the reason for skipping, modifying, or adding the entity during recommendation computation. (Required)
+	*/Message    *string              `json:"message"`
 	TargetEntity *UpdatedTargetEntity `json:"targetEntity,omitempty"`
 }
 
@@ -8641,7 +8204,7 @@ func NewUpdatedTargetEntityResult() *UpdatedTargetEntityResult {
 	p := new(UpdatedTargetEntityResult)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UpdatedTargetEntityResult"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8651,15 +8214,12 @@ func NewUpdatedTargetEntityResult() *UpdatedTargetEntityResult {
 Detailed information about an upgrade operation, including per-component results showing which entities were upgraded, their target versions, and individual upgrade statuses.
 */
 type UpgradeInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Per-component results for the operation, showing which entities were affected and their individual statuses.
-	*/
-	ComponentDetails []ComponentDetails `json:"componentDetails,omitempty"`
+	*/ComponentDetails []ComponentDetails `json:"componentDetails,omitempty"`
 }
 
 func (p *UpgradeInfo) MarshalJSON() ([]byte, error) {
@@ -8736,7 +8296,7 @@ func NewUpgradeInfo() *UpgradeInfo {
 	p := new(UpgradeInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UpgradeInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8746,33 +8306,25 @@ func NewUpgradeInfo() *UpgradeInfo {
 Represents a saved set of entity upgrade selections for a cluster. Used in dark-site workflows to capture the intended upgrades, generate download helpers for obtaining required bundles, and track readiness status.
 */
 type UpgradeSelection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The cluster UUID on which the resource is present or the operation is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  The list of selected entity upgrades (entity UUID and target version pairs) that the user intends to perform.
-	*/
-	SelectedUpgrades []import1.EntityUpdateSpec `json:"selectedUpgrades"`
-
-	Status *UpgradeSelectionStatus `json:"status,omitempty"`
+	  The list of selected entity upgrades (entity UUID and target version pairs) that the user intends to perform. (Required)
+	*/SelectedUpgrades []import1.EntityUpdateSpec `json:"selectedUpgrades"`
+	Status             *UpgradeSelectionStatus    `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *UpgradeSelection) MarshalJSON() ([]byte, error) {
@@ -8876,7 +8428,7 @@ func NewUpgradeSelection() *UpgradeSelection {
 	p := new(UpgradeSelection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UpgradeSelection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8969,25 +8521,19 @@ func (e UpgradeSelectionStatus) Ref() *UpgradeSelectionStatus {
 Detailed information about a bundle upload operation, including the bundle name, type, and checksum.
 */
 type UploadInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
+	 */ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
 	/*
 	  SHA-256 checksum algorithm.
-	*/
-	Checksum *OneOfUploadInfoChecksum `json:"checksum,omitempty"`
+	*/Checksum *OneOfUploadInfoChecksum `json:"checksum,omitempty"`
 	/*
 	  LCM subrepo name.
-	*/
-	Name *string `json:"name,omitempty"`
-
-	Type *BundleType `json:"type,omitempty"`
+	*/Name *string     `json:"name,omitempty"`
+	Type   *BundleType `json:"type,omitempty"`
 }
 
 func (p *UploadInfo) MarshalJSON() ([]byte, error) {
@@ -9076,7 +8622,7 @@ func NewUploadInfo() *UploadInfo {
 	p := new(UploadInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UploadInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9107,19 +8653,15 @@ func (p *UploadInfo) SetChecksum(v interface{}) error {
 Information about the user who initiated the LCM operation, including their username and UUID.
 */
 type UserInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The username of the user who initiated the operation.
-	*/
-	UserName *string `json:"userName,omitempty"`
+	*/UserName *string `json:"userName,omitempty"`
 	/*
 	  The UUID of the user who initiated the operation.
-	*/
-	UserUuid *string `json:"userUuid,omitempty"`
+	*/UserUuid *string `json:"userUuid,omitempty"`
 }
 
 func (p *UserInfo) MarshalJSON() ([]byte, error) {
@@ -9200,7 +8742,7 @@ func NewUserInfo() *UserInfo {
 	p := new(UserInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.resources.UserInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

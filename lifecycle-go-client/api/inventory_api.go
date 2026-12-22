@@ -79,7 +79,7 @@ func (api *InventoryServiceApi) PerformInventory(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/operations/$actions/inventory"
+	uri := "/api/lifecycle/v4.4/operations/$actions/inventory"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}

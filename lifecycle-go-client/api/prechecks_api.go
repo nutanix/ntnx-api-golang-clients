@@ -80,7 +80,7 @@ func (api *PrechecksServiceApi) PerformPrechecks(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/operations/$actions/prechecks"
+	uri := "/api/lifecycle/v4.4/operations/$actions/prechecks"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {

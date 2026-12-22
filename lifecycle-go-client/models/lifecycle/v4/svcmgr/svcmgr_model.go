@@ -1,7 +1,7 @@
 /*
  * Generated file models/lifecycle/v4/svcmgr/svcmgr_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Lifecycle Management APIs
  *
@@ -29,27 +29,21 @@ import (
 Details of a REST API call action.
 */
 type APICallDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Endpoint path to invoke.
-	*/
-	Endpoint *string `json:"endpoint"`
+	  Endpoint path to invoke. (Required)
+	*/Endpoint *string `json:"endpoint"`
 	/*
-	  Host of the API endpoint.
-	*/
-	Host *string `json:"host"`
+	  Host of the API endpoint. (Required)
+	*/Host *string `json:"host"`
 	/*
-	  Port of the API endpoint.
-	*/
-	Port *int64 `json:"port"`
+	  Port of the API endpoint. (Required)
+	*/Port *int64 `json:"port"`
 	/*
 	  Request body sent with the API call.
-	*/
-	RequestBody *string `json:"requestBody,omitempty"`
+	*/RequestBody *string `json:"requestBody,omitempty"`
 }
 
 func (p *APICallDetails) MarshalJSON() ([]byte, error) {
@@ -149,7 +143,7 @@ func NewAPICallDetails() *APICallDetails {
 	p := new(APICallDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.APICallDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -159,39 +153,29 @@ func NewAPICallDetails() *APICallDetails {
 Ahv client configuration.
 */
 type AhvClientConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  client config CA (Certificate Authority) chain.
-	*/
-	CaChain *string `json:"caChain,omitempty"`
+	*/CaChain *string `json:"caChain,omitempty"`
 	/*
 	  X.509 certificate to be used for accessing the cluster.
-	*/
-	Certificate *string `json:"certificate,omitempty"`
+	*/Certificate *string `json:"certificate,omitempty"`
 	/*
 	  X.509 key to be used for accessing the cluster.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Password to be used for accessing the cluster.
-	*/
-	Password *string `json:"password,omitempty"`
-
-	PrismIp *import1.IPv4Address `json:"prismIp,omitempty"`
+	*/Password *string              `json:"password,omitempty"`
+	PrismIp    *import1.IPv4Address `json:"prismIp,omitempty"`
 	/*
 	  Prism Element Port.
-	*/
-	PrismPort *int64 `json:"prismPort,omitempty"`
-
+	*/PrismPort *int64  `json:"prismPort,omitempty"`
 	ServiceName *string `json:"serviceName,omitempty"`
 	/*
 	  UserName to be used for accessing the cluster.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *AhvClientConfig) MarshalJSON() ([]byte, error) {
@@ -296,7 +280,7 @@ func NewAhvClientConfig() *AhvClientConfig {
 	p := new(AhvClientConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AhvClientConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -306,25 +290,19 @@ func NewAhvClientConfig() *AhvClientConfig {
 Network resources for Ahv.
 */
 type AhvNetworkResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster Id of the Prism Element which hosts the Kubernetes cluster.
-	*/
-	ClusterId *string `json:"clusterId,omitempty"`
+	*/ClusterId *string `json:"clusterId,omitempty"`
 	/*
 	  Network id to be used for this vm config.
-	*/
-	Network *string `json:"network,omitempty"`
-
-	NicType *NicType `json:"nicType,omitempty"`
+	*/Network *string  `json:"network,omitempty"`
+	NicType   *NicType `json:"nicType,omitempty"`
 	/*
 	  Define multiple NICs for AHV Platform.
-	*/
-	Nics []AhvNic `json:"nics,omitempty"`
+	*/Nics []AhvNic `json:"nics,omitempty"`
 }
 
 func (p *AhvNetworkResourceConfig) MarshalJSON() ([]byte, error) {
@@ -413,28 +391,21 @@ func NewAhvNetworkResourceConfig() *AhvNetworkResourceConfig {
 	p := new(AhvNetworkResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AhvNetworkResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type AhvNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Network *string `json:"network,omitempty"`
-
-	NicType *NicType `json:"nicType,omitempty"`
-
-	NicUsage []NicUsage `json:"nicUsage,omitempty"`
-
-	NumQueues *int64 `json:"numQueues,omitempty"`
-
-	Routes []Route `json:"routes,omitempty"`
+	Network        *string                `json:"network,omitempty"`
+	NicType        *NicType               `json:"nicType,omitempty"`
+	NicUsage       []NicUsage             `json:"nicUsage,omitempty"`
+	NumQueues      *int64                 `json:"numQueues,omitempty"`
+	Routes         []Route                `json:"routes,omitempty"`
 }
 
 func (p *AhvNic) MarshalJSON() ([]byte, error) {
@@ -527,7 +498,7 @@ func NewAhvNic() *AhvNic {
 	p := new(AhvNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AhvNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -537,15 +508,12 @@ func NewAhvNic() *AhvNic {
 AHV platform specific config.
 */
 type AhvResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	NetworkResource *AhvNetworkResourceConfig `json:"networkResource"`
-
-	VmResource *VmResourceConfig `json:"vmResource,omitempty"`
+	VmResource      *VmResourceConfig         `json:"vmResource,omitempty"`
 }
 
 func (p *AhvResourceConfig) MarshalJSON() ([]byte, error) {
@@ -633,7 +601,7 @@ func NewAhvResourceConfig() *AhvResourceConfig {
 	p := new(AhvResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AhvResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -643,59 +611,45 @@ func NewAhvResourceConfig() *AhvResourceConfig {
 A model that represents an Application Disaster Recovery (App DR) app protection policy.
 */
 type AppProtectionPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the SMSP cluster to which the app protection policy is bound.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Object creation timestamp.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Information about the Helm-managed applications being protected.
-	*/
-	HelmApplications []HelmApplicationInfo `json:"helmApplications,omitempty"`
+	*/HelmApplications []HelmApplicationInfo `json:"helmApplications,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Point-in-time capture of metadata.
-	*/
-	Metadata []import1.KVStringPair `json:"metadata,omitempty"`
+	*/Metadata []import1.KVStringPair `json:"metadata,omitempty"`
 	/*
-	  Name of the app protection policy.
-	*/
-	Name *string `json:"name"`
+	  Name of the app protection policy. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Protection targets that extend coverage across multiple namespaces.
-	*/
-	ProtectionTargets []ProtectionTarget `json:"protectionTargets,omitempty"`
+	*/ProtectionTargets []ProtectionTarget `json:"protectionTargets,omitempty"`
 	/*
-	  List of replication target configurations.
-	*/
-	ReplicationTargets []ReplicationTarget `json:"replicationTargets"`
-
-	SourceCluster *ClusterTarget `json:"sourceCluster"`
-
-	State *AppProtectionPolicyState `json:"state,omitempty"`
+	  List of replication target configurations. (Required)
+	*/ReplicationTargets []ReplicationTarget `json:"replicationTargets"`
+	// (Required)
+	SourceCluster *ClusterTarget            `json:"sourceCluster"`
+	State         *AppProtectionPolicyState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Last update timestamp.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 }
 
 func (p *AppProtectionPolicy) MarshalJSON() ([]byte, error) {
@@ -831,66 +785,52 @@ func NewAppProtectionPolicy() *AppProtectionPolicy {
 	p := new(AppProtectionPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AppProtectionPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type AppProtectionPolicyProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the SMSP cluster to which the app protection policy is bound.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Object creation timestamp.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Information about the Helm-managed applications being protected.
-	*/
-	HelmApplications []HelmApplicationInfo `json:"helmApplications,omitempty"`
+	*/HelmApplications []HelmApplicationInfo `json:"helmApplications,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Point-in-time capture of metadata.
-	*/
-	Metadata []import1.KVStringPair `json:"metadata,omitempty"`
+	*/Metadata []import1.KVStringPair `json:"metadata,omitempty"`
 	/*
-	  Name of the app protection policy.
-	*/
-	Name *string `json:"name"`
+	  Name of the app protection policy. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Protection targets that extend coverage across multiple namespaces.
-	*/
-	ProtectionTargets []ProtectionTarget `json:"protectionTargets,omitempty"`
+	*/ProtectionTargets []ProtectionTarget `json:"protectionTargets,omitempty"`
 	/*
-	  List of replication target configurations.
-	*/
-	ReplicationTargets []ReplicationTarget `json:"replicationTargets"`
-
-	SourceCluster *ClusterTarget `json:"sourceCluster"`
-
-	State *AppProtectionPolicyState `json:"state,omitempty"`
+	  List of replication target configurations. (Required)
+	*/ReplicationTargets []ReplicationTarget `json:"replicationTargets"`
+	// (Required)
+	SourceCluster *ClusterTarget            `json:"sourceCluster"`
+	State         *AppProtectionPolicyState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Last update timestamp.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 }
 
 func (p *AppProtectionPolicyProjection) MarshalJSON() ([]byte, error) {
@@ -1026,7 +966,7 @@ func NewAppProtectionPolicyProjection() *AppProtectionPolicyProjection {
 	p := new(AppProtectionPolicyProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AppProtectionPolicyProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1036,15 +976,12 @@ func NewAppProtectionPolicyProjection() *AppProtectionPolicyProjection {
 A model that represents the start parameters for an App Protection Policy.
 */
 type AppProtectionPolicyStart struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  First time at which the scheduler should trigger.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 }
 
 func (p *AppProtectionPolicyStart) MarshalJSON() ([]byte, error) {
@@ -1121,7 +1058,7 @@ func NewAppProtectionPolicyStart() *AppProtectionPolicyStart {
 	p := new(AppProtectionPolicyStart)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AppProtectionPolicyStart"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1211,35 +1148,21 @@ func (e AppProtectionPolicyState) Ref() *AppProtectionPolicyState {
 }
 
 type Application struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Action *string `json:"action,omitempty"`
-
-	Apptype *string `json:"apptype,omitempty"`
-
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
-
-	CreatedTimestamp *time.Time `json:"createdTimestamp,omitempty"`
-
-	CustomValues []CustomValue `json:"customValues,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
-
-	IsInactive *bool `json:"isInactive,omitempty"`
-
-	LastUpdatedTimestamp *time.Time `json:"lastUpdatedTimestamp,omitempty"`
-
-	Name *string `json:"name,omitempty"`
-
-	Status *string `json:"status,omitempty"`
-
-	SubServices []Service `json:"subServices,omitempty"`
-
-	Version *string `json:"version,omitempty"`
+	ObjectType_          *string                `json:"$objectType,omitempty"`
+	Reserved_            map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_       map[string]interface{} `json:"$unknownFields,omitempty"`
+	Action               *string                `json:"action,omitempty"`
+	Apptype              *string                `json:"apptype,omitempty"`
+	ClusterUuid          *string                `json:"clusterUuid,omitempty"`
+	CreatedTimestamp     *time.Time             `json:"createdTimestamp,omitempty"`
+	CustomValues         []CustomValue          `json:"customValues,omitempty"`
+	ExtId                *string                `json:"extId,omitempty"`
+	IsInactive           *bool                  `json:"isInactive,omitempty"`
+	LastUpdatedTimestamp *time.Time             `json:"lastUpdatedTimestamp,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Status               *string                `json:"status,omitempty"`
+	SubServices          []Service              `json:"subServices,omitempty"`
+	Version              *string                `json:"version,omitempty"`
 }
 
 func (p *Application) MarshalJSON() ([]byte, error) {
@@ -1360,42 +1283,28 @@ func NewApplication() *Application {
 	p := new(Application)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Application"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type ApplicationProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Action *string `json:"action,omitempty"`
-
-	Apptype *string `json:"apptype,omitempty"`
-
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
-
-	CreatedTimestamp *time.Time `json:"createdTimestamp,omitempty"`
-
-	CustomValues []CustomValue `json:"customValues,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
-
-	IsInactive *bool `json:"isInactive,omitempty"`
-
-	LastUpdatedTimestamp *time.Time `json:"lastUpdatedTimestamp,omitempty"`
-
-	Name *string `json:"name,omitempty"`
-
-	Status *string `json:"status,omitempty"`
-
-	SubServices []Service `json:"subServices,omitempty"`
-
-	Version *string `json:"version,omitempty"`
+	ObjectType_          *string                `json:"$objectType,omitempty"`
+	Reserved_            map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_       map[string]interface{} `json:"$unknownFields,omitempty"`
+	Action               *string                `json:"action,omitempty"`
+	Apptype              *string                `json:"apptype,omitempty"`
+	ClusterUuid          *string                `json:"clusterUuid,omitempty"`
+	CreatedTimestamp     *time.Time             `json:"createdTimestamp,omitempty"`
+	CustomValues         []CustomValue          `json:"customValues,omitempty"`
+	ExtId                *string                `json:"extId,omitempty"`
+	IsInactive           *bool                  `json:"isInactive,omitempty"`
+	LastUpdatedTimestamp *time.Time             `json:"lastUpdatedTimestamp,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Status               *string                `json:"status,omitempty"`
+	SubServices          []Service              `json:"subServices,omitempty"`
+	Version              *string                `json:"version,omitempty"`
 }
 
 func (p *ApplicationProjection) MarshalJSON() ([]byte, error) {
@@ -1516,7 +1425,7 @@ func NewApplicationProjection() *ApplicationProjection {
 	p := new(ApplicationProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ApplicationProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1605,25 +1514,20 @@ func (e ApplicationType) Ref() *ApplicationType {
 Configuration for an asynchronous replication target.
 */
 type AsyncReplicationTargetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the replication-target cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  External identifier of the replication-target cluster. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
-	  External identifier of the Prism Central managing the replication-target cluster.
-	*/
-	DomainManagerExtId *string `json:"domainManagerExtId"`
-
+	  External identifier of the Prism Central managing the replication-target cluster. (Required)
+	*/DomainManagerExtId *string `json:"domainManagerExtId"`
+	// (Required)
 	Schedule *Schedule `json:"schedule"`
 	/*
 	  Number of most-recent snapshots to retain for asynchronous replication.
-	*/
-	SnapshotRetentionCount *int `json:"snapshotRetentionCount,omitempty"`
+	*/SnapshotRetentionCount *int `json:"snapshotRetentionCount,omitempty"`
 }
 
 func (p *AsyncReplicationTargetConfig) MarshalJSON() ([]byte, error) {
@@ -1723,34 +1627,28 @@ func NewAsyncReplicationTargetConfig() *AsyncReplicationTargetConfig {
 	p := new(AsyncReplicationTargetConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.AsyncReplicationTargetConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type BaseClientConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  X.509 certificate to be used for accessing the cluster.
-	*/
-	Certificate *string `json:"certificate,omitempty"`
+	*/Certificate *string `json:"certificate,omitempty"`
 	/*
 	  X.509 key to be used for accessing the cluster.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Password to be used for accessing the cluster.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  UserName to be used for accessing the cluster.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *BaseClientConfig) MarshalJSON() ([]byte, error) {
@@ -1839,7 +1737,7 @@ func NewBaseClientConfig() *BaseClientConfig {
 	p := new(BaseClientConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BaseClientConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1849,19 +1747,15 @@ func NewBaseClientConfig() *BaseClientConfig {
 Base configuration shared by all replication targets.
 */
 type BaseReplicationTargetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the replication-target cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  External identifier of the replication-target cluster. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
-	  External identifier of the Prism Central managing the replication-target cluster.
-	*/
-	DomainManagerExtId *string `json:"domainManagerExtId"`
+	  External identifier of the Prism Central managing the replication-target cluster. (Required)
+	*/DomainManagerExtId *string `json:"domainManagerExtId"`
 }
 
 func (p *BaseReplicationTargetConfig) MarshalJSON() ([]byte, error) {
@@ -1951,7 +1845,7 @@ func NewBaseReplicationTargetConfig() *BaseReplicationTargetConfig {
 	p := new(BaseReplicationTargetConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BaseReplicationTargetConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1961,19 +1855,15 @@ func NewBaseReplicationTargetConfig() *BaseReplicationTargetConfig {
 Base schedule configuration shared by all snapshot schedules.
 */
 type BaseSchedule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  First time at which the scheduler should trigger.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 	/*
-	  Time zone used to evaluate the schedule.
-	*/
-	Timezone *string `json:"timezone"`
+	  Time zone used to evaluate the schedule. (Required)
+	*/Timezone *string `json:"timezone"`
 }
 
 func (p *BaseSchedule) MarshalJSON() ([]byte, error) {
@@ -2061,7 +1951,7 @@ func NewBaseSchedule() *BaseSchedule {
 	p := new(BaseSchedule)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BaseSchedule"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2071,19 +1961,15 @@ func NewBaseSchedule() *BaseSchedule {
 Details of an application contained in an application bundle.
 */
 type BundleApplication struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the application. Must conform to the application name pattern.
-	*/
-	Name *string `json:"name"`
+	  Name of the application. Must conform to the application name pattern. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Version of the application. Must conform to the version pattern (e.g., x.x.x).
-	*/
-	Version *string `json:"version"`
+	  Version of the application. Must conform to the version pattern (e.g., x.x.x). (Required)
+	*/Version *string `json:"version"`
 }
 
 func (p *BundleApplication) MarshalJSON() ([]byte, error) {
@@ -2173,7 +2059,7 @@ func NewBundleApplication() *BundleApplication {
 	p := new(BundleApplication)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BundleApplication"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2183,23 +2069,18 @@ func NewBundleApplication() *BundleApplication {
 Metadata describing the artifact reference. Required when publishing APPLICATION bundles; on cluster create requests, used to select the platform bundle to deploy.
 */
 type BundleArtifactRef struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Class of the artifact (e.g., PC Core Cluster).
-	*/
-	ArtifactClass *string `json:"artifactClass"`
+	  Class of the artifact (e.g., PC Core Cluster). (Required)
+	*/ArtifactClass *string `json:"artifactClass"`
 	/*
-	  Model of the artifact (e.g., Nutanix Cloud Manager).
-	*/
-	ArtifactModel *string `json:"artifactModel"`
+	  Model of the artifact (e.g., Nutanix Cloud Manager). (Required)
+	*/ArtifactModel *string `json:"artifactModel"`
 	/*
-	  Version of the artifact (e.g., 1.0.0).
-	*/
-	ArtifactVersion *string `json:"artifactVersion"`
+	  Version of the artifact (e.g., 1.0.0). (Required)
+	*/ArtifactVersion *string `json:"artifactVersion"`
 }
 
 func (p *BundleArtifactRef) MarshalJSON() ([]byte, error) {
@@ -2295,7 +2176,7 @@ func NewBundleArtifactRef() *BundleArtifactRef {
 	p := new(BundleArtifactRef)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BundleArtifactRef"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2305,19 +2186,15 @@ func NewBundleArtifactRef() *BundleArtifactRef {
 Metadata about bundle files including location and integrity information.
 */
 type BundleItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  SHA-256 checksum of the bundle file for integrity verification. Required to ensure bundle integrity.
-	*/
-	Sha256Sum *string `json:"sha256Sum"`
+	  SHA-256 checksum of the bundle file for integrity verification. Required to ensure bundle integrity. (Required)
+	*/Sha256Sum *string `json:"sha256Sum"`
 	/*
-	  URI pointing to the bundle file location. Supports file:// protocol for local file access.
-	*/
-	Uri *string `json:"uri"`
+	  URI pointing to the bundle file location. Supports file:// protocol for local file access. (Required)
+	*/Uri *string `json:"uri"`
 }
 
 func (p *BundleItem) MarshalJSON() ([]byte, error) {
@@ -2407,7 +2284,7 @@ func NewBundleItem() *BundleItem {
 	p := new(BundleItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BundleItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2417,16 +2294,13 @@ func NewBundleItem() *BundleItem {
 Container for bundle metadata including applications (required) and artifact references (required).
 */
 type BundleMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of applications contained in the application bundle. Required for APPLICATION bundles.
-	*/
-	Applications []BundleApplication `json:"applications,omitempty"`
-
+	*/Applications []BundleApplication `json:"applications,omitempty"`
+	// (Required)
 	ArtifactRef *BundleArtifactRef `json:"artifactRef"`
 }
 
@@ -2515,7 +2389,7 @@ func NewBundleMetadata() *BundleMetadata {
 	p := new(BundleMetadata)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BundleMetadata"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2525,20 +2399,16 @@ func NewBundleMetadata() *BundleMetadata {
 A model that represents a bundle spec (PLATFORM or APPLICATION type) to be published to MSP. The bundleType field determines which other fields are required.
 */
 type BundleSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BundleMetadata *BundleMetadata `json:"bundleMetadata,omitempty"`
-
+	BundleMetadata *BundleMetadata        `json:"bundleMetadata,omitempty"`
+	// (Required)
 	BundleType *BundleType `json:"bundleType"`
 	/*
 	  Array of bundle items, each containing URI and checksum information. Required for PLATFORM bundles, optional for APPLICATION bundles.
-	*/
-	Bundles []BundleItem `json:"bundles,omitempty"`
-
+	*/Bundles []BundleItem `json:"bundles,omitempty"`
+	// (Required)
 	Target *BundleTarget `json:"target"`
 }
 
@@ -2637,7 +2507,7 @@ func NewBundleSpec() *BundleSpec {
 	p := new(BundleSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BundleSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2647,15 +2517,12 @@ func NewBundleSpec() *BundleSpec {
 Configuration specifying the target cluster for bundle publishing.
 */
 type BundleTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  UUID of the target cluster where the bundle should be published.
-	*/
-	ClusterUuid *string `json:"clusterUuid"`
+	  UUID of the target cluster where the bundle should be published. (Required)
+	*/ClusterUuid *string `json:"clusterUuid"`
 }
 
 func (p *BundleTarget) MarshalJSON() ([]byte, error) {
@@ -2739,7 +2606,7 @@ func NewBundleTarget() *BundleTarget {
 	p := new(BundleTarget)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.BundleTarget"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2828,25 +2695,20 @@ func (e BundleType) Ref() *BundleType {
 Access configuration of the client used to access AHV or ESX clusters.
 */
 type ClientConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
-
+	 */ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	// (Required)
 	Config *OneOfClientConfigConfig `json:"config"`
 	/*
-	  Name of the client configuration.
-	*/
-	Name *string `json:"name"`
+	  Name of the client configuration. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Type of platform client.
-	*/
-	Type *string `json:"type"`
+	  Type of platform client. (Required)
+	*/Type *string `json:"type"`
 }
 
 func (p *ClientConfig) MarshalJSON() ([]byte, error) {
@@ -2946,7 +2808,7 @@ func NewClientConfig() *ClientConfig {
 	p := new(ClientConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ClientConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2977,13 +2839,10 @@ func (p *ClientConfig) SetConfig(v interface{}) error {
 A model that represents a Service Cluster for Micro Services Platform(MSP).
 */
 type Cluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ControlPlaneConfig *Config `json:"ControlPlaneConfig,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	ControlPlaneConfig *Config                `json:"ControlPlaneConfig,omitempty"`
 	/*
 	  Key Value pairs that can be used to customize cluster deployment configuration.
 	Supported annotations are -
@@ -2998,104 +2857,75 @@ type Cluster struct {
 	  - Disable monitoring add-ons on the cluster.
 	    Key: "msp/monitoring/disable"
 	    Value: "true"
-	*/
-	Annotations []import1.KVStringPair `json:"annotations,omitempty"`
-
-	ArtifactRef *BundleArtifactRef `json:"artifactRef,omitempty"`
+	*/Annotations []import1.KVStringPair `json:"annotations,omitempty"`
+	ArtifactRef   *BundleArtifactRef     `json:"artifactRef,omitempty"`
 	/*
 	  Client spec needed for VM/Network CRUD operations.
-	*/
-	ClientConfigs []ClientConfig `json:"clientConfigs,omitempty"`
-
-	ClusterType *ClusterType `json:"clusterType,omitempty"`
+	*/ClientConfigs []ClientConfig `json:"clientConfigs,omitempty"`
+	ClusterType     *ClusterType   `json:"clusterType,omitempty"`
 	/*
 	  Configuration for the control plane nodes of the cluster.
-	*/
-	ControlPlaneConfigs []Config `json:"controlPlaneConfigs,omitempty"`
+	*/ControlPlaneConfigs []Config `json:"controlPlaneConfigs,omitempty"`
 	/*
 	  The controller version with which the cluster was deployed.
-	*/
-	ControllerVersion *string `json:"controllerVersion,omitempty"`
-
-	DeploymentType *ClusterDeploymentType `json:"deploymentType,omitempty"`
+	*/ControllerVersion *string                `json:"controllerVersion,omitempty"`
+	DeploymentType      *ClusterDeploymentType `json:"deploymentType,omitempty"`
 	/*
 	  Brief description about the cluster.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DnsConfig *DNSConfig `json:"dnsConfig,omitempty"`
-
-	Domain *import1.FQDN `json:"domain,omitempty"`
+	*/Description *string       `json:"description,omitempty"`
+	DnsConfig     *DNSConfig    `json:"dnsConfig,omitempty"`
+	Domain        *import1.FQDN `json:"domain,omitempty"`
 	/*
 	  The envoy nodes ips.
-	*/
-	EnvoyIps []string `json:"envoyIps,omitempty"`
+	*/EnvoyIps []string `json:"envoyIps,omitempty"`
 	/*
 	  The etcd nodes ips.
-	*/
-	EtcdIps []string `json:"etcdIps,omitempty"`
+	*/EtcdIps []string `json:"etcdIps,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The external master ip.
-	*/
-	ExternalMasterIp *string `json:"externalMasterIp,omitempty"`
+	*/ExternalMasterIp *string `json:"externalMasterIp,omitempty"`
 	/*
 	  Boolean value indicating if cluster is locked or not.
-	*/
-	IsLockedDown *bool `json:"isLockedDown,omitempty"`
+	*/IsLockedDown *bool `json:"isLockedDown,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links             []import2.ApiLink   `json:"links,omitempty"`
 	LoadBalancerConfigs *LoadBalancerConfig `json:"loadBalancerConfigs,omitempty"`
 	/*
 	  Configuration of the default volume to be attached to a node for logging purpose.
-	*/
-	LoggingVolumeConfig []LoggingVolumeConfig `json:"loggingVolumeConfig,omitempty"`
-
-	ManagementIps *ClusterManagementIps `json:"managementIps,omitempty"`
+	*/LoggingVolumeConfig []LoggingVolumeConfig `json:"loggingVolumeConfig,omitempty"`
+	ManagementIps         *ClusterManagementIps `json:"managementIps,omitempty"`
 	/*
 	  The control plane node ips.
-	*/
-	MasterIps []string `json:"masterIps,omitempty"`
+	*/MasterIps []string `json:"masterIps,omitempty"`
 	/*
-	  Name of the cluster.
-	*/
-	Name *string `json:"name"`
+	  Name of the cluster. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Network configuration of the cluster.
-	*/
-	NetworkConfigs []ClusterNetworkConfig `json:"networkConfigs,omitempty"`
+	*/NetworkConfigs []ClusterNetworkConfig `json:"networkConfigs,omitempty"`
 	/*
 	  Resource configuration list for the VM resources.
-	*/
-	ResourceConfigs []ClusterResourceConfig `json:"resourceConfigs,omitempty"`
+	*/ResourceConfigs []ClusterResourceConfig `json:"resourceConfigs,omitempty"`
 	/*
 	  The status of deployed cluster.
-	*/
-	Status *string `json:"status,omitempty"`
+	*/Status *string `json:"status,omitempty"`
 	/*
 	  The storage class specification used for creation of volumes needed for stateful services.
-	*/
-	StorageClasses []ClusterStorageClass `json:"storageClasses,omitempty"`
+	*/StorageClasses []ClusterStorageClass `json:"storageClasses,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The version of the cluster.
-	*/
-	Version *string `json:"version,omitempty"`
-
+	*/Version     *string  `json:"version,omitempty"`
 	WorkerConfigs []Config `json:"workerConfigs,omitempty"`
 	/*
 	  The worker nodes ips.
-	*/
-	WorkerIps []string `json:"workerIps,omitempty"`
+	*/WorkerIps []string `json:"workerIps,omitempty"`
 }
 
 func (p *Cluster) MarshalJSON() ([]byte, error) {
@@ -3295,7 +3125,7 @@ func NewCluster() *Cluster {
 	p := new(Cluster)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Cluster"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3384,19 +3214,14 @@ func (e ClusterDeploymentType) Ref() *ClusterDeploymentType {
 IPs to manage the cluster.
 */
 type ClusterManagementIps struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	MasterVip *import1.IPv4Address `json:"masterVip,omitempty"`
-
-	MspDnsIp *import1.IPv4Address `json:"mspDnsIp,omitempty"`
+	MasterVip      *import1.IPv4Address   `json:"masterVip,omitempty"`
+	MspDnsIp       *import1.IPv4Address   `json:"mspDnsIp,omitempty"`
 	/*
 	  IPAM Name to be used for fetching static IPs that are not provided in the payload.
-	*/
-	Network *string `json:"network,omitempty"`
+	*/Network *string `json:"network,omitempty"`
 }
 
 func (p *ClusterManagementIps) MarshalJSON() ([]byte, error) {
@@ -3481,7 +3306,7 @@ func NewClusterManagementIps() *ClusterManagementIps {
 	p := new(ClusterManagementIps)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ClusterManagementIps"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3491,31 +3316,22 @@ func NewClusterManagementIps() *ClusterManagementIps {
 Cluster Network configuration.
 */
 type ClusterNetworkConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of DNS servers to be used by this configuration.
-	*/
-	DnsServers []import1.IPv4Address `json:"dnsServers,omitempty"`
-
-	EsxLocation *VcenterLocation `json:"esxLocation,omitempty"`
-
-	GatewayIp *import1.IPv4Address `json:"gatewayIp,omitempty"`
-
-	IpRanges []IpRange `json:"ipRanges,omitempty"`
+	*/DnsServers []import1.IPv4Address `json:"dnsServers,omitempty"`
+	EsxLocation  *VcenterLocation      `json:"esxLocation,omitempty"`
+	GatewayIp    *import1.IPv4Address  `json:"gatewayIp,omitempty"`
+	IpRanges     []IpRange             `json:"ipRanges,omitempty"`
 	/*
-	  Name of the network configuration.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the network configuration. (Required)
+	*/Name  *string              `json:"name"`
 	Netmask *import1.IPv4Address `json:"netmask,omitempty"`
 	/*
-	  Network managed by the IPAM (IP address management) entity.
-	*/
-	Network *string `json:"network"`
+	  Network managed by the IPAM (IP address management) entity. (Required)
+	*/Network *string `json:"network"`
 }
 
 func (p *ClusterNetworkConfig) MarshalJSON() ([]byte, error) {
@@ -3625,34 +3441,27 @@ func NewClusterNetworkConfig() *ClusterNetworkConfig {
 	p := new(ClusterNetworkConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ClusterNetworkConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type ClusterResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of client config to use.
-	*/
-	Client *string `json:"client,omitempty"`
+	*/Client *string `json:"client,omitempty"`
 	/*
 	  Labels for this resource config. Its a key value pair of strings
-	*/
-	Labels []import1.KVStringPair `json:"labels,omitempty"`
+	*/Labels []import1.KVStringPair `json:"labels,omitempty"`
 	/*
-	  Name of resource config.
-	*/
-	Name *string `json:"name"`
-
-	ResourceConfigItemDiscriminator_ *string `json:"$resourceConfigItemDiscriminator,omitempty"`
-
-	ResourceConfig *OneOfClusterResourceConfigResourceConfig `json:"resourceConfig,omitempty"`
+	  Name of resource config. (Required)
+	*/Name                           *string                                   `json:"name"`
+	ResourceConfigItemDiscriminator_ *string                                   `json:"$resourceConfigItemDiscriminator,omitempty"`
+	ResourceConfig                   *OneOfClusterResourceConfigResourceConfig `json:"resourceConfig,omitempty"`
 }
 
 func (p *ClusterResourceConfig) MarshalJSON() ([]byte, error) {
@@ -3752,7 +3561,7 @@ func NewClusterResourceConfig() *ClusterResourceConfig {
 	p := new(ClusterResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ClusterResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3783,35 +3592,26 @@ func (p *ClusterResourceConfig) SetResourceConfig(v interface{}) error {
 Storage Class to be used by the cluster.
 */
 type ClusterStorageClass struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Description *string `json:"description,omitempty"`
+	Description    *string                `json:"description,omitempty"`
 	/*
 	  Whether this storage class is marked as the default one.
-	*/
-	IsDefaultStorageClass *bool `json:"isDefaultStorageClass,omitempty"`
+	*/IsDefaultStorageClass *bool `json:"isDefaultStorageClass,omitempty"`
 	/*
 	  MountOptions controls the mountOptions for dynamically provisioned PersistentVolumes of this storage class. e.g. ["ro", "soft"].
-	*/
-	MountOptions *string `json:"mountOptions,omitempty"`
+	*/MountOptions *string `json:"mountOptions,omitempty"`
 	/*
-	  Unique name of the storage class. The name is used to refer to the storage class.
-	*/
-	Name *string `json:"name"`
-
+	  Unique name of the storage class. The name is used to refer to the storage class. (Required)
+	*/Name              *string              `json:"name"`
 	NutanixStorageClass *NutanixStorageClass `json:"nutanixStorageClass,omitempty"`
 	/*
 	  Controls the reclaimPolicy for dynamically provisioned PersistentVolumes of this storage class.
-	*/
-	ReclaimPolicy *string `json:"reclaimPolicy,omitempty"`
+	*/ReclaimPolicy *string `json:"reclaimPolicy,omitempty"`
 	/*
 	  Storage type for the storage class. e.g. NutanixVolumes
-	*/
-	StorageType *string `json:"storageType,omitempty"`
+	*/StorageType *string `json:"storageType,omitempty"`
 }
 
 func (p *ClusterStorageClass) MarshalJSON() ([]byte, error) {
@@ -3919,7 +3719,7 @@ func NewClusterStorageClass() *ClusterStorageClass {
 	p := new(ClusterStorageClass)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ClusterStorageClass"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3929,19 +3729,15 @@ func NewClusterStorageClass() *ClusterStorageClass {
 Reference to an SMSP cluster and the Prism Central that manages it.
 */
 type ClusterTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the SMSP cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  External identifier of the SMSP cluster. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
-	  External identifier of the Prism Central that owns the SMSP cluster.
-	*/
-	DomainManagerExtId *string `json:"domainManagerExtId"`
+	  External identifier of the Prism Central that owns the SMSP cluster. (Required)
+	*/DomainManagerExtId *string `json:"domainManagerExtId"`
 }
 
 func (p *ClusterTarget) MarshalJSON() ([]byte, error) {
@@ -4031,7 +3827,7 @@ func NewClusterTarget() *ClusterTarget {
 	p := new(ClusterTarget)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ClusterTarget"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4120,23 +3916,18 @@ func (e ClusterType) Ref() *ClusterType {
 Cluster upgrade information.
 */
 type ClusterUpgradeInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  External identifier of the cluster. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
-	  List of compatible versions for the cluster.
-	*/
-	CompatibleVersions []string `json:"compatibleVersions"`
+	  List of compatible versions for the cluster. (Required)
+	*/CompatibleVersions []string `json:"compatibleVersions"`
 	/*
-	  Current version of the cluster.
-	*/
-	CurrentVersion *string `json:"currentVersion"`
+	  Current version of the cluster. (Required)
+	*/CurrentVersion *string `json:"currentVersion"`
 }
 
 func (p *ClusterUpgradeInfo) MarshalJSON() ([]byte, error) {
@@ -4232,38 +4023,31 @@ func NewClusterUpgradeInfo() *ClusterUpgradeInfo {
 	p := new(ClusterUpgradeInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ClusterUpgradeInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type ComponentDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Error details if any.
-	*/
-	ErrorMessage *string `json:"errorMessage,omitempty"`
+	*/ErrorMessage *string `json:"errorMessage,omitempty"`
 	/*
 	  Time when the first health failure is seen.
-	*/
-	FirstFailureTime *time.Time `json:"firstFailureTime,omitempty"`
+	*/FirstFailureTime *time.Time `json:"firstFailureTime,omitempty"`
 	/*
 	  Messages published by the component.
-	*/
-	Messages []string `json:"messages,omitempty"`
+	*/Messages []string `json:"messages,omitempty"`
 	/*
 	  Number of failures since the last success.
-	*/
-	NumFailures *int `json:"numFailures,omitempty"`
+	*/NumFailures *int `json:"numFailures,omitempty"`
 	/*
 	  Time when the health is checked.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *ComponentDetails) MarshalJSON() ([]byte, error) {
@@ -4356,25 +4140,22 @@ func NewComponentDetails() *ComponentDetails {
 	p := new(ComponentDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ComponentDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	NumInstances *int64 `json:"numInstances"`
 	/*
 	  This describes the name of the resource to be used.
-	Actual spec is got from cluster resource configs field using this name.
-	*/
-	ResourceConfigName *string `json:"resourceConfigName"`
+	Actual spec is got from cluster resource configs field using this name. (Required)
+	*/ResourceConfigName *string `json:"resourceConfigName"`
 }
 
 func (p *Config) MarshalJSON() ([]byte, error) {
@@ -4464,7 +4245,7 @@ func NewConfig() *Config {
 	p := new(Config)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Config"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4474,23 +4255,18 @@ func NewConfig() *Config {
 Cron schedule configuration.
 */
 type CronSchedule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cron expression that defines the snapshot schedule.
-	*/
-	CronSchedule *string `json:"cronSchedule"`
+	  Cron expression that defines the snapshot schedule. (Required)
+	*/CronSchedule *string `json:"cronSchedule"`
 	/*
 	  First time at which the scheduler should trigger.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 	/*
-	  Time zone used to evaluate the schedule.
-	*/
-	Timezone *string `json:"timezone"`
+	  Time zone used to evaluate the schedule. (Required)
+	*/Timezone *string `json:"timezone"`
 }
 
 func (p *CronSchedule) MarshalJSON() ([]byte, error) {
@@ -4584,22 +4360,18 @@ func NewCronSchedule() *CronSchedule {
 	p := new(CronSchedule)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.CronSchedule"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type CustomValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Service *string `json:"service,omitempty"`
-
-	Values []CustomValueItem `json:"values,omitempty"`
+	Service        *string                `json:"service,omitempty"`
+	Values         []CustomValueItem      `json:"values,omitempty"`
 }
 
 func (p *CustomValue) MarshalJSON() ([]byte, error) {
@@ -4680,24 +4452,19 @@ func NewCustomValue() *CustomValue {
 	p := new(CustomValue)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.CustomValue"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type CustomValueItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Key *string `json:"key,omitempty"`
-
-	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
-
-	Value *OneOfCustomValueItemValue `json:"value,omitempty"`
+	ObjectType_             *string                    `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}     `json:"$unknownFields,omitempty"`
+	Key                     *string                    `json:"key,omitempty"`
+	ValueItemDiscriminator_ *string                    `json:"$valueItemDiscriminator,omitempty"`
+	Value                   *OneOfCustomValueItemValue `json:"value,omitempty"`
 }
 
 func (p *CustomValueItem) MarshalJSON() ([]byte, error) {
@@ -4782,7 +4549,7 @@ func NewCustomValueItem() *CustomValueItem {
 	p := new(CustomValueItem)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.CustomValueItem"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4810,21 +4577,17 @@ func (p *CustomValueItem) SetValue(v interface{}) error {
 }
 
 type DNSConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of alias domains for cluster (must be valid FQDN format) Possible use cases:
 	  - DR purposes (failover)
-	  - General aliasing
-	*/
-	AliasDomains []import1.FQDN `json:"aliasDomains"`
+	  - General aliasing (Required)
+	*/AliasDomains []import1.FQDN `json:"aliasDomains"`
 	/*
 	  Boolean value, if set to true, cluster will be in offline mode.
-	*/
-	OfflineMode *bool `json:"offlineMode,omitempty"`
+	*/OfflineMode *bool `json:"offlineMode,omitempty"`
 }
 
 func (p *DNSConfig) MarshalJSON() ([]byte, error) {
@@ -4912,7 +4675,7 @@ func NewDNSConfig() *DNSConfig {
 	p := new(DNSConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.DNSConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.OfflineMode = new(bool)
@@ -5005,19 +4768,15 @@ func (e Deployment) Ref() *Deployment {
 Details of the entity.
 */
 type EntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of the entity.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Entity type identified as 'namespace:module[:submodule]:entityType'. For example - vmm:ahv:vm, where vmm is the namepsace, ahv is the module and vm is the entitytype.
-	*/
-	Rel *string `json:"rel,omitempty"`
+	*/Rel *string `json:"rel,omitempty"`
 }
 
 func (p *EntityReference) MarshalJSON() ([]byte, error) {
@@ -5098,7 +4857,7 @@ func NewEntityReference() *EntityReference {
 	p := new(EntityReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.EntityReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5188,45 +4947,34 @@ func (e Environment) Ref() *Environment {
 Esx client configuration.
 */
 type EsxClientConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  X.509 certificate to be used for accessing the cluster.
-	*/
-	Certificate *string `json:"certificate,omitempty"`
+	*/Certificate *string `json:"certificate,omitempty"`
 	/*
 	  VCenter extension Key.
-	*/
-	ExtensionKey *string `json:"extensionKey,omitempty"`
+	*/ExtensionKey *string `json:"extensionKey,omitempty"`
 	/*
 	  For insecure tls connection.
-	*/
-	IsInsecure *bool `json:"isInsecure,omitempty"`
+	*/IsInsecure *bool `json:"isInsecure,omitempty"`
 	/*
 	  X.509 key to be used for accessing the cluster.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Password to be used for accessing the cluster.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  TLS certificate thumbprint.
-	*/
-	ThumbPrint *string `json:"thumbPrint,omitempty"`
+	*/ThumbPrint *string `json:"thumbPrint,omitempty"`
 	/*
 	  UserName to be used for accessing the cluster.
-	*/
-	Username *string `json:"username,omitempty"`
-
-	VcenterIp *import1.IPv4Address `json:"vcenterIp,omitempty"`
+	*/Username *string              `json:"username,omitempty"`
+	VcenterIp  *import1.IPv4Address `json:"vcenterIp,omitempty"`
 	/*
 	  Vcenter Port.
-	*/
-	VcenterPort *int `json:"vcenterPort,omitempty"`
+	*/VcenterPort *int `json:"vcenterPort,omitempty"`
 }
 
 func (p *EsxClientConfig) MarshalJSON() ([]byte, error) {
@@ -5335,7 +5083,7 @@ func NewEsxClientConfig() *EsxClientConfig {
 	p := new(EsxClientConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.EsxClientConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5345,25 +5093,19 @@ func NewEsxClientConfig() *EsxClientConfig {
 Network resources for Esx.
 */
 type EsxNetworkResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster Id of the Prism Element which hosts the Kubernetes cluster.
-	*/
-	ClusterId *string `json:"clusterId,omitempty"`
-
-	Location *VcenterLocation `json:"location,omitempty"`
+	*/ClusterId *string          `json:"clusterId,omitempty"`
+	Location    *VcenterLocation `json:"location,omitempty"`
 	/*
 	  Network id to be used for this vm config.
-	*/
-	Network *string `json:"network,omitempty"`
+	*/Network *string `json:"network,omitempty"`
 	/*
 	  Define multiple NICs for ESX Platform.
-	*/
-	Nics []EsxNic `json:"nics,omitempty"`
+	*/Nics []EsxNic `json:"nics,omitempty"`
 }
 
 func (p *EsxNetworkResourceConfig) MarshalJSON() ([]byte, error) {
@@ -5452,22 +5194,18 @@ func NewEsxNetworkResourceConfig() *EsxNetworkResourceConfig {
 	p := new(EsxNetworkResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.EsxNetworkResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type EsxNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Network *string `json:"network,omitempty"`
-
-	NicUsage []NicUsage `json:"nicUsage,omitempty"`
+	Network        *string                `json:"network,omitempty"`
+	NicUsage       []NicUsage             `json:"nicUsage,omitempty"`
 }
 
 func (p *EsxNic) MarshalJSON() ([]byte, error) {
@@ -5548,7 +5286,7 @@ func NewEsxNic() *EsxNic {
 	p := new(EsxNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.EsxNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5558,15 +5296,12 @@ func NewEsxNic() *EsxNic {
 ESX platform specific config.
 */
 type EsxResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	NetworkResource *EsxNetworkResourceConfig `json:"networkResource"`
-
-	VmResource *VmResourceConfig `json:"vmResource,omitempty"`
+	VmResource      *VmResourceConfig         `json:"vmResource,omitempty"`
 }
 
 func (p *EsxResourceConfig) MarshalJSON() ([]byte, error) {
@@ -5654,7 +5389,7 @@ func NewEsxResourceConfig() *EsxResourceConfig {
 	p := new(EsxResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.EsxResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5664,27 +5399,22 @@ func NewEsxResourceConfig() *EsxResourceConfig {
 Payload model used to initiate a failover operation on a protection policy.
 */
 type FailoverRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	FailoverType *FailoverType `json:"failoverType"`
 	/*
 	  Action to execute after the failover procedure completes.
-	*/
-	PostFailoverAction []PrePostAction `json:"postFailoverAction,omitempty"`
+	*/PostFailoverAction []PrePostAction `json:"postFailoverAction,omitempty"`
 	/*
 	  Action to execute before the failover procedure starts.
-	*/
-	PreFailoverAction []PrePostAction `json:"preFailoverAction,omitempty"`
-
+	*/PreFailoverAction []PrePostAction `json:"preFailoverAction,omitempty"`
+	// (Required)
 	ReplicationTargetCluster *ClusterTarget `json:"replicationTargetCluster"`
 	/*
 	  Name of the snapshot to fail over to (async replication only).
-	*/
-	SnapshotName *string `json:"snapshotName,omitempty"`
+	*/SnapshotName *string `json:"snapshotName,omitempty"`
 }
 
 func (p *FailoverRequest) MarshalJSON() ([]byte, error) {
@@ -5786,7 +5516,7 @@ func NewFailoverRequest() *FailoverRequest {
 	p := new(FailoverRequest)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.FailoverRequest"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5879,19 +5609,15 @@ func (e FailoverType) Ref() *FailoverType {
 API group and kind pair describing a Kubernetes resource.
 */
 type GroupKind struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  API group of the resource.
-	*/
-	Group *string `json:"group"`
+	  API group of the resource. (Required)
+	*/Group *string `json:"group"`
 	/*
-	  Kind of the resource.
-	*/
-	Kind *string `json:"kind"`
+	  Kind of the resource. (Required)
+	*/Kind *string `json:"kind"`
 }
 
 func (p *GroupKind) MarshalJSON() ([]byte, error) {
@@ -5981,22 +5707,18 @@ func NewGroupKind() *GroupKind {
 	p := new(GroupKind)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.GroupKind"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type Health struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	HealthComponents []HealthComponent `json:"healthComponents,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	HealthComponents []HealthComponent      `json:"healthComponents,omitempty"`
+	Status           *Status                `json:"status,omitempty"`
 }
 
 func (p *Health) MarshalJSON() ([]byte, error) {
@@ -6077,7 +5799,7 @@ func NewHealth() *Health {
 	p := new(Health)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Health"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6087,18 +5809,13 @@ func NewHealth() *Health {
 Health of the Component.
 */
 type HealthComponent struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Details *ComponentDetails `json:"details,omitempty"`
+	Details        *ComponentDetails      `json:"details,omitempty"`
 	/*
 	  Name of the component.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name *string `json:"name,omitempty"`
 	Status *Status `json:"status,omitempty"`
 }
 
@@ -6184,7 +5901,7 @@ func NewHealthComponent() *HealthComponent {
 	p := new(HealthComponent)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.HealthComponent"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6194,21 +5911,17 @@ func NewHealthComponent() *HealthComponent {
 Information about the Helm-managed applications being protected.
 */
 type HelmApplicationInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	AppType *ApplicationType `json:"appType"`
 	/*
-	  Identifier of the application registered in Service Manager.
-	*/
-	Name *string `json:"name"`
+	  Identifier of the application registered in Service Manager. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Version of the application.
-	*/
-	Version *string `json:"version"`
+	  Version of the application. (Required)
+	*/Version *string `json:"version"`
 }
 
 func (p *HelmApplicationInfo) MarshalJSON() ([]byte, error) {
@@ -6304,7 +6017,7 @@ func NewHelmApplicationInfo() *HelmApplicationInfo {
 	p := new(HelmApplicationInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.HelmApplicationInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6314,23 +6027,18 @@ func NewHelmApplicationInfo() *HelmApplicationInfo {
 Details of a Helm job action.
 */
 type HelmJobDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Custom values passed to the Helm job.
-	*/
-	CustomValues []CustomValue `json:"customValues,omitempty"`
+	*/CustomValues []CustomValue `json:"customValues,omitempty"`
 	/*
-	  Name of the Helm job chart.
-	*/
-	Name *string `json:"name"`
+	  Name of the Helm job chart. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Version of the Helm job chart.
-	*/
-	Version *string `json:"version"`
+	  Version of the Helm job chart. (Required)
+	*/Version *string `json:"version"`
 }
 
 func (p *HelmJobDetails) MarshalJSON() ([]byte, error) {
@@ -6424,40 +6132,27 @@ func NewHelmJobDetails() *HelmJobDetails {
 	p := new(HelmJobDetails)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.HelmJobDetails"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type History struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Action *string `json:"action,omitempty"`
-
-	Apptype *string `json:"apptype,omitempty"`
-
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
-
-	CreatedTimestamp *time.Time `json:"createdTimestamp,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
-
-	Message *string `json:"message,omitempty"`
-
-	Name *string `json:"name,omitempty"`
-
-	ParentAppUuid *string `json:"parentAppUuid,omitempty"`
-
-	Status *string `json:"status,omitempty"`
-
-	TaskUuid *string `json:"taskUuid,omitempty"`
-
-	Version *string `json:"version,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	Action           *string                `json:"action,omitempty"`
+	Apptype          *string                `json:"apptype,omitempty"`
+	ClusterUuid      *string                `json:"clusterUuid,omitempty"`
+	CreatedTimestamp *time.Time             `json:"createdTimestamp,omitempty"`
+	ExtId            *string                `json:"extId,omitempty"`
+	Message          *string                `json:"message,omitempty"`
+	Name             *string                `json:"name,omitempty"`
+	ParentAppUuid    *string                `json:"parentAppUuid,omitempty"`
+	Status           *string                `json:"status,omitempty"`
+	TaskUuid         *string                `json:"taskUuid,omitempty"`
+	Version          *string                `json:"version,omitempty"`
 }
 
 func (p *History) MarshalJSON() ([]byte, error) {
@@ -6574,40 +6269,27 @@ func NewHistory() *History {
 	p := new(History)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.History"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type HistoryProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Action *string `json:"action,omitempty"`
-
-	Apptype *string `json:"apptype,omitempty"`
-
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
-
-	CreatedTimestamp *time.Time `json:"createdTimestamp,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
-
-	Message *string `json:"message,omitempty"`
-
-	Name *string `json:"name,omitempty"`
-
-	ParentAppUuid *string `json:"parentAppUuid,omitempty"`
-
-	Status *string `json:"status,omitempty"`
-
-	TaskUuid *string `json:"taskUuid,omitempty"`
-
-	Version *string `json:"version,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	Action           *string                `json:"action,omitempty"`
+	Apptype          *string                `json:"apptype,omitempty"`
+	ClusterUuid      *string                `json:"clusterUuid,omitempty"`
+	CreatedTimestamp *time.Time             `json:"createdTimestamp,omitempty"`
+	ExtId            *string                `json:"extId,omitempty"`
+	Message          *string                `json:"message,omitempty"`
+	Name             *string                `json:"name,omitempty"`
+	ParentAppUuid    *string                `json:"parentAppUuid,omitempty"`
+	Status           *string                `json:"status,omitempty"`
+	TaskUuid         *string                `json:"taskUuid,omitempty"`
+	Version          *string                `json:"version,omitempty"`
 }
 
 func (p *HistoryProjection) MarshalJSON() ([]byte, error) {
@@ -6724,30 +6406,22 @@ func NewHistoryProjection() *HistoryProjection {
 	p := new(HistoryProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.HistoryProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type Info struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AirGapServerUri *string `json:"airGapServerUri,omitempty"`
-
-	ChartRepositoryUri *string `json:"chartRepositoryUri,omitempty"`
-
-	Deployment *Deployment `json:"deployment,omitempty"`
-
-	Environment *Environment `json:"environment,omitempty"`
-
-	IsAirGapEnabled *bool `json:"isAirGapEnabled,omitempty"`
-
-	Version *string `json:"version,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	AirGapServerUri    *string                `json:"airGapServerUri,omitempty"`
+	ChartRepositoryUri *string                `json:"chartRepositoryUri,omitempty"`
+	Deployment         *Deployment            `json:"deployment,omitempty"`
+	Environment        *Environment           `json:"environment,omitempty"`
+	IsAirGapEnabled    *bool                  `json:"isAirGapEnabled,omitempty"`
+	Version            *string                `json:"version,omitempty"`
 }
 
 func (p *Info) MarshalJSON() ([]byte, error) {
@@ -6844,27 +6518,23 @@ func NewInfo() *Info {
 	p := new(Info)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Info"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type Install struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name(or UUID) of the cluster. Optional. If not specified, the default cluster(CMSP) will be used.
-	*/
-	ClusterID *string `json:"clusterID,omitempty"`
-
+	*/ClusterID  *string       `json:"clusterID,omitempty"`
 	CustomValues []CustomValue `json:"customValues,omitempty"`
-
+	// (Required)
 	Name *string `json:"name"`
-
+	// (Required)
 	Version *string `json:"version"`
 }
 
@@ -6963,7 +6633,7 @@ func NewInstall() *Install {
 	p := new(Install)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Install"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6973,23 +6643,18 @@ func NewInstall() *Install {
 Interval schedule configuration.
 */
 type IntervalSchedule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Interval in minutes at which snapshots are taken.
-	*/
-	Minutes *int `json:"minutes"`
+	  Interval in minutes at which snapshots are taken. (Required)
+	*/Minutes *int `json:"minutes"`
 	/*
 	  First time at which the scheduler should trigger.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 	/*
-	  Time zone used to evaluate the schedule.
-	*/
-	Timezone *string `json:"timezone"`
+	  Time zone used to evaluate the schedule. (Required)
+	*/Timezone *string `json:"timezone"`
 }
 
 func (p *IntervalSchedule) MarshalJSON() ([]byte, error) {
@@ -7083,7 +6748,7 @@ func NewIntervalSchedule() *IntervalSchedule {
 	p := new(IntervalSchedule)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.IntervalSchedule"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7093,14 +6758,12 @@ func NewIntervalSchedule() *IntervalSchedule {
 Range of Ips that can be used by the configuration.
 */
 type IpRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndIp *import1.IPv4Address `json:"endIp"`
-
+	// (Required)
 	StartIp *import1.IPv4Address `json:"startIp"`
 }
 
@@ -7191,7 +6854,7 @@ func NewIpRange() *IpRange {
 	p := new(IpRange)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.IpRange"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7201,21 +6864,16 @@ func NewIpRange() *IpRange {
 List of label selector requirements, all of which must be met.
 */
 type LabelMatchExpression struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Label key that the selector applies to.
-	*/
-	Key *string `json:"key,omitempty"`
-
+	*/Key    *string                       `json:"key,omitempty"`
 	Operator *LabelMatchExpressionOperator `json:"operator,omitempty"`
 	/*
 	  Label selector expression values.
-	*/
-	Values []string `json:"values,omitempty"`
+	*/Values []string `json:"values,omitempty"`
 }
 
 func (p *LabelMatchExpression) MarshalJSON() ([]byte, error) {
@@ -7300,7 +6958,7 @@ func NewLabelMatchExpression() *LabelMatchExpression {
 	p := new(LabelMatchExpression)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LabelMatchExpression"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7397,17 +7055,13 @@ func (e LabelMatchExpressionOperator) Ref() *LabelMatchExpressionOperator {
 A standard Kubernetes label selector used to filter resources based on their labels.
 */
 type LabelSelector struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
 	MatchExpressions []LabelMatchExpression `json:"matchExpressions,omitempty"`
 	/*
 	  List of key, value pairs representing label selectors. For example, key "app.kubernetes.io/name", value "test-mysql".
-	*/
-	MatchLabels []import1.KVStringPair `json:"matchLabels,omitempty"`
+	*/MatchLabels []import1.KVStringPair `json:"matchLabels,omitempty"`
 }
 
 func (p *LabelSelector) MarshalJSON() ([]byte, error) {
@@ -7488,7 +7142,7 @@ func NewLabelSelector() *LabelSelector {
 	p := new(LabelSelector)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LabelSelector"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7498,16 +7152,12 @@ func NewLabelSelector() *LabelSelector {
 Load balancer representing id and network config for it.
 */
 type LoadBalancer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Identifier for each load balancer. This is generated during cluster creation.
-	*/
-	Id *string `json:"id,omitempty"`
-
+	*/Id          *string                    `json:"id,omitempty"`
 	NetworkConfig *LoadBalancerNetworkConfig `json:"networkConfig,omitempty"`
 }
 
@@ -7589,7 +7239,7 @@ func NewLoadBalancer() *LoadBalancer {
 	p := new(LoadBalancer)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LoadBalancer"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7605,27 +7255,21 @@ the service deployer has to specify to expose the service.
 A single load balancer defines one or more interfaces at load balancer creation time.
 */
 type LoadBalancerAccessInterface struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  CIDR (Classless Inter-Domain Routing) address of the load balancer.
-	*/
-	Cidr *string `json:"cidr,omitempty"`
+	*/Cidr *string `json:"cidr,omitempty"`
 	/*
 	  Access Interface IPs of the load balancer.
-	*/
-	Ips []import1.IPv4Address `json:"ips,omitempty"`
+	*/Ips []import1.IPv4Address `json:"ips,omitempty"`
 	/*
-	  Network identifier of the load balancer.
-	*/
-	Network *string `json:"network"`
+	  Network identifier of the load balancer. (Required)
+	*/Network *string `json:"network"`
 	/*
-	  Subnet configuration of the load balancer.
-	*/
-	Subnet *string `json:"subnet"`
+	  Subnet configuration of the load balancer. (Required)
+	*/Subnet *string `json:"subnet"`
 }
 
 func (p *LoadBalancerAccessInterface) MarshalJSON() ([]byte, error) {
@@ -7723,7 +7367,7 @@ func NewLoadBalancerAccessInterface() *LoadBalancerAccessInterface {
 	p := new(LoadBalancerAccessInterface)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LoadBalancerAccessInterface"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7733,15 +7377,12 @@ func NewLoadBalancerAccessInterface() *LoadBalancerAccessInterface {
 null
 */
 type LoadBalancerConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	LoadBalancerConfigItems []LoadBalancerConfigObject `json:"loadBalancerConfigItems"`
-
-	Version *string `json:"version,omitempty"`
+	Version                 *string                    `json:"version,omitempty"`
 }
 
 func (p *LoadBalancerConfig) MarshalJSON() ([]byte, error) {
@@ -7829,7 +7470,7 @@ func NewLoadBalancerConfig() *LoadBalancerConfig {
 	p := new(LoadBalancerConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LoadBalancerConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7839,35 +7480,26 @@ func NewLoadBalancerConfig() *LoadBalancerConfig {
 Load balancer configuration of the cluster.
 */
 type LoadBalancerConfigObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Action to be taken on load balancer.
-	*/
-	Action *string `json:"Action,omitempty"`
+	*/Action *string `json:"Action,omitempty"`
 	/*
 	  Kind of LB such as envoyproxy etc.
-	*/
-	Kind *string `json:"Kind,omitempty"`
-
+	*/Kind     *string                 `json:"Kind,omitempty"`
 	ConfigType *LoadBalancerConfigType `json:"configType,omitempty"`
-
+	// (Required)
 	Instances []LoadBalancer `json:"instances"`
 	/*
 	  UUID of the MSP wanting to use this LB.
-	*/
-	MspUuid *string `json:"mspUuid,omitempty"`
+	*/MspUuid *string `json:"mspUuid,omitempty"`
 	/*
-	  Name of the Load Balancer configuration. The name should be unique for every configuration.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the Load Balancer configuration. The name should be unique for every configuration. (Required)
+	*/Name         *string                     `json:"name"`
 	ResourceConfig *LoadBalancerResourceConfig `json:"resourceConfig,omitempty"`
-
-	Type *LoadBalancerType `json:"type,omitempty"`
+	Type           *LoadBalancerType           `json:"type,omitempty"`
 }
 
 func (p *LoadBalancerConfigObject) MarshalJSON() ([]byte, error) {
@@ -7981,7 +7613,7 @@ func NewLoadBalancerConfigObject() *LoadBalancerConfigObject {
 	p := new(LoadBalancerConfigObject)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LoadBalancerConfigObject"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8070,23 +7702,18 @@ func (e LoadBalancerConfigType) Ref() *LoadBalancerConfigType {
 Network configuration of the load balancer instance.
 */
 type LoadBalancerNetworkConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	AccessInterfaces []LoadBalancerAccessInterface `json:"accessInterfaces"`
 	/*
 	  Name of the client configuration for the load balancer.
-	*/
-	Client *string `json:"client,omitempty"`
+	*/Client *string `json:"client,omitempty"`
 	/*
 
-	 */
-	VmNetworkConfigItemDiscriminator_ *string `json:"$vmNetworkConfigItemDiscriminator,omitempty"`
-
-	VmNetworkConfig *OneOfLoadBalancerNetworkConfigVmNetworkConfig `json:"vmNetworkConfig,omitempty"`
+	 */VmNetworkConfigItemDiscriminator_ *string                                        `json:"$vmNetworkConfigItemDiscriminator,omitempty"`
+	VmNetworkConfig                      *OneOfLoadBalancerNetworkConfigVmNetworkConfig `json:"vmNetworkConfig,omitempty"`
 }
 
 func (p *LoadBalancerNetworkConfig) MarshalJSON() ([]byte, error) {
@@ -8182,7 +7809,7 @@ func NewLoadBalancerNetworkConfig() *LoadBalancerNetworkConfig {
 	p := new(LoadBalancerNetworkConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LoadBalancerNetworkConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8213,35 +7840,27 @@ func (p *LoadBalancerNetworkConfig) SetVmNetworkConfig(v interface{}) error {
 load balancer vm resource configuration.
 */
 type LoadBalancerResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of VCPUs to be allocated to the vm.
-	*/
-	Cpu *int64 `json:"cpu,omitempty"`
+	*/Cpu *int64 `json:"cpu,omitempty"`
 	/*
 	  Memory requirements of VM.
-	*/
-	DiskMib *int64 `json:"diskMib,omitempty"`
+	*/DiskMib *int64 `json:"diskMib,omitempty"`
 	/*
 	  Gold image name/UUID.
-	*/
-	GoldImageRef *string `json:"goldImageRef,omitempty"`
+	*/GoldImageRef *string `json:"goldImageRef,omitempty"`
 	/*
 	  OS version of the gold image.
-	*/
-	GoldImageVersion *string `json:"goldImageVersion,omitempty"`
+	*/GoldImageVersion *string `json:"goldImageVersion,omitempty"`
 	/*
 	  Labels for this resource configuration. Its a key value pair of strings.
-	*/
-	Labels []import1.KVStringPair `json:"labels,omitempty"`
+	*/Labels []import1.KVStringPair `json:"labels,omitempty"`
 	/*
 	  Memory requirements of VM.
-	*/
-	MemoryMib *int64 `json:"memoryMib,omitempty"`
+	*/MemoryMib *int64 `json:"memoryMib,omitempty"`
 }
 
 func (p *LoadBalancerResourceConfig) MarshalJSON() ([]byte, error) {
@@ -8338,7 +7957,7 @@ func NewLoadBalancerResourceConfig() *LoadBalancerResourceConfig {
 	p := new(LoadBalancerResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LoadBalancerResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8427,23 +8046,18 @@ func (e LoadBalancerType) Ref() *LoadBalancerType {
 Configuration of the default volume to be attached to a node for logging purpose.
 */
 type LoggingVolumeConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Mount path of the log volume.
-	*/
-	MountPath *string `json:"mountPath"`
+	  Mount path of the log volume. (Required)
+	*/MountPath *string `json:"mountPath"`
 	/*
-	  Size of the log volume in MB.
-	*/
-	SizeMb *int `json:"sizeMb"`
+	  Size of the log volume in MB. (Required)
+	*/SizeMb *int `json:"sizeMb"`
 	/*
-	  Name of the storage config to be used for configuring the log volume.
-	*/
-	StorageConfigName *string `json:"storageConfigName"`
+	  Name of the storage config to be used for configuring the log volume. (Required)
+	*/StorageConfigName *string `json:"storageConfigName"`
 }
 
 func (p *LoggingVolumeConfig) MarshalJSON() ([]byte, error) {
@@ -8539,22 +8153,18 @@ func NewLoggingVolumeConfig() *LoggingVolumeConfig {
 	p := new(LoggingVolumeConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.LoggingVolumeConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type Nic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Network *string `json:"network,omitempty"`
-
-	NicUsage []NicUsage `json:"nicUsage,omitempty"`
+	Network        *string                `json:"network,omitempty"`
+	NicUsage       []NicUsage             `json:"nicUsage,omitempty"`
 }
 
 func (p *Nic) MarshalJSON() ([]byte, error) {
@@ -8635,7 +8245,7 @@ func NewNic() *Nic {
 	p := new(Nic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Nic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8812,29 +8422,22 @@ func (e NicUsage) Ref() *NicUsage {
 }
 
 type NutanixStorageClass struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Nutanix Cluster Reference.
-	*/
-	ClusterRef *string `json:"clusterRef"`
+	  Nutanix Cluster Reference. (Required)
+	*/ClusterRef *string `json:"clusterRef"`
 	/*
 	  File system of the storage volume.
-	*/
-	FileSystem *string `json:"fileSystem,omitempty"`
-
-	IsFlashMode *bool `json:"isFlashMode,omitempty"`
+	*/FileSystem *string `json:"fileSystem,omitempty"`
+	IsFlashMode  *bool   `json:"isFlashMode,omitempty"`
 	/*
 	  Indicates if the storage class uses hypervisor-attached mode in CSI 3.x.
-	*/
-	IsHypervisorAttached *bool `json:"isHypervisorAttached,omitempty"`
+	*/IsHypervisorAttached *bool `json:"isHypervisorAttached,omitempty"`
 	/*
 	  Name of the storage container to be used.
-	*/
-	StorageContainer *string `json:"storageContainer,omitempty"`
+	*/StorageContainer *string `json:"storageContainer,omitempty"`
 }
 
 func (p *NutanixStorageClass) MarshalJSON() ([]byte, error) {
@@ -8934,7 +8537,7 @@ func NewNutanixStorageClass() *NutanixStorageClass {
 	p := new(NutanixStorageClass)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.NutanixStorageClass"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8944,19 +8547,15 @@ func NewNutanixStorageClass() *NutanixStorageClass {
 Reference to the owner of the task.
 */
 type OwnerReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of the task owner.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Username of the task owner.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *OwnerReference) MarshalJSON() ([]byte, error) {
@@ -9037,22 +8636,18 @@ func NewOwnerReference() *OwnerReference {
 	p := new(OwnerReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.OwnerReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type PostAppResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AppUUID *string `json:"appUUID,omitempty"`
-
-	TaskUuid *string `json:"taskUuid,omitempty"`
+	AppUUID        *string                `json:"appUUID,omitempty"`
+	TaskUuid       *string                `json:"taskUuid,omitempty"`
 }
 
 func (p *PostAppResponse) MarshalJSON() ([]byte, error) {
@@ -9133,22 +8728,18 @@ func NewPostAppResponse() *PostAppResponse {
 	p := new(PostAppResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.PostAppResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type PostServiceResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ServiceUUID *string `json:"serviceUUID,omitempty"`
-
-	TaskUuid *string `json:"taskUuid,omitempty"`
+	ServiceUUID    *string                `json:"serviceUUID,omitempty"`
+	TaskUuid       *string                `json:"taskUuid,omitempty"`
 }
 
 func (p *PostServiceResponse) MarshalJSON() ([]byte, error) {
@@ -9229,7 +8820,7 @@ func NewPostServiceResponse() *PostServiceResponse {
 	p := new(PostServiceResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.PostServiceResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9239,16 +8830,13 @@ func NewPostServiceResponse() *PostServiceResponse {
 Wrapper for an action executed before or after failover.
 */
 type PrePostAction struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ActionDetailsItemDiscriminator_ *string `json:"$actionDetailsItemDiscriminator,omitempty"`
-
+	 */ActionDetailsItemDiscriminator_ *string `json:"$actionDetailsItemDiscriminator,omitempty"`
+	// (Required)
 	ActionDetails *OneOfPrePostActionActionDetails `json:"actionDetails"`
 }
 
@@ -9337,7 +8925,7 @@ func NewPrePostAction() *PrePostAction {
 	p := new(PrePostAction)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.PrePostAction"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9368,23 +8956,18 @@ func (p *PrePostAction) SetActionDetails(v interface{}) error {
 Protection target grouping Kubernetes resources to protect.
 */
 type ProtectionTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the protection target. Used when deploying NDK Application custom resource.
-	*/
-	Name *string `json:"name"`
+	  Name of the protection target. Used when deploying NDK Application custom resource. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  Namespace where protected resources are located.
-	*/
-	Namespace *string `json:"namespace"`
+	  Namespace where protected resources are located. (Required)
+	*/Namespace *string `json:"namespace"`
 	/*
 	  Selectors for protected resources. Each RLS selects resources based on specified label selector and then applies excludes and includes rules for those returned resources. Omitting this will protect all the resources in the namespace.
-	*/
-	Selectors []ResourceLabelSelector `json:"selectors,omitempty"`
+	*/Selectors []ResourceLabelSelector `json:"selectors,omitempty"`
 }
 
 func (p *ProtectionTarget) MarshalJSON() ([]byte, error) {
@@ -9478,23 +9061,20 @@ func NewProtectionTarget() *ProtectionTarget {
 	p := new(ProtectionTarget)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ProtectionTarget"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type RegistryBundle struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of a cluster, optional. If not specified, the default controller_msp will be used
-	*/
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
-
+	*/ClusterUuid *string `json:"clusterUuid,omitempty"`
+	// (Required)
 	Filepath *string `json:"filepath"`
 }
 
@@ -9583,7 +9163,7 @@ func NewRegistryBundle() *RegistryBundle {
 	p := new(RegistryBundle)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.RegistryBundle"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9593,16 +9173,13 @@ func NewRegistryBundle() *RegistryBundle {
 Replication target definition containing either async- or sync-replication settings.
 */
 type ReplicationTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ReplicationTargetConfigItemDiscriminator_ *string `json:"$replicationTargetConfigItemDiscriminator,omitempty"`
-
+	 */ReplicationTargetConfigItemDiscriminator_ *string `json:"$replicationTargetConfigItemDiscriminator,omitempty"`
+	// (Required)
 	ReplicationTargetConfig *OneOfReplicationTargetReplicationTargetConfig `json:"replicationTargetConfig"`
 }
 
@@ -9691,7 +9268,7 @@ func NewReplicationTarget() *ReplicationTarget {
 	p := new(ReplicationTarget)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ReplicationTarget"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9722,17 +9299,12 @@ func (p *ReplicationTarget) SetReplicationTargetConfig(v interface{}) error {
 Selector that filters resources based on labels and include/exclude rules.
 */
 type ResourceLabelSelector struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ExcludeResources []GroupKind `json:"excludeResources,omitempty"`
-
-	IncludeResources []GroupKind `json:"includeResources,omitempty"`
-
-	LabelSelector *LabelSelector `json:"labelSelector,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	ExcludeResources []GroupKind            `json:"excludeResources,omitempty"`
+	IncludeResources []GroupKind            `json:"includeResources,omitempty"`
+	LabelSelector    *LabelSelector         `json:"labelSelector,omitempty"`
 }
 
 func (p *ResourceLabelSelector) MarshalJSON() ([]byte, error) {
@@ -9817,7 +9389,7 @@ func NewResourceLabelSelector() *ResourceLabelSelector {
 	p := new(ResourceLabelSelector)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ResourceLabelSelector"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9827,23 +9399,18 @@ func NewResourceLabelSelector() *ResourceLabelSelector {
 Route configuration for the network.
 */
 type Route struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Gateway of the route.
-	*/
-	Gateway *string `json:"gateway,omitempty"`
+	*/Gateway *string `json:"gateway,omitempty"`
 	/*
-	  Destination IP address.
-	*/
-	Ip *string `json:"ip"`
+	  Destination IP address. (Required)
+	*/Ip *string `json:"ip"`
 	/*
-	  Prefix of the route.
-	*/
-	Prefix *string `json:"prefix"`
+	  Prefix of the route. (Required)
+	*/Prefix *string `json:"prefix"`
 }
 
 func (p *Route) MarshalJSON() ([]byte, error) {
@@ -9937,7 +9504,7 @@ func NewRoute() *Route {
 	p := new(Route)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Route"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9947,16 +9514,13 @@ func NewRoute() *Route {
 Base schedule configuration shared by all snapshot schedules.
 */
 type Schedule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ScheduleConfigItemDiscriminator_ *string `json:"$scheduleConfigItemDiscriminator,omitempty"`
-
+	 */ScheduleConfigItemDiscriminator_ *string `json:"$scheduleConfigItemDiscriminator,omitempty"`
+	// (Required)
 	ScheduleConfig *OneOfScheduleScheduleConfig `json:"scheduleConfig"`
 }
 
@@ -10045,7 +9609,7 @@ func NewSchedule() *Schedule {
 	p := new(Schedule)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Schedule"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10073,33 +9637,20 @@ func (p *Schedule) SetScheduleConfig(v interface{}) error {
 }
 
 type Service struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Action *string `json:"action,omitempty"`
-
-	Apptype *string `json:"apptype,omitempty"`
-
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
-
-	CreatedTimestamp *time.Time `json:"createdTimestamp,omitempty"`
-
-	CustomValues []CustomValue `json:"customValues,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
-
-	IsInactive *bool `json:"isInactive,omitempty"`
-
-	LastUpdatedTimestamp *time.Time `json:"lastUpdatedTimestamp,omitempty"`
-
-	Name *string `json:"name,omitempty"`
-
-	Status *string `json:"status,omitempty"`
-
-	Version *string `json:"version,omitempty"`
+	ObjectType_          *string                `json:"$objectType,omitempty"`
+	Reserved_            map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_       map[string]interface{} `json:"$unknownFields,omitempty"`
+	Action               *string                `json:"action,omitempty"`
+	Apptype              *string                `json:"apptype,omitempty"`
+	ClusterUuid          *string                `json:"clusterUuid,omitempty"`
+	CreatedTimestamp     *time.Time             `json:"createdTimestamp,omitempty"`
+	CustomValues         []CustomValue          `json:"customValues,omitempty"`
+	ExtId                *string                `json:"extId,omitempty"`
+	IsInactive           *bool                  `json:"isInactive,omitempty"`
+	LastUpdatedTimestamp *time.Time             `json:"lastUpdatedTimestamp,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Status               *string                `json:"status,omitempty"`
+	Version              *string                `json:"version,omitempty"`
 }
 
 func (p *Service) MarshalJSON() ([]byte, error) {
@@ -10216,40 +9767,27 @@ func NewService() *Service {
 	p := new(Service)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Service"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type ServiceProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Action *string `json:"action,omitempty"`
-
-	Apptype *string `json:"apptype,omitempty"`
-
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
-
-	CreatedTimestamp *time.Time `json:"createdTimestamp,omitempty"`
-
-	CustomValues []CustomValue `json:"customValues,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
-
-	IsInactive *bool `json:"isInactive,omitempty"`
-
-	LastUpdatedTimestamp *time.Time `json:"lastUpdatedTimestamp,omitempty"`
-
-	Name *string `json:"name,omitempty"`
-
-	Status *string `json:"status,omitempty"`
-
-	Version *string `json:"version,omitempty"`
+	ObjectType_          *string                `json:"$objectType,omitempty"`
+	Reserved_            map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_       map[string]interface{} `json:"$unknownFields,omitempty"`
+	Action               *string                `json:"action,omitempty"`
+	Apptype              *string                `json:"apptype,omitempty"`
+	ClusterUuid          *string                `json:"clusterUuid,omitempty"`
+	CreatedTimestamp     *time.Time             `json:"createdTimestamp,omitempty"`
+	CustomValues         []CustomValue          `json:"customValues,omitempty"`
+	ExtId                *string                `json:"extId,omitempty"`
+	IsInactive           *bool                  `json:"isInactive,omitempty"`
+	LastUpdatedTimestamp *time.Time             `json:"lastUpdatedTimestamp,omitempty"`
+	Name                 *string                `json:"name,omitempty"`
+	Status               *string                `json:"status,omitempty"`
+	Version              *string                `json:"version,omitempty"`
 }
 
 func (p *ServiceProjection) MarshalJSON() ([]byte, error) {
@@ -10366,7 +9904,7 @@ func NewServiceProjection() *ServiceProjection {
 	p := new(ServiceProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.ServiceProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10376,19 +9914,15 @@ func NewServiceProjection() *ServiceProjection {
 Specification for setting the offline mode of a cluster.
 */
 type SetOfflineModeRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Boolean value indicating whether to execute the operation in fire-and-forget mode.
-	*/
-	FireAndForget *bool `json:"fireAndForget"`
+	  Boolean value indicating whether to execute the operation in fire-and-forget mode. (Required)
+	*/FireAndForget *bool `json:"fireAndForget"`
 	/*
 	  Boolean value, if set to true, cluster will be in offline mode.
-	*/
-	OfflineMode *bool `json:"offlineMode,omitempty"`
+	*/OfflineMode *bool `json:"offlineMode,omitempty"`
 }
 
 func (p *SetOfflineModeRequest) MarshalJSON() ([]byte, error) {
@@ -10476,7 +10010,7 @@ func NewSetOfflineModeRequest() *SetOfflineModeRequest {
 	p := new(SetOfflineModeRequest)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.SetOfflineModeRequest"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10486,49 +10020,38 @@ func NewSetOfflineModeRequest() *SetOfflineModeRequest {
 A model that represents an application snapshot captured by App DR.
 */
 type Snapshot struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the associated app protection policy.
-	*/
-	AppProtectionPolicyExtId *string `json:"appProtectionPolicyExtId"`
+	  External identifier of the associated app protection policy. (Required)
+	*/AppProtectionPolicyExtId *string `json:"appProtectionPolicyExtId"`
 	/*
 	  Time at which the snapshot operation completed.
-	*/
-	CompletedTime *time.Time `json:"completedTime,omitempty"`
+	*/CompletedTime *time.Time `json:"completedTime,omitempty"`
 	/*
 	  Object creation timestamp.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Point-in-time capture of metadata.
-	*/
-	Metadata []import1.KVStringPair `json:"metadata,omitempty"`
+	*/Metadata []import1.KVStringPair `json:"metadata,omitempty"`
 	/*
-	  Name of the snapshot.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the snapshot. (Required)
+	*/Name *string `json:"name"`
+	// (Required)
 	Status *SnapshotStatus `json:"status"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Last update timestamp.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 }
 
 func (p *Snapshot) MarshalJSON() ([]byte, error) {
@@ -10652,7 +10175,7 @@ func NewSnapshot() *Snapshot {
 	p := new(Snapshot)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.Snapshot"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10820,19 +10343,15 @@ func (e Status) Ref() *Status {
 Configuration for a synchronous replication target.
 */
 type SyncReplicationTargetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the replication-target cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  External identifier of the replication-target cluster. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
-	  External identifier of the Prism Central managing the replication-target cluster.
-	*/
-	DomainManagerExtId *string `json:"domainManagerExtId"`
+	  External identifier of the Prism Central managing the replication-target cluster. (Required)
+	*/DomainManagerExtId *string `json:"domainManagerExtId"`
 }
 
 func (p *SyncReplicationTargetConfig) MarshalJSON() ([]byte, error) {
@@ -10922,7 +10441,7 @@ func NewSyncReplicationTargetConfig() *SyncReplicationTargetConfig {
 	p := new(SyncReplicationTargetConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.SyncReplicationTargetConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10932,23 +10451,18 @@ func NewSyncReplicationTargetConfig() *SyncReplicationTargetConfig {
 Reference to the parent task associated with the current task.
 */
 type TaskReferenceInternal struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of the task.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The URL at which the entity described by the link can be accessed.
-	*/
-	Href *string `json:"href,omitempty"`
+	*/Href *string `json:"href,omitempty"`
 	/*
 	  A name that identifies the relationship of the link to the object that is returned by the URL.  The unique value of "self" identifies the URL for the object.
-	*/
-	Rel *string `json:"rel,omitempty"`
+	*/Rel *string `json:"rel,omitempty"`
 }
 
 func (p *TaskReferenceInternal) MarshalJSON() ([]byte, error) {
@@ -11033,7 +10547,7 @@ func NewTaskReferenceInternal() *TaskReferenceInternal {
 	p := new(TaskReferenceInternal)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.TaskReferenceInternal"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11142,15 +10656,12 @@ func (e TaskStatus) Ref() *TaskStatus {
 A single step in the task.
 */
 type TaskStep struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Message describing the completed steps for the task.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *TaskStep) MarshalJSON() ([]byte, error) {
@@ -11227,100 +10738,75 @@ func NewTaskStep() *TaskStep {
 	p := new(TaskStep)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.TaskStep"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type TaskV2 struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of globally unique identifiers for clusters associated with the task or any of its subtasks.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was completed.
-	*/
-	CompletedTime *string `json:"completedTime,omitempty"`
+	*/CompletedTime *string `json:"completedTime,omitempty"`
 	/*
 	  Additional details on the task to aid the user with further actions post completion of the task.
-	*/
-	CompletionDetails []import1.KVPair `json:"completionDetails,omitempty"`
+	*/CompletionDetails []import1.KVPair `json:"completionDetails,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was created.
-	*/
-	CreatedTime *string `json:"createdTime,omitempty"`
+	*/CreatedTime *string `json:"createdTime,omitempty"`
 	/*
 	  Reference to entities associated with the task.
-	*/
-	EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
+	*/EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
 	/*
 	  Error details explaining a task failure. These would be populated only in the case of task failures.
-	*/
-	ErrorMessages []import3.AppMessage `json:"errorMessages,omitempty"`
+	*/ErrorMessages []import3.AppMessage `json:"errorMessages,omitempty"`
 	/*
 	  A globally unique identifier of a task.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Signifies if the task can be cancelled.
-	*/
-	IsCancelable *bool `json:"isCancelable,omitempty"`
+	*/IsCancelable *bool `json:"isCancelable,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was last updated.
-	*/
-	LastUpdatedTime *string `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *string `json:"lastUpdatedTime,omitempty"`
 	/*
 	  Provides an error message in the absence of a well-defined error message for the tasks created through legacy APIs.
-	*/
-	LegacyErrorMessage *string `json:"legacyErrorMessage,omitempty"`
+	*/LegacyErrorMessage *string `json:"legacyErrorMessage,omitempty"`
 	/*
 	  A globally unique identifier of MSP task.
-	*/
-	MspUuid *string `json:"mspUuid,omitempty"`
-
-	Name *string `json:"name,omitempty"`
+	*/MspUuid *string `json:"mspUuid,omitempty"`
+	Name      *string `json:"name,omitempty"`
 	/*
 	  The operation name being tracked by the task.
-	*/
-	Operation *string `json:"operation,omitempty"`
+	*/Operation *string `json:"operation,omitempty"`
 	/*
 	  Description of the operation being tracked by the task.
-	*/
-	OperationDescription *string `json:"operationDescription,omitempty"`
-
-	OwnedBy *OwnerReference `json:"ownedBy,omitempty"`
-
-	ParentTask *TaskReferenceInternal `json:"parentTask,omitempty"`
+	*/OperationDescription *string                `json:"operationDescription,omitempty"`
+	OwnedBy                *OwnerReference        `json:"ownedBy,omitempty"`
+	ParentTask             *TaskReferenceInternal `json:"parentTask,omitempty"`
 	/*
 	  Task progress expressed as a percentage.
-	*/
-	ProgressPercentage *int64 `json:"progressPercentage,omitempty"`
+	*/ProgressPercentage *int64 `json:"progressPercentage,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was started.
-	*/
-	StartedTime *string `json:"startedTime,omitempty"`
-
-	Status *TaskStatus `json:"status,omitempty"`
+	*/StartedTime *string     `json:"startedTime,omitempty"`
+	Status        *TaskStatus `json:"status,omitempty"`
 	/*
 	  List of steps completed as part of the task.
-	*/
-	SubSteps []TaskStep `json:"subSteps,omitempty"`
+	*/SubSteps []TaskStep `json:"subSteps,omitempty"`
 	/*
 	  Reference to tasks spawned as children of the current task.
-	*/
-	SubTasks []TaskReferenceInternal `json:"subTasks,omitempty"`
-
-	Type *string `json:"type,omitempty"`
+	*/SubTasks []TaskReferenceInternal `json:"subTasks,omitempty"`
+	Type       *string                 `json:"type,omitempty"`
 	/*
 	  Warning messages to alert the user of issues which did not directly cause task failure. These can be populated for any task.
-	*/
-	Warnings []import3.AppMessage `json:"warnings,omitempty"`
+	*/Warnings []import3.AppMessage `json:"warnings,omitempty"`
 }
 
 func (p *TaskV2) MarshalJSON() ([]byte, error) {
@@ -11485,100 +10971,75 @@ func NewTaskV2() *TaskV2 {
 	p := new(TaskV2)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.TaskV2"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type TaskV2Projection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of globally unique identifiers for clusters associated with the task or any of its subtasks.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was completed.
-	*/
-	CompletedTime *string `json:"completedTime,omitempty"`
+	*/CompletedTime *string `json:"completedTime,omitempty"`
 	/*
 	  Additional details on the task to aid the user with further actions post completion of the task.
-	*/
-	CompletionDetails []import1.KVPair `json:"completionDetails,omitempty"`
+	*/CompletionDetails []import1.KVPair `json:"completionDetails,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was created.
-	*/
-	CreatedTime *string `json:"createdTime,omitempty"`
+	*/CreatedTime *string `json:"createdTime,omitempty"`
 	/*
 	  Reference to entities associated with the task.
-	*/
-	EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
+	*/EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
 	/*
 	  Error details explaining a task failure. These would be populated only in the case of task failures.
-	*/
-	ErrorMessages []import3.AppMessage `json:"errorMessages,omitempty"`
+	*/ErrorMessages []import3.AppMessage `json:"errorMessages,omitempty"`
 	/*
 	  A globally unique identifier of a task.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Signifies if the task can be cancelled.
-	*/
-	IsCancelable *bool `json:"isCancelable,omitempty"`
+	*/IsCancelable *bool `json:"isCancelable,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was last updated.
-	*/
-	LastUpdatedTime *string `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *string `json:"lastUpdatedTime,omitempty"`
 	/*
 	  Provides an error message in the absence of a well-defined error message for the tasks created through legacy APIs.
-	*/
-	LegacyErrorMessage *string `json:"legacyErrorMessage,omitempty"`
+	*/LegacyErrorMessage *string `json:"legacyErrorMessage,omitempty"`
 	/*
 	  A globally unique identifier of MSP task.
-	*/
-	MspUuid *string `json:"mspUuid,omitempty"`
-
-	Name *string `json:"name,omitempty"`
+	*/MspUuid *string `json:"mspUuid,omitempty"`
+	Name      *string `json:"name,omitempty"`
 	/*
 	  The operation name being tracked by the task.
-	*/
-	Operation *string `json:"operation,omitempty"`
+	*/Operation *string `json:"operation,omitempty"`
 	/*
 	  Description of the operation being tracked by the task.
-	*/
-	OperationDescription *string `json:"operationDescription,omitempty"`
-
-	OwnedBy *OwnerReference `json:"ownedBy,omitempty"`
-
-	ParentTask *TaskReferenceInternal `json:"parentTask,omitempty"`
+	*/OperationDescription *string                `json:"operationDescription,omitempty"`
+	OwnedBy                *OwnerReference        `json:"ownedBy,omitempty"`
+	ParentTask             *TaskReferenceInternal `json:"parentTask,omitempty"`
 	/*
 	  Task progress expressed as a percentage.
-	*/
-	ProgressPercentage *int64 `json:"progressPercentage,omitempty"`
+	*/ProgressPercentage *int64 `json:"progressPercentage,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was started.
-	*/
-	StartedTime *string `json:"startedTime,omitempty"`
-
-	Status *TaskStatus `json:"status,omitempty"`
+	*/StartedTime *string     `json:"startedTime,omitempty"`
+	Status        *TaskStatus `json:"status,omitempty"`
 	/*
 	  List of steps completed as part of the task.
-	*/
-	SubSteps []TaskStep `json:"subSteps,omitempty"`
+	*/SubSteps []TaskStep `json:"subSteps,omitempty"`
 	/*
 	  Reference to tasks spawned as children of the current task.
-	*/
-	SubTasks []TaskReferenceInternal `json:"subTasks,omitempty"`
-
-	Type *string `json:"type,omitempty"`
+	*/SubTasks []TaskReferenceInternal `json:"subTasks,omitempty"`
+	Type       *string                 `json:"type,omitempty"`
 	/*
 	  Warning messages to alert the user of issues which did not directly cause task failure. These can be populated for any task.
-	*/
-	Warnings []import3.AppMessage `json:"warnings,omitempty"`
+	*/Warnings []import3.AppMessage `json:"warnings,omitempty"`
 }
 
 func (p *TaskV2Projection) MarshalJSON() ([]byte, error) {
@@ -11743,7 +11204,7 @@ func NewTaskV2Projection() *TaskV2Projection {
 	p := new(TaskV2Projection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.TaskV2Projection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11753,25 +11214,19 @@ func NewTaskV2Projection() *TaskV2Projection {
 Location configuration of the VCenter server.
 */
 type VcenterLocation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster name in Vcenter.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Data center name in Vcenter.
-	*/
-	Datacenter *string `json:"datacenter,omitempty"`
-
-	VcenterIp *import1.IPv4Address `json:"vcenterIp,omitempty"`
+	*/Datacenter *string              `json:"datacenter,omitempty"`
+	VcenterIp    *import1.IPv4Address `json:"vcenterIp,omitempty"`
 	/*
 	  Vcenter Port.
-	*/
-	VcenterPort *int `json:"vcenterPort,omitempty"`
+	*/VcenterPort *int `json:"vcenterPort,omitempty"`
 }
 
 func (p *VcenterLocation) MarshalJSON() ([]byte, error) {
@@ -11860,7 +11315,7 @@ func NewVcenterLocation() *VcenterLocation {
 	p := new(VcenterLocation)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.VcenterLocation"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11870,19 +11325,15 @@ func NewVcenterLocation() *VcenterLocation {
 Network resources for Vm.
 */
 type VmNetworkResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster Id of the Prism Element which hosts the Kubernetes cluster.
-	*/
-	ClusterId *string `json:"clusterId,omitempty"`
+	*/ClusterId *string `json:"clusterId,omitempty"`
 	/*
 	  Network id to be used for this vm config.
-	*/
-	Network *string `json:"network,omitempty"`
+	*/Network *string `json:"network,omitempty"`
 }
 
 func (p *VmNetworkResourceConfig) MarshalJSON() ([]byte, error) {
@@ -11963,7 +11414,7 @@ func NewVmNetworkResourceConfig() *VmNetworkResourceConfig {
 	p := new(VmNetworkResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.VmNetworkResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11973,23 +11424,18 @@ func NewVmNetworkResourceConfig() *VmNetworkResourceConfig {
 Resource configuration for the vm.
 */
 type VmResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of VCPUs to be allocated to the vm.
-	*/
-	Cpu *int64 `json:"cpu,omitempty"`
+	*/Cpu *int64 `json:"cpu,omitempty"`
 	/*
 	  Memory requirements of VM.
-	*/
-	DiskMib *int64 `json:"diskMib,omitempty"`
+	*/DiskMib *int64 `json:"diskMib,omitempty"`
 	/*
 	  Memory requirements of VM.
-	*/
-	MemoryMib *int64 `json:"memoryMib,omitempty"`
+	*/MemoryMib *int64 `json:"memoryMib,omitempty"`
 }
 
 func (p *VmResourceConfig) MarshalJSON() ([]byte, error) {
@@ -12074,7 +11520,7 @@ func NewVmResourceConfig() *VmResourceConfig {
 	p := new(VmResourceConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "lifecycle.v4.svcmgr.VmResourceConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

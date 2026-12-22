@@ -75,7 +75,7 @@ func (api *FoundationCentralConfigServiceApi) GetFoundationCentralConfig(ctx con
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/mgmt/foundation-central-config"
+	uri := "/api/lifecycle/v4.4/mgmt/foundation-central-config"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -134,7 +134,7 @@ func (api *FoundationCentralConfigServiceApi) UpdateFoundationCentralConfig(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/lifecycle/v4.3/mgmt/foundation-central-config"
+	uri := "/api/lifecycle/v4.4/mgmt/foundation-central-config"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
