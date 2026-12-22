@@ -1,7 +1,7 @@
 /*
  * Generated file models/common/v1/config/config_model.go.
  *
- * Product version: 4.0.2-alpha-1
+ * Product version: 4.0.3-alpha-1
  *
  * Part of the SP Central Tenant Management
  *
@@ -25,19 +25,15 @@ import (
 Many entities in the Nutanix APIs carry flags.  This object captures all the flags associated with that entity through this object.  The field that hosts this type of object must have an attribute called x-bounded-map-keys that tells which flags are actually present for that entity.
 */
 type Flag struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the flag.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Value of the flag.
-	*/
-	Value *bool `json:"value,omitempty"`
+	*/Value *bool `json:"value,omitempty"`
 }
 
 func (p *Flag) MarshalJSON() ([]byte, error) {
@@ -131,23 +127,18 @@ func NewFlag() *Flag {
 A map describing a set of keys and their corresponding values.
 */
 type KVPair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The key of the key-value pair.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 
-	 */
-	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
+	 */ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
 	/*
 	  The value associated with the key for this key-value pair
-	*/
-	Value *OneOfKVPairValue `json:"value,omitempty"`
+	*/Value *OneOfKVPairValue `json:"value,omitempty"`
 }
 
 func (p *KVPair) MarshalJSON() ([]byte, error) {
@@ -263,15 +254,12 @@ func (p *KVPair) SetValue(v interface{}) error {
 A wrapper schema containing a map with string keys and values.
 */
 type MapOfStringWrapper struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A map with string keys and values.
-	*/
-	Map map[string]string `json:"map,omitempty"`
+	*/Map map[string]string `json:"map,omitempty"`
 }
 
 func (p *MapOfStringWrapper) MarshalJSON() ([]byte, error) {
@@ -355,25 +343,19 @@ func NewMapOfStringWrapper() *MapOfStringWrapper {
 }
 
 type Message struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A code that uniquely identifies a message.
-	*/
-	Code *string `json:"code,omitempty"`
+	*/Code *string `json:"code,omitempty"`
 	/*
 	  The locale for the message description.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  The description of the message.
-	*/
-	Message *string `json:"message,omitempty"`
-
-	Severity *MessageSeverity `json:"severity,omitempty"`
+	*/Message *string          `json:"message,omitempty"`
+	Severity  *MessageSeverity `json:"severity,omitempty"`
 }
 
 func (p *Message) MarshalJSON() ([]byte, error) {
@@ -558,15 +540,12 @@ func (e MessageSeverity) Ref() *MessageSeverity {
 A model base class whose instances are bound to a specific tenant.  This model adds a tenantId to the base model class that it extends and is automatically set by the server.
 */
 type TenantAwareModel struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *TenantAwareModel) MarshalJSON() ([]byte, error) {

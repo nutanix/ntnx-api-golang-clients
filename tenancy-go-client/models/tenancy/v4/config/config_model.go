@@ -1,7 +1,7 @@
 /*
  * Generated file models/tenancy/v4/config/config_model.go.
  *
- * Product version: 4.0.2-alpha-1
+ * Product version: 4.0.3-alpha-1
  *
  * Part of the SP Central Tenant Management
  *
@@ -31,19 +31,14 @@ import (
 REST response for all response codes in API path /tenancy/v4.0.a1/config/domains Post operation
 */
 type AddDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAddDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAddDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *AddDomainApiResponse) MarshalJSON() ([]byte, error) {
@@ -159,19 +154,14 @@ func (p *AddDomainApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/domain-memberships Post operation
 */
 type CreateDomainMembershipApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDomainMembershipApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDomainMembershipApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *CreateDomainMembershipApiResponse) MarshalJSON() ([]byte, error) {
@@ -287,19 +277,14 @@ func (p *CreateDomainMembershipApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants Post operation
 */
 type CreateTenantApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateTenantApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateTenantApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *CreateTenantApiResponse) MarshalJSON() ([]byte, error) {
@@ -415,19 +400,14 @@ func (p *CreateTenantApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{tenantExtId}/domain-allocations Post operation
 */
 type CreateTenantDomainAllocationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateTenantDomainAllocationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateTenantDomainAllocationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *CreateTenantDomainAllocationApiResponse) MarshalJSON() ([]byte, error) {
@@ -543,19 +523,14 @@ func (p *CreateTenantDomainAllocationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/domain-memberships/{extId} Delete operation
 */
 type DeleteDomainMembershipApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteDomainMembershipApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteDomainMembershipApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DeleteDomainMembershipApiResponse) MarshalJSON() ([]byte, error) {
@@ -671,19 +646,14 @@ func (p *DeleteDomainMembershipApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{extId} Delete operation
 */
 type DeleteTenantApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteTenantApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteTenantApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *DeleteTenantApiResponse) MarshalJSON() ([]byte, error) {
@@ -799,19 +769,14 @@ func (p *DeleteTenantApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{tenantExtId}/domain-allocations/{extId} Delete operation
 */
 type DeleteTenantDomainAllocationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteTenantDomainAllocationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteTenantDomainAllocationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *DeleteTenantDomainAllocationApiResponse) MarshalJSON() ([]byte, error) {
@@ -924,27 +889,21 @@ func (p *DeleteTenantDomainAllocationApiResponse) SetData(v interface{}) error {
 }
 
 type Domain struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the domain.
-	*/
-	DomainExtId *string `json:"domainExtId"`
+	  External identifier of the domain. (Required)
+	*/DomainExtId *string `json:"domainExtId"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Domain) MarshalJSON() ([]byte, error) {
@@ -1050,35 +1009,26 @@ func NewDomain() *Domain {
 A domain allocation associates a tenant with a domain and its set of projects.
 */
 type DomainAllocation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the domain.
-	*/
-	DomainExtId *string `json:"domainExtId,omitempty"`
+	*/DomainExtId *string `json:"domainExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId               *string                    `json:"extId,omitempty"`
 	ExternalNetworkConfig *ExternalNetworkConnection `json:"externalNetworkConfig,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A project owns the resource allocation and placement settings within a domain allocation.
-	*/
-	Projects []Project `json:"projects,omitempty"`
-
-	StateInfo *DomainAllocationStateInfo `json:"stateInfo,omitempty"`
+	*/Projects []Project                  `json:"projects,omitempty"`
+	StateInfo  *DomainAllocationStateInfo `json:"stateInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DomainAllocation) MarshalJSON() ([]byte, error) {
@@ -1186,15 +1136,11 @@ func NewDomainAllocation() *DomainAllocation {
 }
 
 type DomainAllocationStateInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *DomainEntityState `json:"state,omitempty"`
+	Error          *import4.ErrorResponse `json:"error,omitempty"`
+	State          *DomainEntityState     `json:"state,omitempty"`
 }
 
 func (p *DomainAllocationStateInfo) MarshalJSON() ([]byte, error) {
@@ -1282,15 +1228,11 @@ func NewDomainAllocationStateInfo() *DomainAllocationStateInfo {
 }
 
 type DomainAllocationStateInfoProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *DomainEntityState `json:"state,omitempty"`
+	Error          *import4.ErrorResponse `json:"error,omitempty"`
+	State          *DomainEntityState     `json:"state,omitempty"`
 }
 
 func (p *DomainAllocationStateInfoProjection) MarshalJSON() ([]byte, error) {
@@ -1564,15 +1506,11 @@ func (e ExternalNetworkConfigState) Ref() *ExternalNetworkConfigState {
 }
 
 type ExternalNetworkConfigStateInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *ExternalNetworkConfigState `json:"state,omitempty"`
+	ObjectType_    *string                     `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}      `json:"$unknownFields,omitempty"`
+	Error          *import4.ErrorResponse      `json:"error,omitempty"`
+	State          *ExternalNetworkConfigState `json:"state,omitempty"`
 }
 
 func (p *ExternalNetworkConfigStateInfo) MarshalJSON() ([]byte, error) {
@@ -1660,15 +1598,11 @@ func NewExternalNetworkConfigStateInfo() *ExternalNetworkConfigStateInfo {
 }
 
 type ExternalNetworkConfigStateInfoProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *ExternalNetworkConfigState `json:"state,omitempty"`
+	ObjectType_    *string                     `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}      `json:"$unknownFields,omitempty"`
+	Error          *import4.ErrorResponse      `json:"error,omitempty"`
+	State          *ExternalNetworkConfigState `json:"state,omitempty"`
 }
 
 func (p *ExternalNetworkConfigStateInfoProjection) MarshalJSON() ([]byte, error) {
@@ -1759,15 +1693,11 @@ func NewExternalNetworkConfigStateInfoProjection() *ExternalNetworkConfigStateIn
 External network connection settings for a tenant.
 */
 type ExternalNetworkConnConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Nat *NatConfig `json:"nat,omitempty"`
-
-	NoNat *NoNatConfig `json:"noNat,omitempty"`
+	Nat            *NatConfig             `json:"nat,omitempty"`
+	NoNat          *NoNatConfig           `json:"noNat,omitempty"`
 }
 
 func (p *ExternalNetworkConnConfig) MarshalJSON() ([]byte, error) {
@@ -1855,15 +1785,11 @@ func NewExternalNetworkConnConfig() *ExternalNetworkConnConfig {
 }
 
 type ExternalNetworkConnConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Nat *NatConfig `json:"nat,omitempty"`
-
-	NoNat *NoNatConfig `json:"noNat,omitempty"`
+	Nat            *NatConfig             `json:"nat,omitempty"`
+	NoNat          *NoNatConfig           `json:"noNat,omitempty"`
 }
 
 func (p *ExternalNetworkConnConfigProjection) MarshalJSON() ([]byte, error) {
@@ -1954,27 +1880,20 @@ func NewExternalNetworkConnConfigProjection() *ExternalNetworkConnConfigProjecti
 Response model for tenant external network configuration, containing NAT/no-NAT settings and provisioning status.
 */
 type ExternalNetworkConnection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Config *ExternalNetworkConnConfig `json:"config,omitempty"`
+	ObjectType_    *string                    `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}     `json:"$unknownFields,omitempty"`
+	Config         *ExternalNetworkConnConfig `json:"config,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links   []import2.ApiLink               `json:"links,omitempty"`
 	StateInfo *ExternalNetworkConfigStateInfo `json:"stateInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ExternalNetworkConnection) MarshalJSON() ([]byte, error) {
@@ -2074,27 +1993,20 @@ func NewExternalNetworkConnection() *ExternalNetworkConnection {
 }
 
 type ExternalNetworkConnectionProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Config *ExternalNetworkConnConfig `json:"config,omitempty"`
+	ObjectType_    *string                    `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}     `json:"$unknownFields,omitempty"`
+	Config         *ExternalNetworkConnConfig `json:"config,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links   []import2.ApiLink               `json:"links,omitempty"`
 	StateInfo *ExternalNetworkConfigStateInfo `json:"stateInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ExternalNetworkConnectionProjection) MarshalJSON() ([]byte, error) {
@@ -2197,20 +2109,16 @@ func NewExternalNetworkConnectionProjection() *ExternalNetworkConnectionProjecti
 Identify the principal via an existing identityExtId or by providing detailed attributes for resolution from an external identity provider.
 */
 type ExternalUserDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier of the identity provider.
-	*/
-	IdentityProviderExtId *string `json:"identityProviderExtId"`
+	  The external identifier of the identity provider. (Required)
+	*/IdentityProviderExtId *string `json:"identityProviderExtId"`
 	/*
-	  The unique lookup value for the user, such as a UPN, username, or email address.
-	*/
-	PrincipalValue *string `json:"principalValue"`
-
+	  The unique lookup value for the user, such as a UPN, username, or email address. (Required)
+	*/PrincipalValue *string `json:"principalValue"`
+	// (Required)
 	Type *import5.RmIdentityType `json:"type"`
 }
 
@@ -2317,19 +2225,14 @@ func NewExternalUserDetails() *ExternalUserDetails {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/domain-memberships/{extId} Get operation
 */
 type GetDomainMembershipApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDomainMembershipApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDomainMembershipApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetDomainMembershipApiResponse) MarshalJSON() ([]byte, error) {
@@ -2445,19 +2348,14 @@ func (p *GetDomainMembershipApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{extId} Get operation
 */
 type GetTenantApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTenantApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTenantApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetTenantApiResponse) MarshalJSON() ([]byte, error) {
@@ -2573,19 +2471,14 @@ func (p *GetTenantApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{tenantExtId}/domain-allocations/{extId} Get operation
 */
 type GetTenantDomainAllocationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTenantDomainAllocationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTenantDomainAllocationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *GetTenantDomainAllocationApiResponse) MarshalJSON() ([]byte, error) {
@@ -2701,19 +2594,14 @@ func (p *GetTenantDomainAllocationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{tenantExtId}/domain-allocations/{domainAllocationExtId}/external-network-connection Get operation
 */
 type GetTenantExternalNetworkConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTenantExternalNetworkConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTenantExternalNetworkConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                            `json:"metadata,omitempty"`
 }
 
 func (p *GetTenantExternalNetworkConnectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -2829,19 +2717,14 @@ func (p *GetTenantExternalNetworkConnectionApiResponse) SetData(v interface{}) e
 REST response for all response codes in API path /tenancy/v4.0.a1/config/domain-memberships Get operation
 */
 type ListDomainMembershipsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDomainMembershipsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDomainMembershipsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListDomainMembershipsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2957,19 +2840,14 @@ func (p *ListDomainMembershipsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/domains Get operation
 */
 type ListDomainsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDomainsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDomainsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListDomainsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3085,19 +2963,14 @@ func (p *ListDomainsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants Get operation
 */
 type ListTenantsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTenantsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTenantsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListTenantsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3213,19 +3086,14 @@ func (p *ListTenantsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{tenantExtId}/domain-allocations Get operation
 */
 type ListTenantsDomainAllocationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTenantsDomainAllocationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTenantsDomainAllocationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *ListTenantsDomainAllocationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3341,31 +3209,24 @@ func (p *ListTenantsDomainAllocationsApiResponse) SetData(v interface{}) error {
 Local user information used to provision the initial tenant admin.
 */
 type LocalUserInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The email address of the user.
-	*/
-	Email *string `json:"email,omitempty"`
+	*/Email *string `json:"email,omitempty"`
 	/*
-	  The first name of the user.
-	*/
-	FirstName *string `json:"firstName"`
+	  The first name of the user. (Required)
+	*/FirstName *string `json:"firstName"`
 	/*
-	  The last name of the user.
-	*/
-	LastName *string `json:"lastName"`
+	  The last name of the user. (Required)
+	*/LastName *string `json:"lastName"`
 	/*
-	  The password of the user.
-	*/
-	Password *string `json:"password"`
+	  The password of the user. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  The username of the user.
-	*/
-	Username *string `json:"username"`
+	  The username of the user. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *LocalUserInfo) MarshalJSON() ([]byte, error) {
@@ -3481,51 +3342,38 @@ func NewLocalUserInfo() *LocalUserInfo {
 A membership assigns a specific role to a principal (user or group) within a particular domain.
 */
 type Membership struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The username of the user who created the membership.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The date and time when the membership was created.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
-	  External identifier of the domain.
-	*/
-	DomainExtId *string `json:"domainExtId"`
+	  External identifier of the domain. (Required)
+	*/DomainExtId *string `json:"domainExtId"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId         *string              `json:"extId,omitempty"`
 	IdentityDetails *ExternalUserDetails `json:"identityDetails,omitempty"`
 	/*
 	  The external identifier of an existing principal entity.
-	*/
-	IdentityExtId *string `json:"identityExtId,omitempty"`
+	*/IdentityExtId *string `json:"identityExtId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The resolved principal name associated with this membership.
-	*/
-	Principal *string `json:"principal,omitempty"`
+	*/Principal *string `json:"principal,omitempty"`
 	/*
-	  The external identifier of the role assigned to the principal.
-	*/
-	RoleExtId *string `json:"roleExtId"`
-
-	StateInfo *MembershipStateInfo `json:"stateInfo,omitempty"`
+	  The external identifier of the role assigned to the principal. (Required)
+	*/RoleExtId *string              `json:"roleExtId"`
+	StateInfo   *MembershipStateInfo `json:"stateInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Membership) MarshalJSON() ([]byte, error) {
@@ -3756,15 +3604,11 @@ func (e MembershipState) Ref() *MembershipState {
 }
 
 type MembershipStateInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *MembershipState `json:"state,omitempty"`
+	Error          *import4.ErrorResponse `json:"error,omitempty"`
+	State          *MembershipState       `json:"state,omitempty"`
 }
 
 func (p *MembershipStateInfo) MarshalJSON() ([]byte, error) {
@@ -3852,15 +3696,11 @@ func NewMembershipStateInfo() *MembershipStateInfo {
 }
 
 type MembershipStateInfoProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *MembershipState `json:"state,omitempty"`
+	Error          *import4.ErrorResponse `json:"error,omitempty"`
+	State          *MembershipState       `json:"state,omitempty"`
 }
 
 func (p *MembershipStateInfoProjection) MarshalJSON() ([]byte, error) {
@@ -3951,23 +3791,18 @@ func NewMembershipStateInfoProjection() *MembershipStateInfoProjection {
 NAT configuration settings.
 */
 type NatConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Specifies the total number of floating IP addresses to be allocated in the NAT configuration. If floating IPs are already configured, only the additional required IPs (based on the specified value) will be created. The default value is 0.
-	*/
-	FloatingIpCount *int `json:"floatingIpCount,omitempty"`
+	*/FloatingIpCount *int `json:"floatingIpCount,omitempty"`
 	/*
-	  The external identifier of the overlay subnet for NAT configuration.
-	*/
-	OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
+	  The external identifier of the overlay subnet for NAT configuration. (Required)
+	*/OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
 	/*
-	  The external identifier of the transit VPC for NAT configuration.
-	*/
-	TransitVpcExtId *string `json:"transitVpcExtId"`
+	  The external identifier of the transit VPC for NAT configuration. (Required)
+	*/TransitVpcExtId *string `json:"transitVpcExtId"`
 }
 
 func (p *NatConfig) MarshalJSON() ([]byte, error) {
@@ -4068,23 +3903,18 @@ func NewNatConfig() *NatConfig {
 }
 
 type NatConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Specifies the total number of floating IP addresses to be allocated in the NAT configuration. If floating IPs are already configured, only the additional required IPs (based on the specified value) will be created. The default value is 0.
-	*/
-	FloatingIpCount *int `json:"floatingIpCount,omitempty"`
+	*/FloatingIpCount *int `json:"floatingIpCount,omitempty"`
 	/*
-	  The external identifier of the overlay subnet for NAT configuration.
-	*/
-	OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
+	  The external identifier of the overlay subnet for NAT configuration. (Required)
+	*/OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
 	/*
-	  The external identifier of the transit VPC for NAT configuration.
-	*/
-	TransitVpcExtId *string `json:"transitVpcExtId"`
+	  The external identifier of the transit VPC for NAT configuration. (Required)
+	*/TransitVpcExtId *string `json:"transitVpcExtId"`
 }
 
 func (p *NatConfigProjection) MarshalJSON() ([]byte, error) {
@@ -4188,23 +4018,18 @@ func NewNatConfigProjection() *NatConfigProjection {
 No-NAT configuration settings.
 */
 type NoNatConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Specifies the Externally Routable Prefix (ERP) CIDR IP addresses to be used in a no-NAT configuration. These entries are overwritten with each request. The CIDR addresses are normalized during processing.
-	*/
-	ExternallyRoutablePrefixes []string `json:"externallyRoutablePrefixes,omitempty"`
+	*/ExternallyRoutablePrefixes []string `json:"externallyRoutablePrefixes,omitempty"`
 	/*
-	  The external identifier of the overlay subnet for no-NAT configuration.
-	*/
-	OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
+	  The external identifier of the overlay subnet for no-NAT configuration. (Required)
+	*/OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
 	/*
-	  The external identifier of the transit VPC for no-NAT configuration.
-	*/
-	TransitVpcExtId *string `json:"transitVpcExtId"`
+	  The external identifier of the transit VPC for no-NAT configuration. (Required)
+	*/TransitVpcExtId *string `json:"transitVpcExtId"`
 }
 
 func (p *NoNatConfig) MarshalJSON() ([]byte, error) {
@@ -4305,23 +4130,18 @@ func NewNoNatConfig() *NoNatConfig {
 }
 
 type NoNatConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Specifies the Externally Routable Prefix (ERP) CIDR IP addresses to be used in a no-NAT configuration. These entries are overwritten with each request. The CIDR addresses are normalized during processing.
-	*/
-	ExternallyRoutablePrefixes []string `json:"externallyRoutablePrefixes,omitempty"`
+	*/ExternallyRoutablePrefixes []string `json:"externallyRoutablePrefixes,omitempty"`
 	/*
-	  The external identifier of the overlay subnet for no-NAT configuration.
-	*/
-	OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
+	  The external identifier of the overlay subnet for no-NAT configuration. (Required)
+	*/OverlaySubnetExtId *string `json:"overlaySubnetExtId"`
 	/*
-	  The external identifier of the transit VPC for no-NAT configuration.
-	*/
-	TransitVpcExtId *string `json:"transitVpcExtId"`
+	  The external identifier of the transit VPC for no-NAT configuration. (Required)
+	*/TransitVpcExtId *string `json:"transitVpcExtId"`
 }
 
 func (p *NoNatConfigProjection) MarshalJSON() ([]byte, error) {
@@ -4425,19 +4245,15 @@ func NewNoNatConfigProjection() *NoNatConfigProjection {
 Placement target configuration for cluster and storage resources.
 */
 type PlacementTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the cluster for resource placement.
-	*/
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
+	*/ClusterUuid *string `json:"clusterUuid,omitempty"`
 	/*
 	  List of storage container UUIDs for the placement target.
-	*/
-	StorageContainerUuids []string `json:"storageContainerUuids,omitempty"`
+	*/StorageContainerUuids []string `json:"storageContainerUuids,omitempty"`
 }
 
 func (p *PlacementTarget) MarshalJSON() ([]byte, error) {
@@ -4528,25 +4344,18 @@ func NewPlacementTarget() *PlacementTarget {
 A project owns the resource allocation and placement settings within a domain allocation.
 */
 type Project struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the project.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
-	  The name of the project.
-	*/
-	Name *string `json:"name"`
-
-	Quota *Quota `json:"quota,omitempty"`
-
-	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
-
-	State *DomainEntityState `json:"state,omitempty"`
+	  The name of the project. (Required)
+	*/Name        *string            `json:"name"`
+	Quota         *Quota             `json:"quota,omitempty"`
+	ResourceGroup *ResourceGroup     `json:"resourceGroup,omitempty"`
+	State         *DomainEntityState `json:"state,omitempty"`
 }
 
 func (p *Project) MarshalJSON() ([]byte, error) {
@@ -4656,27 +4465,21 @@ func NewProject() *Project {
 Resource quota allocated to a project or aggregated for a tenant.
 */
 type Quota struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the quota for the placement target.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The amount of memory allocated as quota, in bytes.
-	*/
-	Memory *int64 `json:"memory,omitempty"`
+	*/Memory *int64 `json:"memory,omitempty"`
 	/*
 	  The amount of storage allocated as quota, in bytes.
-	*/
-	Storage *int64 `json:"storage,omitempty"`
+	*/Storage *int64 `json:"storage,omitempty"`
 	/*
 	  The number of vCPUs allocated as quota.
-	*/
-	Vcpu *int `json:"vcpu,omitempty"`
+	*/Vcpu *int `json:"vcpu,omitempty"`
 }
 
 func (p *Quota) MarshalJSON() ([]byte, error) {
@@ -4775,17 +4578,13 @@ func NewQuota() *Quota {
 Resource group containing placement targets for resource allocation.
 */
 type ResourceGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	PlacementTargets []PlacementTarget `json:"placementTargets,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	PlacementTargets []PlacementTarget      `json:"placementTargets,omitempty"`
 	/*
 	  The UUID of the resource group for the placement target.
-	*/
-	Uuid *string `json:"uuid,omitempty"`
+	*/Uuid *string `json:"uuid,omitempty"`
 }
 
 func (p *ResourceGroup) MarshalJSON() ([]byte, error) {
@@ -4876,53 +4675,39 @@ func NewResourceGroup() *ResourceGroup {
 A tenant is an organization or group of users that consumes the underlying Service Provider infrastructure or platform.
 */
 type Tenant struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The identifier of the user who created the tenant.
-	*/
-	AddedBy *string `json:"addedBy,omitempty"`
-
-	AdminInfo *LocalUserInfo `json:"adminInfo,omitempty"`
-
-	AggregatedQuota *Quota `json:"aggregatedQuota,omitempty"`
+	*/AddedBy       *string        `json:"addedBy,omitempty"`
+	AdminInfo       *LocalUserInfo `json:"adminInfo,omitempty"`
+	AggregatedQuota *Quota         `json:"aggregatedQuota,omitempty"`
 	/*
 	  The timestamp when the tenant was created.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A brief description of the tenant.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  List of external identifiers of domains associated with the tenant.
-	*/
-	Domains []string `json:"domains,omitempty"`
+	*/Domains []string `json:"domains,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The name of the tenant. It must start and end with a letter (including Unicode letters with combining marks) or a digit, and can contain hyphens in between.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name    *string          `json:"name,omitempty"`
 	StateInfo *TenantStateInfo `json:"stateInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The URL of the tenant.
-	*/
-	Url *string `json:"url,omitempty"`
+	*/Url *string `json:"url,omitempty"`
 }
 
 func (p *Tenant) MarshalJSON() ([]byte, error) {
@@ -5153,15 +4938,11 @@ func (e TenantState) Ref() *TenantState {
 }
 
 type TenantStateInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *TenantState `json:"state,omitempty"`
+	Error          *import4.ErrorResponse `json:"error,omitempty"`
+	State          *TenantState           `json:"state,omitempty"`
 }
 
 func (p *TenantStateInfo) MarshalJSON() ([]byte, error) {
@@ -5249,15 +5030,11 @@ func NewTenantStateInfo() *TenantStateInfo {
 }
 
 type TenantStateInfoProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *import4.ErrorResponse `json:"error,omitempty"`
-
-	State *TenantState `json:"state,omitempty"`
+	Error          *import4.ErrorResponse `json:"error,omitempty"`
+	State          *TenantState           `json:"state,omitempty"`
 }
 
 func (p *TenantStateInfoProjection) MarshalJSON() ([]byte, error) {
@@ -5348,19 +5125,14 @@ func NewTenantStateInfoProjection() *TenantStateInfoProjection {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{tenantExtId}/domain-allocations/{extId} Put operation
 */
 type UpdateTenantDomainAllocationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateTenantDomainAllocationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateTenantDomainAllocationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *UpdateTenantDomainAllocationApiResponse) MarshalJSON() ([]byte, error) {
@@ -5476,19 +5248,14 @@ func (p *UpdateTenantDomainAllocationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /tenancy/v4.0.a1/config/tenants/{tenantExtId}/domain-allocations/{domainAllocationExtId}/external-network-connection Put operation
 */
 type UpdateTenantExternalNetworkConnectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateTenantExternalNetworkConnectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateTenantExternalNetworkConnectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                               `json:"metadata,omitempty"`
 }
 
 func (p *UpdateTenantExternalNetworkConnectionApiResponse) MarshalJSON() ([]byte, error) {

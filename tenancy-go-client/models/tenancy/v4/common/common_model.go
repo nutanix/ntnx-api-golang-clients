@@ -1,7 +1,7 @@
 /*
  * Generated file models/tenancy/v4/common/common_model.go.
  *
- * Product version: 4.0.2-alpha-1
+ * Product version: 4.0.3-alpha-1
  *
  * Part of the SP Central Tenant Management
  *
@@ -22,15 +22,12 @@ import (
 Base model for action API response.
 */
 type ActionBaseResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Success message returned by the action API.
-	*/
-	Message *string `json:"message"`
+	  Success message returned by the action API. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *ActionBaseResponse) MarshalJSON() ([]byte, error) {
@@ -124,13 +121,10 @@ func NewActionBaseResponse() *ActionBaseResponse {
 Base state info containing common error details.
 */
 type BaseStateInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *ErrorResponse `json:"error,omitempty"`
+	Error          *ErrorResponse         `json:"error,omitempty"`
 }
 
 func (p *BaseStateInfo) MarshalJSON() ([]byte, error) {
@@ -217,19 +211,15 @@ func NewBaseStateInfo() *BaseStateInfo {
 Error response containing an error code and message.
 */
 type ErrorResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The error code identifying the type of error.
-	*/
-	Code *string `json:"code"`
+	  The error code identifying the type of error. (Required)
+	*/Code *string `json:"code"`
 	/*
-	  The human-readable error message.
-	*/
-	Message *string `json:"message"`
+	  The human-readable error message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *ErrorResponse) MarshalJSON() ([]byte, error) {
