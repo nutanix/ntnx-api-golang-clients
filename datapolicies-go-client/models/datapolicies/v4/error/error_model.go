@@ -1,7 +1,7 @@
 /*
  * Generated file models/datapolicies/v4/error/error_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Data Policies APIs
  *
@@ -26,33 +26,25 @@ import (
 Message with associated severity describing status of the current operation.
 */
 type AppMessage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The map of argument name to value.
-	*/
-	ArgumentsMap map[string]string `json:"argumentsMap,omitempty"`
+	*/ArgumentsMap map[string]string `json:"argumentsMap,omitempty"`
 	/*
 	  The code associated with this message. This string is typically prefixed with the namespace to which the endpoint belongs. For example: VMM-40000
-	*/
-	Code *string `json:"code,omitempty"`
+	*/Code *string `json:"code,omitempty"`
 	/*
 	  The error group associated with this message of severity ERROR.
-	*/
-	ErrorGroup *string `json:"errorGroup,omitempty"`
+	*/ErrorGroup *string `json:"errorGroup,omitempty"`
 	/*
 	  Locale for this message. The default locale would be 'en-US'.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  The message string.
-	*/
-	Message *string `json:"message,omitempty"`
-
-	Severity *import1.MessageSeverity `json:"severity,omitempty"`
+	*/Message *string                  `json:"message,omitempty"`
+	Severity  *import1.MessageSeverity `json:"severity,omitempty"`
 }
 
 func (p *AppMessage) MarshalJSON() ([]byte, error) {
@@ -162,17 +154,13 @@ func NewAppMessage() *AppMessage {
 An error response indicates that the operation has failed either due to a client error(4XX) or server error(5XX). Please look at the HTTP status code and namespace specific error code and error message for further details.
 */
 type ErrorResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ErrorItemDiscriminator_ *string `json:"$errorItemDiscriminator,omitempty"`
-
-	Error *OneOfErrorResponseError `json:"error,omitempty"`
+	 */ErrorItemDiscriminator_ *string                  `json:"$errorItemDiscriminator,omitempty"`
+	Error                      *OneOfErrorResponseError `json:"error,omitempty"`
 }
 
 func (p *ErrorResponse) MarshalJSON() ([]byte, error) {
@@ -284,31 +272,24 @@ func (p *ErrorResponse) SetError(v interface{}) error {
 This schema is generated from SchemaValidationError.java
 */
 type SchemaValidationError struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The generic error message for the response.
-	*/
-	Error *string `json:"error,omitempty"`
+	*/Error *string `json:"error,omitempty"`
 	/*
 	  API path on which the request was made.
-	*/
-	Path *string `json:"path,omitempty"`
+	*/Path *string `json:"path,omitempty"`
 	/*
 	  The HTTP status code of the response.
-	*/
-	StatusCode *int `json:"statusCode,omitempty"`
+	*/StatusCode *int `json:"statusCode,omitempty"`
 	/*
 	  Timestamp of the response.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 	/*
 	  List of validation error messages
-	*/
-	ValidationErrorMessages []SchemaValidationErrorMessage `json:"validationErrorMessages,omitempty"`
+	*/ValidationErrorMessages []SchemaValidationErrorMessage `json:"validationErrorMessages,omitempty"`
 }
 
 func (p *SchemaValidationError) MarshalJSON() ([]byte, error) {
@@ -411,23 +392,18 @@ func NewSchemaValidationError() *SchemaValidationError {
 This schema is generated from SchemaValidationErrorMessage.java
 */
 type SchemaValidationErrorMessage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The path of the attribute that failed validation in the schema.
-	*/
-	AttributePath *string `json:"attributePath,omitempty"`
+	*/AttributePath *string `json:"attributePath,omitempty"`
 	/*
 	  The part of the request that failed validation. Validation can fail for path, query parameters, and request body.
-	*/
-	Location *string `json:"location,omitempty"`
+	*/Location *string `json:"location,omitempty"`
 	/*
 	  The detailed message for the validation error.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 }
 
 func (p *SchemaValidationErrorMessage) MarshalJSON() ([]byte, error) {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/networking/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Data Policies APIs
  *
@@ -23,14 +23,12 @@ import (
 Start/end IP address range.
 */
 type IPv4Pool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndIp *import1.IPv4Address `json:"endIp"`
-
+	// (Required)
 	StartIp *import1.IPv4Address `json:"startIp"`
 }
 

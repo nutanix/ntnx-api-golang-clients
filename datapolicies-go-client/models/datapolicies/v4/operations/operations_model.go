@@ -1,7 +1,7 @@
 /*
  * Generated file models/datapolicies/v4/operations/operations_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Data Policies APIs
  *
@@ -23,19 +23,15 @@ import (
 Category override spec.
 */
 type CategoryOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the category.
-	*/
-	CategoryName *string `json:"categoryName"`
+	  Name of the category. (Required)
+	*/CategoryName *string `json:"categoryName"`
 	/*
 	  Value of the category.
-	*/
-	CategoryValue *string `json:"categoryValue,omitempty"`
+	*/CategoryValue *string `json:"categoryValue,omitempty"`
 }
 
 func (p *CategoryOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -133,15 +129,12 @@ func NewCategoryOverrideSpec() *CategoryOverrideSpec {
 Model for converting protection domains to entity centric data protection.
 */
 type ConvertProtectionDomainsSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of protection domains to be converted and migrated to entity centric data protection.
-	*/
-	ProtectionDomainSpecs []ProtectionDomainSpec `json:"protectionDomainSpecs"`
+	  List of protection domains to be converted and migrated to entity centric data protection. (Required)
+	*/ProtectionDomainSpecs []ProtectionDomainSpec `json:"protectionDomainSpecs"`
 }
 
 func (p *ConvertProtectionDomainsSpec) MarshalJSON() ([]byte, error) {
@@ -235,23 +228,17 @@ func NewConvertProtectionDomainsSpec() *ConvertProtectionDomainsSpec {
 Protection domain override spec.
 */
 type ProtectionDomainOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CategorySpec *CategoryOverrideSpec `json:"categorySpec,omitempty"`
-
+	ObjectType_       *string                    `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{}     `json:"$unknownFields,omitempty"`
+	CategorySpec      *CategoryOverrideSpec      `json:"categorySpec,omitempty"`
 	RecoveryPointType *import1.RecoveryPointType `json:"recoveryPointType,omitempty"`
 	/*
 	  Flag to indicate whether a recovery plan should be created for this protection domain during the conversion workflow.
-	*/
-	ShouldCreateRecoveryPlan *bool `json:"shouldCreateRecoveryPlan,omitempty"`
+	*/ShouldCreateRecoveryPlan *bool `json:"shouldCreateRecoveryPlan,omitempty"`
 	/*
 	  Flag to indicate whether the recovery point objective should be set to weekly for this protection domain during the conversion workflow. This is only applicable if the protection domain has custom schedules requiring snapshots on particular days of the week.
-	*/
-	ShouldDisableDaySpecificSnapshots *bool `json:"shouldDisableDaySpecificSnapshots,omitempty"`
+	*/ShouldDisableDaySpecificSnapshots *bool `json:"shouldDisableDaySpecificSnapshots,omitempty"`
 }
 
 func (p *ProtectionDomainOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -355,16 +342,12 @@ func NewProtectionDomainOverrideSpec() *ProtectionDomainOverrideSpec {
 Protection domain spec.
 */
 type ProtectionDomainSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the protection domain.
-	*/
-	ProtectionDomainName *string `json:"protectionDomainName"`
-
+	  Name of the protection domain. (Required)
+	*/ProtectionDomainName       *string                       `json:"protectionDomainName"`
 	ProtectionDomainOverrideSpec *ProtectionDomainOverrideSpec `json:"protectionDomainOverrideSpec,omitempty"`
 }
 
