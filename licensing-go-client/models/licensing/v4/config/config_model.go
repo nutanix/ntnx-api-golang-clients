@@ -1,7 +1,7 @@
 /*
  * Generated file models/licensing/v4/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Licensing APIs
  *
@@ -29,19 +29,14 @@ import (
 REST response for all response codes in API path /licensing/v4.4/config/license-keys Post operation
 */
 type AddLicenseKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAddLicenseKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAddLicenseKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *AddLicenseKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -154,16 +149,11 @@ func (p *AddLicenseKeyApiResponse) SetData(v interface{}) error {
 }
 
 type AddLicenseKeyDryRunApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Status *DryRunStatus `json:"status,omitempty"`
-
-	Summary *LicenseKey `json:"summary,omitempty"`
-
+	ObjectType_      *string                 `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}  `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}  `json:"$unknownFields,omitempty"`
+	Status           *DryRunStatus           `json:"status,omitempty"`
+	Summary          *LicenseKey             `json:"summary,omitempty"`
 	ValidationResult *DryRunValidationResult `json:"validationResult,omitempty"`
 }
 
@@ -259,37 +249,28 @@ func NewAddLicenseKeyDryRunApiResponse() *AddLicenseKeyDryRunApiResponse {
 Model representing allowance details.
 */
 type Allowance struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing a collection of allowance details
-	*/
-	Details []AllowanceDetail `json:"details,omitempty"`
+	*/Details []AllowanceDetail `json:"details,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Indicates feature name like Application Monitoring.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *ClusterType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *ClusterType `json:"type,omitempty"`
 }
 
 func (p *Allowance) MarshalJSON() ([]byte, error) {
@@ -400,22 +381,16 @@ func NewAllowance() *Allowance {
 Model representing allowance details.
 */
 type AllowanceDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates feature ID like MAX_NODES, APP_MONITORING.
-	*/
-	FeatureId *string `json:"featureId,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
+	*/FeatureId *string `json:"featureId,omitempty"`
+	Scope       *Scope  `json:"scope,omitempty"`
 	/*
 	  Attribute for feature value. For boolean, it will be true/false.For integer it will be any numeric value. True value indicates the feature is available to use.
-	*/
-	Value *string `json:"value,omitempty"`
-
+	*/Value   *string    `json:"value,omitempty"`
 	ValueType *ValueType `json:"valueType,omitempty"`
 }
 
@@ -512,22 +487,16 @@ func NewAllowanceDetail() *AllowanceDetail {
 }
 
 type AllowanceDetailProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates feature ID like MAX_NODES, APP_MONITORING.
-	*/
-	FeatureId *string `json:"featureId,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
+	*/FeatureId *string `json:"featureId,omitempty"`
+	Scope       *Scope  `json:"scope,omitempty"`
 	/*
 	  Attribute for feature value. For boolean, it will be true/false.For integer it will be any numeric value. True value indicates the feature is available to use.
-	*/
-	Value *string `json:"value,omitempty"`
-
+	*/Value   *string    `json:"value,omitempty"`
 	ValueType *ValueType `json:"valueType,omitempty"`
 }
 
@@ -624,39 +593,29 @@ func NewAllowanceDetailProjection() *AllowanceDetailProjection {
 }
 
 type AllowanceProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_               *string                     `json:"$objectType,omitempty"`
+	Reserved_                 map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_            map[string]interface{}      `json:"$unknownFields,omitempty"`
 	AllowanceDetailProjection []AllowanceDetailProjection `json:"allowanceDetailProjection,omitempty"`
 	/*
 	  Attribute for capturing a collection of allowance details
-	*/
-	Details []AllowanceDetail `json:"details,omitempty"`
+	*/Details []AllowanceDetail `json:"details,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Indicates feature name like Application Monitoring.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *ClusterType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *ClusterType `json:"type,omitempty"`
 }
 
 func (p *AllowanceProjection) MarshalJSON() ([]byte, error) {
@@ -771,19 +730,14 @@ func NewAllowanceProjection() *AllowanceProjection {
 REST response for all response codes in API path /licensing/v4.4/config/$actions/assign-license-keys Post operation
 */
 type AssignLicenseKeysApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssignLicenseKeysApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssignLicenseKeysApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *AssignLicenseKeysApiResponse) MarshalJSON() ([]byte, error) {
@@ -899,15 +853,12 @@ func (p *AssignLicenseKeysApiResponse) SetData(v interface{}) error {
 Payload containing array of key association for associate license key operation.
 */
 type AssociateLicenseKeySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Model containing parent key, associated key, association and reclaim rules.
-	*/
-	KeyAssociations []LicenseKeyAssociation `json:"keyAssociations"`
+	  Model containing parent key, associated key, association and reclaim rules. (Required)
+	*/KeyAssociations []LicenseKeyAssociation `json:"keyAssociations"`
 }
 
 func (p *AssociateLicenseKeySpec) MarshalJSON() ([]byte, error) {
@@ -1001,19 +952,14 @@ func NewAssociateLicenseKeySpec() *AssociateLicenseKeySpec {
 REST response for all response codes in API path /licensing/v4.4/config/license-keys/{extId}/$actions/associate-license-keys Post operation
 */
 type AssociateLicenseKeysApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssociateLicenseKeysApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssociateLicenseKeysApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *AssociateLicenseKeysApiResponse) MarshalJSON() ([]byte, error) {
@@ -1208,27 +1154,21 @@ func (e AssociationType) Ref() *AssociationType {
 Model containing cluster identifier and a boolean attribute representing whether it is a PC or PE.
 */
 type BaseClusterInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BaseClusterInfo) MarshalJSON() ([]byte, error) {
@@ -1327,37 +1267,27 @@ func NewBaseClusterInfo() *BaseClusterInfo {
 Model containing base licensing attributes like name, type, category and others.
 */
 type BaseLicenseInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
+	Category       *LicenseCategory       `json:"category,omitempty"`
 	/*
 	  Indicates the expiration date of the license.
-	*/
-	ExpiryDate *time.Time `json:"expiryDate,omitempty"`
+	*/ExpiryDate *time.Time `json:"expiryDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Indicates name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name      *string      `json:"name,omitempty"`
 	SubCategory *SubCategory `json:"subCategory,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *LicenseType `json:"type,omitempty"`
 }
 
 func (p *BaseLicenseInfo) MarshalJSON() ([]byte, error) {
@@ -1609,21 +1539,15 @@ func (e BillingPlan) Ref() *BillingPlan {
 Model for capturing capacity violation. Capacity violations are thrown when a user has not applied licenses to extended capacity.
 */
 type CapacityViolation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	Category       *LicenseCategory       `json:"category,omitempty"`
+	Meter          *Meter                 `json:"meter,omitempty"`
 	/*
 	  Indicates the insufficient quantity of a license. License of given quantity should be applied for a cluster to function properly
-	*/
-	Shortfall *float64 `json:"shortfall,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	*/Shortfall *float64     `json:"shortfall,omitempty"`
+	Type        *LicenseType `json:"type,omitempty"`
 }
 
 func (p *CapacityViolation) MarshalJSON() ([]byte, error) {
@@ -1722,23 +1646,18 @@ func NewCapacityViolation() *CapacityViolation {
 Model for capturing clusters to which license key has been applied.
 */
 type ClusterLicenseKeyMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for cluster UUID.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Attribute for capturing the license key.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Attribute for capturing quantity used.
-	*/
-	QuantityUsed *float64 `json:"quantityUsed,omitempty"`
+	*/QuantityUsed *float64 `json:"quantityUsed,omitempty"`
 }
 
 func (p *ClusterLicenseKeyMapping) MarshalJSON() ([]byte, error) {
@@ -1830,23 +1749,18 @@ func NewClusterLicenseKeyMapping() *ClusterLicenseKeyMapping {
 }
 
 type ClusterLicenseKeyMappingProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for cluster UUID.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Attribute for capturing the license key.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Attribute for capturing quantity used.
-	*/
-	QuantityUsed *float64 `json:"quantityUsed,omitempty"`
+	*/QuantityUsed *float64 `json:"quantityUsed,omitempty"`
 }
 
 func (p *ClusterLicenseKeyMappingProjection) MarshalJSON() ([]byte, error) {
@@ -2028,37 +1942,28 @@ func (e ClusterType) Ref() *ClusterType {
 Response object containing cluster and associated compliance details.
 */
 type Compliance struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing cluster uuid.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Attribute for capturing a collection of service details.
-	*/
-	Services []Service `json:"services,omitempty"`
+	*/Services []Service `json:"services,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *ClusterType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *ClusterType `json:"type,omitempty"`
 }
 
 func (p *Compliance) MarshalJSON() ([]byte, error) {
@@ -2166,39 +2071,29 @@ func NewCompliance() *Compliance {
 }
 
 type ComplianceProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing cluster uuid.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links           []import2.ApiLink   `json:"links,omitempty"`
 	ServiceProjection []ServiceProjection `json:"serviceProjection,omitempty"`
 	/*
 	  Attribute for capturing a collection of service details.
-	*/
-	Services []Service `json:"services,omitempty"`
+	*/Services []Service `json:"services,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *ClusterType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *ClusterType `json:"type,omitempty"`
 }
 
 func (p *ComplianceProjection) MarshalJSON() ([]byte, error) {
@@ -2313,19 +2208,15 @@ func NewComplianceProjection() *ComplianceProjection {
 Model containing license consumption details like cluster id and quantity used in that cluster.
 */
 type Consumption struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster UUID which is consuming the license.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Indicates quantity of licenses consumed by the cluster.
-	*/
-	QuantityUsed *float64 `json:"quantityUsed,omitempty"`
+	*/QuantityUsed *float64 `json:"quantityUsed,omitempty"`
 }
 
 func (p *Consumption) MarshalJSON() ([]byte, error) {
@@ -2413,19 +2304,15 @@ func NewConsumption() *Consumption {
 }
 
 type ConsumptionProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster UUID which is consuming the license.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Indicates quantity of licenses consumed by the cluster.
-	*/
-	QuantityUsed *float64 `json:"quantityUsed,omitempty"`
+	*/QuantityUsed *float64 `json:"quantityUsed,omitempty"`
 }
 
 func (p *ConsumptionProjection) MarshalJSON() ([]byte, error) {
@@ -2595,19 +2482,14 @@ func (e ConsumptionType) Ref() *ConsumptionType {
 REST response for all response codes in API path /licensing/v4.4/config/license-keys/{extId} Delete operation
 */
 type DeleteLicenseKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteLicenseKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteLicenseKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteLicenseKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2723,19 +2605,14 @@ func (p *DeleteLicenseKeyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/cluster-summary-file Get operation
 */
 type DownloadClusterSummaryFileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDownloadClusterSummaryFileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDownloadClusterSummaryFileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *DownloadClusterSummaryFileApiResponse) MarshalJSON() ([]byte, error) {
@@ -2848,18 +2725,14 @@ func (p *DownloadClusterSummaryFileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-Validation Check Object for AddLicenseKeyDryRunApiResponse
+Dry run validation check object.
 */
 type DryRunCheck struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Name *string `json:"name,omitempty"`
-
-	Result *import1.AppMessage `json:"result,omitempty"`
+	Name           *string                `json:"name,omitempty"`
+	Result         *import1.AppMessage    `json:"result,omitempty"`
 }
 
 func (p *DryRunCheck) MarshalJSON() ([]byte, error) {
@@ -3026,16 +2899,13 @@ func (e DryRunStatus) Ref() *DryRunStatus {
 }
 
 /*
-Validation Result Object for AddLicenseKeyDryRunApiResponse
+Dry run validation result object.
 */
 type DryRunValidationResult struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Checks []DryRunCheck `json:"checks,omitempty"`
+	Checks         []DryRunCheck          `json:"checks,omitempty"`
 }
 
 func (p *DryRunValidationResult) MarshalJSON() ([]byte, error) {
@@ -3395,45 +3265,34 @@ func (e EnforcementPolicy) Ref() *EnforcementPolicy {
 Model capturing entitlement details.
 */
 type Entitlement struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing cluster UUID for entitlement.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Attribute for capturing a collection of entitlement details.
-	*/
-	Details []EntitlementDetail `json:"details,omitempty"`
+	*/Details []EntitlementDetail `json:"details,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  Indicates whether cluster is registered with PC or not.
-	*/
-	IsRegistered *bool `json:"isRegistered,omitempty"`
+	*/IsRegistered *bool `json:"isRegistered,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Indicates the name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *ClusterType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *ClusterType `json:"type,omitempty"`
 }
 
 func (p *Entitlement) MarshalJSON() ([]byte, error) {
@@ -3552,33 +3411,23 @@ func NewEntitlement() *Entitlement {
 Model capturing entitlement details.
 */
 type EntitlementDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
+	Category       *LicenseCategory       `json:"category,omitempty"`
 	/*
 	  Attribute for capturing earliest expiry date across entitlements.
-	*/
-	EarliestExpiryDate *time.Time `json:"earliestExpiryDate,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	*/EarliestExpiryDate *time.Time `json:"earliestExpiryDate,omitempty"`
+	Meter                *Meter     `json:"meter,omitempty"`
 	/*
 	  Indicates the name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Attribute for capturing quantity for entitlement.
-	*/
-	Quantity *float64 `json:"quantity,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
-
+	*/Quantity  *float64     `json:"quantity,omitempty"`
+	Scope       *Scope       `json:"scope,omitempty"`
 	SubCategory *SubCategory `json:"subCategory,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	Type        *LicenseType `json:"type,omitempty"`
 }
 
 func (p *EntitlementDetail) MarshalJSON() ([]byte, error) {
@@ -3744,33 +3593,23 @@ func NewEntitlementDetail() *EntitlementDetail {
 }
 
 type EntitlementDetailProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
+	Category       *LicenseCategory       `json:"category,omitempty"`
 	/*
 	  Attribute for capturing earliest expiry date across entitlements.
-	*/
-	EarliestExpiryDate *time.Time `json:"earliestExpiryDate,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	*/EarliestExpiryDate *time.Time `json:"earliestExpiryDate,omitempty"`
+	Meter                *Meter     `json:"meter,omitempty"`
 	/*
 	  Indicates the name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Attribute for capturing quantity for entitlement.
-	*/
-	Quantity *float64 `json:"quantity,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
-
+	*/Quantity  *float64     `json:"quantity,omitempty"`
+	Scope       *Scope       `json:"scope,omitempty"`
 	SubCategory *SubCategory `json:"subCategory,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	Type        *LicenseType `json:"type,omitempty"`
 }
 
 func (p *EntitlementDetailProjection) MarshalJSON() ([]byte, error) {
@@ -3936,47 +3775,35 @@ func NewEntitlementDetailProjection() *EntitlementDetailProjection {
 }
 
 type EntitlementProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing cluster UUID for entitlement.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Attribute for capturing a collection of entitlement details.
-	*/
-	Details []EntitlementDetail `json:"details,omitempty"`
-
+	*/Details                   []EntitlementDetail           `json:"details,omitempty"`
 	EntitlementDetailProjection []EntitlementDetailProjection `json:"entitlementDetailProjection,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  Indicates whether cluster is registered with PC or not.
-	*/
-	IsRegistered *bool `json:"isRegistered,omitempty"`
+	*/IsRegistered *bool `json:"isRegistered,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Indicates the name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *ClusterType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *ClusterType `json:"type,omitempty"`
 }
 
 func (p *EntitlementProjection) MarshalJSON() ([]byte, error) {
@@ -4099,47 +3926,34 @@ func NewEntitlementProjection() *EntitlementProjection {
 License details of expired license.
 */
 type ExpiredLicense struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
+	Category       *LicenseCategory       `json:"category,omitempty"`
 	/*
 	  Indicates the expiration date of the license.
-	*/
-	ExpiryDate *time.Time `json:"expiryDate,omitempty"`
+	*/ExpiryDate *time.Time `json:"expiryDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  License ID of expired license.
-	*/
-	LicenseId *string `json:"licenseId,omitempty"`
+	*/LicenseId *string `json:"licenseId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
+	Meter   *Meter            `json:"meter,omitempty"`
 	/*
 	  Indicates name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name      *string      `json:"name,omitempty"`
 	SubCategory *SubCategory `json:"subCategory,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *LicenseType `json:"type,omitempty"`
 	/*
 	  Indicates the expired quantity of the license.
-	*/
-	UsedQuantity *float64 `json:"usedQuantity,omitempty"`
+	*/UsedQuantity *float64 `json:"usedQuantity,omitempty"`
 }
 
 func (p *ExpiredLicense) MarshalJSON() ([]byte, error) {
@@ -4329,45 +4143,32 @@ func NewExpiredLicense() *ExpiredLicense {
 Response object containing feature details like name, description, license type and category mapping and others.
 */
 type Feature struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	LicenseCategory *LicenseCategory `json:"licenseCategory,omitempty"`
-
-	LicenseSubCategory *SubCategory `json:"licenseSubCategory,omitempty"`
-
-	LicenseType *LicenseType `json:"licenseType,omitempty"`
+	*/ExtId            *string          `json:"extId,omitempty"`
+	LicenseCategory    *LicenseCategory `json:"licenseCategory,omitempty"`
+	LicenseSubCategory *SubCategory     `json:"licenseSubCategory,omitempty"`
+	LicenseType        *LicenseType     `json:"licenseType,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of feature like dp_recovery, dp_backup_tiering.
-	*/
-	Name *string `json:"name,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
+	*/Name *string `json:"name,omitempty"`
+	Scope  *Scope  `json:"scope,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 
-	 */
-	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
+	 */ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
 	/*
 	  Value of feature, it could be true, false or integer.
-	*/
-	Value *OneOfFeatureValue `json:"value,omitempty"`
-
-	ValueType *ValueType `json:"valueType,omitempty"`
+	*/Value   *OneOfFeatureValue `json:"value,omitempty"`
+	ValueType *ValueType         `json:"valueType,omitempty"`
 }
 
 func (p *Feature) MarshalJSON() ([]byte, error) {
@@ -4515,23 +4316,18 @@ func (p *Feature) SetValue(v interface{}) error {
 Model for capturing feature details.
 */
 type FeatureDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for feature description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Attribute for capturing feature id like VULCAN, APP_MONITORING.
-	*/
-	FeatureId *string `json:"featureId,omitempty"`
+	*/FeatureId *string `json:"featureId,omitempty"`
 	/*
 	  Attribute for capturing feature name like Application Monitoring.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *FeatureDetail) MarshalJSON() ([]byte, error) {
@@ -4623,43 +4419,30 @@ func NewFeatureDetail() *FeatureDetail {
 }
 
 type FeatureProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	LicenseCategory *LicenseCategory `json:"licenseCategory,omitempty"`
-
-	LicenseSubCategory *SubCategory `json:"licenseSubCategory,omitempty"`
-
-	LicenseType *LicenseType `json:"licenseType,omitempty"`
+	*/ExtId            *string          `json:"extId,omitempty"`
+	LicenseCategory    *LicenseCategory `json:"licenseCategory,omitempty"`
+	LicenseSubCategory *SubCategory     `json:"licenseSubCategory,omitempty"`
+	LicenseType        *LicenseType     `json:"licenseType,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of feature like dp_recovery, dp_backup_tiering.
-	*/
-	Name *string `json:"name,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
+	*/Name *string `json:"name,omitempty"`
+	Scope  *Scope  `json:"scope,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId              *string `json:"tenantId,omitempty"`
 	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
 	/*
 	  Value of feature, it could be true, false or integer.
-	*/
-	Value *OneOfFeatureProjectionValue `json:"value,omitempty"`
-
-	ValueType *ValueType `json:"valueType,omitempty"`
+	*/Value   *OneOfFeatureProjectionValue `json:"value,omitempty"`
+	ValueType *ValueType                   `json:"valueType,omitempty"`
 }
 
 func (p *FeatureProjection) MarshalJSON() ([]byte, error) {
@@ -4786,30 +4569,24 @@ func NewFeatureProjection() *FeatureProjection {
 Model capturing feature info and associated clusters.
 */
 type FeatureViolation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Description of entity for which feature violation is thrown.
 	Examples: 1) Vm with uuid 000604af-3aa4-9cfe-1c6a-ac1f6b357fb7.
 	          2) Storage Container bucket-data-prod
 	          3) Protection Domain pd_prod with Application consistency group prod.
-	*/
-	AffectedEntity *string `json:"affectedEntity,omitempty"`
+	*/AffectedEntity *string `json:"affectedEntity,omitempty"`
 	/*
 	  Attribute for feature description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Attribute for capturing feature id like VULCAN, APP_MONITORING.
-	*/
-	FeatureId *string `json:"featureId,omitempty"`
+	*/FeatureId *string `json:"featureId,omitempty"`
 	/*
 	  Attribute for capturing feature name like Application Monitoring.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *FeatureViolation) MarshalJSON() ([]byte, error) {
@@ -4908,19 +4685,14 @@ func NewFeatureViolation() *FeatureViolation {
 REST response for all response codes in API path /licensing/v4.4/config/license-keys/{extId} Get operation
 */
 type GetLicenseKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLicenseKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLicenseKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetLicenseKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -5036,19 +4808,14 @@ func (p *GetLicenseKeyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/settings/{extId} Get operation
 */
 type GetSettingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSettingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSettingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetSettingApiResponse) MarshalJSON() ([]byte, error) {
@@ -5164,53 +4931,38 @@ func (p *GetSettingApiResponse) SetData(v interface{}) error {
 Model containing license details like id, type, category, sub-category, scope and others.
 */
 type License struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
+	Category       *LicenseCategory       `json:"category,omitempty"`
 	/*
 	  Array containing information about the clusters where these licenses are used.
-	*/
-	ConsumptionDetails []Consumption `json:"consumptionDetails,omitempty"`
+	*/ConsumptionDetails []Consumption `json:"consumptionDetails,omitempty"`
 	/*
 	  Indicates the expiration date of the license.
-	*/
-	ExpiryDate *time.Time `json:"expiryDate,omitempty"`
+	*/ExpiryDate *time.Time `json:"expiryDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
+	Meter   *Meter            `json:"meter,omitempty"`
 	/*
 	  Indicates name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Total quantity of license consumed.
-	*/
-	Quantity *float64 `json:"quantity,omitempty"`
+	*/Quantity *float64 `json:"quantity,omitempty"`
 	/*
 	  Attribute for capturing salesforce generated license identifier e.g. LIC-XXX.
-	*/
-	SalesforceLicenseId *string `json:"salesforceLicenseId,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
-
-	SubCategory *SubCategory `json:"subCategory,omitempty"`
+	*/SalesforceLicenseId *string      `json:"salesforceLicenseId,omitempty"`
+	Scope                 *Scope       `json:"scope,omitempty"`
+	SubCategory           *SubCategory `json:"subCategory,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *LicenseType `json:"type,omitempty"`
 }
 
 func (p *License) MarshalJSON() ([]byte, error) {
@@ -5720,61 +5472,44 @@ func (e LicenseClass) Ref() *LicenseClass {
 Model for capturing license key detail attributes.
 */
 type LicenseKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Expansion attribute used for fetching the license key assignment details.
-	*/
-	AssignmentDetails []ClusterLicenseKeyMapping `json:"assignmentDetails,omitempty"`
+	*/AssignmentDetails []ClusterLicenseKeyMapping `json:"assignmentDetails,omitempty"`
 	/*
 	  Expansion attribute capturing list of associated keys with details.
-	*/
-	AssociationDetails []LicenseKeyAssociation `json:"associationDetails,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
-
-	EnforcementPolicy *EnforcementPolicy `json:"enforcementPolicy,omitempty"`
+	*/AssociationDetails []LicenseKeyAssociation `json:"associationDetails,omitempty"`
+	Category             *LicenseCategory        `json:"category,omitempty"`
+	EnforcementPolicy    *EnforcementPolicy      `json:"enforcementPolicy,omitempty"`
 	/*
 	  Attribute for capturing expiry date of the entitlement encoded in license key.
-	*/
-	EntitlementExpiryDate *time.Time `json:"entitlementExpiryDate,omitempty"`
+	*/EntitlementExpiryDate *time.Time `json:"entitlementExpiryDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Attribute for capturing groupId associated with this license key.
-	*/
-	GroupId *string `json:"groupId,omitempty"`
+	*/GroupId *string `json:"groupId,omitempty"`
 	/*
 	  Attribute for capturing license key.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
+	Meter   *Meter            `json:"meter,omitempty"`
 	/*
 	  Attribute for capturing license key quantity.
-	*/
-	Quantity *float64 `json:"quantity,omitempty"`
-
+	*/Quantity  *float64               `json:"quantity,omitempty"`
 	SubCategory *LicenseKeySubCategory `json:"subCategory,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *LicenseType `json:"type,omitempty"`
 	/*
 	  Attribute for capturing validation data.
-	*/
-	ValidationDetail *string `json:"validationDetail,omitempty"`
+	*/ValidationDetail *string `json:"validationDetail,omitempty"`
 }
 
 func (p *LicenseKey) MarshalJSON() ([]byte, error) {
@@ -5992,19 +5727,15 @@ func NewLicenseKey() *LicenseKey {
 Model for capturing license key cluster mapping.
 */
 type LicenseKeyAssignment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing the cluster external identifier.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Attribute for capturing array of license key mappings.
-	*/
-	LicenseKeyMappings []LicenseKeyMapping `json:"licenseKeyMappings,omitempty"`
+	*/LicenseKeyMappings []LicenseKeyMapping `json:"licenseKeyMappings,omitempty"`
 }
 
 func (p *LicenseKeyAssignment) MarshalJSON() ([]byte, error) {
@@ -6095,15 +5826,12 @@ func NewLicenseKeyAssignment() *LicenseKeyAssignment {
 Payload containing array of key association with clusters for assign license key operation.
 */
 type LicenseKeyAssignmentSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Model containing cluster identifier, key identifier and associated quantity.
-	*/
-	LicenseKeyAssignments []LicenseKeyAssignment `json:"licenseKeyAssignments"`
+	  Model containing cluster identifier, key identifier and associated quantity. (Required)
+	*/LicenseKeyAssignments []LicenseKeyAssignment `json:"licenseKeyAssignments"`
 }
 
 func (p *LicenseKeyAssignmentSpec) MarshalJSON() ([]byte, error) {
@@ -6197,22 +5925,18 @@ func NewLicenseKeyAssignmentSpec() *LicenseKeyAssignmentSpec {
 Model for capturing license keys association details.
 */
 type LicenseKeyAssociation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Attribute for capturing linked license key in the association.
-	*/
-	AssociatedKey *string `json:"associatedKey"`
-
+	  Attribute for capturing linked license key in the association. (Required)
+	*/AssociatedKey *string `json:"associatedKey"`
+	// (Required)
 	AssociationType *AssociationType `json:"associationType"`
 	/*
 	  Attribute for capturing primary license key in the association.
-	*/
-	BaseKey *string `json:"baseKey,omitempty"`
-
+	*/BaseKey *string `json:"baseKey,omitempty"`
+	// (Required)
 	ReclaimType *ReclaimType `json:"reclaimType"`
 }
 
@@ -6320,22 +6044,18 @@ func NewLicenseKeyAssociation() *LicenseKeyAssociation {
 }
 
 type LicenseKeyAssociationProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Attribute for capturing linked license key in the association.
-	*/
-	AssociatedKey *string `json:"associatedKey"`
-
+	  Attribute for capturing linked license key in the association. (Required)
+	*/AssociatedKey *string `json:"associatedKey"`
+	// (Required)
 	AssociationType *AssociationType `json:"associationType"`
 	/*
 	  Attribute for capturing primary license key in the association.
-	*/
-	BaseKey *string `json:"baseKey,omitempty"`
-
+	*/BaseKey *string `json:"baseKey,omitempty"`
+	// (Required)
 	ReclaimType *ReclaimType `json:"reclaimType"`
 }
 
@@ -6446,19 +6166,15 @@ func NewLicenseKeyAssociationProjection() *LicenseKeyAssociationProjection {
 Model for capturing license key and quantity mapping.
 */
 type LicenseKeyMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing the license key.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Attribute for capturing quantity used.
-	*/
-	QuantityUsed *float64 `json:"quantityUsed,omitempty"`
+	*/QuantityUsed *float64 `json:"quantityUsed,omitempty"`
 }
 
 func (p *LicenseKeyMapping) MarshalJSON() ([]byte, error) {
@@ -6546,65 +6262,46 @@ func NewLicenseKeyMapping() *LicenseKeyMapping {
 }
 
 type LicenseKeyProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Expansion attribute used for fetching the license key assignment details.
-	*/
-	AssignmentDetails []ClusterLicenseKeyMapping `json:"assignmentDetails,omitempty"`
+	*/AssignmentDetails []ClusterLicenseKeyMapping `json:"assignmentDetails,omitempty"`
 	/*
 	  Expansion attribute capturing list of associated keys with details.
-	*/
-	AssociationDetails []LicenseKeyAssociation `json:"associationDetails,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
-
+	*/AssociationDetails               []LicenseKeyAssociation              `json:"associationDetails,omitempty"`
+	Category                           *LicenseCategory                     `json:"category,omitempty"`
 	ClusterLicenseKeyMappingProjection []ClusterLicenseKeyMappingProjection `json:"clusterLicenseKeyMappingProjection,omitempty"`
-
-	EnforcementPolicy *EnforcementPolicy `json:"enforcementPolicy,omitempty"`
+	EnforcementPolicy                  *EnforcementPolicy                   `json:"enforcementPolicy,omitempty"`
 	/*
 	  Attribute for capturing expiry date of the entitlement encoded in license key.
-	*/
-	EntitlementExpiryDate *time.Time `json:"entitlementExpiryDate,omitempty"`
+	*/EntitlementExpiryDate *time.Time `json:"entitlementExpiryDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Attribute for capturing groupId associated with this license key.
-	*/
-	GroupId *string `json:"groupId,omitempty"`
+	*/GroupId *string `json:"groupId,omitempty"`
 	/*
 	  Attribute for capturing license key.
-	*/
-	Key *string `json:"key,omitempty"`
-
+	*/Key                           *string                           `json:"key,omitempty"`
 	LicenseKeyAssociationProjection []LicenseKeyAssociationProjection `json:"licenseKeyAssociationProjection,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
+	Meter   *Meter            `json:"meter,omitempty"`
 	/*
 	  Attribute for capturing license key quantity.
-	*/
-	Quantity *float64 `json:"quantity,omitempty"`
-
+	*/Quantity  *float64               `json:"quantity,omitempty"`
 	SubCategory *LicenseKeySubCategory `json:"subCategory,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *LicenseType `json:"type,omitempty"`
 	/*
 	  Attribute for capturing validation data.
-	*/
-	ValidationDetail *string `json:"validationDetail,omitempty"`
+	*/ValidationDetail *string `json:"validationDetail,omitempty"`
 }
 
 func (p *LicenseKeyProjection) MarshalJSON() ([]byte, error) {
@@ -6912,55 +6609,39 @@ func (e LicenseKeySubCategory) Ref() *LicenseKeySubCategory {
 }
 
 type LicenseProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *LicenseCategory `json:"category,omitempty"`
+	Category       *LicenseCategory       `json:"category,omitempty"`
 	/*
 	  Array containing information about the clusters where these licenses are used.
-	*/
-	ConsumptionDetails []Consumption `json:"consumptionDetails,omitempty"`
-
+	*/ConsumptionDetails  []Consumption           `json:"consumptionDetails,omitempty"`
 	ConsumptionProjection []ConsumptionProjection `json:"consumptionProjection,omitempty"`
 	/*
 	  Indicates the expiration date of the license.
-	*/
-	ExpiryDate *time.Time `json:"expiryDate,omitempty"`
+	*/ExpiryDate *time.Time `json:"expiryDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	Meter *Meter `json:"meter,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
+	Meter   *Meter            `json:"meter,omitempty"`
 	/*
 	  Indicates name of the license. Possible values could be NCI Pro, NCM Ultimate.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Total quantity of license consumed.
-	*/
-	Quantity *float64 `json:"quantity,omitempty"`
+	*/Quantity *float64 `json:"quantity,omitempty"`
 	/*
 	  Attribute for capturing salesforce generated license identifier e.g. LIC-XXX.
-	*/
-	SalesforceLicenseId *string `json:"salesforceLicenseId,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
-
-	SubCategory *SubCategory `json:"subCategory,omitempty"`
+	*/SalesforceLicenseId *string      `json:"salesforceLicenseId,omitempty"`
+	Scope                 *Scope       `json:"scope,omitempty"`
+	SubCategory           *SubCategory `json:"subCategory,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *LicenseType `json:"type,omitempty"`
+	*/TenantId *string      `json:"tenantId,omitempty"`
+	Type       *LicenseType `json:"type,omitempty"`
 }
 
 func (p *LicenseProjection) MarshalJSON() ([]byte, error) {
@@ -7171,21 +6852,16 @@ func NewLicenseProjection() *LicenseProjection {
 Model for capturing seamless licensing action attributes.
 */
 type LicenseStateSyncSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing affected cluster IDs.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
 	  Attribute for capturing the entitlement names like NCM_PRO, AOS_PRO and others.
-	*/
-	EntitlementNames []string `json:"entitlementNames,omitempty"`
-
-	Operation *SyncOperationType `json:"operation,omitempty"`
+	*/EntitlementNames []string           `json:"entitlementNames,omitempty"`
+	Operation          *SyncOperationType `json:"operation,omitempty"`
 }
 
 func (p *LicenseStateSyncSpec) MarshalJSON() ([]byte, error) {
@@ -7491,19 +7167,14 @@ func (e LicenseType) Ref() *LicenseType {
 REST response for all response codes in API path /licensing/v4.4/config/allowances Get operation
 */
 type ListAllowancesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListAllowancesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListAllowancesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *ListAllowancesApiResponse) MarshalJSON() ([]byte, error) {
@@ -7619,19 +7290,14 @@ func (p *ListAllowancesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/compliances Get operation
 */
 type ListCompliancesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCompliancesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCompliancesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListCompliancesApiResponse) MarshalJSON() ([]byte, error) {
@@ -7747,19 +7413,14 @@ func (p *ListCompliancesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/entitlements Get operation
 */
 type ListEntitlementsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListEntitlementsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListEntitlementsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListEntitlementsApiResponse) MarshalJSON() ([]byte, error) {
@@ -7875,19 +7536,14 @@ func (p *ListEntitlementsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/features Get operation
 */
 type ListFeaturesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListFeaturesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListFeaturesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListFeaturesApiResponse) MarshalJSON() ([]byte, error) {
@@ -8003,19 +7659,14 @@ func (p *ListFeaturesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/license-keys Get operation
 */
 type ListLicenseKeysApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLicenseKeysApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLicenseKeysApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListLicenseKeysApiResponse) MarshalJSON() ([]byte, error) {
@@ -8131,19 +7782,14 @@ func (p *ListLicenseKeysApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/licenses Get operation
 */
 type ListLicensesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLicensesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLicensesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListLicensesApiResponse) MarshalJSON() ([]byte, error) {
@@ -8259,19 +7905,14 @@ func (p *ListLicensesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/reclaim-license-tokens Get operation
 */
 type ListReclaimLicenseTokensApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListReclaimLicenseTokensApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListReclaimLicenseTokensApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ListReclaimLicenseTokensApiResponse) MarshalJSON() ([]byte, error) {
@@ -8387,19 +8028,14 @@ func (p *ListReclaimLicenseTokensApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/recommendations Get operation
 */
 type ListRecommendationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRecommendationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRecommendationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListRecommendationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -8515,19 +8151,14 @@ func (p *ListRecommendationsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/settings Get operation
 */
 type ListSettingsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSettingsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSettingsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListSettingsApiResponse) MarshalJSON() ([]byte, error) {
@@ -8643,19 +8274,14 @@ func (p *ListSettingsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /licensing/v4.4/config/violations Get operation
 */
 type ListViolationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListViolationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListViolationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *ListViolationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -8771,19 +8397,15 @@ func (p *ListViolationsApiResponse) SetData(v interface{}) error {
 Model representing license and cluster logical versions.
 */
 type LogicalVersion struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates cluster logical version. This is used to keep cluster and license portal in sync.
-	*/
-	ClusterVersion *int `json:"clusterVersion,omitempty"`
+	*/ClusterVersion *int `json:"clusterVersion,omitempty"`
 	/*
 	  Indicates license logical version. This is also used to keep cluster and license portal in sync.
-	*/
-	LicenseVersion *int `json:"licenseVersion,omitempty"`
+	*/LicenseVersion *int `json:"licenseVersion,omitempty"`
 }
 
 func (p *LogicalVersion) MarshalJSON() ([]byte, error) {
@@ -9068,23 +8690,18 @@ func (e OperationType) Ref() *OperationType {
 Response object containing portal setting attributes.
 */
 type PortalSetting struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Authentication token attribute that is used to fetch keyId and apiKey.
-	*/
-	AuthToken *string `json:"authToken,omitempty"`
+	*/AuthToken *string `json:"authToken,omitempty"`
 	/*
 	  Attribute for capturing the endpoint URL. This URL is used for creation of the API Key.
-	*/
-	EndpointUrl *string `json:"endpointUrl,omitempty"`
+	*/EndpointUrl *string `json:"endpointUrl,omitempty"`
 	/*
-	  Attribute stating whether portal setting is active or not.
-	*/
-	IsEnabled *bool `json:"isEnabled"`
+	  Attribute stating whether portal setting is active or not. (Required)
+	*/IsEnabled *bool `json:"isEnabled"`
 }
 
 func (p *PortalSetting) MarshalJSON() ([]byte, error) {
@@ -9265,25 +8882,18 @@ func (e PostPaidCategory) Ref() *PostPaidCategory {
 Model for capturing postpaid configuration.
 */
 type PostPaidConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BillingPlan *BillingPlan `json:"billingPlan,omitempty"`
-
-	Category *PostPaidCategory `json:"category,omitempty"`
-
-	ConsumptionType *ConsumptionType `json:"consumptionType,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	BillingPlan     *BillingPlan           `json:"billingPlan,omitempty"`
+	Category        *PostPaidCategory      `json:"category,omitempty"`
+	ConsumptionType *ConsumptionType       `json:"consumptionType,omitempty"`
 	/*
 	  Attribute for postpaid configuration identifier.
-	*/
-	Id *string `json:"id,omitempty"`
+	*/Id *string `json:"id,omitempty"`
 	/*
 	  Indicates whether pulse data collection is required.
-	*/
-	IsPulseRequired *bool `json:"isPulseRequired,omitempty"`
+	*/IsPulseRequired *bool `json:"isPulseRequired,omitempty"`
 }
 
 func (p *PostPaidConfig) MarshalJSON() ([]byte, error) {
@@ -9489,19 +9099,14 @@ func (e ProductName) Ref() *ProductName {
 REST response for all response codes in API path /licensing/v4.4/config/license-keys/{extId}/$actions/reclaim Post operation
 */
 type ReclaimLicenseKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfReclaimLicenseKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfReclaimLicenseKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ReclaimLicenseKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -9617,15 +9222,12 @@ func (p *ReclaimLicenseKeyApiResponse) SetData(v interface{}) error {
 Model for capturing attributes required for reclaim.
 */
 type ReclaimLicenseKeySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Attribute for capturing license key quantity for reclaim.
-	*/
-	Quantity *int `json:"quantity"`
+	  Attribute for capturing license key quantity for reclaim. (Required)
+	*/Quantity *int `json:"quantity"`
 }
 
 func (p *ReclaimLicenseKeySpec) MarshalJSON() ([]byte, error) {
@@ -9719,39 +9321,30 @@ func NewReclaimLicenseKeySpec() *ReclaimLicenseKeySpec {
 Model for reclaim license token.
 */
 type ReclaimLicenseToken struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Attribute for license key being reclaimed.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Attribute for capturing reclaimed quantity.
-	*/
-	Quantity *int `json:"quantity,omitempty"`
+	*/Quantity *int `json:"quantity,omitempty"`
 	/*
 	  Attribute for capturing reclaim token creation date.
-	*/
-	ReclaimDate *time.Time `json:"reclaimDate,omitempty"`
+	*/ReclaimDate *time.Time `json:"reclaimDate,omitempty"`
 	/*
 	  Attribute capturing reclaim token generated.
-	*/
-	ReclaimToken *string `json:"reclaimToken,omitempty"`
+	*/ReclaimToken *string `json:"reclaimToken,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ReclaimLicenseToken) MarshalJSON() ([]byte, error) {
@@ -9910,39 +9503,30 @@ func NewReclaimLicenseToken() *ReclaimLicenseToken {
 }
 
 type ReclaimLicenseTokenProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Attribute for license key being reclaimed.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Attribute for capturing reclaimed quantity.
-	*/
-	Quantity *int `json:"quantity,omitempty"`
+	*/Quantity *int `json:"quantity,omitempty"`
 	/*
 	  Attribute for capturing reclaim token creation date.
-	*/
-	ReclaimDate *time.Time `json:"reclaimDate,omitempty"`
+	*/ReclaimDate *time.Time `json:"reclaimDate,omitempty"`
 	/*
 	  Attribute capturing reclaim token generated.
-	*/
-	ReclaimToken *string `json:"reclaimToken,omitempty"`
+	*/ReclaimToken *string `json:"reclaimToken,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ReclaimLicenseTokenProjection) MarshalJSON() ([]byte, error) {
@@ -10183,27 +9767,21 @@ func (e ReclaimType) Ref() *ReclaimType {
 Model for capturing recommendation response.
 */
 type Recommendation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Array containing recommendations for the cluster and its associated licenses.
-	*/
-	Details []RecommendationDetail `json:"details,omitempty"`
+	*/Details []RecommendationDetail `json:"details,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Recommendation) MarshalJSON() ([]byte, error) {
@@ -10302,27 +9880,20 @@ func NewRecommendation() *Recommendation {
 Model for capturing recommendation details for the cluster and its corresponding licenses.
 */
 type RecommendationDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing comments regarding the recommendation like cluster over licensed and others.
-	*/
-	Comment *string `json:"comment,omitempty"`
+	*/Comment *string `json:"comment,omitempty"`
 	/*
 	  Attribute for capturing the license expiration date.
-	*/
-	LicenseExpiryDate *time.Time `json:"licenseExpiryDate,omitempty"`
+	*/LicenseExpiryDate *time.Time `json:"licenseExpiryDate,omitempty"`
 	/*
 	  Attribute for capturing the license ID.
-	*/
-	LicenseId *string `json:"licenseId,omitempty"`
-
-	Operation *OperationType `json:"operation,omitempty"`
-
-	Scope *RecommendationScope `json:"scope,omitempty"`
+	*/LicenseId *string              `json:"licenseId,omitempty"`
+	Operation   *OperationType       `json:"operation,omitempty"`
+	Scope       *RecommendationScope `json:"scope,omitempty"`
 }
 
 func (p *RecommendationDetail) MarshalJSON() ([]byte, error) {
@@ -10711,29 +10282,21 @@ func (e Scope) Ref() *Scope {
 Model for capturing Service details.
 */
 type Service struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing the list of enforcement actions corresponding to this service.
-	*/
-	EnforcementActions []EnforcementActions `json:"enforcementActions,omitempty"`
-
-	EnforcementLevel *EnforcementLevel `json:"enforcementLevel,omitempty"`
+	*/EnforcementActions []EnforcementActions `json:"enforcementActions,omitempty"`
+	EnforcementLevel     *EnforcementLevel    `json:"enforcementLevel,omitempty"`
 	/*
 	  Attribute for capturing the whether the service is compliant.
-	*/
-	IsCompliant *bool `json:"isCompliant,omitempty"`
-
-	LicenseType *LicenseType `json:"licenseType,omitempty"`
-
-	Name *ProductName `json:"name,omitempty"`
+	*/IsCompliant *bool        `json:"isCompliant,omitempty"`
+	LicenseType   *LicenseType `json:"licenseType,omitempty"`
+	Name          *ProductName `json:"name,omitempty"`
 	/*
 	  Attribute for capturing the list of violations corresponding to this service.
-	*/
-	Violations []ServiceViolation `json:"violations,omitempty"`
+	*/Violations []ServiceViolation `json:"violations,omitempty"`
 }
 
 func (p *Service) MarshalJSON() ([]byte, error) {
@@ -10837,29 +10400,21 @@ func NewService() *Service {
 }
 
 type ServiceProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing the list of enforcement actions corresponding to this service.
-	*/
-	EnforcementActions []EnforcementActions `json:"enforcementActions,omitempty"`
-
-	EnforcementLevel *EnforcementLevel `json:"enforcementLevel,omitempty"`
+	*/EnforcementActions []EnforcementActions `json:"enforcementActions,omitempty"`
+	EnforcementLevel     *EnforcementLevel    `json:"enforcementLevel,omitempty"`
 	/*
 	  Attribute for capturing the whether the service is compliant.
-	*/
-	IsCompliant *bool `json:"isCompliant,omitempty"`
-
-	LicenseType *LicenseType `json:"licenseType,omitempty"`
-
-	Name *ProductName `json:"name,omitempty"`
+	*/IsCompliant *bool        `json:"isCompliant,omitempty"`
+	LicenseType   *LicenseType `json:"licenseType,omitempty"`
+	Name          *ProductName `json:"name,omitempty"`
 	/*
 	  Attribute for capturing the list of violations corresponding to this service.
-	*/
-	Violations []ServiceViolation `json:"violations,omitempty"`
+	*/Violations []ServiceViolation `json:"violations,omitempty"`
 }
 
 func (p *ServiceProjection) MarshalJSON() ([]byte, error) {
@@ -10966,17 +10521,13 @@ func NewServiceProjection() *ServiceProjection {
 Model for capturing Violation details for compliance.
 */
 type ServiceViolation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute for capturing the start date of violation.
-	*/
-	StartDate *time.Time `json:"startDate,omitempty"`
-
-	Type *ServiceViolationType `json:"type,omitempty"`
+	*/StartDate *time.Time            `json:"startDate,omitempty"`
+	Type        *ServiceViolationType `json:"type,omitempty"`
 }
 
 func (p *ServiceViolation) MarshalJSON() ([]byte, error) {
@@ -11190,55 +10741,40 @@ func (e ServiceViolationType) Ref() *ServiceViolationType {
 Response object containing setting details.
 */
 type Setting struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EnforcementPolicy *EnforcementPolicy `json:"enforcementPolicy,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	EnforcementPolicy *EnforcementPolicy     `json:"enforcementPolicy,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  True value indicates that user is allowed to use non compliant features.
-	*/
-	HasNonCompliantFeatures *bool `json:"hasNonCompliantFeatures,omitempty"`
+	*/HasNonCompliantFeatures *bool `json:"hasNonCompliantFeatures,omitempty"`
 	/*
 	  Indicates whether ultimate trial is active or not.
-	*/
-	HasUltimateTrialEnded *bool `json:"hasUltimateTrialEnded,omitempty"`
+	*/HasUltimateTrialEnded *bool `json:"hasUltimateTrialEnded,omitempty"`
 	/*
 	  Used to enable and disable NCC license checks.
-	*/
-	IsLicenseCheckDisabled *bool `json:"isLicenseCheckDisabled,omitempty"`
+	*/IsLicenseCheckDisabled *bool `json:"isLicenseCheckDisabled,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  True value indicates that cluster summary file is downloaded but license summary file is not uplaoded.
-	*/
-	IsStandby *bool `json:"isStandby,omitempty"`
-
+	*/IsStandby  *bool         `json:"isStandby,omitempty"`
 	LicenseClass *LicenseClass `json:"licenseClass,omitempty"`
 	/*
 	  License key applied to dark site clusters.
-	*/
-	LicenseKey *string `json:"licenseKey,omitempty"`
+	*/LicenseKey *string `json:"licenseKey,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	LogicalVersion *LogicalVersion `json:"logicalVersion,omitempty"`
-
-	PostPaidConfig *PostPaidConfig `json:"postPaidConfig,omitempty"`
+	*/Links        []import2.ApiLink `json:"links,omitempty"`
+	LogicalVersion *LogicalVersion   `json:"logicalVersion,omitempty"`
+	PostPaidConfig *PostPaidConfig   `json:"postPaidConfig,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Setting) MarshalJSON() ([]byte, error) {
@@ -11536,19 +11072,14 @@ func (e SubCategory) Ref() *SubCategory {
 REST response for all response codes in API path /licensing/v4.4/config/$actions/sync-license-state Post operation
 */
 type SyncLicenseStateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfSyncLicenseStateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfSyncLicenseStateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *SyncLicenseStateApiResponse) MarshalJSON() ([]byte, error) {
@@ -11767,36 +11298,27 @@ func (e SyncOperationType) Ref() *SyncOperationType {
 Model containing trial information
 */
 type Trial struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *TrialCategory `json:"category,omitempty"`
+	Category       *TrialCategory         `json:"category,omitempty"`
 	/*
 	  End date of the trial.
-	*/
-	EndDate *time.Time `json:"endDate,omitempty"`
+	*/EndDate *time.Time `json:"endDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Start date of the trial.
-	*/
-	StartDate *time.Time `json:"startDate,omitempty"`
-
-	Status *TrialStatus `json:"status,omitempty"`
+	*/StartDate *time.Time   `json:"startDate,omitempty"`
+	Status      *TrialStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *TrialType `json:"type"`
 }
 
@@ -12053,36 +11575,27 @@ func (e TrialCategory) Ref() *TrialCategory {
 }
 
 type TrialProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Category *TrialCategory `json:"category,omitempty"`
+	Category       *TrialCategory         `json:"category,omitempty"`
 	/*
 	  End date of the trial.
-	*/
-	EndDate *time.Time `json:"endDate,omitempty"`
+	*/EndDate *time.Time `json:"endDate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Start date of the trial.
-	*/
-	StartDate *time.Time `json:"startDate,omitempty"`
-
-	Status *TrialStatus `json:"status,omitempty"`
+	*/StartDate *time.Time   `json:"startDate,omitempty"`
+	Status      *TrialStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *TrialType `json:"type"`
 }
 
@@ -12421,19 +11934,14 @@ func (e TrialType) Ref() *TrialType {
 REST response for all response codes in API path /licensing/v4.4/config/$actions/upload-license-summary-file Post operation
 */
 type UploadLicenseSummaryFileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUploadLicenseSummaryFileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUploadLicenseSummaryFileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *UploadLicenseSummaryFileApiResponse) MarshalJSON() ([]byte, error) {
@@ -12628,39 +12136,30 @@ func (e ValueType) Ref() *ValueType {
 Response object containing cluster and associated features violations.
 */
 type Violation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of capacity violations. Capacity violations are thrown when user has not applied licenses to extended capacity. Example: Cluster is expanded to have new nodes which are not licensed.
-	*/
-	CapacityViolations []CapacityViolation `json:"capacityViolations,omitempty"`
+	*/CapacityViolations []CapacityViolation `json:"capacityViolations,omitempty"`
 	/*
 	  List of expired licenses for a cluster. Such licenses need to be replaced in order for the cluster to function properly.
-	*/
-	ExpiredLicenses []ExpiredLicense `json:"expiredLicenses,omitempty"`
+	*/ExpiredLicenses []ExpiredLicense `json:"expiredLicenses,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of features which are being used by cluster without applying necessary licenses. Feature violations can be resolved by applying necessary licenses.
-	*/
-	FeatureViolations []FeatureViolation `json:"featureViolations,omitempty"`
+	*/FeatureViolations []FeatureViolation `json:"featureViolations,omitempty"`
 	/*
 	  True value indicates cluster UUID represents Prism Central otherwise Prism Element.
-	*/
-	IsMulticluster *bool `json:"isMulticluster,omitempty"`
+	*/IsMulticluster *bool `json:"isMulticluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Violation) MarshalJSON() ([]byte, error) {

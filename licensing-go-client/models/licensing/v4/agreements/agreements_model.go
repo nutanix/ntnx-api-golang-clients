@@ -1,7 +1,7 @@
 /*
  * Generated file models/licensing/v4/agreements/agreements_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Licensing APIs
  *
@@ -27,16 +27,13 @@ import (
 Model containing the EULA acceptance details.
 */
 type Acceptance struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Date-time at which EULA was accepted.
-	*/
-	AcceptanceTime *time.Time `json:"acceptanceTime,omitempty"`
-
+	*/AcceptanceTime *time.Time `json:"acceptanceTime,omitempty"`
+	// (Required)
 	AcceptedBy *EndUser `json:"acceptedBy"`
 }
 
@@ -135,19 +132,14 @@ func NewAcceptance() *Acceptance {
 REST response for all response codes in API path /licensing/v4.4/agreements/eula/$actions/add-user Post operation
 */
 type AddUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAddUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAddUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *AddUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -263,27 +255,21 @@ func (p *AddUserApiResponse) SetData(v interface{}) error {
 Model containing the EULA User Details attributes.
 */
 type EndUser struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Company name of the user accepting the EULA.
-	*/
-	CompanyName *string `json:"companyName"`
+	  Company name of the user accepting the EULA. (Required)
+	*/CompanyName *string `json:"companyName"`
 	/*
-	  Job title of the user accepting the EULA.
-	*/
-	JobTitle *string `json:"jobTitle"`
+	  Job title of the user accepting the EULA. (Required)
+	*/JobTitle *string `json:"jobTitle"`
 	/*
-	  Login ID of the user accepting the EULA.
-	*/
-	LoginId *string `json:"loginId"`
+	  Login ID of the user accepting the EULA. (Required)
+	*/LoginId *string `json:"loginId"`
 	/*
-	  User name of the user accepting the EULA.
-	*/
-	UserName *string `json:"userName"`
+	  User name of the user accepting the EULA. (Required)
+	*/UserName *string `json:"userName"`
 }
 
 func (p *EndUser) MarshalJSON() ([]byte, error) {
@@ -395,43 +381,33 @@ func NewEndUser() *EndUser {
 Model containing the EULA info attributes.
 */
 type Eula struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of users accepting the EULA along with acceptance time for each.
-	*/
-	Acceptances []Acceptance `json:"acceptances,omitempty"`
+	*/Acceptances []Acceptance `json:"acceptances,omitempty"`
 	/*
-	  Textual contents of the end user license agreement.
-	*/
-	Content *string `json:"content"`
+	  Textual contents of the end user license agreement. (Required)
+	*/Content *string `json:"content"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether this is the current EULA of the cluster or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  EULA update time since epoch in ISO date time.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 	/*
-	  Version of the EULA.
-	*/
-	Version *string `json:"version"`
+	  Version of the EULA. (Required)
+	*/Version *string `json:"version"`
 }
 
 func (p *Eula) MarshalJSON() ([]byte, error) {
@@ -555,19 +531,14 @@ func NewEula() *Eula {
 REST response for all response codes in API path /licensing/v4.4/agreements/eula Get operation
 */
 type GetEulaApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetEulaApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetEulaApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetEulaApiResponse) MarshalJSON() ([]byte, error) {
