@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/images/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -26,22 +26,17 @@ import (
 )
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/placement-policies Post operation
+REST response for all response codes in API path /vmm/v4.4/images/config/placement-policies Post operation
 */
 type CreatePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreatePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreatePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *CreatePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -126,7 +121,7 @@ func NewCreatePlacementPolicyApiResponse() *CreatePlacementPolicyApiResponse {
 	p := new(CreatePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.CreatePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -154,22 +149,17 @@ func (p *CreatePlacementPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/rate-limit-policies Post operation
+REST response for all response codes in API path /vmm/v4.4/images/config/rate-limit-policies Post operation
 */
 type CreateRateLimitPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateRateLimitPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateRateLimitPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *CreateRateLimitPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -254,7 +244,7 @@ func NewCreateRateLimitPolicyApiResponse() *CreateRateLimitPolicyApiResponse {
 	p := new(CreateRateLimitPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.CreateRateLimitPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -282,22 +272,17 @@ func (p *CreateRateLimitPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/placement-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/images/config/placement-policies/{extId} Delete operation
 */
 type DeletePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeletePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeletePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *DeletePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -382,7 +367,7 @@ func NewDeletePlacementPolicyApiResponse() *DeletePlacementPolicyApiResponse {
 	p := new(DeletePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.DeletePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -410,22 +395,17 @@ func (p *DeletePlacementPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/rate-limit-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/images/config/rate-limit-policies/{extId} Delete operation
 */
 type DeleteRateLimitPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRateLimitPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRateLimitPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRateLimitPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -510,7 +490,7 @@ func NewDeleteRateLimitPolicyApiResponse() *DeleteRateLimitPolicyApiResponse {
 	p := new(DeleteRateLimitPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.DeleteRateLimitPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -538,31 +518,24 @@ func (p *DeleteRateLimitPolicyApiResponse) SetData(v interface{}) error {
 }
 
 type EffectiveRateLimitPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cluster external identifier.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  Cluster external identifier. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
-	  The external identifier of image rate limit policy.
-	*/
-	RateLimitExtId *string `json:"rateLimitExtId"`
+	  The external identifier of image rate limit policy. (Required)
+	*/RateLimitExtId *string `json:"rateLimitExtId"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *EffectiveRateLimitPolicy) MarshalJSON() ([]byte, error) {
@@ -664,7 +637,7 @@ func NewEffectiveRateLimitPolicy() *EffectiveRateLimitPolicy {
 	p := new(EffectiveRateLimitPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.EffectiveRateLimitPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -753,16 +726,13 @@ func (e EnforcementState) Ref() *EnforcementState {
 Category-based entity filter.
 */
 type Filter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Filter matches entities that have these categories attached.
-	*/
-	CategoryExtIds []string `json:"categoryExtIds"`
-
+	  Filter matches entities that have these categories attached. (Required)
+	*/CategoryExtIds []string `json:"categoryExtIds"`
+	// (Required)
 	Type *FilterMatchType `json:"type"`
 }
 
@@ -853,7 +823,7 @@ func NewFilter() *Filter {
 	p := new(Filter)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.Filter"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -939,22 +909,17 @@ func (e FilterMatchType) Ref() *FilterMatchType {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/placement-policies/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/images/config/placement-policies/{extId} Get operation
 */
 type GetPlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetPlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetPlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetPlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1039,7 +1004,7 @@ func NewGetPlacementPolicyApiResponse() *GetPlacementPolicyApiResponse {
 	p := new(GetPlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.GetPlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1067,22 +1032,17 @@ func (p *GetPlacementPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/rate-limit-policies/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/images/config/rate-limit-policies/{extId} Get operation
 */
 type GetRateLimitPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRateLimitPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRateLimitPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetRateLimitPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1167,7 +1127,7 @@ func NewGetRateLimitPolicyApiResponse() *GetRateLimitPolicyApiResponse {
 	p := new(GetRateLimitPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.GetRateLimitPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1195,22 +1155,17 @@ func (p *GetRateLimitPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/effective-rate-limit-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/images/config/effective-rate-limit-policies Get operation
 */
 type ListEffectiveRateLimitPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListEffectiveRateLimitPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListEffectiveRateLimitPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                        `json:"metadata,omitempty"`
 }
 
 func (p *ListEffectiveRateLimitPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -1295,7 +1250,7 @@ func NewListEffectiveRateLimitPoliciesApiResponse() *ListEffectiveRateLimitPolic
 	p := new(ListEffectiveRateLimitPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.ListEffectiveRateLimitPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1323,22 +1278,17 @@ func (p *ListEffectiveRateLimitPoliciesApiResponse) SetData(v interface{}) error
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/placement-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/images/config/placement-policies Get operation
 */
 type ListPlacementPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListPlacementPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListPlacementPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListPlacementPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -1423,7 +1373,7 @@ func NewListPlacementPoliciesApiResponse() *ListPlacementPoliciesApiResponse {
 	p := new(ListPlacementPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.ListPlacementPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1451,22 +1401,17 @@ func (p *ListPlacementPoliciesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/rate-limit-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/images/config/rate-limit-policies Get operation
 */
 type ListRateLimitPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRateLimitPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRateLimitPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListRateLimitPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -1551,7 +1496,7 @@ func NewListRateLimitPoliciesApiResponse() *ListRateLimitPoliciesApiResponse {
 	p := new(ListRateLimitPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.ListRateLimitPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1579,55 +1524,43 @@ func (p *ListRateLimitPoliciesApiResponse) SetData(v interface{}) error {
 }
 
 type PlacementPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ClusterEntityFilter *Filter `json:"clusterEntityFilter"`
 	/*
 	  Image placement policy creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  Description of the image placement policy.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description    *string           `json:"description,omitempty"`
 	EnforcementState *EnforcementState `json:"enforcementState,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	ImageEntityFilter *Filter `json:"imageEntityFilter"`
 	/*
 	  Last updated time of an image placement policy.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the image placement policy.
-	*/
-	Name *string `json:"name"`
+	  Name of the image placement policy. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  External identifier of the owner of the image placement policy.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Name of the owner of the image placement policy.
-	*/
-	OwnerName *string `json:"ownerName,omitempty"`
-
+	*/OwnerName *string `json:"ownerName,omitempty"`
+	// (Required)
 	PlacementType *PlacementType `json:"placementType"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *PlacementPolicy) MarshalJSON() ([]byte, error) {
@@ -1765,7 +1698,7 @@ func NewPlacementPolicy() *PlacementPolicy {
 	p := new(PlacementPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.PlacementPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1851,57 +1784,44 @@ func (e PlacementType) Ref() *PlacementType {
 }
 
 type RateLimitPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ClusterEntityFilter *Filter `json:"clusterEntityFilter"`
 	/*
 	  Image rate limit policy creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  Image rate limit policy specification.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Last updated time of an image rate limit policy.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  External identifier of the Prism Elements where a rate limit is the effective rate limit policy.
-	*/
-	MatchingClusterExtIds []string `json:"matchingClusterExtIds,omitempty"`
+	*/MatchingClusterExtIds []string `json:"matchingClusterExtIds,omitempty"`
 	/*
-	  Name of the image rate limit policy.
-	*/
-	Name *string `json:"name"`
+	  Name of the image rate limit policy. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  External identifier of the owner of the rate limit policy.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Name of the owner of the rate limit policy.
-	*/
-	OwnerName *string `json:"ownerName,omitempty"`
+	*/OwnerName *string `json:"ownerName,omitempty"`
 	/*
-	  Network bandwidth in KBps that the rate limited image operation can utilize.
-	*/
-	RateLimitKbps *int64 `json:"rateLimitKbps"`
+	  Network bandwidth in KBps that the rate limited image operation can utilize. (Required)
+	*/RateLimitKbps *int64 `json:"rateLimitKbps"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RateLimitPolicy) MarshalJSON() ([]byte, error) {
@@ -2033,29 +1953,24 @@ func NewRateLimitPolicy() *RateLimitPolicy {
 	p := new(RateLimitPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.RateLimitPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/placement-policies/{extId}/$actions/resume Post operation
+REST response for all response codes in API path /vmm/v4.4/images/config/placement-policies/{extId}/$actions/resume Post operation
 */
 type ResumePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfResumePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfResumePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ResumePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2140,7 +2055,7 @@ func NewResumePlacementPolicyApiResponse() *ResumePlacementPolicyApiResponse {
 	p := new(ResumePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.ResumePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2168,22 +2083,17 @@ func (p *ResumePlacementPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/placement-policies/{extId}/$actions/suspend Post operation
+REST response for all response codes in API path /vmm/v4.4/images/config/placement-policies/{extId}/$actions/suspend Post operation
 */
 type SuspendPlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfSuspendPlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfSuspendPlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *SuspendPlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2268,7 +2178,7 @@ func NewSuspendPlacementPolicyApiResponse() *SuspendPlacementPolicyApiResponse {
 	p := new(SuspendPlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.SuspendPlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2300,15 +2210,12 @@ Indicates whether the tasks running to enforce policy should be cancelled.
 These would be tasks to transfer and/or remove images to/from the cluster(s).
 */
 type SuspendPlacementPolicyConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Boolean to indicate whether tasks running to enforce the image placement policy should be suspended.
-	*/
-	ShouldCancelRunningTasks *bool `json:"shouldCancelRunningTasks,omitempty"`
+	*/ShouldCancelRunningTasks *bool `json:"shouldCancelRunningTasks,omitempty"`
 }
 
 func (p *SuspendPlacementPolicyConfig) MarshalJSON() ([]byte, error) {
@@ -2385,7 +2292,7 @@ func NewSuspendPlacementPolicyConfig() *SuspendPlacementPolicyConfig {
 	p := new(SuspendPlacementPolicyConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.SuspendPlacementPolicyConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldCancelRunningTasks = new(bool)
@@ -2395,22 +2302,17 @@ func NewSuspendPlacementPolicyConfig() *SuspendPlacementPolicyConfig {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/placement-policies/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/images/config/placement-policies/{extId} Put operation
 */
 type UpdatePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdatePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdatePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *UpdatePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2495,7 +2397,7 @@ func NewUpdatePlacementPolicyApiResponse() *UpdatePlacementPolicyApiResponse {
 	p := new(UpdatePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.UpdatePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2523,22 +2425,17 @@ func (p *UpdatePlacementPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/images/config/rate-limit-policies/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/images/config/rate-limit-policies/{extId} Put operation
 */
 type UpdateRateLimitPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateRateLimitPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateRateLimitPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *UpdateRateLimitPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2623,7 +2520,7 @@ func NewUpdateRateLimitPolicyApiResponse() *UpdateRateLimitPolicyApiResponse {
 	p := new(UpdateRateLimitPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.images.config.UpdateRateLimitPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

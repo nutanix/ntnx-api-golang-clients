@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/esxi/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -126,22 +126,17 @@ func (e AdapterType) Ref() *AdapterType {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/assign-owner Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/assign-owner Post operation
 */
 type AssignVmOwnerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssignVmOwnerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssignVmOwnerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *AssignVmOwnerApiResponse) MarshalJSON() ([]byte, error) {
@@ -226,7 +221,7 @@ func NewAssignVmOwnerApiResponse() *AssignVmOwnerApiResponse {
 	p := new(AssignVmOwnerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.AssignVmOwnerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -254,22 +249,17 @@ func (p *AssignVmOwnerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/associate-categories Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/associate-categories Post operation
 */
 type AssociateCategoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssociateCategoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssociateCategoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *AssociateCategoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -354,7 +344,7 @@ func NewAssociateCategoriesApiResponse() *AssociateCategoriesApiResponse {
 	p := new(AssociateCategoriesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.AssociateCategoriesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -385,12 +375,10 @@ func (p *AssociateCategoriesApiResponse) SetData(v interface{}) error {
 List of categories to be associated to the VM.
 */
 type AssociateVmCategoriesParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Categories []CategoryReference `json:"categories"`
 }
 
@@ -475,7 +463,7 @@ func NewAssociateVmCategoriesParams() *AssociateVmCategoriesParams {
 	p := new(AssociateVmCategoriesParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.AssociateVmCategoriesParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -485,15 +473,12 @@ func NewAssociateVmCategoriesParams() *AssociateVmCategoriesParams {
 Reference to a category.
 */
 type CategoryReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of an instance of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *CategoryReference) MarshalJSON() ([]byte, error) {
@@ -570,7 +555,7 @@ func NewCategoryReference() *CategoryReference {
 	p := new(CategoryReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.CategoryReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -580,27 +565,20 @@ func NewCategoryReference() *CategoryReference {
 Virtual Machine CD-ROM.
 */
 type CdRom struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackingInfo *CdRomBackingInfo `json:"backingInfo,omitempty"`
-
-	DiskAddress *CdRomAddress `json:"diskAddress,omitempty"`
+	BackingInfo    *CdRomBackingInfo      `json:"backingInfo,omitempty"`
+	DiskAddress    *CdRomAddress          `json:"diskAddress,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CdRom) MarshalJSON() ([]byte, error) {
@@ -693,7 +671,7 @@ func NewCdRom() *CdRom {
 	p := new(CdRom)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.CdRom"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -703,17 +681,13 @@ func NewCdRom() *CdRom {
 CD-ROM address.
 */
 type CdRomAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BusType *CdRomBusType `json:"busType,omitempty"`
+	BusType        *CdRomBusType          `json:"busType,omitempty"`
 	/*
 	  Device index on the bus. This field is ignored unless the bus details are specified.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 }
 
 func (p *CdRomAddress) MarshalJSON() ([]byte, error) {
@@ -794,7 +768,7 @@ func NewCdRomAddress() *CdRomAddress {
 	p := new(CdRomAddress)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.CdRomAddress"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -804,16 +778,12 @@ func NewCdRomAddress() *CdRomAddress {
 Storage provided by Nutanix ADSF.
 */
 type CdRomBackingInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM disk of type UUID.
-	*/
-	DiskExtId *string `json:"diskExtId,omitempty"`
-
+	*/DiskExtId      *string                   `json:"diskExtId,omitempty"`
 	StorageContainer *VmDiskContainerReference `json:"storageContainer,omitempty"`
 }
 
@@ -895,7 +865,7 @@ func NewCdRomBackingInfo() *CdRomBackingInfo {
 	p := new(CdRomBackingInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.CdRomBackingInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -984,15 +954,12 @@ func (e CdRomBusType) Ref() *CdRomBusType {
 Reference to a cluster.
 */
 type ClusterReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of an instance of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *ClusterReference) MarshalJSON() ([]byte, error) {
@@ -1069,29 +1036,24 @@ func NewClusterReference() *ClusterReference {
 	p := new(ClusterReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.ClusterReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/disassociate-categories Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/disassociate-categories Post operation
 */
 type DisassociateCategoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDisassociateCategoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDisassociateCategoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DisassociateCategoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -1176,7 +1138,7 @@ func NewDisassociateCategoriesApiResponse() *DisassociateCategoriesApiResponse {
 	p := new(DisassociateCategoriesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.DisassociateCategoriesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1207,12 +1169,10 @@ func (p *DisassociateCategoriesApiResponse) SetData(v interface{}) error {
 List of categories to be disassociated from the VM.
 */
 type DisassociateVmCategoriesParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Categories []CategoryReference `json:"categories"`
 }
 
@@ -1297,7 +1257,7 @@ func NewDisassociateVmCategoriesParams() *DisassociateVmCategoriesParams {
 	p := new(DisassociateVmCategoriesParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.DisassociateVmCategoriesParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1307,27 +1267,20 @@ func NewDisassociateVmCategoriesParams() *DisassociateVmCategoriesParams {
 Virtual Machine disk (VM disk).
 */
 type Disk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackingInfo *VmDisk `json:"backingInfo,omitempty"`
-
-	DiskAddress *DiskAddress `json:"diskAddress,omitempty"`
+	BackingInfo    *VmDisk                `json:"backingInfo,omitempty"`
+	DiskAddress    *DiskAddress           `json:"diskAddress,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Disk) MarshalJSON() ([]byte, error) {
@@ -1420,7 +1373,7 @@ func NewDisk() *Disk {
 	p := new(Disk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.Disk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1430,17 +1383,13 @@ func NewDisk() *Disk {
 Disk address.
 */
 type DiskAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BusType *DiskBusType `json:"busType,omitempty"`
+	BusType        *DiskBusType           `json:"busType,omitempty"`
 	/*
 	  Device index on the bus. This field is ignored unless the bus details are specified.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 }
 
 func (p *DiskAddress) MarshalJSON() ([]byte, error) {
@@ -1521,7 +1470,7 @@ func NewDiskAddress() *DiskAddress {
 	p := new(DiskAddress)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.DiskAddress"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1615,22 +1564,17 @@ func (e DiskBusType) Ref() *DiskBusType {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/nutanix-guest-tools Get operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/nutanix-guest-tools Get operation
 */
 type GetNutanixGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNutanixGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNutanixGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetNutanixGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -1715,7 +1659,7 @@ func NewGetNutanixGuestToolsApiResponse() *GetNutanixGuestToolsApiResponse {
 	p := new(GetNutanixGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.GetNutanixGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1743,22 +1687,17 @@ func (p *GetNutanixGuestToolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId} Get operation
 */
 type GetVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmApiResponseData   `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -1843,7 +1782,7 @@ func NewGetVmApiResponse() *GetVmApiResponse {
 	p := new(GetVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.GetVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1874,33 +1813,25 @@ func (p *GetVmApiResponse) SetData(v interface{}) error {
 Information retrieved from the guest operating system.
 */
 type GuestInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DnsName *import4.FQDN `json:"dnsName,omitempty"`
+	DnsName        *import4.FQDN          `json:"dnsName,omitempty"`
 	/*
 	  Indicates build number of the guest operating system.
-	*/
-	GuestOsBuildNumber *string `json:"guestOsBuildNumber,omitempty"`
+	*/GuestOsBuildNumber *string `json:"guestOsBuildNumber,omitempty"`
 	/*
 	  Guest operating system full name.
-	*/
-	GuestOsFullName *string `json:"guestOsFullName,omitempty"`
+	*/GuestOsFullName *string `json:"guestOsFullName,omitempty"`
 	/*
 	  Version of the VirtIO drivers installed on the guest OS.
-	*/
-	InstalledVirtIoVersion *string `json:"installedVirtIoVersion,omitempty"`
+	*/InstalledVirtIoVersion *string `json:"installedVirtIoVersion,omitempty"`
 	/*
 	  Indicates whether the VM mobility drivers are installed on the VM or not.
-	*/
-	IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
+	*/IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
 	/*
 	  Timestamp indicating the last time the guest OS was booted.
-	*/
-	LastBootUpTime *time.Time `json:"lastBootUpTime,omitempty"`
+	*/LastBootUpTime *time.Time `json:"lastBootUpTime,omitempty"`
 }
 
 func (p *GuestInfo) MarshalJSON() ([]byte, error) {
@@ -1997,7 +1928,7 @@ func NewGuestInfo() *GuestInfo {
 	p := new(GuestInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.GuestInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2007,15 +1938,12 @@ func NewGuestInfo() *GuestInfo {
 Reference to the host, the VM is running on.
 */
 type HostReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of a host type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *HostReference) MarshalJSON() ([]byte, error) {
@@ -2092,29 +2020,24 @@ func NewHostReference() *HostReference {
 	p := new(HostReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.HostReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/insert-iso Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/insert-iso Post operation
 */
 type InsertNutanixGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfInsertNutanixGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfInsertNutanixGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *InsertNutanixGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2199,7 +2122,7 @@ func NewInsertNutanixGuestToolsApiResponse() *InsertNutanixGuestToolsApiResponse
 	p := new(InsertNutanixGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.InsertNutanixGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2227,22 +2150,17 @@ func (p *InsertNutanixGuestToolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/install Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/install Post operation
 */
 type InstallNutanixGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfInstallNutanixGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfInstallNutanixGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *InstallNutanixGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2327,7 +2245,7 @@ func NewInstallNutanixGuestToolsApiResponse() *InstallNutanixGuestToolsApiRespon
 	p := new(InstallNutanixGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.InstallNutanixGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2358,19 +2276,15 @@ func (p *InstallNutanixGuestToolsApiResponse) SetData(v interface{}) error {
 The IP address information of NIC.
 */
 type IpAddressInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  IP addresses for the NIC.
-	*/
-	Ipv4Addresses []import4.IPv4Address `json:"ipv4Addresses,omitempty"`
+	*/Ipv4Addresses []import4.IPv4Address `json:"ipv4Addresses,omitempty"`
 	/*
 	  IPV6 addresses for the NIC.
-	*/
-	Ipv6Addresses []string `json:"ipv6Addresses,omitempty"`
+	*/Ipv6Addresses []string `json:"ipv6Addresses,omitempty"`
 }
 
 func (p *IpAddressInfo) MarshalJSON() ([]byte, error) {
@@ -2451,29 +2365,24 @@ func NewIpAddressInfo() *IpAddressInfo {
 	p := new(IpAddressInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.IpAddressInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms Get operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms Get operation
 */
 type ListVmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *ListVmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2558,7 +2467,7 @@ func NewListVmsApiResponse() *ListVmsApiResponse {
 	p := new(ListVmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.ListVmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2589,27 +2498,20 @@ func (p *ListVmsApiResponse) SetData(v interface{}) error {
 Virtual Machine NIC.
 */
 type Nic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackingInfo *NicBackingInfo `json:"backingInfo,omitempty"`
+	BackingInfo    *NicBackingInfo        `json:"backingInfo,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	NetworkInfo *NicNetworkInfo `json:"networkInfo,omitempty"`
+	*/Links     []import3.ApiLink `json:"links,omitempty"`
+	NetworkInfo *NicNetworkInfo   `json:"networkInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Nic) MarshalJSON() ([]byte, error) {
@@ -2702,7 +2604,7 @@ func NewNic() *Nic {
 	p := new(Nic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.Nic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2712,21 +2614,16 @@ func NewNic() *Nic {
 Information about how NIC is associated with a VM.
 */
 type NicBackingInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AdapterType *AdapterType `json:"adapterType,omitempty"`
+	AdapterType    *AdapterType           `json:"adapterType,omitempty"`
 	/*
 	  Indicates whether the NIC is connected or not. Default is True.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 }
 
 func (p *NicBackingInfo) MarshalJSON() ([]byte, error) {
@@ -2811,7 +2708,7 @@ func NewNicBackingInfo() *NicBackingInfo {
 	p := new(NicBackingInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NicBackingInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2821,15 +2718,11 @@ func NewNicBackingInfo() *NicBackingInfo {
 Networking information object for a NIC. This object is now deprecated. If both deprecated and new objects are present, the new object VirtualEthernetNicNetworkInfo takes precedence.
 */
 type NicNetworkInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddressInfo *IpAddressInfo `json:"ipAddressInfo,omitempty"`
-
-	PortGroupInfo *PortGroupInfo `json:"portGroupInfo,omitempty"`
+	IpAddressInfo  *IpAddressInfo         `json:"ipAddressInfo,omitempty"`
+	PortGroupInfo  *PortGroupInfo         `json:"portGroupInfo,omitempty"`
 }
 
 func (p *NicNetworkInfo) MarshalJSON() ([]byte, error) {
@@ -2910,7 +2803,7 @@ func NewNicNetworkInfo() *NicNetworkInfo {
 	p := new(NicNetworkInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NicNetworkInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2920,19 +2813,15 @@ func NewNicNetworkInfo() *NicNetworkInfo {
 Sign in credentials for the server.
 */
 type NutanixCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password for the server.
-	*/
-	Password *string `json:"password"`
+	  Password for the server. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  Username for the server.
-	*/
-	Username *string `json:"username"`
+	  Username for the server. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *NutanixCredential) MarshalJSON() ([]byte, error) {
@@ -3022,7 +2911,7 @@ func NewNutanixCredential() *NutanixCredential {
 	p := new(NutanixCredential)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NutanixCredential"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3032,53 +2921,40 @@ func NewNutanixCredential() *NutanixCredential {
 The details about Nutanix Guest Tools for a VM.
 */
 type NutanixGuestTools struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Version of Nutanix Guest Tools available on the cluster.
-	*/
-	AvailableVersion *string `json:"availableVersion,omitempty"`
+	*/AvailableVersion *string `json:"availableVersion,omitempty"`
 	/*
 	  The list of the application names that are enabled on the guest VM.
-	*/
-	Capabilities []NutanixGuestToolsCapability `json:"capabilities,omitempty"`
-
-	GuestInfo *GuestInfo `json:"guestInfo,omitempty"`
+	*/Capabilities []NutanixGuestToolsCapability `json:"capabilities,omitempty"`
+	GuestInfo      *GuestInfo                    `json:"guestInfo,omitempty"`
 	/*
 	  Version of the operating system on the VM. This object is now deprecated. If both deprecated and new objects are present, the new object GuestInfo/GuestOsFullName takes precedence.
-	*/
-	GuestOsVersion *string `json:"guestOsVersion,omitempty"`
+	*/GuestOsVersion *string `json:"guestOsVersion,omitempty"`
 	/*
 	  Indicates whether Nutanix Guest Tools is enabled or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Indicates whether Nutanix Guest Tools is installed on the VM or not.
-	*/
-	IsInstalled *bool `json:"isInstalled,omitempty"`
+	*/IsInstalled *bool `json:"isInstalled,omitempty"`
 	/*
 	  Indicates whether Nutanix Guest Tools ISO is inserted or not.
-	*/
-	IsIsoInserted *bool `json:"isIsoInserted,omitempty"`
+	*/IsIsoInserted *bool `json:"isIsoInserted,omitempty"`
 	/*
 	  Indicates whether the communication from VM to CVM is active or not.
-	*/
-	IsReachable *bool `json:"isReachable,omitempty"`
+	*/IsReachable *bool `json:"isReachable,omitempty"`
 	/*
 	  Indicates whether the VM mobility drivers are installed on the VM or not. This object is now deprecated. If both deprecated and new objects are present, the new object GuestInfoVmMobilityDriversInstalledDescription takes precedence.
-	*/
-	IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
+	*/IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
 	/*
 	  Indicates whether the VM is configured to take VSS snapshots through NGT or not.
-	*/
-	IsVssSnapshotCapable *bool `json:"isVssSnapshotCapable,omitempty"`
+	*/IsVssSnapshotCapable *bool `json:"isVssSnapshotCapable,omitempty"`
 	/*
 	  Version of Nutanix Guest Tools installed on the VM.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *NutanixGuestTools) MarshalJSON() ([]byte, error) {
@@ -3195,7 +3071,7 @@ func NewNutanixGuestTools() *NutanixGuestTools {
 	p := new(NutanixGuestTools)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NutanixGuestTools"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3284,15 +3160,12 @@ func (e NutanixGuestToolsCapability) Ref() *NutanixGuestToolsCapability {
 Argument for inserting a Nutanix Guest Tools ISO into an available slot.
 */
 type NutanixGuestToolsInsertConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of the application names that are enabled on the guest VM.
-	*/
-	Capabilities []NutanixGuestToolsCapability `json:"capabilities,omitempty"`
+	*/Capabilities []NutanixGuestToolsCapability `json:"capabilities,omitempty"`
 }
 
 func (p *NutanixGuestToolsInsertConfig) MarshalJSON() ([]byte, error) {
@@ -3369,7 +3242,7 @@ func NewNutanixGuestToolsInsertConfig() *NutanixGuestToolsInsertConfig {
 	p := new(NutanixGuestToolsInsertConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NutanixGuestToolsInsertConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3379,18 +3252,14 @@ func NewNutanixGuestToolsInsertConfig() *NutanixGuestToolsInsertConfig {
 Arguments for installing Nutanix Guest Tools.
 */
 type NutanixGuestToolsInstallConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of the application names that are enabled on the guest VM.
-	*/
-	Capabilities []NutanixGuestToolsCapability `json:"capabilities,omitempty"`
-
-	Credential *NutanixCredential `json:"credential"`
-
+	*/Capabilities []NutanixGuestToolsCapability `json:"capabilities,omitempty"`
+	// (Required)
+	Credential       *NutanixCredential       `json:"credential"`
 	RebootPreference *NutanixRebootPreference `json:"rebootPreference,omitempty"`
 }
 
@@ -3483,7 +3352,7 @@ func NewNutanixGuestToolsInstallConfig() *NutanixGuestToolsInstallConfig {
 	p := new(NutanixGuestToolsInstallConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NutanixGuestToolsInstallConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3493,12 +3362,9 @@ func NewNutanixGuestToolsInstallConfig() *NutanixGuestToolsInstallConfig {
 Arguments for upgrading Nutanix Guest Tools.
 */
 type NutanixGuestToolsUpgradeConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                  `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}   `json:"$unknownFields,omitempty"`
 	RebootPreference *NutanixRebootPreference `json:"rebootPreference,omitempty"`
 }
 
@@ -3576,7 +3442,7 @@ func NewNutanixGuestToolsUpgradeConfig() *NutanixGuestToolsUpgradeConfig {
 	p := new(NutanixGuestToolsUpgradeConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NutanixGuestToolsUpgradeConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3586,15 +3452,11 @@ func NewNutanixGuestToolsUpgradeConfig() *NutanixGuestToolsUpgradeConfig {
 The restart schedule after installing or upgrading Nutanix Guest Tools.
 */
 type NutanixRebootPreference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Schedule *NutanixRebootPreferenceSchedule `json:"schedule,omitempty"`
-
-	ScheduleType *NutanixScheduleType `json:"scheduleType,omitempty"`
+	ObjectType_    *string                          `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}           `json:"$unknownFields,omitempty"`
+	Schedule       *NutanixRebootPreferenceSchedule `json:"schedule,omitempty"`
+	ScheduleType   *NutanixScheduleType             `json:"scheduleType,omitempty"`
 }
 
 func (p *NutanixRebootPreference) MarshalJSON() ([]byte, error) {
@@ -3675,7 +3537,7 @@ func NewNutanixRebootPreference() *NutanixRebootPreference {
 	p := new(NutanixRebootPreference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NutanixRebootPreference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3685,15 +3547,12 @@ func NewNutanixRebootPreference() *NutanixRebootPreference {
 Restart schedule.
 */
 type NutanixRebootPreferenceSchedule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The start time for a scheduled restart.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 }
 
 func (p *NutanixRebootPreferenceSchedule) MarshalJSON() ([]byte, error) {
@@ -3770,7 +3629,7 @@ func NewNutanixRebootPreferenceSchedule() *NutanixRebootPreferenceSchedule {
 	p := new(NutanixRebootPreferenceSchedule)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.NutanixRebootPreferenceSchedule"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3863,17 +3722,13 @@ func (e NutanixScheduleType) Ref() *NutanixScheduleType {
 Owner reference.
 */
 type OwnerReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EntityType *OwnerReferenceEntityType `json:"entityType,omitempty"`
+	ObjectType_    *string                   `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}    `json:"$unknownFields,omitempty"`
+	EntityType     *OwnerReferenceEntityType `json:"entityType,omitempty"`
 	/*
 	  The globally unique identifier of an instance of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *OwnerReference) MarshalJSON() ([]byte, error) {
@@ -3954,7 +3809,7 @@ func NewOwnerReference() *OwnerReference {
 	p := new(OwnerReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.OwnerReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4039,12 +3894,10 @@ func (e OwnerReferenceEntityType) Ref() *OwnerReferenceEntityType {
 Ownership information for the VM.
 */
 type OwnershipInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Owner *OwnerReference `json:"owner"`
 }
 
@@ -4129,7 +3982,7 @@ func NewOwnershipInfo() *OwnershipInfo {
 	p := new(OwnershipInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.OwnershipInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4139,15 +3992,12 @@ func NewOwnershipInfo() *OwnershipInfo {
 Information about the virtual network in the datacenter.
 */
 type PortGroupInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the Port Group.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *PortGroupInfo) MarshalJSON() ([]byte, error) {
@@ -4224,29 +4074,24 @@ func NewPortGroupInfo() *PortGroupInfo {
 	p := new(PortGroupInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.PortGroupInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/power-off Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/power-off Post operation
 */
 type PowerOffVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPowerOffVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPowerOffVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *PowerOffVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -4331,7 +4176,7 @@ func NewPowerOffVmApiResponse() *PowerOffVmApiResponse {
 	p := new(PowerOffVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.PowerOffVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4359,22 +4204,17 @@ func (p *PowerOffVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/power-on Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/power-on Post operation
 */
 type PowerOnVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPowerOnVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPowerOnVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *PowerOnVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -4459,7 +4299,7 @@ func NewPowerOnVmApiResponse() *PowerOnVmApiResponse {
 	p := new(PowerOnVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.PowerOnVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4574,22 +4414,17 @@ func (e PowerState) Ref() *PowerState {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/guest-reboot Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/guest-reboot Post operation
 */
 type RebootGuestOSApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRebootGuestOSApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRebootGuestOSApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *RebootGuestOSApiResponse) MarshalJSON() ([]byte, error) {
@@ -4674,7 +4509,7 @@ func NewRebootGuestOSApiResponse() *RebootGuestOSApiResponse {
 	p := new(RebootGuestOSApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.RebootGuestOSApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4702,22 +4537,17 @@ func (p *RebootGuestOSApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/reset Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/reset Post operation
 */
 type ResetVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfResetVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfResetVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *ResetVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -4802,7 +4632,7 @@ func NewResetVmApiResponse() *ResetVmApiResponse {
 	p := new(ResetVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.ResetVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4833,15 +4663,12 @@ func (p *ResetVmApiResponse) SetData(v interface{}) error {
 Input for the VM revert operation. Specify the VM Recovery Point ID to which the VM would be reverted.
 */
 type RevertParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier of the VM Recovery Point.
-	*/
-	VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId"`
+	  The external identifier of the VM Recovery Point. (Required)
+	*/VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId"`
 }
 
 func (p *RevertParams) MarshalJSON() ([]byte, error) {
@@ -4925,29 +4752,24 @@ func NewRevertParams() *RevertParams {
 	p := new(RevertParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.RevertParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/revert Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/revert Post operation
 */
 type RevertVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRevertVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRevertVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *RevertVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -5032,7 +4854,7 @@ func NewRevertVmApiResponse() *RevertVmApiResponse {
 	p := new(RevertVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.RevertVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5060,22 +4882,17 @@ func (p *RevertVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/guest-shutdown Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/guest-shutdown Post operation
 */
 type ShutdownVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShutdownVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShutdownVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ShutdownVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -5160,7 +4977,7 @@ func NewShutdownVmApiResponse() *ShutdownVmApiResponse {
 	p := new(ShutdownVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.ShutdownVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5188,22 +5005,17 @@ func (p *ShutdownVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/$actions/suspend Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/$actions/suspend Post operation
 */
 type SuspendVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfSuspendVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfSuspendVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *SuspendVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -5288,7 +5100,7 @@ func NewSuspendVmApiResponse() *SuspendVmApiResponse {
 	p := new(SuspendVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.SuspendVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5316,22 +5128,17 @@ func (p *SuspendVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/uninstall Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/uninstall Post operation
 */
 type UninstallNutanixGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUninstallNutanixGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUninstallNutanixGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *UninstallNutanixGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5416,7 +5223,7 @@ func NewUninstallNutanixGuestToolsApiResponse() *UninstallNutanixGuestToolsApiRe
 	p := new(UninstallNutanixGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.UninstallNutanixGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5444,22 +5251,17 @@ func (p *UninstallNutanixGuestToolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/nutanix-guest-tools Put operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/nutanix-guest-tools Put operation
 */
 type UpdateNutanixGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateNutanixGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateNutanixGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *UpdateNutanixGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5544,7 +5346,7 @@ func NewUpdateNutanixGuestToolsApiResponse() *UpdateNutanixGuestToolsApiResponse
 	p := new(UpdateNutanixGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.UpdateNutanixGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5572,22 +5374,17 @@ func (p *UpdateNutanixGuestToolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/upgrade Post operation
+REST response for all response codes in API path /vmm/v4.4/esxi/config/vms/{extId}/nutanix-guest-tools/$actions/upgrade Post operation
 */
 type UpgradeNutanixGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpgradeNutanixGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpgradeNutanixGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *UpgradeNutanixGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5672,7 +5469,7 @@ func NewUpgradeNutanixGuestToolsApiResponse() *UpgradeNutanixGuestToolsApiRespon
 	p := new(UpgradeNutanixGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.UpgradeNutanixGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5703,77 +5500,56 @@ func (p *UpgradeNutanixGuestToolsApiResponse) SetData(v interface{}) error {
 VM configuration.
 */
 type Vm struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Categories for the VM.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 	/*
 	  CD-ROMs attached to the VM.
-	*/
-	CdRoms []CdRom `json:"cdRoms,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
+	*/CdRoms []CdRom           `json:"cdRoms,omitempty"`
+	Cluster  *ClusterReference `json:"cluster,omitempty"`
 	/*
 	  VM description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Disks attached to the VM.
-	*/
-	Disks []Disk `json:"disks,omitempty"`
+	*/Disks []Disk `json:"disks,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the guest OS.
-	*/
-	GuestOsName *string `json:"guestOsName,omitempty"`
-
-	Host *HostReference `json:"host,omitempty"`
+	*/GuestOsName *string        `json:"guestOsName,omitempty"`
+	Host          *HostReference `json:"host,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Memory size in bytes.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  VM name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  NICs attached to the VM.
-	*/
-	Nics []Nic `json:"nics,omitempty"`
+	*/Nics []Nic `json:"nics,omitempty"`
 	/*
 	  Number of cores per socket.
-	*/
-	NumCoresPerSocket *int64 `json:"numCoresPerSocket,omitempty"`
+	*/NumCoresPerSocket *int64 `json:"numCoresPerSocket,omitempty"`
 	/*
 	  Number of vCPUs.
-	*/
-	NumCpus *int64 `json:"numCpus,omitempty"`
-
+	*/NumCpus         *int64             `json:"numCpus,omitempty"`
 	NutanixGuestTools *NutanixGuestTools `json:"nutanixGuestTools,omitempty"`
-
-	OwnershipInfo *OwnershipInfo `json:"ownershipInfo,omitempty"`
-
-	PowerState *PowerState `json:"powerState,omitempty"`
+	OwnershipInfo     *OwnershipInfo     `json:"ownershipInfo,omitempty"`
+	PowerState        *PowerState        `json:"powerState,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Virtual hardware version of the VM.
-	*/
-	VirtualHardwareVersion *int64 `json:"virtualHardwareVersion,omitempty"`
+	*/VirtualHardwareVersion *int64 `json:"virtualHardwareVersion,omitempty"`
 }
 
 func (p *Vm) MarshalJSON() ([]byte, error) {
@@ -5922,7 +5698,7 @@ func NewVm() *Vm {
 	p := new(Vm)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.Vm"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5932,18 +5708,13 @@ func NewVm() *Vm {
 Storage provided by Nutanix ADSF.
 */
 type VmDisk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Size of the disk in bytes.
-	*/
-	DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
-
-	StorageConfig *VmDiskStorageConfig `json:"storageConfig,omitempty"`
-
+	*/DiskSizeBytes  *int64                    `json:"diskSizeBytes,omitempty"`
+	StorageConfig    *VmDiskStorageConfig      `json:"storageConfig,omitempty"`
 	StorageContainer *VmDiskContainerReference `json:"storageContainer,omitempty"`
 }
 
@@ -6029,7 +5800,7 @@ func NewVmDisk() *VmDisk {
 	p := new(VmDisk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.VmDisk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6039,15 +5810,12 @@ func NewVmDisk() *VmDisk {
 This reference is for disk level storage container preference. This preference specifies the storage container to which this disk belongs.
 */
 type VmDiskContainerReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM disk container. It should be of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmDiskContainerReference) MarshalJSON() ([]byte, error) {
@@ -6124,7 +5892,7 @@ func NewVmDiskContainerReference() *VmDiskContainerReference {
 	p := new(VmDiskContainerReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.VmDiskContainerReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6134,15 +5902,12 @@ func NewVmDiskContainerReference() *VmDiskContainerReference {
 Storage configuration for VM disks.
 */
 type VmDiskStorageConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether the virtual disk is pinned to the hot tier or not.
-	*/
-	IsFlashModeEnabled *bool `json:"isFlashModeEnabled,omitempty"`
+	*/IsFlashModeEnabled *bool `json:"isFlashModeEnabled,omitempty"`
 }
 
 func (p *VmDiskStorageConfig) MarshalJSON() ([]byte, error) {
@@ -6219,7 +5984,7 @@ func NewVmDiskStorageConfig() *VmDiskStorageConfig {
 	p := new(VmDiskStorageConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.config.VmDiskStorageConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

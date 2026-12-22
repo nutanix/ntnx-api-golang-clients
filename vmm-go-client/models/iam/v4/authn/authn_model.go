@@ -1,7 +1,7 @@
 /*
  * Generated file models/iam/v4/authn/authn_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -28,63 +28,47 @@ import (
 Information of bucket access key.
 */
 type BucketsAccessKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the bucket access key.
-	*/
-	AccessKeyName *string `json:"accessKeyName"`
+	  Name of the bucket access key. (Required)
+	*/AccessKeyName *string `json:"accessKeyName"`
 	/*
 	  External client to whom this key is allocated.
-	*/
-	AssignedTo *string `json:"assignedTo,omitempty"`
+	*/AssignedTo *string `json:"assignedTo,omitempty"`
 	/*
 	  Service account user who created the buckets access key.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time for the bucket access key.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time    `json:"createdTime,omitempty"`
+	CreationType  *CreationType `json:"creationType,omitempty"`
 	/*
 	  The expiry time of the buckets access Key.
-	*/
-	ExpiryTime *time.Time `json:"expiryTime,omitempty"`
+	*/ExpiryTime *time.Time `json:"expiryTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Entity that updated the buckets access key.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  Creation time for the bucket access key.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  This represents secret access key, which will be returned only during access key creation.
-	*/
-	SecretAccessKey *string `json:"secretAccessKey,omitempty"`
-
-	Status *BucketsAccessKeyStatusType `json:"status,omitempty"`
+	*/SecretAccessKey *string                     `json:"secretAccessKey,omitempty"`
+	Status            *BucketsAccessKeyStatusType `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  User identifier who owns the bucket access key.
-	*/
-	UserId *string `json:"userId,omitempty"`
+	*/UserId *string `json:"userId,omitempty"`
 }
 
 func (p *BucketsAccessKey) MarshalJSON() ([]byte, error) {
@@ -396,105 +380,78 @@ func (e CreationType) Ref() *CreationType {
 Information of the user.
 */
 type User struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates additional attributes of the user.
-	*/
-	AdditionalAttributes []import2.KVPair `json:"additionalAttributes,omitempty"`
+	*/AdditionalAttributes []import2.KVPair `json:"additionalAttributes,omitempty"`
 	/*
 	  Bucket access keys for the user.
-	*/
-	BucketsAccessKeys []BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
+	*/BucketsAccessKeys []BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
 	/*
 	  User or Service who created the user.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the user.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time    `json:"createdTime,omitempty"`
+	CreationType  *CreationType `json:"creationType,omitempty"`
 	/*
 	  Description of the user.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Display name of the user. For LDAP and SAML users, this is set from AD config.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Email ID of the user.
-	*/
-	EmailId *string `json:"emailId,omitempty"`
+	*/EmailId *string `json:"emailId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  First name of the user.
-	*/
-	FirstName *string `json:"firstName,omitempty"`
+	*/FirstName *string `json:"firstName,omitempty"`
 	/*
 	  Identifier of the IDP for the user.
-	*/
-	IdpId *string `json:"idpId,omitempty"`
+	*/IdpId *string `json:"idpId,omitempty"`
 	/*
 	  Flag to force the user to reset password.
-	*/
-	IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
+	*/IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
 	/*
 	  The last successful login time for the user.
-	*/
-	LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
+	*/LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
 	/*
 	  Last name of the user.
-	*/
-	LastName *string `json:"lastName,omitempty"`
+	*/LastName *string `json:"lastName,omitempty"`
 	/*
 	  Last updated by this user ID.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  The last updated time for the user.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Default locale of the user.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  Middle name of the user.
-	*/
-	MiddleInitial *string `json:"middleInitial,omitempty"`
+	*/MiddleInitial *string `json:"middleInitial,omitempty"`
 	/*
 	  Password of the user.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Default region of the user.
-	*/
-	Region *string `json:"region,omitempty"`
-
-	Status *UserStatusType `json:"status,omitempty"`
+	*/Region *string         `json:"region,omitempty"`
+	Status   *UserStatusType `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	UserType *UserType `json:"userType,omitempty"`
+	*/TenantId *string   `json:"tenantId,omitempty"`
+	UserType   *UserType `json:"userType,omitempty"`
 	/*
 	  Identifier of the user.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *User) MarshalJSON() ([]byte, error) {

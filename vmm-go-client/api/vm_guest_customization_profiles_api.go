@@ -77,7 +77,7 @@ func (api *VmGuestCustomizationProfilesServiceApi) CreateVmGuestCustomizationPro
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-guest-customization-profiles"
+	uri := "/api/vmm/v4.4/ahv/config/vm-guest-customization-profiles"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *VmGuestCustomizationProfilesServiceApi) DeleteVmGuestCustomizationPro
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-guest-customization-profiles/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vm-guest-customization-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *VmGuestCustomizationProfilesServiceApi) GetVmGuestCustomizationProfil
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-guest-customization-profiles/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vm-guest-customization-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *VmGuestCustomizationProfilesServiceApi) ListVmGuestCustomizationProfi
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-guest-customization-profiles"
+	uri := "/api/vmm/v4.4/ahv/config/vm-guest-customization-profiles"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -353,7 +353,7 @@ func (api *VmGuestCustomizationProfilesServiceApi) UpdateVmGuestCustomizationPro
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-guest-customization-profiles/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vm-guest-customization-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

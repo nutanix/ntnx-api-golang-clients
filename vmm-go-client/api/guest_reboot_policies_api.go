@@ -77,7 +77,7 @@ func (api *GuestRebootPoliciesServiceApi) CreateGuestRebootPolicy(ctx context.Co
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/guest-reboot-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/guest-reboot-policies"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *GuestRebootPoliciesServiceApi) DeleteGuestRebootPolicyById(ctx contex
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/guest-reboot-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/guest-reboot-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *GuestRebootPoliciesServiceApi) GetGuestRebootPolicyById(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/guest-reboot-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/guest-reboot-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *GuestRebootPoliciesServiceApi) ListGuestRebootPolicies(ctx context.Co
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/guest-reboot-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/guest-reboot-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -353,7 +353,7 @@ func (api *GuestRebootPoliciesServiceApi) UpdateGuestRebootPolicyById(ctx contex
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/guest-reboot-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/guest-reboot-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

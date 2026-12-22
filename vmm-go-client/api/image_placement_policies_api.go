@@ -77,7 +77,7 @@ func (api *ImagePlacementPoliciesServiceApi) CreatePlacementPolicy(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/placement-policies"
+	uri := "/api/vmm/v4.4/images/config/placement-policies"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *ImagePlacementPoliciesServiceApi) DeletePlacementPolicyById(ctx conte
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/placement-policies/{extId}"
+	uri := "/api/vmm/v4.4/images/config/placement-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *ImagePlacementPoliciesServiceApi) GetPlacementPolicyById(ctx context.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/placement-policies/{extId}"
+	uri := "/api/vmm/v4.4/images/config/placement-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *ImagePlacementPoliciesServiceApi) ListPlacementPolicies(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/placement-policies"
+	uri := "/api/vmm/v4.4/images/config/placement-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -352,7 +352,7 @@ func (api *ImagePlacementPoliciesServiceApi) ResumePlacementPolicy(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/placement-policies/{extId}/$actions/resume"
+	uri := "/api/vmm/v4.4/images/config/placement-policies/{extId}/$actions/resume"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -419,7 +419,7 @@ func (api *ImagePlacementPoliciesServiceApi) SuspendPlacementPolicy(ctx context.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/placement-policies/{extId}/$actions/suspend"
+	uri := "/api/vmm/v4.4/images/config/placement-policies/{extId}/$actions/suspend"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -490,7 +490,7 @@ func (api *ImagePlacementPoliciesServiceApi) UpdatePlacementPolicyById(ctx conte
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/placement-policies/{extId}"
+	uri := "/api/vmm/v4.4/images/config/placement-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

@@ -77,7 +77,7 @@ func (api *ImageRateLimitPoliciesServiceApi) CreateRateLimitPolicy(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/rate-limit-policies"
+	uri := "/api/vmm/v4.4/images/config/rate-limit-policies"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *ImageRateLimitPoliciesServiceApi) DeleteRateLimitPolicyById(ctx conte
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/rate-limit-policies/{extId}"
+	uri := "/api/vmm/v4.4/images/config/rate-limit-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *ImageRateLimitPoliciesServiceApi) GetRateLimitPolicyById(ctx context.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/rate-limit-policies/{extId}"
+	uri := "/api/vmm/v4.4/images/config/rate-limit-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *ImageRateLimitPoliciesServiceApi) ListEffectiveRateLimitPolicies(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/effective-rate-limit-policies"
+	uri := "/api/vmm/v4.4/images/config/effective-rate-limit-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -356,7 +356,7 @@ func (api *ImageRateLimitPoliciesServiceApi) ListRateLimitPolicies(ctx context.C
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/rate-limit-policies"
+	uri := "/api/vmm/v4.4/images/config/rate-limit-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -432,7 +432,7 @@ func (api *ImageRateLimitPoliciesServiceApi) UpdateRateLimitPolicyById(ctx conte
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/images/config/rate-limit-policies/{extId}"
+	uri := "/api/vmm/v4.4/images/config/rate-limit-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

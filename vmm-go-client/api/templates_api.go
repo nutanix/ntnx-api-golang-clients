@@ -77,7 +77,7 @@ func (api *TemplatesServiceApi) CancelGuestUpdate(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}/$actions/cancel-guest-update"
+	uri := "/api/vmm/v4.4/content/templates/{extId}/$actions/cancel-guest-update"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -144,7 +144,7 @@ func (api *TemplatesServiceApi) CompleteGuestUpdate(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}/$actions/complete-guest-update"
+	uri := "/api/vmm/v4.4/content/templates/{extId}/$actions/complete-guest-update"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -214,7 +214,7 @@ func (api *TemplatesServiceApi) CreateTemplate(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates"
+	uri := "/api/vmm/v4.4/content/templates"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -278,7 +278,7 @@ func (api *TemplatesServiceApi) DeleteTemplateById(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}"
+	uri := "/api/vmm/v4.4/content/templates/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -345,7 +345,7 @@ func (api *TemplatesServiceApi) DeleteTemplateVersionById(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{templateExtId}/versions/{extId}"
+	uri := "/api/vmm/v4.4/content/templates/{templateExtId}/versions/{extId}"
 
 	// verify the required parameter 'templateExtId' is set
 	if nil == request.TemplateExtId {
@@ -417,7 +417,7 @@ func (api *TemplatesServiceApi) DeployTemplate(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}/$actions/deploy"
+	uri := "/api/vmm/v4.4/content/templates/{extId}/$actions/deploy"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -487,7 +487,7 @@ func (api *TemplatesServiceApi) GetTemplateById(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}"
+	uri := "/api/vmm/v4.4/content/templates/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -554,7 +554,7 @@ func (api *TemplatesServiceApi) GetTemplateVersionById(ctx context.Context, requ
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{templateExtId}/versions/{extId}"
+	uri := "/api/vmm/v4.4/content/templates/{templateExtId}/versions/{extId}"
 
 	// verify the required parameter 'templateExtId' is set
 	if nil == request.TemplateExtId {
@@ -626,7 +626,7 @@ func (api *TemplatesServiceApi) InitiateGuestUpdate(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}/$actions/initiate-guest-update"
+	uri := "/api/vmm/v4.4/content/templates/{extId}/$actions/initiate-guest-update"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -701,7 +701,7 @@ func (api *TemplatesServiceApi) ListTemplateVersions(ctx context.Context, reques
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{templateExtId}/versions"
+	uri := "/api/vmm/v4.4/content/templates/{templateExtId}/versions"
 
 	// verify the required parameter 'templateExtId' is set
 	if nil == request.TemplateExtId {
@@ -787,7 +787,7 @@ func (api *TemplatesServiceApi) ListTemplates(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates"
+	uri := "/api/vmm/v4.4/content/templates"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -863,7 +863,7 @@ func (api *TemplatesServiceApi) PublishTemplate(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}/$actions/publish"
+	uri := "/api/vmm/v4.4/content/templates/{extId}/$actions/publish"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -934,7 +934,7 @@ func (api *TemplatesServiceApi) UpdateTemplateById(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/templates/{extId}"
+	uri := "/api/vmm/v4.4/content/templates/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/content/content_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -29,22 +29,17 @@ import (
 )
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId}/$actions/cancel-guest-update Post operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId}/$actions/cancel-guest-update Post operation
 */
 type CancelGuestUpdateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCancelGuestUpdateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCancelGuestUpdateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *CancelGuestUpdateApiResponse) MarshalJSON() ([]byte, error) {
@@ -129,7 +124,7 @@ func NewCancelGuestUpdateApiResponse() *CancelGuestUpdateApiResponse {
 	p := new(CancelGuestUpdateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.CancelGuestUpdateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -157,22 +152,17 @@ func (p *CancelGuestUpdateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId}/$actions/complete-guest-update Post operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId}/$actions/complete-guest-update Post operation
 */
 type CompleteGuestUpdateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCompleteGuestUpdateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCompleteGuestUpdateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *CompleteGuestUpdateApiResponse) MarshalJSON() ([]byte, error) {
@@ -257,7 +247,7 @@ func NewCompleteGuestUpdateApiResponse() *CompleteGuestUpdateApiResponse {
 	p := new(CompleteGuestUpdateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.CompleteGuestUpdateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -288,24 +278,19 @@ func (p *CompleteGuestUpdateApiResponse) SetData(v interface{}) error {
 Input to template complete guest OS update.
 */
 type CompleteGuestUpdateSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Specify whether to mark the template version as active or not.
 	The newly created version during template creation, update, or guest OS update is set to active by default unless specified otherwise.
-	*/
-	IsActiveVersion *bool `json:"isActiveVersion,omitempty"`
+	*/IsActiveVersion *bool `json:"isActiveVersion,omitempty"`
 	/*
-	  The user-defined description of a template version.
-	*/
-	VersionDescription *string `json:"versionDescription"`
+	  The user-defined description of a template version. (Required)
+	*/VersionDescription *string `json:"versionDescription"`
 	/*
-	  The user-defined name of a template version.
-	*/
-	VersionName *string `json:"versionName"`
+	  The user-defined name of a template version. (Required)
+	*/VersionName *string `json:"versionName"`
 }
 
 func (p *CompleteGuestUpdateSpec) MarshalJSON() ([]byte, error) {
@@ -399,7 +384,7 @@ func NewCompleteGuestUpdateSpec() *CompleteGuestUpdateSpec {
 	p := new(CompleteGuestUpdateSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.CompleteGuestUpdateSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsActiveVersion = new(bool)
@@ -488,22 +473,17 @@ func (e ComplianceStatus) Ref() *ComplianceStatus {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images Post operation
+REST response for all response codes in API path /vmm/v4.4/content/images Post operation
 */
 type CreateImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *CreateImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -588,7 +568,7 @@ func NewCreateImageApiResponse() *CreateImageApiResponse {
 	p := new(CreateImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.CreateImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -616,22 +596,17 @@ func (p *CreateImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/ovas Post operation
+REST response for all response codes in API path /vmm/v4.4/content/ovas Post operation
 */
 type CreateOvaApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateOvaApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateOvaApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *CreateOvaApiResponse) MarshalJSON() ([]byte, error) {
@@ -716,7 +691,7 @@ func NewCreateOvaApiResponse() *CreateOvaApiResponse {
 	p := new(CreateOvaApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.CreateOvaApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -744,22 +719,17 @@ func (p *CreateOvaApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates Post operation
+REST response for all response codes in API path /vmm/v4.4/content/templates Post operation
 */
 type CreateTemplateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateTemplateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateTemplateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *CreateTemplateApiResponse) MarshalJSON() ([]byte, error) {
@@ -844,7 +814,7 @@ func NewCreateTemplateApiResponse() *CreateTemplateApiResponse {
 	p := new(CreateTemplateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.CreateTemplateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -872,22 +842,17 @@ func (p *CreateTemplateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/content/images/{extId} Delete operation
 */
 type DeleteImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *DeleteImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -972,7 +937,7 @@ func NewDeleteImageApiResponse() *DeleteImageApiResponse {
 	p := new(DeleteImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.DeleteImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1000,22 +965,17 @@ func (p *DeleteImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/ovas/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/content/ovas/{extId} Delete operation
 */
 type DeleteOvaApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteOvaApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteOvaApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *DeleteOvaApiResponse) MarshalJSON() ([]byte, error) {
@@ -1100,7 +1060,7 @@ func NewDeleteOvaApiResponse() *DeleteOvaApiResponse {
 	p := new(DeleteOvaApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.DeleteOvaApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1128,22 +1088,17 @@ func (p *DeleteOvaApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId} Delete operation
 */
 type DeleteTemplateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteTemplateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteTemplateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *DeleteTemplateApiResponse) MarshalJSON() ([]byte, error) {
@@ -1228,7 +1183,7 @@ func NewDeleteTemplateApiResponse() *DeleteTemplateApiResponse {
 	p := new(DeleteTemplateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.DeleteTemplateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1256,22 +1211,17 @@ func (p *DeleteTemplateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{templateExtId}/versions/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{templateExtId}/versions/{extId} Delete operation
 */
 type DeleteTemplateVersionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteTemplateVersionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteTemplateVersionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *DeleteTemplateVersionApiResponse) MarshalJSON() ([]byte, error) {
@@ -1356,7 +1306,7 @@ func NewDeleteTemplateVersionApiResponse() *DeleteTemplateVersionApiResponse {
 	p := new(DeleteTemplateVersionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.DeleteTemplateVersionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1384,22 +1334,17 @@ func (p *DeleteTemplateVersionApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/ovas/{extId}/$actions/deploy Post operation
+REST response for all response codes in API path /vmm/v4.4/content/ovas/{extId}/$actions/deploy Post operation
 */
 type DeployOvaApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeployOvaApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeployOvaApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *DeployOvaApiResponse) MarshalJSON() ([]byte, error) {
@@ -1484,7 +1429,7 @@ func NewDeployOvaApiResponse() *DeployOvaApiResponse {
 	p := new(DeployOvaApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.DeployOvaApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1512,22 +1457,17 @@ func (p *DeployOvaApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId}/$actions/deploy Post operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId}/$actions/deploy Post operation
 */
 type DeployTemplateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeployTemplateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeployTemplateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *DeployTemplateApiResponse) MarshalJSON() ([]byte, error) {
@@ -1612,7 +1552,7 @@ func NewDeployTemplateApiResponse() *DeployTemplateApiResponse {
 	p := new(DeployTemplateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.DeployTemplateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1719,22 +1659,17 @@ func (e EnforcementMode) Ref() *EnforcementMode {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/content/images/{extId} Get operation
 */
 type GetImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -1819,7 +1754,7 @@ func NewGetImageApiResponse() *GetImageApiResponse {
 	p := new(GetImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.GetImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1847,22 +1782,17 @@ func (p *GetImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images/{imageExtId}/file Get operation
+REST response for all response codes in API path /vmm/v4.4/content/images/{imageExtId}/file Get operation
 */
 type GetImageFileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetImageFileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetImageFileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetImageFileApiResponse) MarshalJSON() ([]byte, error) {
@@ -1947,7 +1877,7 @@ func NewGetImageFileApiResponse() *GetImageFileApiResponse {
 	p := new(GetImageFileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.GetImageFileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1975,22 +1905,17 @@ func (p *GetImageFileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/ovas/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/content/ovas/{extId} Get operation
 */
 type GetOvaApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetOvaApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetOvaApiResponseData  `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetOvaApiResponse) MarshalJSON() ([]byte, error) {
@@ -2075,7 +2000,7 @@ func NewGetOvaApiResponse() *GetOvaApiResponse {
 	p := new(GetOvaApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.GetOvaApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2103,22 +2028,17 @@ func (p *GetOvaApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/ovas/{ovaExtId}/file Get operation
+REST response for all response codes in API path /vmm/v4.4/content/ovas/{ovaExtId}/file Get operation
 */
 type GetOvaFileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetOvaFileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetOvaFileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetOvaFileApiResponse) MarshalJSON() ([]byte, error) {
@@ -2203,7 +2123,7 @@ func NewGetOvaFileApiResponse() *GetOvaFileApiResponse {
 	p := new(GetOvaFileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.GetOvaFileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2231,22 +2151,17 @@ func (p *GetOvaFileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId} Get operation
 */
 type GetTemplateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTemplateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTemplateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *GetTemplateApiResponse) MarshalJSON() ([]byte, error) {
@@ -2331,7 +2246,7 @@ func NewGetTemplateApiResponse() *GetTemplateApiResponse {
 	p := new(GetTemplateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.GetTemplateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2359,22 +2274,17 @@ func (p *GetTemplateApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{templateExtId}/versions/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{templateExtId}/versions/{extId} Get operation
 */
 type GetTemplateVersionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTemplateVersionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTemplateVersionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetTemplateVersionApiResponse) MarshalJSON() ([]byte, error) {
@@ -2459,7 +2369,7 @@ func NewGetTemplateVersionApiResponse() *GetTemplateVersionApiResponse {
 	p := new(GetTemplateVersionApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.GetTemplateVersionApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2490,15 +2400,12 @@ func (p *GetTemplateVersionApiResponse) SetData(v interface{}) error {
 Status of a guest update.
 */
 type GuestUpdateStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The identifier of the temporary VM created when the guest OS update was initiated.
-	*/
-	DeployedVmReference *string `json:"deployedVmReference,omitempty"`
+	*/DeployedVmReference *string `json:"deployedVmReference,omitempty"`
 }
 
 func (p *GuestUpdateStatus) MarshalJSON() ([]byte, error) {
@@ -2575,99 +2482,76 @@ func NewGuestUpdateStatus() *GuestUpdateStatus {
 	p := new(GuestUpdateStatus)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.GuestUpdateStatus"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type Image struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of external identifier of the category for an image.
-	*/
-	CategoryExtIds []string `json:"categoryExtIds,omitempty"`
-
-	ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
+	*/CategoryExtIds           []string `json:"categoryExtIds,omitempty"`
+	ChecksumItemDiscriminator_ *string  `json:"$checksumItemDiscriminator,omitempty"`
 	/*
 	  The checksum of an image.
-	*/
-	Checksum *OneOfImageChecksum `json:"checksum,omitempty"`
+	*/Checksum *OneOfImageChecksum `json:"checksum,omitempty"`
 	/*
 	  List of external identifier of the cluster where the image is located.
-	*/
-	ClusterLocationExtIds []string `json:"clusterLocationExtIds,omitempty"`
+	*/ClusterLocationExtIds []string `json:"clusterLocationExtIds,omitempty"`
 	/*
 	  External identifier of the Content Repository associated with the image.
-	*/
-	ContentRepositoryExtId *string `json:"contentRepositoryExtId,omitempty"`
+	*/ContentRepositoryExtId *string `json:"contentRepositoryExtId,omitempty"`
 	/*
 	  Name of the Content Repository associated with the image.
-	*/
-	ContentRepositoryName *string `json:"contentRepositoryName,omitempty"`
+	*/ContentRepositoryName *string `json:"contentRepositoryName,omitempty"`
 	/*
 	  Image creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  The user-defined description of an image.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the image is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Last updated time of an image.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
-	  The user-defined name of an image.
-	*/
-	Name *string `json:"name"`
+	  The user-defined name of an image. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  External identifier of the owner of the image.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Name of the owner of the image.
-	*/
-	OwnerName *string `json:"ownerName,omitempty"`
+	*/OwnerName *string `json:"ownerName,omitempty"`
 	/*
 	  Status of an image placement policy.
-	*/
-	PlacementPolicyStatus []ImagePlacementStatus `json:"placementPolicyStatus,omitempty"`
+	*/PlacementPolicyStatus []ImagePlacementStatus `json:"placementPolicyStatus,omitempty"`
 	/*
 	  External identifier of the Project associated with the image.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  The size of an image in bytes.
-	*/
-	SizeBytes *int64 `json:"sizeBytes,omitempty"`
-
+	*/SizeBytes              *int64  `json:"sizeBytes,omitempty"`
 	SourceItemDiscriminator_ *string `json:"$sourceItemDiscriminator,omitempty"`
 	/*
 	  The source of an image, which can be a VM disk, a URL, or an Objects Lite key.
-	*/
-	Source *OneOfImageSource `json:"source,omitempty"`
+	*/Source *OneOfImageSource `json:"source,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *ImageType `json:"type"`
 }
 
@@ -2838,7 +2722,7 @@ func NewImage() *Image {
 	p := new(Image)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.Image"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2869,23 +2753,18 @@ func (p *Image) SetSource(v interface{}) error {
 The references to Prism Element cluster and respective retained images.
 */
 type ImageImportConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cluster external identifier.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  Cluster external identifier. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
-	  List of external identifiers for images that need to be imported.
-	*/
-	ImagesExtIds []string `json:"imagesExtIds"`
+	  List of external identifiers for images that need to be imported. (Required)
+	*/ImagesExtIds []string `json:"imagesExtIds"`
 	/*
 	  External identifier of the Project associated with the image.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 }
 
 func (p *ImageImportConfig) MarshalJSON() ([]byte, error) {
@@ -2979,7 +2858,7 @@ func NewImageImportConfig() *ImageImportConfig {
 	p := new(ImageImportConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ImageImportConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2989,15 +2868,12 @@ func NewImageImportConfig() *ImageImportConfig {
 The reference to the Content Repository to migrate the image.
 */
 type ImageMigrateConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the Content Repository associated with the image.
-	*/
-	ContentRepositoryExtId *string `json:"contentRepositoryExtId"`
+	  External identifier of the Content Repository associated with the image. (Required)
+	*/ContentRepositoryExtId *string `json:"contentRepositoryExtId"`
 }
 
 func (p *ImageMigrateConfig) MarshalJSON() ([]byte, error) {
@@ -3081,7 +2957,7 @@ func NewImageMigrateConfig() *ImageMigrateConfig {
 	p := new(ImageMigrateConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ImageMigrateConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3091,31 +2967,25 @@ func NewImageMigrateConfig() *ImageMigrateConfig {
 Status of an image placement policy.
 */
 type ImagePlacementStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ComplianceStatus *ComplianceStatus `json:"complianceStatus"`
 	/*
 	  List of image placement policy external identifiers that conflict with the current one.
-	*/
-	ConflictingPolicyExtIds []string `json:"conflictingPolicyExtIds,omitempty"`
+	*/ConflictingPolicyExtIds []string `json:"conflictingPolicyExtIds,omitempty"`
 	/*
 	  List of cluster external identifiers for the enforced placement policy.
-	*/
-	EnforcedClusterExtIds []string `json:"enforcedClusterExtIds,omitempty"`
-
+	*/EnforcedClusterExtIds []string `json:"enforcedClusterExtIds,omitempty"`
+	// (Required)
 	EnforcementMode *EnforcementMode `json:"enforcementMode"`
 	/*
-	  The external identifier of image placement policy.
-	*/
-	PlacementPolicyExtId *string `json:"placementPolicyExtId"`
+	  The external identifier of image placement policy. (Required)
+	*/PlacementPolicyExtId *string `json:"placementPolicyExtId"`
 	/*
 	  List of cluster external identifiers of the image location for the enforced placement policy.
-	*/
-	PolicyClusterExtIds []string `json:"policyClusterExtIds,omitempty"`
+	*/PolicyClusterExtIds []string `json:"policyClusterExtIds,omitempty"`
 }
 
 func (p *ImagePlacementStatus) MarshalJSON() ([]byte, error) {
@@ -3223,7 +3093,7 @@ func NewImagePlacementStatus() *ImagePlacementStatus {
 	p := new(ImagePlacementStatus)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ImagePlacementStatus"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3233,15 +3103,12 @@ func NewImagePlacementStatus() *ImagePlacementStatus {
 The SHA1 checksum of an image.
 */
 type ImageSha1Checksum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The SHA1 digest of an image file in hexadecimal format.
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  The SHA1 digest of an image file in hexadecimal format. (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *ImageSha1Checksum) MarshalJSON() ([]byte, error) {
@@ -3325,7 +3192,7 @@ func NewImageSha1Checksum() *ImageSha1Checksum {
 	p := new(ImageSha1Checksum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ImageSha1Checksum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3335,15 +3202,12 @@ func NewImageSha1Checksum() *ImageSha1Checksum {
 The SHA256 checksum of an image.
 */
 type ImageSha256Checksum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The SHA256 digest of an image file in hexadecimal format.
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  The SHA256 digest of an image file in hexadecimal format. (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *ImageSha256Checksum) MarshalJSON() ([]byte, error) {
@@ -3427,7 +3291,7 @@ func NewImageSha256Checksum() *ImageSha256Checksum {
 	p := new(ImageSha256Checksum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ImageSha256Checksum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3513,22 +3377,17 @@ func (e ImageType) Ref() *ImageType {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images/$actions/import Post operation
+REST response for all response codes in API path /vmm/v4.4/content/images/$actions/import Post operation
 */
 type ImportImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfImportImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfImportImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ImportImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -3613,7 +3472,7 @@ func NewImportImageApiResponse() *ImportImageApiResponse {
 	p := new(ImportImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ImportImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3641,22 +3500,17 @@ func (p *ImportImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId}/$actions/initiate-guest-update Post operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId}/$actions/initiate-guest-update Post operation
 */
 type InitiateGuestUpdateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfInitiateGuestUpdateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfInitiateGuestUpdateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *InitiateGuestUpdateApiResponse) MarshalJSON() ([]byte, error) {
@@ -3741,7 +3595,7 @@ func NewInitiateGuestUpdateApiResponse() *InitiateGuestUpdateApiResponse {
 	p := new(InitiateGuestUpdateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.InitiateGuestUpdateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3772,15 +3626,12 @@ func (p *InitiateGuestUpdateApiResponse) SetData(v interface{}) error {
 Input to template guest OS update.
 */
 type InitiateGuestUpdateSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The identifier of a version.
-	*/
-	VersionId *string `json:"versionId,omitempty"`
+	*/VersionId *string `json:"versionId,omitempty"`
 }
 
 func (p *InitiateGuestUpdateSpec) MarshalJSON() ([]byte, error) {
@@ -3857,29 +3708,24 @@ func NewInitiateGuestUpdateSpec() *InitiateGuestUpdateSpec {
 	p := new(InitiateGuestUpdateSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.InitiateGuestUpdateSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images Get operation
+REST response for all response codes in API path /vmm/v4.4/content/images Get operation
 */
 type ListImagesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListImagesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListImagesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListImagesApiResponse) MarshalJSON() ([]byte, error) {
@@ -3964,7 +3810,7 @@ func NewListImagesApiResponse() *ListImagesApiResponse {
 	p := new(ListImagesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ListImagesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3992,22 +3838,17 @@ func (p *ListImagesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/ovas Get operation
+REST response for all response codes in API path /vmm/v4.4/content/ovas Get operation
 */
 type ListOvasApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListOvasApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListOvasApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *ListOvasApiResponse) MarshalJSON() ([]byte, error) {
@@ -4092,7 +3933,7 @@ func NewListOvasApiResponse() *ListOvasApiResponse {
 	p := new(ListOvasApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ListOvasApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4120,22 +3961,17 @@ func (p *ListOvasApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{templateExtId}/versions Get operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{templateExtId}/versions Get operation
 */
 type ListTemplateVersionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTemplateVersionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTemplateVersionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListTemplateVersionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4220,7 +4056,7 @@ func NewListTemplateVersionsApiResponse() *ListTemplateVersionsApiResponse {
 	p := new(ListTemplateVersionsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ListTemplateVersionsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4248,22 +4084,17 @@ func (p *ListTemplateVersionsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates Get operation
+REST response for all response codes in API path /vmm/v4.4/content/templates Get operation
 */
 type ListTemplatesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTemplatesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTemplatesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *ListTemplatesApiResponse) MarshalJSON() ([]byte, error) {
@@ -4348,7 +4179,7 @@ func NewListTemplatesApiResponse() *ListTemplatesApiResponse {
 	p := new(ListTemplatesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ListTemplatesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4376,22 +4207,17 @@ func (p *ListTemplatesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images/{extId}/$actions/migrate Post operation
+REST response for all response codes in API path /vmm/v4.4/content/images/{extId}/$actions/migrate Post operation
 */
 type MigrateImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfMigrateImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfMigrateImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *MigrateImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -4476,7 +4302,7 @@ func NewMigrateImageApiResponse() *MigrateImageApiResponse {
 	p := new(MigrateImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.MigrateImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4507,15 +4333,12 @@ func (p *MigrateImageApiResponse) SetData(v interface{}) error {
 The object details for creating an image or OVA.
 */
 type ObjectsLiteSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Key that identifies the source object in the bucket. The resource implies the bucket, 'vmm-images' for Image and 'vmm-ovas' for OVA.
-	*/
-	Key *string `json:"key"`
+	  Key that identifies the source object in the bucket. The resource implies the bucket, 'vmm-images' for Image and 'vmm-ovas' for OVA. (Required)
+	*/Key *string `json:"key"`
 }
 
 func (p *ObjectsLiteSource) MarshalJSON() ([]byte, error) {
@@ -4599,77 +4422,58 @@ func NewObjectsLiteSource() *ObjectsLiteSource {
 	p := new(ObjectsLiteSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.ObjectsLiteSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type Ova struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ChecksumItemDiscriminator_ *string `json:"$checksumItemDiscriminator,omitempty"`
+	ObjectType_                *string                `json:"$objectType,omitempty"`
+	Reserved_                  map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_             map[string]interface{} `json:"$unknownFields,omitempty"`
+	ChecksumItemDiscriminator_ *string                `json:"$checksumItemDiscriminator,omitempty"`
 	/*
 	  The checksum of an OVA.
-	*/
-	Checksum *OneOfOvaChecksum `json:"checksum,omitempty"`
+	*/Checksum *OneOfOvaChecksum `json:"checksum,omitempty"`
 	/*
 	  List of cluster identifiers where the OVA is located. This field is required when creating an OVA from URL or Objects lite upload.
-	*/
-	ClusterLocationExtIds []string `json:"clusterLocationExtIds,omitempty"`
+	*/ClusterLocationExtIds []string `json:"clusterLocationExtIds,omitempty"`
 	/*
 	  Time when the OVA was created time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *import4.User `json:"createdBy,omitempty"`
-
-	DiskFormat *OvaDiskFormat `json:"diskFormat,omitempty"`
+	*/CreateTime *time.Time     `json:"createTime,omitempty"`
+	CreatedBy    *import4.User  `json:"createdBy,omitempty"`
+	DiskFormat   *OvaDiskFormat `json:"diskFormat,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Time when the OVA was last updated time.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the OVA.
-	*/
-	Name *string `json:"name"`
+	  Name of the OVA. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  The parent VM used for creating the OVA.
-	*/
-	ParentVm *string `json:"parentVm,omitempty"`
+	*/ParentVm *string `json:"parentVm,omitempty"`
 	/*
 	  The external identifier of the project with which the OVA is associated.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Size of OVA in bytes.
-	*/
-	SizeBytes *int64 `json:"sizeBytes,omitempty"`
-
+	*/SizeBytes              *int64  `json:"sizeBytes,omitempty"`
 	SourceItemDiscriminator_ *string `json:"$sourceItemDiscriminator,omitempty"`
 	/*
 	  Source of the created OVA file.
 	The source can either be a VM, URL, or a local upload.
-	*/
-	Source *OneOfOvaSource `json:"source,omitempty"`
+	*/Source *OneOfOvaSource `json:"source,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	VmConfig *import5.Vm `json:"vmConfig,omitempty"`
+	*/TenantId *string     `json:"tenantId,omitempty"`
+	VmConfig   *import5.Vm `json:"vmConfig,omitempty"`
 }
 
 func (p *Ova) MarshalJSON() ([]byte, error) {
@@ -4817,7 +4621,7 @@ func NewOva() *Ova {
 	p := new(Ova)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.Ova"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4848,16 +4652,13 @@ func (p *Ova) SetSource(v interface{}) error {
 The OVA deployment model.
 */
 type OvaDeploymentSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster identifier to deploy VM from OVA. This field is optional during OVA deployment. If absent, the cluster will be auto-selected from the OVA cluster location list.
-	*/
-	ClusterLocationExtId *string `json:"clusterLocationExtId,omitempty"`
-
+	*/ClusterLocationExtId *string `json:"clusterLocationExtId,omitempty"`
+	// (Required)
 	OverrideVmConfig *import5.OvaVmConfigOverrideSpec `json:"overrideVmConfig"`
 }
 
@@ -4946,7 +4747,7 @@ func NewOvaDeploymentSpec() *OvaDeploymentSpec {
 	p := new(OvaDeploymentSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.OvaDeploymentSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5035,15 +4836,12 @@ func (e OvaDiskFormat) Ref() *OvaDiskFormat {
 The SHA1 checksum of an OVA.
 */
 type OvaSha1Checksum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The SHA1 digest of an OVA file in hexadecimal format.
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  The SHA1 digest of an OVA file in hexadecimal format. (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *OvaSha1Checksum) MarshalJSON() ([]byte, error) {
@@ -5127,7 +4925,7 @@ func NewOvaSha1Checksum() *OvaSha1Checksum {
 	p := new(OvaSha1Checksum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.OvaSha1Checksum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5137,15 +4935,12 @@ func NewOvaSha1Checksum() *OvaSha1Checksum {
 The SHA256 checksum of an OVA.
 */
 type OvaSha256Checksum struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The SHA256 digest of an OVA file in hexadecimal format.
-	*/
-	HexDigest *string `json:"hexDigest"`
+	  The SHA256 digest of an OVA file in hexadecimal format. (Required)
+	*/HexDigest *string `json:"hexDigest"`
 }
 
 func (p *OvaSha256Checksum) MarshalJSON() ([]byte, error) {
@@ -5229,7 +5024,7 @@ func NewOvaSha256Checksum() *OvaSha256Checksum {
 	p := new(OvaSha256Checksum)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.OvaSha256Checksum"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5239,21 +5034,16 @@ func NewOvaSha256Checksum() *OvaSha256Checksum {
 URL to create an OVA.
 */
 type OvaUrlSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BasicAuth *UrlBasicAuth `json:"basicAuth,omitempty"`
+	BasicAuth      *UrlBasicAuth          `json:"basicAuth,omitempty"`
 	/*
 	  Ignore the certificate errors if the value is true. Default is false.
-	*/
-	ShouldAllowInsecureUrl *bool `json:"shouldAllowInsecureUrl,omitempty"`
+	*/ShouldAllowInsecureUrl *bool `json:"shouldAllowInsecureUrl,omitempty"`
 	/*
-	  The URL that can be used to download an OVA.
-	*/
-	Url *string `json:"url"`
+	  The URL that can be used to download an OVA. (Required)
+	*/Url *string `json:"url"`
 }
 
 func (p *OvaUrlSource) MarshalJSON() ([]byte, error) {
@@ -5345,7 +5135,7 @@ func NewOvaUrlSource() *OvaUrlSource {
 	p := new(OvaUrlSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.OvaUrlSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldAllowInsecureUrl = new(bool)
@@ -5358,17 +5148,14 @@ func NewOvaUrlSource() *OvaUrlSource {
 VM to export an OVA.
 */
 type OvaVmSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	DiskFileFormat *OvaDiskFormat `json:"diskFileFormat"`
 	/*
-	  The external identifier of the source VM for the specified disk.
-	*/
-	VmExtId *string `json:"vmExtId"`
+	  The external identifier of the source VM for the specified disk. (Required)
+	*/VmExtId *string `json:"vmExtId"`
 }
 
 func (p *OvaVmSource) MarshalJSON() ([]byte, error) {
@@ -5458,29 +5245,24 @@ func NewOvaVmSource() *OvaVmSource {
 	p := new(OvaVmSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.OvaVmSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId}/$actions/publish Post operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId}/$actions/publish Post operation
 */
 type PublishTemplateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPublishTemplateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPublishTemplateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *PublishTemplateApiResponse) MarshalJSON() ([]byte, error) {
@@ -5565,7 +5347,7 @@ func NewPublishTemplateApiResponse() *PublishTemplateApiResponse {
 	p := new(PublishTemplateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.PublishTemplateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5593,55 +5375,40 @@ func (p *PublishTemplateApiResponse) SetData(v interface{}) error {
 }
 
 type Template struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of category external identifiers for a VM Template.
-	*/
-	CategoryExtIds []string `json:"categoryExtIds,omitempty"`
+	*/CategoryExtIds []string `json:"categoryExtIds,omitempty"`
 	/*
 	  Time when the template was created.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *TemplateUser `json:"createdBy,omitempty"`
+	*/CreateTime *time.Time    `json:"createTime,omitempty"`
+	CreatedBy    *TemplateUser `json:"createdBy,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId           *string            `json:"extId,omitempty"`
 	GuestUpdateStatus *GuestUpdateStatus `json:"guestUpdateStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  The external identifier of the project with which the template is associated.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  The user-defined description of a template.
-	*/
-	TemplateDescription *string `json:"templateDescription,omitempty"`
+	*/TemplateDescription *string `json:"templateDescription,omitempty"`
 	/*
 	  The user-defined name of a template.
-	*/
-	TemplateName *string `json:"templateName,omitempty"`
-
+	*/TemplateName      *string              `json:"templateName,omitempty"`
 	TemplateVersionSpec *TemplateVersionSpec `json:"templateVersionSpec,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Time when the template was last updated.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
-
-	UpdatedBy *TemplateUser `json:"updatedBy,omitempty"`
+	*/UpdateTime *time.Time    `json:"updateTime,omitempty"`
+	UpdatedBy    *TemplateUser `json:"updatedBy,omitempty"`
 }
 
 func (p *Template) MarshalJSON() ([]byte, error) {
@@ -5766,7 +5533,7 @@ func NewTemplate() *Template {
 	p := new(Template)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.Template"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5776,29 +5543,23 @@ func NewTemplate() *Template {
 The template deployment model.
 */
 type TemplateDeployment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The identifier of the cluster where the VM(s) will be created using a template.
-	*/
-	ClusterReference *string `json:"clusterReference"`
+	  The identifier of the cluster where the VM(s) will be created using a template. (Required)
+	*/ClusterReference *string `json:"clusterReference"`
 	/*
-	  Number of VMs to be deployed.
-	*/
-	NumberOfVms *int `json:"numberOfVms"`
+	  Number of VMs to be deployed. (Required)
+	*/NumberOfVms *int `json:"numberOfVms"`
 	/*
 	  The map specifies the VM configuration overrides for each of the specified VM(s) to be created.
 	The overrides can include the created VM Name, configuration and guest customization.
 	For each VM to be created, the map has the index of the VM as the key and the corresponding VM override configurations as the value.
-	*/
-	OverrideVmConfigMap map[string]VmConfigOverride `json:"overrideVmConfigMap,omitempty"`
+	*/OverrideVmConfigMap map[string]VmConfigOverride `json:"overrideVmConfigMap,omitempty"`
 	/*
 	  The identifier of a version.
-	*/
-	VersionId *string `json:"versionId,omitempty"`
+	*/VersionId *string `json:"versionId,omitempty"`
 }
 
 func (p *TemplateDeployment) MarshalJSON() ([]byte, error) {
@@ -5896,7 +5657,7 @@ func NewTemplateDeployment() *TemplateDeployment {
 	p := new(TemplateDeployment)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.TemplateDeployment"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.NumberOfVms = new(int)
@@ -5906,16 +5667,13 @@ func NewTemplateDeployment() *TemplateDeployment {
 }
 
 type TemplatePublishSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The active version of a template.
-	The active version is the default version for creating VMs from the template or during guest OS updates.
-	*/
-	VersionId *string `json:"versionId"`
+	The active version is the default version for creating VMs from the template or during guest OS updates. (Required)
+	*/VersionId *string `json:"versionId"`
 }
 
 func (p *TemplatePublishSpec) MarshalJSON() ([]byte, error) {
@@ -5999,7 +5757,7 @@ func NewTemplatePublishSpec() *TemplatePublishSpec {
 	p := new(TemplatePublishSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.TemplatePublishSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6009,105 +5767,78 @@ func NewTemplatePublishSpec() *TemplatePublishSpec {
 Details for the user who created or modified the template.
 */
 type TemplateUser struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates additional attributes of the user.
-	*/
-	AdditionalAttributes []import6.KVPair `json:"additionalAttributes,omitempty"`
+	*/AdditionalAttributes []import6.KVPair `json:"additionalAttributes,omitempty"`
 	/*
 	  Bucket access keys for the user.
-	*/
-	BucketsAccessKeys []import4.BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
+	*/BucketsAccessKeys []import4.BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
 	/*
 	  User or Service who created the user.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the user.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *import4.CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time            `json:"createdTime,omitempty"`
+	CreationType  *import4.CreationType `json:"creationType,omitempty"`
 	/*
 	  Description of the user.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Display name of the user. For LDAP and SAML users, this is set from AD config.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Email ID of the user.
-	*/
-	EmailId *string `json:"emailId,omitempty"`
+	*/EmailId *string `json:"emailId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  First name of the user.
-	*/
-	FirstName *string `json:"firstName,omitempty"`
+	*/FirstName *string `json:"firstName,omitempty"`
 	/*
 	  Identifier of the IDP for the user.
-	*/
-	IdpId *string `json:"idpId,omitempty"`
+	*/IdpId *string `json:"idpId,omitempty"`
 	/*
 	  Flag to force the user to reset password.
-	*/
-	IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
+	*/IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
 	/*
 	  The last successful login time for the user.
-	*/
-	LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
+	*/LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
 	/*
 	  Last name of the user.
-	*/
-	LastName *string `json:"lastName,omitempty"`
+	*/LastName *string `json:"lastName,omitempty"`
 	/*
 	  Last updated by this user ID.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  The last updated time for the user.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Default locale of the user.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  Middle name of the user.
-	*/
-	MiddleInitial *string `json:"middleInitial,omitempty"`
+	*/MiddleInitial *string `json:"middleInitial,omitempty"`
 	/*
 	  Password of the user.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Default region of the user.
-	*/
-	Region *string `json:"region,omitempty"`
-
-	Status *import4.UserStatusType `json:"status,omitempty"`
+	*/Region *string                 `json:"region,omitempty"`
+	Status   *import4.UserStatusType `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	UserType *import4.UserType `json:"userType,omitempty"`
+	*/TenantId *string           `json:"tenantId,omitempty"`
+	UserType   *import4.UserType `json:"userType,omitempty"`
 	/*
 	  Identifier of the user.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *TemplateUser) MarshalJSON() ([]byte, error) {
@@ -6280,7 +6011,7 @@ func NewTemplateUser() *TemplateUser {
 	p := new(TemplateUser)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.TemplateUser"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6290,17 +6021,14 @@ func NewTemplateUser() *TemplateUser {
 Template version reference model.
 */
 type TemplateVersionReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	OverrideVmConfig *VmConfigOverride `json:"overrideVmConfig"`
 	/*
-	  The identifier of a version.
-	*/
-	VersionId *string `json:"versionId"`
+	  The identifier of a version. (Required)
+	*/VersionId *string `json:"versionId"`
 }
 
 func (p *TemplateVersionReference) MarshalJSON() ([]byte, error) {
@@ -6390,7 +6118,7 @@ func NewTemplateVersionReference() *TemplateVersionReference {
 	p := new(TemplateVersionReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.TemplateVersionReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6400,67 +6128,50 @@ func NewTemplateVersionReference() *TemplateVersionReference {
 The template version model.
 */
 type TemplateVersionSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of external identifier of the cluster where the image is located.
-	*/
-	ClusterLocationExtIds []string `json:"clusterLocationExtIds,omitempty"`
+	*/ClusterLocationExtIds []string `json:"clusterLocationExtIds,omitempty"`
 	/*
 	  Time when the template was created.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *TemplateUser `json:"createdBy,omitempty"`
+	*/CreateTime *time.Time    `json:"createTime,omitempty"`
+	CreatedBy    *TemplateUser `json:"createdBy,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId                   *string                       `json:"extId,omitempty"`
 	GuestCustomizationProfile *import5.VmGcProfileReference `json:"guestCustomizationProfile,omitempty"`
 	/*
 	  Specify whether to mark the template version as active or not.
 	The newly created version during template creation, update, or guest OS update is set to active by default unless specified otherwise.
-	*/
-	IsActiveVersion *bool `json:"isActiveVersion,omitempty"`
+	*/IsActiveVersion *bool `json:"isActiveVersion,omitempty"`
 	/*
 	  Allow or disallow overriding guest customization during template deployment.
-	*/
-	IsGcOverrideEnabled *bool `json:"isGcOverrideEnabled,omitempty"`
+	*/IsGcOverrideEnabled *bool `json:"isGcOverrideEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The user-defined description of a template version.
-	*/
-	VersionDescription *string `json:"versionDescription,omitempty"`
+	*/VersionDescription *string `json:"versionDescription,omitempty"`
 	/*
 	  The user-defined name of a template version.
-	*/
-	VersionName *string `json:"versionName,omitempty"`
+	*/VersionName *string `json:"versionName,omitempty"`
 	/*
 
-	 */
-	VersionSourceItemDiscriminator_ *string `json:"$versionSourceItemDiscriminator,omitempty"`
+	 */VersionSourceItemDiscriminator_ *string `json:"$versionSourceItemDiscriminator,omitempty"`
 	/*
 	  Source of the template version created. When creating a new template, the source must be a VM.
-	When creating a new version, the source can be either a VM or an existing version within the template.
-	*/
-	VersionSource *OneOfTemplateVersionSpecVersionSource `json:"versionSource"`
+	When creating a new version, the source can be either a VM or an existing version within the template. (Required)
+	*/VersionSource *OneOfTemplateVersionSpecVersionSource `json:"versionSource"`
 	/*
 	  Source type of the template version created. It can be either a VM or a template version.
-	*/
-	VersionSourceDiscriminator *string `json:"versionSourceDiscriminator,omitempty"`
-
-	VmSpec *import5.Vm `json:"vmSpec,omitempty"`
+	*/VersionSourceDiscriminator *string     `json:"versionSourceDiscriminator,omitempty"`
+	VmSpec                       *import5.Vm `json:"vmSpec,omitempty"`
 }
 
 func (p *TemplateVersionSpec) MarshalJSON() ([]byte, error) {
@@ -6600,7 +6311,7 @@ func NewTemplateVersionSpec() *TemplateVersionSpec {
 	p := new(TemplateVersionSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.TemplateVersionSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsActiveVersion = new(bool)
@@ -6634,19 +6345,14 @@ func (p *TemplateVersionSpec) SetVersionSource(v interface{}) error {
 The template VM reference model.
 */
 type TemplateVmReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The identifier of a VM.
-	*/
-	ExtId *string `json:"extId"`
-
-	GuestCustomization *import5.GuestCustomizationParams `json:"guestCustomization,omitempty"`
-
-	GuestCustomizationProfile *import5.VmGcProfileReference `json:"guestCustomizationProfile,omitempty"`
+	  The identifier of a VM. (Required)
+	*/ExtId                   *string                           `json:"extId"`
+	GuestCustomization        *import5.GuestCustomizationParams `json:"guestCustomization,omitempty"`
+	GuestCustomizationProfile *import5.VmGcProfileReference     `json:"guestCustomizationProfile,omitempty"`
 }
 
 func (p *TemplateVmReference) MarshalJSON() ([]byte, error) {
@@ -6738,29 +6444,24 @@ func NewTemplateVmReference() *TemplateVmReference {
 	p := new(TemplateVmReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.TemplateVmReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/images/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/content/images/{extId} Put operation
 */
 type UpdateImageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateImageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateImageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *UpdateImageApiResponse) MarshalJSON() ([]byte, error) {
@@ -6845,7 +6546,7 @@ func NewUpdateImageApiResponse() *UpdateImageApiResponse {
 	p := new(UpdateImageApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.UpdateImageApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6873,22 +6574,17 @@ func (p *UpdateImageApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/ovas/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/content/ovas/{extId} Put operation
 */
 type UpdateOvaApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateOvaApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateOvaApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *UpdateOvaApiResponse) MarshalJSON() ([]byte, error) {
@@ -6973,7 +6669,7 @@ func NewUpdateOvaApiResponse() *UpdateOvaApiResponse {
 	p := new(UpdateOvaApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.UpdateOvaApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7001,22 +6697,17 @@ func (p *UpdateOvaApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/content/templates/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/content/templates/{extId} Put operation
 */
 type UpdateTemplateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateTemplateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateTemplateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *UpdateTemplateApiResponse) MarshalJSON() ([]byte, error) {
@@ -7101,7 +6792,7 @@ func NewUpdateTemplateApiResponse() *UpdateTemplateApiResponse {
 	p := new(UpdateTemplateApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.UpdateTemplateApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7132,19 +6823,15 @@ func (p *UpdateTemplateApiResponse) SetData(v interface{}) error {
 Basic authentication credentials for image source HTTP/S URL.
 */
 type UrlBasicAuth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password for basic authentication.
-	*/
-	Password *string `json:"password"`
+	  Password for basic authentication. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  Username for basic authentication.
-	*/
-	Username *string `json:"username"`
+	  Username for basic authentication. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *UrlBasicAuth) MarshalJSON() ([]byte, error) {
@@ -7234,7 +6921,7 @@ func NewUrlBasicAuth() *UrlBasicAuth {
 	p := new(UrlBasicAuth)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.UrlBasicAuth"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7244,21 +6931,16 @@ func NewUrlBasicAuth() *UrlBasicAuth {
 The source URL details for creating an image.
 */
 type UrlSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BasicAuth *UrlBasicAuth `json:"basicAuth,omitempty"`
+	BasicAuth      *UrlBasicAuth          `json:"basicAuth,omitempty"`
 	/*
 	  Ignore the certificate errors if the value is true. Default is false.
-	*/
-	ShouldAllowInsecureUrl *bool `json:"shouldAllowInsecureUrl,omitempty"`
+	*/ShouldAllowInsecureUrl *bool `json:"shouldAllowInsecureUrl,omitempty"`
 	/*
-	  The URL for creating an image.
-	*/
-	Url *string `json:"url"`
+	  The URL for creating an image. (Required)
+	*/Url *string `json:"url"`
 }
 
 func (p *UrlSource) MarshalJSON() ([]byte, error) {
@@ -7350,7 +7032,7 @@ func NewUrlSource() *UrlSource {
 	p := new(UrlSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.UrlSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldAllowInsecureUrl = new(bool)
@@ -7363,39 +7045,29 @@ func NewUrlSource() *UrlSource {
 Overrides specification for VM creation from a template.
 */
 type VmConfigOverride struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	GuestCustomization *import5.GuestCustomizationParams `json:"guestCustomization,omitempty"`
-
-	GuestCustomizationProfileConfig *import5.VmGcProfileConfig `json:"guestCustomizationProfileConfig,omitempty"`
+	ObjectType_                     *string                           `json:"$objectType,omitempty"`
+	Reserved_                       map[string]interface{}            `json:"$reserved,omitempty"`
+	UnknownFields_                  map[string]interface{}            `json:"$unknownFields,omitempty"`
+	GuestCustomization              *import5.GuestCustomizationParams `json:"guestCustomization,omitempty"`
+	GuestCustomizationProfileConfig *import5.VmGcProfileConfig        `json:"guestCustomizationProfileConfig,omitempty"`
 	/*
 	  (VmMemorySizeBytesDescription)
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  VM name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  NICs attached to the VM.
-	*/
-	Nics []import5.Nic `json:"nics,omitempty"`
+	*/Nics []import5.Nic `json:"nics,omitempty"`
 	/*
 	  Number of cores per socket.
-	*/
-	NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
+	*/NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
 	/*
 	  Number of vCPU sockets.
-	*/
-	NumSockets *int `json:"numSockets,omitempty"`
+	*/NumSockets *int `json:"numSockets,omitempty"`
 	/*
 	  Number of threads per core.
-	*/
-	NumThreadsPerCore *int `json:"numThreadsPerCore,omitempty"`
+	*/NumThreadsPerCore *int `json:"numThreadsPerCore,omitempty"`
 }
 
 func (p *VmConfigOverride) MarshalJSON() ([]byte, error) {
@@ -7500,7 +7172,7 @@ func NewVmConfigOverride() *VmConfigOverride {
 	p := new(VmConfigOverride)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.VmConfigOverride"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7512,21 +7184,17 @@ Providing the VM's external identifier (`vmExtId`) along with the disk's externa
 is strongly recommended to ensure compatibility with future releases, as this will become a mandatory requirement.
 */
 type VmDiskSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of a VM disk.
 	Note that providing this identifier without the corresponding 'vmExtId' is a deprecated practice
-	and will not be supported in a future release.
-	*/
-	ExtId *string `json:"extId"`
+	and will not be supported in a future release. (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  The external identifier of the source VM for the specified disk.
-	*/
-	VmExtId *string `json:"vmExtId,omitempty"`
+	*/VmExtId *string `json:"vmExtId,omitempty"`
 }
 
 func (p *VmDiskSource) MarshalJSON() ([]byte, error) {
@@ -7614,7 +7282,7 @@ func NewVmDiskSource() *VmDiskSource {
 	p := new(VmDiskSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.content.VmDiskSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

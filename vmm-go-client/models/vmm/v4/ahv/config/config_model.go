@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/ahv/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -31,17 +31,13 @@ import (
 The disk migration plan defines how disks are migrated.
 */
 type ADSFDiskMigrationPlan struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                   `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}    `json:"$unknownFields,omitempty"`
 	StorageContainer *VmDiskContainerReference `json:"storageContainer,omitempty"`
 	/*
 	  The disks included in the migration plan.
-	*/
-	VmDisks []MigrateDiskReference `json:"vmDisks,omitempty"`
+	*/VmDisks []MigrateDiskReference `json:"vmDisks,omitempty"`
 }
 
 func (p *ADSFDiskMigrationPlan) MarshalJSON() ([]byte, error) {
@@ -122,7 +118,7 @@ func NewADSFDiskMigrationPlan() *ADSFDiskMigrationPlan {
 	p := new(ADSFDiskMigrationPlan)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ADSFDiskMigrationPlan"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -132,21 +128,15 @@ func NewADSFDiskMigrationPlan() *ADSFDiskMigrationPlan {
 Storage configuration for VM.
 */
 type ADSFVmStorageConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	HydrationInfo *HydrationInfo `json:"hydrationInfo,omitempty"`
+	HydrationInfo  *HydrationInfo         `json:"hydrationInfo,omitempty"`
 	/*
 	  Indicates whether the virtual disk is pinned to the hot tier or not.
-	*/
-	IsFlashModeEnabled *bool `json:"isFlashModeEnabled,omitempty"`
-
-	QosConfig *QosConfig `json:"qosConfig,omitempty"`
-
-	StorageLocationInfo *StorageLocationInfo `json:"storageLocationInfo,omitempty"`
+	*/IsFlashModeEnabled *bool                `json:"isFlashModeEnabled,omitempty"`
+	QosConfig            *QosConfig           `json:"qosConfig,omitempty"`
+	StorageLocationInfo  *StorageLocationInfo `json:"storageLocationInfo,omitempty"`
 }
 
 func (p *ADSFVmStorageConfig) MarshalJSON() ([]byte, error) {
@@ -235,7 +225,7 @@ func NewADSFVmStorageConfig() *ADSFVmStorageConfig {
 	p := new(ADSFVmStorageConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ADSFVmStorageConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -245,15 +235,12 @@ func NewADSFVmStorageConfig() *ADSFVmStorageConfig {
 Reference to an ADSF Volume Group.
 */
 type ADSFVolumeGroupReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The globally unique identifier of an ADSF volume group. It should be of type UUID.
-	*/
-	VolumeGroupExtId *string `json:"volumeGroupExtId"`
+	  The globally unique identifier of an ADSF volume group. It should be of type UUID. (Required)
+	*/VolumeGroupExtId *string `json:"volumeGroupExtId"`
 }
 
 func (p *ADSFVolumeGroupReference) MarshalJSON() ([]byte, error) {
@@ -337,29 +324,24 @@ func NewADSFVolumeGroupReference() *ADSFVolumeGroupReference {
 	p := new(ADSFVolumeGroupReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ADSFVolumeGroupReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/add-custom-attributes Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/add-custom-attributes Post operation
 */
 type AddVmCustomAttributesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAddVmCustomAttributesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAddVmCustomAttributesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *AddVmCustomAttributesApiResponse) MarshalJSON() ([]byte, error) {
@@ -444,7 +426,7 @@ func NewAddVmCustomAttributesApiResponse() *AddVmCustomAttributesApiResponse {
 	p := new(AddVmCustomAttributesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AddVmCustomAttributesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -472,22 +454,17 @@ func (p *AddVmCustomAttributesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/add-custom-attributes Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/add-custom-attributes Post operation
 */
 type AddVmDiskCustomAttributesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAddVmDiskCustomAttributesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAddVmDiskCustomAttributesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *AddVmDiskCustomAttributesApiResponse) MarshalJSON() ([]byte, error) {
@@ -572,7 +549,7 @@ func NewAddVmDiskCustomAttributesApiResponse() *AddVmDiskCustomAttributesApiResp
 	p := new(AddVmDiskCustomAttributesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AddVmDiskCustomAttributesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -603,12 +580,9 @@ func (p *AddVmDiskCustomAttributesApiResponse) SetData(v interface{}) error {
 Defines how all the disks of a VM are migrated to the same target storage container.
 */
 type AllDisksMigrationPlan struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                   `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}    `json:"$unknownFields,omitempty"`
 	StorageContainer *VmDiskContainerReference `json:"storageContainer,omitempty"`
 }
 
@@ -686,7 +660,7 @@ func NewAllDisksMigrationPlan() *AllDisksMigrationPlan {
 	p := new(AllDisksMigrationPlan)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AllDisksMigrationPlan"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -696,17 +670,13 @@ func NewAllDisksMigrationPlan() *AllDisksMigrationPlan {
 Advanced Processor Compatibility configuration for the VM. Enabling this retains the CPU model for the VM across power cycles and migrations.
 */
 type ApcConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CpuModel *CpuModelReference `json:"cpuModel,omitempty"`
+	CpuModel       *CpuModelReference     `json:"cpuModel,omitempty"`
 	/*
 	  If enabled, the selected CPU model will be retained across live and cold migrations of the VM.
-	*/
-	IsApcEnabled *bool `json:"isApcEnabled,omitempty"`
+	*/IsApcEnabled *bool `json:"isApcEnabled,omitempty"`
 }
 
 func (p *ApcConfig) MarshalJSON() ([]byte, error) {
@@ -787,29 +757,24 @@ func NewApcConfig() *ApcConfig {
 	p := new(ApcConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ApcConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/assign-ip Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/assign-ip Post operation
 */
 type AssignIpApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssignIpApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssignIpApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *AssignIpApiResponse) MarshalJSON() ([]byte, error) {
@@ -894,7 +859,7 @@ func NewAssignIpApiResponse() *AssignIpApiResponse {
 	p := new(AssignIpApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AssignIpApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -925,13 +890,10 @@ func (p *AssignIpApiResponse) SetData(v interface{}) error {
 Assigns a specific IP address to a network device attached to a managed network.
 */
 type AssignIpParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddress *import4.IPv4Address `json:"ipAddress,omitempty"`
+	IpAddress      *import4.IPv4Address   `json:"ipAddress,omitempty"`
 }
 
 func (p *AssignIpParams) MarshalJSON() ([]byte, error) {
@@ -1008,29 +970,24 @@ func NewAssignIpParams() *AssignIpParams {
 	p := new(AssignIpParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AssignIpParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/assign-owner Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/assign-owner Post operation
 */
 type AssignVmOwnerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssignVmOwnerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssignVmOwnerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *AssignVmOwnerApiResponse) MarshalJSON() ([]byte, error) {
@@ -1115,7 +1072,7 @@ func NewAssignVmOwnerApiResponse() *AssignVmOwnerApiResponse {
 	p := new(AssignVmOwnerApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AssignVmOwnerApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1143,22 +1100,17 @@ func (p *AssignVmOwnerApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/associate-categories Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/associate-categories Post operation
 */
 type AssociateCategoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssociateCategoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssociateCategoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *AssociateCategoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -1243,7 +1195,7 @@ func NewAssociateCategoriesApiResponse() *AssociateCategoriesApiResponse {
 	p := new(AssociateCategoriesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AssociateCategoriesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1274,13 +1226,10 @@ func (p *AssociateCategoriesApiResponse) SetData(v interface{}) error {
 List of categories to be associated to the VM.
 */
 type AssociateVmCategoriesParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Categories []CategoryReference `json:"categories,omitempty"`
+	Categories     []CategoryReference    `json:"categories,omitempty"`
 }
 
 func (p *AssociateVmCategoriesParams) MarshalJSON() ([]byte, error) {
@@ -1357,7 +1306,7 @@ func NewAssociateVmCategoriesParams() *AssociateVmCategoriesParams {
 	p := new(AssociateVmCategoriesParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AssociateVmCategoriesParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1367,15 +1316,12 @@ func NewAssociateVmCategoriesParams() *AssociateVmCategoriesParams {
 Reference to an availability zone.
 */
 type AvailabilityZoneReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of an availability zone type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *AvailabilityZoneReference) MarshalJSON() ([]byte, error) {
@@ -1452,7 +1398,7 @@ func NewAvailabilityZoneReference() *AvailabilityZoneReference {
 	p := new(AvailabilityZoneReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.AvailabilityZoneReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1462,12 +1408,9 @@ func NewAvailabilityZoneReference() *AvailabilityZoneReference {
 The backing storage information for the firmware disk.
 */
 type BackingFirmwareDiskStorageInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                   `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}    `json:"$unknownFields,omitempty"`
 	StorageContainer *VmDiskContainerReference `json:"storageContainer,omitempty"`
 }
 
@@ -1545,7 +1488,7 @@ func NewBackingFirmwareDiskStorageInfo() *BackingFirmwareDiskStorageInfo {
 	p := new(BackingFirmwareDiskStorageInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.BackingFirmwareDiskStorageInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1555,13 +1498,10 @@ func NewBackingFirmwareDiskStorageInfo() *BackingFirmwareDiskStorageInfo {
 The disk that will be used to boot the VM.
 */
 type BootDeviceDisk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DiskAddress *DiskAddress `json:"diskAddress,omitempty"`
+	DiskAddress    *DiskAddress           `json:"diskAddress,omitempty"`
 }
 
 func (p *BootDeviceDisk) MarshalJSON() ([]byte, error) {
@@ -1638,7 +1578,7 @@ func NewBootDeviceDisk() *BootDeviceDisk {
 	p := new(BootDeviceDisk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.BootDeviceDisk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1648,15 +1588,12 @@ func NewBootDeviceDisk() *BootDeviceDisk {
 The NIC that will be used to boot the VM.
 */
 type BootDeviceNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Mac address of the NIC that will be used to boot the VM.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 }
 
 func (p *BootDeviceNic) MarshalJSON() ([]byte, error) {
@@ -1733,7 +1670,7 @@ func NewBootDeviceNic() *BootDeviceNic {
 	p := new(BootDeviceNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.BootDeviceNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1826,19 +1763,15 @@ func (e BootDeviceType) Ref() *BootDeviceType {
 Configuration options for bulk-cloning multiple VMs simultaneously using a shared configuration.
 */
 type BulkCloneOptions struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Starting index for cloned VMs name suffixes. Cloned VM names include a zero-padded numeric suffix with a minimum of three digits (e.g., clone-001 instead of clone-1).
-	*/
-	NameSuffixStartIndex *int `json:"nameSuffixStartIndex"`
+	  Starting index for cloned VMs name suffixes. Cloned VM names include a zero-padded numeric suffix with a minimum of three digits (e.g., clone-001 instead of clone-1). (Required)
+	*/NameSuffixStartIndex *int `json:"nameSuffixStartIndex"`
 	/*
-	  Number of VMs to be cloned using the given configuration. Accepted range: 2 to 250.
-	*/
-	NumVms *int `json:"numVms"`
+	  Number of VMs to be cloned using the given configuration. Accepted range: 2 to 250. (Required)
+	*/NumVms *int `json:"numVms"`
 }
 
 func (p *BulkCloneOptions) MarshalJSON() ([]byte, error) {
@@ -1928,7 +1861,7 @@ func NewBulkCloneOptions() *BulkCloneOptions {
 	p := new(BulkCloneOptions)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.BulkCloneOptions"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1938,15 +1871,12 @@ func NewBulkCloneOptions() *BulkCloneOptions {
 Reference to a category.
 */
 type CategoryReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM category of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *CategoryReference) MarshalJSON() ([]byte, error) {
@@ -2023,7 +1953,7 @@ func NewCategoryReference() *CategoryReference {
 	p := new(CategoryReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CategoryReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2033,29 +1963,21 @@ func NewCategoryReference() *CategoryReference {
 Virtual Machine CD-ROM.
 */
 type CdRom struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackingInfo *VmDisk `json:"backingInfo,omitempty"`
-
-	DiskAddress *CdRomAddress `json:"diskAddress,omitempty"`
+	BackingInfo    *VmDisk                `json:"backingInfo,omitempty"`
+	DiskAddress    *CdRomAddress          `json:"diskAddress,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string  `json:"extId,omitempty"`
 	IsoType *IsoType `json:"isoType,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CdRom) MarshalJSON() ([]byte, error) {
@@ -2152,7 +2074,7 @@ func NewCdRom() *CdRom {
 	p := new(CdRom)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CdRom"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2162,17 +2084,13 @@ func NewCdRom() *CdRom {
 Virtual Machine disk (VM disk).
 */
 type CdRomAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BusType *CdRomBusType `json:"busType,omitempty"`
+	BusType        *CdRomBusType          `json:"busType,omitempty"`
 	/*
 	  Device index on the bus. This field is ignored unless the bus details are specified.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 }
 
 func (p *CdRomAddress) MarshalJSON() ([]byte, error) {
@@ -2253,7 +2171,7 @@ func NewCdRomAddress() *CdRomAddress {
 	p := new(CdRomAddress)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CdRomAddress"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2342,13 +2260,10 @@ func (e CdRomBusType) Ref() *CdRomBusType {
 Virtual Machine CD-ROM.
 */
 type CdRomInsertParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackingInfo *VmDisk `json:"backingInfo,omitempty"`
+	BackingInfo    *VmDisk                `json:"backingInfo,omitempty"`
 }
 
 func (p *CdRomInsertParams) MarshalJSON() ([]byte, error) {
@@ -2425,7 +2340,7 @@ func NewCdRomInsertParams() *CdRomInsertParams {
 	p := new(CdRomInsertParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CdRomInsertParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2435,49 +2350,36 @@ func NewCdRomInsertParams() *CdRomInsertParams {
 VM clone override specification.
 */
 type CloneOverrideParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BootConfigItemDiscriminator_ *string `json:"$bootConfigItemDiscriminator,omitempty"`
+	 */BootConfigItemDiscriminator_ *string `json:"$bootConfigItemDiscriminator,omitempty"`
 	/*
 	  Indicates the order of device types in which the VM should try to boot from. If the boot device order is not provided the system will decide an appropriate boot device order.
-	*/
-	BootConfig *OneOfCloneOverrideParamsBootConfig `json:"bootConfig,omitempty"`
-
-	BulkCloneOptions *BulkCloneOptions `json:"bulkCloneOptions,omitempty"`
-
-	GuestCustomization *GuestCustomizationParams `json:"guestCustomization,omitempty"`
-
-	GuestCustomizationProfileConfig *VmGcProfileConfig `json:"guestCustomizationProfileConfig,omitempty"`
+	*/BootConfig                    *OneOfCloneOverrideParamsBootConfig `json:"bootConfig,omitempty"`
+	BulkCloneOptions                *BulkCloneOptions                   `json:"bulkCloneOptions,omitempty"`
+	GuestCustomization              *GuestCustomizationParams           `json:"guestCustomization,omitempty"`
+	GuestCustomizationProfileConfig *VmGcProfileConfig                  `json:"guestCustomizationProfileConfig,omitempty"`
 	/*
 	  Memory size in bytes.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  VM name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  NICs attached to the VM.
-	*/
-	Nics []Nic `json:"nics,omitempty"`
+	*/Nics []Nic `json:"nics,omitempty"`
 	/*
 	  Number of cores per socket.
-	*/
-	NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
+	*/NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
 	/*
 	  Number of vCPU sockets.
-	*/
-	NumSockets *int `json:"numSockets,omitempty"`
+	*/NumSockets *int `json:"numSockets,omitempty"`
 	/*
 	  Number of cores per socket.
-	*/
-	NumThreadsPerCore *int `json:"numThreadsPerCore,omitempty"`
+	*/NumThreadsPerCore *int `json:"numThreadsPerCore,omitempty"`
 }
 
 func (p *CloneOverrideParams) MarshalJSON() ([]byte, error) {
@@ -2594,7 +2496,7 @@ func NewCloneOverrideParams() *CloneOverrideParams {
 	p := new(CloneOverrideParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CloneOverrideParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2622,22 +2524,17 @@ func (p *CloneOverrideParams) SetBootConfig(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/clone Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/clone Post operation
 */
 type CloneVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCloneVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCloneVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *CloneVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -2722,7 +2619,7 @@ func NewCloneVmApiResponse() *CloneVmApiResponse {
 	p := new(CloneVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CloneVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2753,25 +2650,19 @@ func (p *CloneVmApiResponse) SetData(v interface{}) error {
 If this field is set, the guest will be customized using cloud-init. Either user_data or custom_key_values should be provided. If custom_key_ves are provided then the user data will be generated using these key-value pairs.
 */
 type CloudInit struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	CloudInitScriptItemDiscriminator_ *string `json:"$cloudInitScriptItemDiscriminator,omitempty"`
+	 */CloudInitScriptItemDiscriminator_ *string `json:"$cloudInitScriptItemDiscriminator,omitempty"`
 	/*
 	  The script to use for cloud-init.
-	*/
-	CloudInitScript *OneOfCloudInitCloudInitScript `json:"cloudInitScript,omitempty"`
-
-	DatasourceType *CloudInitDataSourceType `json:"datasourceType,omitempty"`
+	*/CloudInitScript *OneOfCloudInitCloudInitScript `json:"cloudInitScript,omitempty"`
+	DatasourceType    *CloudInitDataSourceType       `json:"datasourceType,omitempty"`
 	/*
 	  The contents of the meta_data configuration for cloud-init. This can be formatted as YAML or JSON. The value must be base64 encoded.
-	*/
-	Metadata *string `json:"metadata,omitempty"`
+	*/Metadata *string `json:"metadata,omitempty"`
 }
 
 func (p *CloudInit) MarshalJSON() ([]byte, error) {
@@ -2860,7 +2751,7 @@ func NewCloudInit() *CloudInit {
 	p := new(CloudInit)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CloudInit"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2966,15 +2857,12 @@ func (e CloudInitDataSourceType) Ref() *CloudInitDataSourceType {
 Reference to a cluster.
 */
 type ClusterReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of a cluster type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *ClusterReference) MarshalJSON() ([]byte, error) {
@@ -3051,7 +2939,7 @@ func NewClusterReference() *ClusterReference {
 	p := new(ClusterReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ClusterReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3136,19 +3024,15 @@ func (e CpuFeature) Ref() *CpuFeature {
 CPU model associated with the VM if Advanced Processor Compatibility(APC) is enabled. If APC is enabled and no CPU model is explicitly set, a default baseline CPU model is picked by the system. See the APC documentation for more information
 */
 type CpuModelReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of the CPU model associated with the VM.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the CPU model associated with the VM.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *CpuModelReference) MarshalJSON() ([]byte, error) {
@@ -3229,29 +3113,24 @@ func NewCpuModelReference() *CpuModelReference {
 	p := new(CpuModelReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CpuModelReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms Post operation
 */
 type CreateCdRomApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCdRomApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCdRomApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *CreateCdRomApiResponse) MarshalJSON() ([]byte, error) {
@@ -3336,7 +3215,7 @@ func NewCreateCdRomApiResponse() *CreateCdRomApiResponse {
 	p := new(CreateCdRomApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateCdRomApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3364,22 +3243,17 @@ func (p *CreateCdRomApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks Post operation
 */
 type CreateDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *CreateDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -3464,7 +3338,7 @@ func NewCreateDiskApiResponse() *CreateDiskApiResponse {
 	p := new(CreateDiskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateDiskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3492,22 +3366,17 @@ func (p *CreateDiskApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/gpus Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/gpus Post operation
 */
 type CreateGpuApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateGpuApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateGpuApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *CreateGpuApiResponse) MarshalJSON() ([]byte, error) {
@@ -3592,7 +3461,7 @@ func NewCreateGpuApiResponse() *CreateGpuApiResponse {
 	p := new(CreateGpuApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateGpuApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3620,22 +3489,17 @@ func (p *CreateGpuApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics Post operation
 */
 type CreateNicApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateNicApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateNicApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *CreateNicApiResponse) MarshalJSON() ([]byte, error) {
@@ -3720,7 +3584,7 @@ func NewCreateNicApiResponse() *CreateNicApiResponse {
 	p := new(CreateNicApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateNicApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3748,22 +3612,17 @@ func (p *CreateNicApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices Post operation
 */
 type CreatePcieDeviceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreatePcieDeviceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreatePcieDeviceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CreatePcieDeviceApiResponse) MarshalJSON() ([]byte, error) {
@@ -3848,7 +3707,7 @@ func NewCreatePcieDeviceApiResponse() *CreatePcieDeviceApiResponse {
 	p := new(CreatePcieDeviceApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreatePcieDeviceApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3876,22 +3735,17 @@ func (p *CreatePcieDeviceApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports Post operation
 */
 type CreateSerialPortApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateSerialPortApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateSerialPortApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CreateSerialPortApiResponse) MarshalJSON() ([]byte, error) {
@@ -3976,7 +3830,7 @@ func NewCreateSerialPortApiResponse() *CreateSerialPortApiResponse {
 	p := new(CreateSerialPortApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateSerialPortApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4004,22 +3858,17 @@ func (p *CreateSerialPortApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-recovery-points Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-recovery-points Post operation
 */
 type CreateVMRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVMRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVMRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *CreateVMRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -4104,7 +3953,7 @@ func NewCreateVMRecoveryPointApiResponse() *CreateVMRecoveryPointApiResponse {
 	p := new(CreateVMRecoveryPointApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateVMRecoveryPointApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4132,22 +3981,17 @@ func (p *CreateVMRecoveryPointApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms Post operation
 */
 type CreateVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *CreateVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -4232,7 +4076,7 @@ func NewCreateVmApiResponse() *CreateVmApiResponse {
 	p := new(CreateVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4260,22 +4104,17 @@ func (p *CreateVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-guest-customization-profiles Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-guest-customization-profiles Post operation
 */
 type CreateVmGuestCustomizationProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *CreateVmGuestCustomizationProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -4360,7 +4199,7 @@ func NewCreateVmGuestCustomizationProfileApiResponse() *CreateVmGuestCustomizati
 	p := new(CreateVmGuestCustomizationProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CreateVmGuestCustomizationProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4391,19 +4230,15 @@ func (p *CreateVmGuestCustomizationProfileApiResponse) SetData(v interface{}) er
 Sign in credentials for the server.
 */
 type Credential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Password for the server.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username for the server.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *Credential) MarshalJSON() ([]byte, error) {
@@ -4484,29 +4319,24 @@ func NewCredential() *Credential {
 	p := new(Credential)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Credential"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/migrate Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/migrate Post operation
 */
 type CrossClusterMigrateVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCrossClusterMigrateVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCrossClusterMigrateVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *CrossClusterMigrateVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -4591,7 +4421,7 @@ func NewCrossClusterMigrateVmApiResponse() *CrossClusterMigrateVmApiResponse {
 	p := new(CrossClusterMigrateVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CrossClusterMigrateVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4622,15 +4452,12 @@ func (p *CrossClusterMigrateVmApiResponse) SetData(v interface{}) error {
 A collection of key/value pairs.
 */
 type CustomKeyValues struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of the individual KeyValuePair elements.
-	*/
-	KeyValuePairs []import4.KVPair `json:"keyValuePairs,omitempty"`
+	*/KeyValuePairs []import4.KVPair `json:"keyValuePairs,omitempty"`
 }
 
 func (p *CustomKeyValues) MarshalJSON() ([]byte, error) {
@@ -4707,29 +4534,24 @@ func NewCustomKeyValues() *CustomKeyValues {
 	p := new(CustomKeyValues)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CustomKeyValues"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/customize-guest Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/customize-guest Post operation
 */
 type CustomizeGuestVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCustomizeGuestVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCustomizeGuestVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CustomizeGuestVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -4814,7 +4636,7 @@ func NewCustomizeGuestVmApiResponse() *CustomizeGuestVmApiResponse {
 	p := new(CustomizeGuestVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.CustomizeGuestVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4845,19 +4667,15 @@ func (p *CustomizeGuestVmApiResponse) SetData(v interface{}) error {
 A reference to a disk or image that contains the contents of a disk.
 */
 type DataSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ReferenceItemDiscriminator_ *string `json:"$referenceItemDiscriminator,omitempty"`
+	 */ReferenceItemDiscriminator_ *string `json:"$referenceItemDiscriminator,omitempty"`
 	/*
 	  A reference to a disk or image that contains the contents of a disk.
-	*/
-	Reference *OneOfDataSourceReference `json:"reference,omitempty"`
+	*/Reference *OneOfDataSourceReference `json:"reference,omitempty"`
 }
 
 func (p *DataSource) MarshalJSON() ([]byte, error) {
@@ -4938,7 +4756,7 @@ func NewDataSource() *DataSource {
 	p := new(DataSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DataSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4966,22 +4784,17 @@ func (p *DataSource) SetReference(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId} Delete operation
 */
 type DeleteCdRomApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteCdRomApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteCdRomApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *DeleteCdRomApiResponse) MarshalJSON() ([]byte, error) {
@@ -5066,7 +4879,7 @@ func NewDeleteCdRomApiResponse() *DeleteCdRomApiResponse {
 	p := new(DeleteCdRomApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteCdRomApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5094,22 +4907,17 @@ func (p *DeleteCdRomApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId} Delete operation
 */
 type DeleteDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -5194,7 +5002,7 @@ func NewDeleteDiskApiResponse() *DeleteDiskApiResponse {
 	p := new(DeleteDiskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteDiskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5222,22 +5030,17 @@ func (p *DeleteDiskApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/gpus/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/gpus/{extId} Delete operation
 */
 type DeleteGpuApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteGpuApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteGpuApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *DeleteGpuApiResponse) MarshalJSON() ([]byte, error) {
@@ -5322,7 +5125,7 @@ func NewDeleteGpuApiResponse() *DeleteGpuApiResponse {
 	p := new(DeleteGpuApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteGpuApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5350,22 +5153,17 @@ func (p *DeleteGpuApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId} Delete operation
 */
 type DeleteNicApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteNicApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteNicApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *DeleteNicApiResponse) MarshalJSON() ([]byte, error) {
@@ -5450,7 +5248,7 @@ func NewDeleteNicApiResponse() *DeleteNicApiResponse {
 	p := new(DeleteNicApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteNicApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5478,22 +5276,17 @@ func (p *DeleteNicApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices/{extId} Delete operation
 */
 type DeletePcieDeviceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeletePcieDeviceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeletePcieDeviceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeletePcieDeviceApiResponse) MarshalJSON() ([]byte, error) {
@@ -5578,7 +5371,7 @@ func NewDeletePcieDeviceApiResponse() *DeletePcieDeviceApiResponse {
 	p := new(DeletePcieDeviceApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeletePcieDeviceApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5606,22 +5399,17 @@ func (p *DeletePcieDeviceApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports/{extId} Delete operation
 */
 type DeleteSerialPortApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteSerialPortApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteSerialPortApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteSerialPortApiResponse) MarshalJSON() ([]byte, error) {
@@ -5706,7 +5494,7 @@ func NewDeleteSerialPortApiResponse() *DeleteSerialPortApiResponse {
 	p := new(DeleteSerialPortApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteSerialPortApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5734,22 +5522,17 @@ func (p *DeleteSerialPortApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId} Delete operation
 */
 type DeleteVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -5834,7 +5617,7 @@ func NewDeleteVmApiResponse() *DeleteVmApiResponse {
 	p := new(DeleteVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5862,22 +5645,17 @@ func (p *DeleteVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-guest-customization-profiles/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-guest-customization-profiles/{extId} Delete operation
 */
 type DeleteVmGuestCustomizationProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVmGuestCustomizationProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -5962,7 +5740,7 @@ func NewDeleteVmGuestCustomizationProfileApiResponse() *DeleteVmGuestCustomizati
 	p := new(DeleteVmGuestCustomizationProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteVmGuestCustomizationProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5990,22 +5768,17 @@ func (p *DeleteVmGuestCustomizationProfileApiResponse) SetData(v interface{}) er
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-recovery-points/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-recovery-points/{extId} Delete operation
 */
 type DeleteVmRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVmRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVmRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVmRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -6090,7 +5863,7 @@ func NewDeleteVmRecoveryPointApiResponse() *DeleteVmRecoveryPointApiResponse {
 	p := new(DeleteVmRecoveryPointApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeleteVmRecoveryPointApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6118,22 +5891,17 @@ func (p *DeleteVmRecoveryPointApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-profiles/{extId}/$actions/deploy Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-profiles/{extId}/$actions/deploy Post operation
 */
 type DeployVmFromVmProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeployVmFromVmProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeployVmFromVmProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *DeployVmFromVmProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -6218,7 +5986,7 @@ func NewDeployVmFromVmProfileApiResponse() *DeployVmFromVmProfileApiResponse {
 	p := new(DeployVmFromVmProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeployVmFromVmProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6249,39 +6017,29 @@ func (p *DeployVmFromVmProfileApiResponse) SetData(v interface{}) error {
 Parameters for deploying a VM from a VM Profile.
 */
 type DeployVmFromVmProfileParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Categories for the VM.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
+	Cluster      *ClusterReference   `json:"cluster,omitempty"`
 	/*
 	  The disks to be attached to the VM deployed from the VM Profile.
-	*/
-	Disks []VmProfileDeployVmDisk `json:"disks,omitempty"`
-
+	*/Disks            []VmProfileDeployVmDisk                    `json:"disks,omitempty"`
 	GuestCustomization *VmProfileDeployVmGuestCustomizationParams `json:"guestCustomization,omitempty"`
 	/*
 	  The NICs to be attached to the VM deployed from the VM Profile.
-	*/
-	Nics []VmProfileDeployVmNic `json:"nics,omitempty"`
+	*/Nics []VmProfileDeployVmNic `json:"nics,omitempty"`
 	/*
 	  The external ID (UUID) of the project.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  VM description.
-	*/
-	VmDescription *string `json:"vmDescription,omitempty"`
+	*/VmDescription *string `json:"vmDescription,omitempty"`
 	/*
 	  VM name.
-	*/
-	VmName *string `json:"vmName,omitempty"`
+	*/VmName *string `json:"vmName,omitempty"`
 }
 
 func (p *DeployVmFromVmProfileParams) MarshalJSON() ([]byte, error) {
@@ -6386,29 +6144,24 @@ func NewDeployVmFromVmProfileParams() *DeployVmFromVmProfileParams {
 	p := new(DeployVmFromVmProfileParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DeployVmFromVmProfileParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/disable-hydration Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/disable-hydration Post operation
 */
 type DisableVmCdRomHydrationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDisableVmCdRomHydrationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDisableVmCdRomHydrationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *DisableVmCdRomHydrationApiResponse) MarshalJSON() ([]byte, error) {
@@ -6493,7 +6246,7 @@ func NewDisableVmCdRomHydrationApiResponse() *DisableVmCdRomHydrationApiResponse
 	p := new(DisableVmCdRomHydrationApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DisableVmCdRomHydrationApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6521,22 +6274,17 @@ func (p *DisableVmCdRomHydrationApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/disable-hydration Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/disable-hydration Post operation
 */
 type DisableVmDiskHydrationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDisableVmDiskHydrationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDisableVmDiskHydrationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DisableVmDiskHydrationApiResponse) MarshalJSON() ([]byte, error) {
@@ -6621,7 +6369,7 @@ func NewDisableVmDiskHydrationApiResponse() *DisableVmDiskHydrationApiResponse {
 	p := new(DisableVmDiskHydrationApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DisableVmDiskHydrationApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6649,22 +6397,17 @@ func (p *DisableVmDiskHydrationApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/disassociate-categories Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/disassociate-categories Post operation
 */
 type DisassociateCategoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDisassociateCategoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDisassociateCategoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DisassociateCategoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6749,7 +6492,7 @@ func NewDisassociateCategoriesApiResponse() *DisassociateCategoriesApiResponse {
 	p := new(DisassociateCategoriesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DisassociateCategoriesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6780,13 +6523,10 @@ func (p *DisassociateCategoriesApiResponse) SetData(v interface{}) error {
 List of categories to be disassociated from the VM.
 */
 type DisassociateVmCategoriesParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Categories []CategoryReference `json:"categories,omitempty"`
+	Categories     []CategoryReference    `json:"categories,omitempty"`
 }
 
 func (p *DisassociateVmCategoriesParams) MarshalJSON() ([]byte, error) {
@@ -6863,7 +6603,7 @@ func NewDisassociateVmCategoriesParams() *DisassociateVmCategoriesParams {
 	p := new(DisassociateVmCategoriesParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DisassociateVmCategoriesParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6873,37 +6613,28 @@ func NewDisassociateVmCategoriesParams() *DisassociateVmCategoriesParams {
 Virtual Machine disk (VM disk).
 */
 type Disk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
+	 */BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
 	/*
 	  Supporting storage to create virtual disk on.
-	*/
-	BackingInfo *OneOfDiskBackingInfo `json:"backingInfo,omitempty"`
+	*/BackingInfo *OneOfDiskBackingInfo `json:"backingInfo,omitempty"`
 	/*
 	  A collection of user-defined key/value pairs as strings in the format 'key:value' representing custom attributes of the VM Disk.
-	*/
-	CustomAttributes []string `json:"customAttributes,omitempty"`
-
-	DiskAddress *DiskAddress `json:"diskAddress,omitempty"`
+	*/CustomAttributes []string     `json:"customAttributes,omitempty"`
+	DiskAddress        *DiskAddress `json:"diskAddress,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Disk) MarshalJSON() ([]byte, error) {
@@ -7004,7 +6735,7 @@ func NewDisk() *Disk {
 	p := new(Disk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Disk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7035,17 +6766,13 @@ func (p *Disk) SetBackingInfo(v interface{}) error {
 Disk address.
 */
 type DiskAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BusType *DiskBusType `json:"busType,omitempty"`
+	BusType        *DiskBusType           `json:"busType,omitempty"`
 	/*
 	  Device index on the bus. This field is ignored unless the bus details are specified.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 }
 
 func (p *DiskAddress) MarshalJSON() ([]byte, error) {
@@ -7126,7 +6853,7 @@ func NewDiskAddress() *DiskAddress {
 	p := new(DiskAddress)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DiskAddress"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7227,17 +6954,13 @@ func (e DiskBusType) Ref() *DiskBusType {
 Hydration information for a VM disk.
 */
 type DiskHydrationInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of bytes remaining to be hydrated.
-	*/
-	DiskHydrationRemainingBytes *int64 `json:"diskHydrationRemainingBytes,omitempty"`
-
-	DiskHydrationStatus *HydrationStatus `json:"diskHydrationStatus,omitempty"`
+	*/DiskHydrationRemainingBytes *int64           `json:"diskHydrationRemainingBytes,omitempty"`
+	DiskHydrationStatus           *HydrationStatus `json:"diskHydrationStatus,omitempty"`
 }
 
 func (p *DiskHydrationInfo) MarshalJSON() ([]byte, error) {
@@ -7318,7 +7041,7 @@ func NewDiskHydrationInfo() *DiskHydrationInfo {
 	p := new(DiskHydrationInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DiskHydrationInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7328,19 +7051,15 @@ func NewDiskHydrationInfo() *DiskHydrationInfo {
 Specifies the VmDisks of a VM for migration and the migration plan for them. If all the disks of a VM need to be migrated to the same storage container, only a single migration plan with only the external ID of the destination storage container is needed.  If the disks are being migrated to different containers, one plan per disk needs to be specified.
 */
 type DiskMigrationParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	MigrateDisksItemDiscriminator_ *string `json:"$migrateDisksItemDiscriminator,omitempty"`
+	 */MigrateDisksItemDiscriminator_ *string `json:"$migrateDisksItemDiscriminator,omitempty"`
 	/*
 	  Specifies the VmDisks of a VM for migration and the migration plan for them. If all the disks of a VM need to be migrated to the same storage container, only a single migration plan with only the external ID of the destination storage container is needed.  If the disks are being migrated to different containers, one plan per disk needs to be specified.
-	*/
-	MigrateDisks *OneOfDiskMigrationParamsMigrateDisks `json:"migrateDisks,omitempty"`
+	*/MigrateDisks *OneOfDiskMigrationParamsMigrateDisks `json:"migrateDisks,omitempty"`
 }
 
 func (p *DiskMigrationParams) MarshalJSON() ([]byte, error) {
@@ -7421,7 +7140,7 @@ func NewDiskMigrationParams() *DiskMigrationParams {
 	p := new(DiskMigrationParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DiskMigrationParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7452,23 +7171,18 @@ func (p *DiskMigrationParams) SetMigrateDisks(v interface{}) error {
 Defines a DP Offload NIC.
 */
 type DpOffloadNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DpOffloadProfileReference *NicProfileReference `json:"dpOffloadProfileReference"`
-
-	HostPcieDeviceReference *HostPcieDeviceReference `json:"hostPcieDeviceReference,omitempty"`
+	// (Required)
+	DpOffloadProfileReference *NicProfileReference     `json:"dpOffloadProfileReference"`
+	HostPcieDeviceReference   *HostPcieDeviceReference `json:"hostPcieDeviceReference,omitempty"`
 	/*
 	  Indicates whether the NIC is connected or not. Default is True.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 }
 
 func (p *DpOffloadNic) MarshalJSON() ([]byte, error) {
@@ -7564,7 +7278,7 @@ func NewDpOffloadNic() *DpOffloadNic {
 	p := new(DpOffloadNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DpOffloadNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsConnected = new(bool)
@@ -7577,29 +7291,20 @@ func NewDpOffloadNic() *DpOffloadNic {
 Networking information object for a DP Offload NIC.
 */
 type DpOffloadNicNetworkInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4Config *Ipv4Config `json:"ipv4Config,omitempty"`
-
-	Ipv4Info *Ipv4Info `json:"ipv4Info,omitempty"`
-
-	Ipv6Info *Ipv6Info `json:"ipv6Info,omitempty"`
+	Ipv4Config     *Ipv4Config            `json:"ipv4Config,omitempty"`
+	Ipv4Info       *Ipv4Info              `json:"ipv4Info,omitempty"`
+	Ipv6Info       *Ipv6Info              `json:"ipv6Info,omitempty"`
 	/*
 	  Indicates whether an unknown unicast traffic is forwarded to this NIC or not. This is applicable only for the NICs on the overlay subnets.
-	*/
-	ShouldAllowUnknownMacs *bool `json:"shouldAllowUnknownMacs,omitempty"`
-
-	Subnet *SubnetReference `json:"subnet,omitempty"`
+	*/ShouldAllowUnknownMacs *bool            `json:"shouldAllowUnknownMacs,omitempty"`
+	Subnet                   *SubnetReference `json:"subnet,omitempty"`
 	/*
 	  List of networks to trunk if VLAN mode is marked as TRUNKED. If empty and VLAN mode is set to TRUNKED, all the VLANs are trunked.
-	*/
-	TrunkedVlans []int `json:"trunkedVlans,omitempty"`
-
-	VlanMode *VlanMode `json:"vlanMode,omitempty"`
+	*/TrunkedVlans []int     `json:"trunkedVlans,omitempty"`
+	VlanMode       *VlanMode `json:"vlanMode,omitempty"`
 }
 
 func (p *DpOffloadNicNetworkInfo) MarshalJSON() ([]byte, error) {
@@ -7700,29 +7405,24 @@ func NewDpOffloadNicNetworkInfo() *DpOffloadNicNetworkInfo {
 	p := new(DpOffloadNicNetworkInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.DpOffloadNicNetworkInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/eject Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/eject Post operation
 */
 type EjectCdRomApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfEjectCdRomApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfEjectCdRomApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *EjectCdRomApiResponse) MarshalJSON() ([]byte, error) {
@@ -7807,7 +7507,7 @@ func NewEjectCdRomApiResponse() *EjectCdRomApiResponse {
 	p := new(EjectCdRomApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.EjectCdRomApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7838,25 +7538,19 @@ func (p *EjectCdRomApiResponse) SetData(v interface{}) error {
 Defines a NIC emulated by the hypervisor. This object is now deprecated. If both deprecated and new objects are present, the new object VirtualEthernetNic takes precedence.
 */
 type EmulatedNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether the NIC is connected or not. Default is True.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
-
-	Model *EmulatedNicModel `json:"model,omitempty"`
+	*/MacAddress *string           `json:"macAddress,omitempty"`
+	Model        *EmulatedNicModel `json:"model,omitempty"`
 	/*
 	  The number of Tx/Rx queue pairs for this NIC.
-	*/
-	NumQueues *int `json:"numQueues,omitempty"`
+	*/NumQueues *int `json:"numQueues,omitempty"`
 }
 
 func (p *EmulatedNic) MarshalJSON() ([]byte, error) {
@@ -7945,7 +7639,7 @@ func NewEmulatedNic() *EmulatedNic {
 	p := new(EmulatedNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.EmulatedNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsConnected = new(bool)
@@ -8036,22 +7730,17 @@ func (e EmulatedNicModel) Ref() *EmulatedNicModel {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/enable-hydration Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/enable-hydration Post operation
 */
 type EnableVmCdRomHydrationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfEnableVmCdRomHydrationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfEnableVmCdRomHydrationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *EnableVmCdRomHydrationApiResponse) MarshalJSON() ([]byte, error) {
@@ -8136,7 +7825,7 @@ func NewEnableVmCdRomHydrationApiResponse() *EnableVmCdRomHydrationApiResponse {
 	p := new(EnableVmCdRomHydrationApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.EnableVmCdRomHydrationApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8164,22 +7853,17 @@ func (p *EnableVmCdRomHydrationApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/enable-hydration Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/enable-hydration Post operation
 */
 type EnableVmDiskHydrationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfEnableVmDiskHydrationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfEnableVmDiskHydrationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *EnableVmDiskHydrationApiResponse) MarshalJSON() ([]byte, error) {
@@ -8264,7 +7948,7 @@ func NewEnableVmDiskHydrationApiResponse() *EnableVmDiskHydrationApiResponse {
 	p := new(EnableVmDiskHydrationApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.EnableVmDiskHydrationApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8295,23 +7979,18 @@ func (p *EnableVmDiskHydrationApiResponse) SetData(v interface{}) error {
 Reference to an external data source disk.
 */
 type ExternalDataSourceDiskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The relative path of the external data source disk.
-	*/
-	ExternalDiskRelativePath *string `json:"externalDiskRelativePath"`
+	  The relative path of the external data source disk. (Required)
+	*/ExternalDiskRelativePath *string `json:"externalDiskRelativePath"`
 	/*
-	  A globally unique identifier of type UUID for the external repository.
-	*/
-	ExternalRepositoryExtId *string `json:"externalRepositoryExtId"`
+	  A globally unique identifier of type UUID for the external repository. (Required)
+	*/ExternalRepositoryExtId *string `json:"externalRepositoryExtId"`
 	/*
 	  Indicates whether the background data hydration should be enabled for the external data source disk or not. If set to true, the disk will be migrated to the local storage container in the background.
-	*/
-	ShouldEnableBackgroundHydration *bool `json:"shouldEnableBackgroundHydration,omitempty"`
+	*/ShouldEnableBackgroundHydration *bool `json:"shouldEnableBackgroundHydration,omitempty"`
 }
 
 func (p *ExternalDataSourceDiskReference) MarshalJSON() ([]byte, error) {
@@ -8405,7 +8084,7 @@ func NewExternalDataSourceDiskReference() *ExternalDataSourceDiskReference {
 	p := new(ExternalDataSourceDiskReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ExternalDataSourceDiskReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldEnableBackgroundHydration = new(bool)
@@ -8418,15 +8097,12 @@ func NewExternalDataSourceDiskReference() *ExternalDataSourceDiskReference {
 Metadata information of the external storage backing this VM Disk.
 */
 type ExternalStorageInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the external storage volume backing this VM Disk.
-	*/
-	VolumeName *string `json:"volumeName,omitempty"`
+	*/VolumeName *string `json:"volumeName,omitempty"`
 }
 
 func (p *ExternalStorageInfo) MarshalJSON() ([]byte, error) {
@@ -8503,29 +8179,24 @@ func NewExternalStorageInfo() *ExternalStorageInfo {
 	p := new(ExternalStorageInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ExternalStorageInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/generate-console-token Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/generate-console-token Post operation
 */
 type GenerateConsoleTokenApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGenerateConsoleTokenApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGenerateConsoleTokenApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GenerateConsoleTokenApiResponse) MarshalJSON() ([]byte, error) {
@@ -8610,7 +8281,7 @@ func NewGenerateConsoleTokenApiResponse() *GenerateConsoleTokenApiResponse {
 	p := new(GenerateConsoleTokenApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GenerateConsoleTokenApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8638,22 +8309,17 @@ func (p *GenerateConsoleTokenApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId} Get operation
 */
 type GetCdRomApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCdRomApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCdRomApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetCdRomApiResponse) MarshalJSON() ([]byte, error) {
@@ -8738,7 +8404,7 @@ func NewGetCdRomApiResponse() *GetCdRomApiResponse {
 	p := new(GetCdRomApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetCdRomApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8766,22 +8432,17 @@ func (p *GetCdRomApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId} Get operation
 */
 type GetDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -8866,7 +8527,7 @@ func NewGetDiskApiResponse() *GetDiskApiResponse {
 	p := new(GetDiskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetDiskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8894,22 +8555,17 @@ func (p *GetDiskApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/gpus/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/gpus/{extId} Get operation
 */
 type GetGpuApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetGpuApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetGpuApiResponseData  `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetGpuApiResponse) MarshalJSON() ([]byte, error) {
@@ -8994,7 +8650,7 @@ func NewGetGpuApiResponse() *GetGpuApiResponse {
 	p := new(GetGpuApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetGpuApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9022,22 +8678,17 @@ func (p *GetGpuApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/guest-tools Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/guest-tools Get operation
 */
 type GetGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -9122,7 +8773,7 @@ func NewGetGuestToolsApiResponse() *GetGuestToolsApiResponse {
 	p := new(GetGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9150,22 +8801,17 @@ func (p *GetGuestToolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId} Get operation
 */
 type GetNicApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNicApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNicApiResponseData  `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetNicApiResponse) MarshalJSON() ([]byte, error) {
@@ -9250,7 +8896,7 @@ func NewGetNicApiResponse() *GetNicApiResponse {
 	p := new(GetNicApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetNicApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9278,22 +8924,17 @@ func (p *GetNicApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices/{extId} Get operation
 */
 type GetPcieDeviceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetPcieDeviceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetPcieDeviceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetPcieDeviceApiResponse) MarshalJSON() ([]byte, error) {
@@ -9378,7 +9019,7 @@ func NewGetPcieDeviceApiResponse() *GetPcieDeviceApiResponse {
 	p := new(GetPcieDeviceApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetPcieDeviceApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9406,22 +9047,17 @@ func (p *GetPcieDeviceApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports/{extId} Get operation
 */
 type GetSerialPortApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSerialPortApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSerialPortApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetSerialPortApiResponse) MarshalJSON() ([]byte, error) {
@@ -9506,7 +9142,7 @@ func NewGetSerialPortApiResponse() *GetSerialPortApiResponse {
 	p := new(GetSerialPortApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetSerialPortApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9534,22 +9170,17 @@ func (p *GetSerialPortApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId} Get operation
 */
 type GetVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmApiResponseData   `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -9634,7 +9265,7 @@ func NewGetVmApiResponse() *GetVmApiResponse {
 	p := new(GetVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9662,22 +9293,17 @@ func (p *GetVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-guest-customization-profiles/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-guest-customization-profiles/{extId} Get operation
 */
 type GetVmGuestCustomizationProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                        `json:"metadata,omitempty"`
 }
 
 func (p *GetVmGuestCustomizationProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -9762,7 +9388,7 @@ func NewGetVmGuestCustomizationProfileApiResponse() *GetVmGuestCustomizationProf
 	p := new(GetVmGuestCustomizationProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetVmGuestCustomizationProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9790,22 +9416,17 @@ func (p *GetVmGuestCustomizationProfileApiResponse) SetData(v interface{}) error
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-profiles/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-profiles/{extId} Get operation
 */
 type GetVmProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetVmProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -9890,7 +9511,7 @@ func NewGetVmProfileApiResponse() *GetVmProfileApiResponse {
 	p := new(GetVmProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetVmProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9918,22 +9539,17 @@ func (p *GetVmProfileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-recovery-points/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-recovery-points/{extId} Get operation
 */
 type GetVmRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetVmRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -10018,7 +9634,7 @@ func NewGetVmRecoveryPointApiResponse() *GetVmRecoveryPointApiResponse {
 	p := new(GetVmRecoveryPointApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GetVmRecoveryPointApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10049,63 +9665,46 @@ func (p *GetVmRecoveryPointApiResponse) SetData(v interface{}) error {
 Graphics resource information for the virtual machine.
 */
 type Gpu struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AssignedDeviceInfo *PcieDeviceInfo `json:"assignedDeviceInfo,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	AssignedDeviceInfo *PcieDeviceInfo        `json:"assignedDeviceInfo,omitempty"`
 	/*
 
-	 */
-	BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
+	 */BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
 	/*
 	  Backing information for the GPU device.
-	*/
-	BackingInfo *OneOfGpuBackingInfo `json:"backingInfo,omitempty"`
+	*/BackingInfo *OneOfGpuBackingInfo `json:"backingInfo,omitempty"`
 	/*
 	  The device Id of the GPU.
-	*/
-	DeviceId *int `json:"deviceId,omitempty"`
+	*/DeviceId *int `json:"deviceId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Fraction of the physical GPU assigned.
-	*/
-	Fraction *int `json:"fraction,omitempty"`
+	*/Fraction *int `json:"fraction,omitempty"`
 	/*
 	  GPU frame buffer size in bytes.
-	*/
-	FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
+	*/FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
 	/*
 	  Last determined guest driver version.
-	*/
-	GuestDriverVersion *string `json:"guestDriverVersion,omitempty"`
+	*/GuestDriverVersion *string `json:"guestDriverVersion,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	Mode *GpuMode `json:"mode,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
+	Mode    *GpuMode          `json:"mode,omitempty"`
 	/*
 	  Name of the GPU resource.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Number of supported virtual display heads.
-	*/
-	NumVirtualDisplayHeads *int `json:"numVirtualDisplayHeads,omitempty"`
-
-	PciAddress *SBDF `json:"pciAddress,omitempty"`
+	*/NumVirtualDisplayHeads *int  `json:"numVirtualDisplayHeads,omitempty"`
+	PciAddress               *SBDF `json:"pciAddress,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Vendor *GpuVendor `json:"vendor,omitempty"`
+	*/TenantId *string    `json:"tenantId,omitempty"`
+	Vendor     *GpuVendor `json:"vendor,omitempty"`
 }
 
 func (p *Gpu) MarshalJSON() ([]byte, error) {
@@ -10238,7 +9837,7 @@ func NewGpu() *Gpu {
 	p := new(Gpu)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Gpu"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10435,19 +10034,15 @@ func (e GpuVendor) Ref() *GpuVendor {
 Stage a Sysprep or cloud-init configuration file to be used by the guest for the next boot. Note that the Sysprep command must be used to generalize the Windows VMs before triggering this API call.
 */
 type GuestCustomizationParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	 */ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
 	/*
 	  The Nutanix Guest customization settings.
-	*/
-	Config *OneOfGuestCustomizationParamsConfig `json:"config,omitempty"`
+	*/Config *OneOfGuestCustomizationParamsConfig `json:"config,omitempty"`
 }
 
 func (p *GuestCustomizationParams) MarshalJSON() ([]byte, error) {
@@ -10528,7 +10123,7 @@ func NewGuestCustomizationParams() *GuestCustomizationParams {
 	p := new(GuestCustomizationParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestCustomizationParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10559,19 +10154,15 @@ func (p *GuestCustomizationParams) SetConfig(v interface{}) error {
 DNS configuration for the guest NIC, containing fields that can be overridden for a given VM NIC when restoring a VM.
 */
 type GuestDnsConfigSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of DNS IPv4 server addresses to override for the guest NIC. This will completely replace the existing DNS IPv4 server address list for the NIC.
-	*/
-	Ipv4ServerAddressList []string `json:"ipv4ServerAddressList,omitempty"`
+	*/Ipv4ServerAddressList []string `json:"ipv4ServerAddressList,omitempty"`
 	/*
 	  List of DNS suffixes to override for the guest NIC. This will completely replace the existing DNS suffix list for the NIC.
-	*/
-	SuffixList []string `json:"suffixList,omitempty"`
+	*/SuffixList []string `json:"suffixList,omitempty"`
 }
 
 func (p *GuestDnsConfigSpec) MarshalJSON() ([]byte, error) {
@@ -10652,7 +10243,7 @@ func NewGuestDnsConfigSpec() *GuestDnsConfigSpec {
 	p := new(GuestDnsConfigSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestDnsConfigSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10662,33 +10253,25 @@ func NewGuestDnsConfigSpec() *GuestDnsConfigSpec {
 Information retrieved from the guest operating system.
 */
 type GuestInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DnsName *import4.FQDN `json:"dnsName,omitempty"`
+	DnsName        *import4.FQDN          `json:"dnsName,omitempty"`
 	/*
 	  Indicates build number of the guest operating system.
-	*/
-	GuestOsBuildNumber *string `json:"guestOsBuildNumber,omitempty"`
+	*/GuestOsBuildNumber *string `json:"guestOsBuildNumber,omitempty"`
 	/*
 	  Guest operating system full name.
-	*/
-	GuestOsFullName *string `json:"guestOsFullName,omitempty"`
+	*/GuestOsFullName *string `json:"guestOsFullName,omitempty"`
 	/*
 	  Version of the VirtIO drivers installed on the guest OS.
-	*/
-	InstalledVirtIoVersion *string `json:"installedVirtIoVersion,omitempty"`
+	*/InstalledVirtIoVersion *string `json:"installedVirtIoVersion,omitempty"`
 	/*
 	  Indicates whether the VM mobility drivers are installed on the VM or not.
-	*/
-	IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
+	*/IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
 	/*
 	  Timestamp indicating the last time the guest OS was booted.
-	*/
-	LastBootUpTime *time.Time `json:"lastBootUpTime,omitempty"`
+	*/LastBootUpTime *time.Time `json:"lastBootUpTime,omitempty"`
 }
 
 func (p *GuestInfo) MarshalJSON() ([]byte, error) {
@@ -10785,7 +10368,7 @@ func NewGuestInfo() *GuestInfo {
 	p := new(GuestInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10795,12 +10378,9 @@ func NewGuestInfo() *GuestInfo {
 Nutanix Guest Tools shutdown mode options.
 */
 type GuestPowerOptions struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                     *string                          `json:"$objectType,omitempty"`
+	Reserved_                       map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_                  map[string]interface{}           `json:"$unknownFields,omitempty"`
 	GuestPowerStateTransitionConfig *GuestPowerStateTransitionConfig `json:"guestPowerStateTransitionConfig,omitempty"`
 }
 
@@ -10878,7 +10458,7 @@ func NewGuestPowerOptions() *GuestPowerOptions {
 	p := new(GuestPowerOptions)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestPowerOptions"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10888,19 +10468,15 @@ func NewGuestPowerOptions() *GuestPowerOptions {
 Additional configuration for Nutanix Gust Tools power state transition.
 */
 type GuestPowerStateTransitionConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether to run the set script before the VM shutdowns/restarts.
-	*/
-	ShouldEnableScriptExec *bool `json:"shouldEnableScriptExec,omitempty"`
+	*/ShouldEnableScriptExec *bool `json:"shouldEnableScriptExec,omitempty"`
 	/*
 	  Indicates whether to abort VM shutdown/restart if the script fails.
-	*/
-	ShouldFailOnScriptFailure *bool `json:"shouldFailOnScriptFailure,omitempty"`
+	*/ShouldFailOnScriptFailure *bool `json:"shouldFailOnScriptFailure,omitempty"`
 }
 
 func (p *GuestPowerStateTransitionConfig) MarshalJSON() ([]byte, error) {
@@ -10981,7 +10557,7 @@ func NewGuestPowerStateTransitionConfig() *GuestPowerStateTransitionConfig {
 	p := new(GuestPowerStateTransitionConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestPowerStateTransitionConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -10991,15 +10567,12 @@ func NewGuestPowerStateTransitionConfig() *GuestPowerStateTransitionConfig {
 Reference to the guest reboot policy.
 */
 type GuestRebootPolicyReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Global unique identifier of the guest reboot policy for the VM.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *GuestRebootPolicyReference) MarshalJSON() ([]byte, error) {
@@ -11076,7 +10649,7 @@ func NewGuestRebootPolicyReference() *GuestRebootPolicyReference {
 	p := new(GuestRebootPolicyReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestRebootPolicyReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11086,17 +10659,13 @@ func NewGuestRebootPolicyReference() *GuestRebootPolicyReference {
 List of static IP addresses to override for the guest NIC.
 */
 type GuestStaticIpSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of gateway IPv4 addresses to override for the guest NIC's particular static IP. This will completely replace the existing gateway IPv4 address list for the NIC.
-	*/
-	GatewayIpv4AddressList []import4.IPv4Address `json:"gatewayIpv4AddressList,omitempty"`
-
-	Ipv4Address *import4.IPv4Address `json:"ipv4Address,omitempty"`
+	*/GatewayIpv4AddressList []import4.IPv4Address `json:"gatewayIpv4AddressList,omitempty"`
+	Ipv4Address              *import4.IPv4Address  `json:"ipv4Address,omitempty"`
 }
 
 func (p *GuestStaticIpSpec) MarshalJSON() ([]byte, error) {
@@ -11177,7 +10746,7 @@ func NewGuestStaticIpSpec() *GuestStaticIpSpec {
 	p := new(GuestStaticIpSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestStaticIpSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11187,57 +10756,43 @@ func NewGuestStaticIpSpec() *GuestStaticIpSpec {
 The details about Nutanix Guest Tools for a VM.
 */
 type GuestTools struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Version of Nutanix Guest Tools available on the cluster.
-	*/
-	AvailableVersion *string `json:"availableVersion,omitempty"`
+	*/AvailableVersion *string `json:"availableVersion,omitempty"`
 	/*
 	  The list of the application names that are enabled on the guest VM.
-	*/
-	Capabilities []NgtCapability `json:"capabilities,omitempty"`
-
-	GuestInfo *GuestInfo `json:"guestInfo,omitempty"`
+	*/Capabilities []NgtCapability `json:"capabilities,omitempty"`
+	GuestInfo      *GuestInfo      `json:"guestInfo,omitempty"`
 	/*
 	  Version of the operating system on the VM. This object is now deprecated. If both deprecated and new objects are present, the new object GuestInfo/GuestOsFullName takes precedence.
-	*/
-	GuestOsVersion *string `json:"guestOsVersion,omitempty"`
+	*/GuestOsVersion *string `json:"guestOsVersion,omitempty"`
 	/*
 	  Indicates whether the Nutanix Guest Tools communication over Serial Port is active or not.
-	*/
-	IsCommunicationActiveOverSerialPort *bool `json:"isCommunicationActiveOverSerialPort,omitempty"`
+	*/IsCommunicationActiveOverSerialPort *bool `json:"isCommunicationActiveOverSerialPort,omitempty"`
 	/*
 	  Indicates whether Nutanix Guest Tools is enabled or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Indicates whether Nutanix Guest Tools is installed on the VM or not.
-	*/
-	IsInstalled *bool `json:"isInstalled,omitempty"`
+	*/IsInstalled *bool `json:"isInstalled,omitempty"`
 	/*
 	  Indicates whether Nutanix Guest Tools ISO is inserted or not.
-	*/
-	IsIsoInserted *bool `json:"isIsoInserted,omitempty"`
+	*/IsIsoInserted *bool `json:"isIsoInserted,omitempty"`
 	/*
 	  Indicates whether the communication from VM to CVM is active or not.
-	*/
-	IsReachable *bool `json:"isReachable,omitempty"`
+	*/IsReachable *bool `json:"isReachable,omitempty"`
 	/*
 	  Indicates whether the VM mobility drivers are installed on the VM or not. This object is now deprecated. If both deprecated and new objects are present, the new object GuestInfoVmMobilityDriversInstalledDescription takes precedence.
-	*/
-	IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
+	*/IsVmMobilityDriversInstalled *bool `json:"isVmMobilityDriversInstalled,omitempty"`
 	/*
 	  Indicates whether the VM is configured to take VSS snapshots through NGT or not.
-	*/
-	IsVssSnapshotCapable *bool `json:"isVssSnapshotCapable,omitempty"`
+	*/IsVssSnapshotCapable *bool `json:"isVssSnapshotCapable,omitempty"`
 	/*
 	  Version of Nutanix Guest Tools installed on the VM.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *GuestTools) MarshalJSON() ([]byte, error) {
@@ -11358,7 +10913,7 @@ func NewGuestTools() *GuestTools {
 	p := new(GuestTools)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestTools"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11368,19 +10923,15 @@ func NewGuestTools() *GuestTools {
 Argument for inserting a Nutanix Guest Tools ISO into an available slot.
 */
 type GuestToolsInsertConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of the application names that are enabled on the guest VM.
-	*/
-	Capabilities []NgtCapability `json:"capabilities,omitempty"`
+	*/Capabilities []NgtCapability `json:"capabilities,omitempty"`
 	/*
 	  Indicates that the Nutanix Guest Tools are already installed on the guest VM, and the ISO is being inserted to update the configuration of these tools.
-	*/
-	IsConfigOnly *bool `json:"isConfigOnly,omitempty"`
+	*/IsConfigOnly *bool `json:"isConfigOnly,omitempty"`
 }
 
 func (p *GuestToolsInsertConfig) MarshalJSON() ([]byte, error) {
@@ -11461,7 +11012,7 @@ func NewGuestToolsInsertConfig() *GuestToolsInsertConfig {
 	p := new(GuestToolsInsertConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestToolsInsertConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11471,18 +11022,13 @@ func NewGuestToolsInsertConfig() *GuestToolsInsertConfig {
 Arguments for installing Nutanix Guest Tools.
 */
 type GuestToolsInstallConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of the application names that are enabled on the guest VM.
-	*/
-	Capabilities []NgtCapability `json:"capabilities,omitempty"`
-
-	Credential *Credential `json:"credential,omitempty"`
-
+	*/Capabilities   []NgtCapability   `json:"capabilities,omitempty"`
+	Credential       *Credential       `json:"credential,omitempty"`
 	RebootPreference *RebootPreference `json:"rebootPreference,omitempty"`
 }
 
@@ -11568,7 +11114,7 @@ func NewGuestToolsInstallConfig() *GuestToolsInstallConfig {
 	p := new(GuestToolsInstallConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestToolsInstallConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11578,13 +11124,10 @@ func NewGuestToolsInstallConfig() *GuestToolsInstallConfig {
 Arguments for upgrading Nutanix Guest Tools.
 */
 type GuestToolsUpgradeConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	RebootPreference *RebootPreference `json:"rebootPreference,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	RebootPreference *RebootPreference      `json:"rebootPreference,omitempty"`
 }
 
 func (p *GuestToolsUpgradeConfig) MarshalJSON() ([]byte, error) {
@@ -11661,7 +11204,7 @@ func NewGuestToolsUpgradeConfig() *GuestToolsUpgradeConfig {
 	p := new(GuestToolsUpgradeConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.GuestToolsUpgradeConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11671,15 +11214,12 @@ func NewGuestToolsUpgradeConfig() *GuestToolsUpgradeConfig {
 Reference to the host PCIe device.
 */
 type HostPcieDeviceReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Globally unique identifier of the host PCIe device. It should be of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *HostPcieDeviceReference) MarshalJSON() ([]byte, error) {
@@ -11756,7 +11296,7 @@ func NewHostPcieDeviceReference() *HostPcieDeviceReference {
 	p := new(HostPcieDeviceReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.HostPcieDeviceReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11766,15 +11306,12 @@ func NewHostPcieDeviceReference() *HostPcieDeviceReference {
 Reference to the host, the VM is running on.
 */
 type HostReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of a host type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *HostReference) MarshalJSON() ([]byte, error) {
@@ -11851,7 +11388,7 @@ func NewHostReference() *HostReference {
 	p := new(HostReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.HostReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -11861,13 +11398,10 @@ func NewHostReference() *HostReference {
 Instant restore hydration information of a VM.
 */
 type HydrationInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	HydrationStatus *HydrationStatus `json:"hydrationStatus,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	HydrationStatus *HydrationStatus       `json:"hydrationStatus,omitempty"`
 }
 
 func (p *HydrationInfo) MarshalJSON() ([]byte, error) {
@@ -11944,7 +11478,7 @@ func NewHydrationInfo() *HydrationInfo {
 	p := new(HydrationInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.HydrationInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12037,16 +11571,12 @@ func (e HydrationStatus) Ref() *HydrationStatus {
 Clone a disk from an image.
 */
 type ImageReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  A globally unique identifier of an image of type UUID.
-	*/
-	ImageExtId *string `json:"imageExtId"`
-
+	  A globally unique identifier of an image of type UUID. (Required)
+	*/ImageExtId   *string           `json:"imageExtId"`
 	StorageCluster *ClusterReference `json:"storageCluster,omitempty"`
 }
 
@@ -12135,29 +11665,24 @@ func NewImageReference() *ImageReference {
 	p := new(ImageReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ImageReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/insert Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/insert Post operation
 */
 type InsertCdRomApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfInsertCdRomApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfInsertCdRomApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *InsertCdRomApiResponse) MarshalJSON() ([]byte, error) {
@@ -12242,7 +11767,7 @@ func NewInsertCdRomApiResponse() *InsertCdRomApiResponse {
 	p := new(InsertCdRomApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.InsertCdRomApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12270,22 +11795,17 @@ func (p *InsertCdRomApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/insert-iso Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/insert-iso Post operation
 */
 type InsertVmGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfInsertVmGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfInsertVmGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *InsertVmGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -12370,7 +11890,7 @@ func NewInsertVmGuestToolsApiResponse() *InsertVmGuestToolsApiResponse {
 	p := new(InsertVmGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.InsertVmGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12477,22 +11997,17 @@ func (e InstallType) Ref() *InstallType {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/install Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/install Post operation
 */
 type InstallVmGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfInstallVmGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfInstallVmGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *InstallVmGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -12577,7 +12092,7 @@ func NewInstallVmGuestToolsApiResponse() *InstallVmGuestToolsApiResponse {
 	p := new(InstallVmGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.InstallVmGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12608,21 +12123,16 @@ func (p *InstallVmGuestToolsApiResponse) SetData(v interface{}) error {
 The IP address configurations.
 */
 type Ipv4Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddress *import4.IPv4Address `json:"ipAddress,omitempty"`
+	IpAddress      *import4.IPv4Address   `json:"ipAddress,omitempty"`
 	/*
 	  Secondary IP addresses for the NIC.
-	*/
-	SecondaryIpAddressList []import4.IPv4Address `json:"secondaryIpAddressList,omitempty"`
+	*/SecondaryIpAddressList []import4.IPv4Address `json:"secondaryIpAddressList,omitempty"`
 	/*
 	  If set to true (default value), an IP address must be assigned to the VM NIC - either the one explicitly specified by the user or allocated automatically by the IPAM service by not specifying the IP address. If false, then no IP assignment is required for this VM NIC.
-	*/
-	ShouldAssignIp *bool `json:"shouldAssignIp,omitempty"`
+	*/ShouldAssignIp *bool `json:"shouldAssignIp,omitempty"`
 }
 
 func (p *Ipv4Config) MarshalJSON() ([]byte, error) {
@@ -12707,7 +12217,7 @@ func NewIpv4Config() *Ipv4Config {
 	p := new(Ipv4Config)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Ipv4Config"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12717,15 +12227,12 @@ func NewIpv4Config() *Ipv4Config {
 The runtime IP address information of the NIC.
 */
 type Ipv4Info struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The IP addresses as found on the guest VM for the NIC.
-	*/
-	LearnedIpAddresses []import4.IPv4Address `json:"learnedIpAddresses,omitempty"`
+	*/LearnedIpAddresses []import4.IPv4Address `json:"learnedIpAddresses,omitempty"`
 }
 
 func (p *Ipv4Info) MarshalJSON() ([]byte, error) {
@@ -12802,7 +12309,7 @@ func NewIpv4Info() *Ipv4Info {
 	p := new(Ipv4Info)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Ipv4Info"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12812,15 +12319,12 @@ func NewIpv4Info() *Ipv4Info {
 The runtime IPv6 address information of the NIC.
 */
 type Ipv6Info struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The IPv6 addresses as found on the guest VM for the NIC.
-	*/
-	LearnedIpv6Addresses []import4.IPv6Address `json:"learnedIpv6Addresses,omitempty"`
+	*/LearnedIpv6Addresses []import4.IPv6Address `json:"learnedIpv6Addresses,omitempty"`
 }
 
 func (p *Ipv6Info) MarshalJSON() ([]byte, error) {
@@ -12897,7 +12401,7 @@ func NewIpv6Info() *Ipv6Info {
 	p := new(Ipv6Info)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Ipv6Info"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -12990,23 +12494,18 @@ func (e IsoType) Ref() *IsoType {
 Legacy boot mode and its associated configuration.
 */
 type LegacyBoot struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BootDeviceItemDiscriminator_ *string `json:"$bootDeviceItemDiscriminator,omitempty"`
+	 */BootDeviceItemDiscriminator_ *string `json:"$bootDeviceItemDiscriminator,omitempty"`
 	/*
 	  The boot device used for legacy boot of the VM.
-	*/
-	BootDevice *OneOfLegacyBootBootDevice `json:"bootDevice,omitempty"`
+	*/BootDevice *OneOfLegacyBootBootDevice `json:"bootDevice,omitempty"`
 	/*
 	  Indicates the order of device types in which the VM should try to boot from. If the boot device order is not provided the system will decide an appropriate boot device order.
-	*/
-	BootOrder []BootDeviceType `json:"bootOrder,omitempty"`
+	*/BootOrder []BootDeviceType `json:"bootOrder,omitempty"`
 }
 
 func (p *LegacyBoot) MarshalJSON() ([]byte, error) {
@@ -13091,7 +12590,7 @@ func NewLegacyBoot() *LegacyBoot {
 	p := new(LegacyBoot)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.LegacyBoot"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13119,22 +12618,17 @@ func (p *LegacyBoot) SetBootDevice(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms Get operation
 */
 type ListCdRomsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCdRomsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCdRomsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListCdRomsApiResponse) MarshalJSON() ([]byte, error) {
@@ -13219,7 +12713,7 @@ func NewListCdRomsApiResponse() *ListCdRomsApiResponse {
 	p := new(ListCdRomsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListCdRomsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13247,22 +12741,17 @@ func (p *ListCdRomsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks Get operation
 */
 type ListDisksApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDisksApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDisksApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListDisksApiResponse) MarshalJSON() ([]byte, error) {
@@ -13347,7 +12836,7 @@ func NewListDisksApiResponse() *ListDisksApiResponse {
 	p := new(ListDisksApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListDisksApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13375,22 +12864,17 @@ func (p *ListDisksApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/gpus Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/gpus Get operation
 */
 type ListGpusApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListGpusApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListGpusApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *ListGpusApiResponse) MarshalJSON() ([]byte, error) {
@@ -13475,7 +12959,7 @@ func NewListGpusApiResponse() *ListGpusApiResponse {
 	p := new(ListGpusApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListGpusApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13503,22 +12987,17 @@ func (p *ListGpusApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics Get operation
 */
 type ListNicsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNicsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNicsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *ListNicsApiResponse) MarshalJSON() ([]byte, error) {
@@ -13603,7 +13082,7 @@ func NewListNicsApiResponse() *ListNicsApiResponse {
 	p := new(ListNicsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListNicsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13631,22 +13110,17 @@ func (p *ListNicsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices Get operation
 */
 type ListPcieDevicesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListPcieDevicesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListPcieDevicesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListPcieDevicesApiResponse) MarshalJSON() ([]byte, error) {
@@ -13731,7 +13205,7 @@ func NewListPcieDevicesApiResponse() *ListPcieDevicesApiResponse {
 	p := new(ListPcieDevicesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListPcieDevicesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13759,22 +13233,17 @@ func (p *ListPcieDevicesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports Get operation
 */
 type ListSerialPortsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSerialPortsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSerialPortsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListSerialPortsApiResponse) MarshalJSON() ([]byte, error) {
@@ -13859,7 +13328,7 @@ func NewListSerialPortsApiResponse() *ListSerialPortsApiResponse {
 	p := new(ListSerialPortsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListSerialPortsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -13887,22 +13356,17 @@ func (p *ListSerialPortsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-guest-customization-profiles Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-guest-customization-profiles Get operation
 */
 type ListVmGuestCustomizationProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmGuestCustomizationProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmGuestCustomizationProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                          `json:"metadata,omitempty"`
 }
 
 func (p *ListVmGuestCustomizationProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -13987,7 +13451,7 @@ func NewListVmGuestCustomizationProfilesApiResponse() *ListVmGuestCustomizationP
 	p := new(ListVmGuestCustomizationProfilesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListVmGuestCustomizationProfilesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14015,22 +13479,17 @@ func (p *ListVmGuestCustomizationProfilesApiResponse) SetData(v interface{}) err
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-profiles Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-profiles Get operation
 */
 type ListVmProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *ListVmProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -14115,7 +13574,7 @@ func NewListVmProfilesApiResponse() *ListVmProfilesApiResponse {
 	p := new(ListVmProfilesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListVmProfilesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14143,22 +13602,17 @@ func (p *ListVmProfilesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-recovery-points Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-recovery-points Get operation
 */
 type ListVmRecoveryPointsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmRecoveryPointsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmRecoveryPointsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListVmRecoveryPointsApiResponse) MarshalJSON() ([]byte, error) {
@@ -14243,7 +13697,7 @@ func NewListVmRecoveryPointsApiResponse() *ListVmRecoveryPointsApiResponse {
 	p := new(ListVmRecoveryPointsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListVmRecoveryPointsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14271,22 +13725,17 @@ func (p *ListVmRecoveryPointsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms Get operation
 */
 type ListVmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *ListVmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -14371,7 +13820,7 @@ func NewListVmsApiResponse() *ListVmsApiResponse {
 	p := new(ListVmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ListVmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14485,15 +13934,12 @@ func (e MachineType) Ref() *MachineType {
 Reference to an existing VM disk that needs to be migrated.
 */
 type MigrateDiskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM disk of type UUID.
-	*/
-	DiskExtId *string `json:"diskExtId,omitempty"`
+	*/DiskExtId *string `json:"diskExtId,omitempty"`
 }
 
 func (p *MigrateDiskReference) MarshalJSON() ([]byte, error) {
@@ -14570,29 +14016,24 @@ func NewMigrateDiskReference() *MigrateDiskReference {
 	p := new(MigrateDiskReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.MigrateDiskReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/migrate Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/migrate Post operation
 */
 type MigrateNicApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfMigrateNicApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfMigrateNicApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *MigrateNicApiResponse) MarshalJSON() ([]byte, error) {
@@ -14677,7 +14118,7 @@ func NewMigrateNicApiResponse() *MigrateNicApiResponse {
 	p := new(MigrateNicApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.MigrateNicApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14708,16 +14149,13 @@ func (p *MigrateNicApiResponse) SetData(v interface{}) error {
 Configurations for migrating a VM NIC.
 */
 type MigrateNicConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddress *import4.IPv4Address `json:"ipAddress,omitempty"`
-
+	IpAddress      *import4.IPv4Address   `json:"ipAddress,omitempty"`
+	// (Required)
 	MigrateType *MigrateNicType `json:"migrateType"`
-
+	// (Required)
 	Subnet *SubnetReference `json:"subnet"`
 }
 
@@ -14812,7 +14250,7 @@ func NewMigrateNicConfig() *MigrateNicConfig {
 	p := new(MigrateNicConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.MigrateNicConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -14898,22 +14336,17 @@ func (e MigrateNicType) Ref() *MigrateNicType {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/migrate-vm-disks Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/migrate-vm-disks Post operation
 */
 type MigrateVmDisksApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfMigrateVmDisksApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfMigrateVmDisksApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *MigrateVmDisksApiResponse) MarshalJSON() ([]byte, error) {
@@ -14998,7 +14431,7 @@ func NewMigrateVmDisksApiResponse() *MigrateVmDisksApiResponse {
 	p := new(MigrateVmDisksApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.MigrateVmDisksApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15026,22 +14459,17 @@ func (p *MigrateVmDisksApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/migrate-to-host Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/migrate-to-host Post operation
 */
 type MigrateVmToHostApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfMigrateVmToHostApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfMigrateVmToHostApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *MigrateVmToHostApiResponse) MarshalJSON() ([]byte, error) {
@@ -15126,7 +14554,7 @@ func NewMigrateVmToHostApiResponse() *MigrateVmToHostApiResponse {
 	p := new(MigrateVmToHostApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.MigrateVmToHostApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15157,13 +14585,10 @@ func (p *MigrateVmToHostApiResponse) SetData(v interface{}) error {
 List of migration plans for VM disks.
 */
 type MigrationPlans struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Plans []ADSFDiskMigrationPlan `json:"plans,omitempty"`
+	ObjectType_    *string                 `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}  `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}  `json:"$unknownFields,omitempty"`
+	Plans          []ADSFDiskMigrationPlan `json:"plans,omitempty"`
 }
 
 func (p *MigrationPlans) MarshalJSON() ([]byte, error) {
@@ -15240,7 +14665,7 @@ func NewMigrationPlans() *MigrationPlans {
 	p := new(MigrationPlans)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.MigrationPlans"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15250,15 +14675,12 @@ func NewMigrationPlans() *MigrationPlans {
 The network function chain associates with the NIC. Only valid if nic_type is NORMAL_NIC.
 */
 type NetworkFunctionChainReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of a network function chain. It should be of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *NetworkFunctionChainReference) MarshalJSON() ([]byte, error) {
@@ -15335,7 +14757,7 @@ func NewNetworkFunctionChainReference() *NetworkFunctionChainReference {
 	p := new(NetworkFunctionChainReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.NetworkFunctionChainReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15428,27 +14850,21 @@ func (e NetworkFunctionNicType) Ref() *NetworkFunctionNicType {
 Reboot schedule information for the VM that is scheduled to reboot.
 */
 type NextScheduledReboot struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Reasons for the next reboot of the VM.
-	*/
-	RebootReasons []RebootReason `json:"rebootReasons,omitempty"`
+	*/RebootReasons []RebootReason `json:"rebootReasons,omitempty"`
 	/*
 
-	 */
-	RebootScheduleSourceItemDiscriminator_ *string `json:"$rebootScheduleSourceItemDiscriminator,omitempty"`
+	 */RebootScheduleSourceItemDiscriminator_ *string `json:"$rebootScheduleSourceItemDiscriminator,omitempty"`
 	/*
 	  Source of the next reboot time for the VM.
-	*/
-	RebootScheduleSource *OneOfNextScheduledRebootRebootScheduleSource `json:"rebootScheduleSource,omitempty"`
+	*/RebootScheduleSource *OneOfNextScheduledRebootRebootScheduleSource `json:"rebootScheduleSource,omitempty"`
 	/*
 	  Time (in UTC) at which next reboot of the VM is scheduled.
-	*/
-	RebootTime *time.Time `json:"rebootTime,omitempty"`
+	*/RebootTime *time.Time `json:"rebootTime,omitempty"`
 }
 
 func (p *NextScheduledReboot) MarshalJSON() ([]byte, error) {
@@ -15537,7 +14953,7 @@ func NewNextScheduledReboot() *NextScheduledReboot {
 	p := new(NextScheduledReboot)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.NextScheduledReboot"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15647,10 +15063,8 @@ func (e NgtCapability) Ref() *NgtCapability {
 The source of reboot time is override value provided during NGT Install operation.
 */
 type NgtInstallOverride struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -15724,7 +15138,7 @@ func NewNgtInstallOverride() *NgtInstallOverride {
 	p := new(NgtInstallOverride)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.NgtInstallOverride"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15734,10 +15148,8 @@ func NewNgtInstallOverride() *NgtInstallOverride {
 The source of reboot time is override value provided during NGT Upgrade operation.
 */
 type NgtUpgradeOverride struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -15811,7 +15223,7 @@ func NewNgtUpgradeOverride() *NgtUpgradeOverride {
 	p := new(NgtUpgradeOverride)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.NgtUpgradeOverride"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15821,43 +15233,32 @@ func NewNgtUpgradeOverride() *NgtUpgradeOverride {
 Virtual Machine NIC.
 */
 type Nic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackingInfo *EmulatedNic `json:"backingInfo,omitempty"`
+	BackingInfo    *EmulatedNic           `json:"backingInfo,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	NetworkInfo *NicNetworkInfo `json:"networkInfo,omitempty"`
+	*/Links     []import3.ApiLink `json:"links,omitempty"`
+	NetworkInfo *NicNetworkInfo   `json:"networkInfo,omitempty"`
 	/*
 
-	 */
-	NicBackingInfoItemDiscriminator_ *string `json:"$nicBackingInfoItemDiscriminator,omitempty"`
+	 */NicBackingInfoItemDiscriminator_ *string `json:"$nicBackingInfoItemDiscriminator,omitempty"`
 	/*
 	  Information about how NIC is associated with a VM.
-	*/
-	NicBackingInfo *OneOfNicNicBackingInfo `json:"nicBackingInfo,omitempty"`
+	*/NicBackingInfo *OneOfNicNicBackingInfo `json:"nicBackingInfo,omitempty"`
 	/*
 
-	 */
-	NicNetworkInfoItemDiscriminator_ *string `json:"$nicNetworkInfoItemDiscriminator,omitempty"`
+	 */NicNetworkInfoItemDiscriminator_ *string `json:"$nicNetworkInfoItemDiscriminator,omitempty"`
 	/*
 	  Networking information object for a NIC.
-	*/
-	NicNetworkInfo *OneOfNicNicNetworkInfo `json:"nicNetworkInfo,omitempty"`
+	*/NicNetworkInfo *OneOfNicNicNetworkInfo `json:"nicNetworkInfo,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Nic) MarshalJSON() ([]byte, error) {
@@ -15966,7 +15367,7 @@ func NewNic() *Nic {
 	p := new(Nic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Nic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -15997,33 +15398,22 @@ func (p *Nic) SetNicNetworkInfo(v interface{}) error {
 Networking information object for a NIC. This object is now deprecated. If both deprecated and new objects are present, the new object VirtualEthernetNicNetworkInfo takes precedence.
 */
 type NicNetworkInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4Config *Ipv4Config `json:"ipv4Config,omitempty"`
-
-	Ipv4Info *Ipv4Info `json:"ipv4Info,omitempty"`
-
-	NetworkFunctionChain *NetworkFunctionChainReference `json:"networkFunctionChain,omitempty"`
-
-	NetworkFunctionNicType *NetworkFunctionNicType `json:"networkFunctionNicType,omitempty"`
-
-	NicType *NicType `json:"nicType,omitempty"`
+	ObjectType_            *string                        `json:"$objectType,omitempty"`
+	Reserved_              map[string]interface{}         `json:"$reserved,omitempty"`
+	UnknownFields_         map[string]interface{}         `json:"$unknownFields,omitempty"`
+	Ipv4Config             *Ipv4Config                    `json:"ipv4Config,omitempty"`
+	Ipv4Info               *Ipv4Info                      `json:"ipv4Info,omitempty"`
+	NetworkFunctionChain   *NetworkFunctionChainReference `json:"networkFunctionChain,omitempty"`
+	NetworkFunctionNicType *NetworkFunctionNicType        `json:"networkFunctionNicType,omitempty"`
+	NicType                *NicType                       `json:"nicType,omitempty"`
 	/*
 	  Indicates whether an unknown unicast traffic is forwarded to this NIC or not. This is applicable only for the NICs on the overlay subnets.
-	*/
-	ShouldAllowUnknownMacs *bool `json:"shouldAllowUnknownMacs,omitempty"`
-
-	Subnet *SubnetReference `json:"subnet,omitempty"`
+	*/ShouldAllowUnknownMacs *bool            `json:"shouldAllowUnknownMacs,omitempty"`
+	Subnet                   *SubnetReference `json:"subnet,omitempty"`
 	/*
 	  List of networks to trunk if VLAN mode is marked as TRUNKED. If empty and VLAN mode is set to TRUNKED, all the VLANs are trunked.
-	*/
-	TrunkedVlans []int `json:"trunkedVlans,omitempty"`
-
-	VlanMode *VlanMode `json:"vlanMode,omitempty"`
+	*/TrunkedVlans []int     `json:"trunkedVlans,omitempty"`
+	VlanMode       *VlanMode `json:"vlanMode,omitempty"`
 }
 
 func (p *NicNetworkInfo) MarshalJSON() ([]byte, error) {
@@ -16132,7 +15522,7 @@ func NewNicNetworkInfo() *NicNetworkInfo {
 	p := new(NicNetworkInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.NicNetworkInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16142,15 +15532,12 @@ func NewNicNetworkInfo() *NicNetworkInfo {
 Reference to a NIC profile.
 */
 type NicProfileReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Globally unique identifier of a NIC profile. It should be of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *NicProfileReference) MarshalJSON() ([]byte, error) {
@@ -16227,7 +15614,7 @@ func NewNicProfileReference() *NicProfileReference {
 	p := new(NicProfileReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.NicProfileReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16324,13 +15711,10 @@ func (e NicType) Ref() *NicType {
 Configuration for NVRAM to be presented to the VM.
 */
 type NvramDevice struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackingStorageInfo *VmDisk `json:"backingStorageInfo,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	BackingStorageInfo *VmDisk                `json:"backingStorageInfo,omitempty"`
 }
 
 func (p *NvramDevice) MarshalJSON() ([]byte, error) {
@@ -16407,7 +15791,7 @@ func NewNvramDevice() *NvramDevice {
 	p := new(NvramDevice)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.NvramDevice"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16417,43 +15801,33 @@ func NewNvramDevice() *NvramDevice {
 VM config override spec for OVA VM deploy endpoint.
 */
 type OvaVmConfigOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Categories for the VM.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 	/*
 	  CD-ROMs attached to the VM.
-	*/
-	CdRoms []CdRom `json:"cdRoms,omitempty"`
+	*/CdRoms []CdRom `json:"cdRoms,omitempty"`
 	/*
 	  Memory size in bytes.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  VM name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
-	  NICs attached to the VM.
-	*/
-	Nics []Nic `json:"nics"`
+	  NICs attached to the VM. (Required)
+	*/Nics []Nic `json:"nics"`
 	/*
 	  Number of cores per socket.
-	*/
-	NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
+	*/NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
 	/*
 	  Number of vCPU sockets.
-	*/
-	NumSockets *int `json:"numSockets,omitempty"`
+	*/NumSockets *int `json:"numSockets,omitempty"`
 	/*
 	  Number of threads per core.
-	*/
-	NumThreadsPerCore *int `json:"numThreadsPerCore,omitempty"`
+	*/NumThreadsPerCore *int `json:"numThreadsPerCore,omitempty"`
 }
 
 func (p *OvaVmConfigOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -16565,7 +15939,7 @@ func NewOvaVmConfigOverrideSpec() *OvaVmConfigOverrideSpec {
 	p := new(OvaVmConfigOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.OvaVmConfigOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16575,15 +15949,12 @@ func NewOvaVmConfigOverrideSpec() *OvaVmConfigOverrideSpec {
 Owner reference.
 */
 type OwnerReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM owner type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *OwnerReference) MarshalJSON() ([]byte, error) {
@@ -16660,7 +16031,7 @@ func NewOwnerReference() *OwnerReference {
 	p := new(OwnerReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.OwnerReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16670,13 +16041,10 @@ func NewOwnerReference() *OwnerReference {
 Ownership information for the VM.
 */
 type OwnershipInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Owner *OwnerReference `json:"owner,omitempty"`
+	Owner          *OwnerReference        `json:"owner,omitempty"`
 }
 
 func (p *OwnershipInfo) MarshalJSON() ([]byte, error) {
@@ -16753,7 +16121,7 @@ func NewOwnershipInfo() *OwnershipInfo {
 	p := new(OwnershipInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.OwnershipInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16763,33 +16131,25 @@ func NewOwnershipInfo() *OwnershipInfo {
 Indicates the information about the PCIe device.
 */
 type PcieDevice struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AssignedDeviceInfo *PcieDeviceInfo `json:"assignedDeviceInfo,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	AssignedDeviceInfo *PcieDeviceInfo        `json:"assignedDeviceInfo,omitempty"`
 	/*
 
-	 */
-	BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
+	 */BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
 	/*
 	  Indicates the way a PCIe device is associated to the VM.
-	*/
-	BackingInfo *OneOfPcieDeviceBackingInfo `json:"backingInfo,omitempty"`
+	*/BackingInfo *OneOfPcieDeviceBackingInfo `json:"backingInfo,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *PcieDevice) MarshalJSON() ([]byte, error) {
@@ -16886,7 +16246,7 @@ func NewPcieDevice() *PcieDevice {
 	p := new(PcieDevice)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PcieDevice"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -16917,13 +16277,10 @@ func (p *PcieDevice) SetBackingInfo(v interface{}) error {
 Information about the attached PCIe device to the VM.
 */
 type PcieDeviceInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Device *PcieDeviceReference `json:"device,omitempty"`
+	Device         *PcieDeviceReference   `json:"device,omitempty"`
 }
 
 func (p *PcieDeviceInfo) MarshalJSON() ([]byte, error) {
@@ -17000,7 +16357,7 @@ func NewPcieDeviceInfo() *PcieDeviceInfo {
 	p := new(PcieDeviceInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PcieDeviceInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17010,15 +16367,12 @@ func NewPcieDeviceInfo() *PcieDeviceInfo {
 Reference to the PCIe device.
 */
 type PcieDeviceReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Globally unique identifier denoting PCIe device label. It should be of type UUID.
-	*/
-	DeviceExtId *string `json:"deviceExtId,omitempty"`
+	*/DeviceExtId *string `json:"deviceExtId,omitempty"`
 }
 
 func (p *PcieDeviceReference) MarshalJSON() ([]byte, error) {
@@ -17095,7 +16449,7 @@ func NewPcieDeviceReference() *PcieDeviceReference {
 	p := new(PcieDeviceReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PcieDeviceReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17105,15 +16459,11 @@ func NewPcieDeviceReference() *PcieDeviceReference {
 Defines a PCIe Passthrough NIC.
 */
 type PciePassthroughNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	HostPcieDeviceReference *HostPcieDeviceReference `json:"hostPcieDeviceReference,omitempty"`
-
-	PciePassthroughProfileReference *NicProfileReference `json:"pciePassthroughProfileReference,omitempty"`
+	ObjectType_                     *string                  `json:"$objectType,omitempty"`
+	Reserved_                       map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_                  map[string]interface{}   `json:"$unknownFields,omitempty"`
+	HostPcieDeviceReference         *HostPcieDeviceReference `json:"hostPcieDeviceReference,omitempty"`
+	PciePassthroughProfileReference *NicProfileReference     `json:"pciePassthroughProfileReference,omitempty"`
 }
 
 func (p *PciePassthroughNic) MarshalJSON() ([]byte, error) {
@@ -17194,7 +16544,7 @@ func NewPciePassthroughNic() *PciePassthroughNic {
 	p := new(PciePassthroughNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PciePassthroughNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17204,12 +16554,10 @@ func NewPciePassthroughNic() *PciePassthroughNic {
 Physical GPU resource information for the virtual machine.
 */
 type PhysicalGpu struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	PhysicalGpuProfileReference *PhysicalGpuProfileReference `json:"physicalGpuProfileReference"`
 }
 
@@ -17294,7 +16642,7 @@ func NewPhysicalGpu() *PhysicalGpu {
 	p := new(PhysicalGpu)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PhysicalGpu"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17304,15 +16652,12 @@ func NewPhysicalGpu() *PhysicalGpu {
 Reference to the physical GPU profile.
 */
 type PhysicalGpuProfileReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of the physical GPU profile of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *PhysicalGpuProfileReference) MarshalJSON() ([]byte, error) {
@@ -17389,7 +16734,7 @@ func NewPhysicalGpuProfileReference() *PhysicalGpuProfileReference {
 	p := new(PhysicalGpuProfileReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PhysicalGpuProfileReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17399,15 +16744,12 @@ func NewPhysicalGpuProfileReference() *PhysicalGpuProfileReference {
 Reference to the policy object in use.
 */
 type PolicyReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of an instance of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *PolicyReference) MarshalJSON() ([]byte, error) {
@@ -17484,29 +16826,24 @@ func NewPolicyReference() *PolicyReference {
 	p := new(PolicyReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PolicyReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/power-cycle Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/power-cycle Post operation
 */
 type PowerCycleVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPowerCycleVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPowerCycleVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *PowerCycleVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -17591,7 +16928,7 @@ func NewPowerCycleVmApiResponse() *PowerCycleVmApiResponse {
 	p := new(PowerCycleVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PowerCycleVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17619,22 +16956,17 @@ func (p *PowerCycleVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/power-off Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/power-off Post operation
 */
 type PowerOffVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPowerOffVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPowerOffVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *PowerOffVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -17719,7 +17051,7 @@ func NewPowerOffVmApiResponse() *PowerOffVmApiResponse {
 	p := new(PowerOffVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PowerOffVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17747,22 +17079,17 @@ func (p *PowerOffVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/power-on Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/power-on Post operation
 */
 type PowerOnVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPowerOnVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPowerOnVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *PowerOnVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -17847,7 +17174,7 @@ func NewPowerOnVmApiResponse() *PowerOnVmApiResponse {
 	p := new(PowerOnVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.PowerOnVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -17965,15 +17292,12 @@ func (e PowerState) Ref() *PowerState {
 Reference to a project.
 */
 type ProjectReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of an instance of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *ProjectReference) MarshalJSON() ([]byte, error) {
@@ -18050,7 +17374,7 @@ func NewProjectReference() *ProjectReference {
 	p := new(ProjectReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ProjectReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18060,13 +17384,10 @@ func NewProjectReference() *ProjectReference {
 Status of protection policy applied to this VM.
 */
 type ProtectionPolicyState struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Policy *PolicyReference `json:"policy,omitempty"`
+	Policy         *PolicyReference       `json:"policy,omitempty"`
 }
 
 func (p *ProtectionPolicyState) MarshalJSON() ([]byte, error) {
@@ -18143,7 +17464,7 @@ func NewProtectionPolicyState() *ProtectionPolicyState {
 	p := new(ProtectionPolicyState)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ProtectionPolicyState"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18236,15 +17557,12 @@ func (e ProtectionType) Ref() *ProtectionType {
 QoS parameters to be enforced.
 */
 type QosConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Throttled IOPS for the governed entities. The block size for the I/O is 32 kB.
-	*/
-	ThrottledIops *int `json:"throttledIops,omitempty"`
+	*/ThrottledIops *int `json:"throttledIops,omitempty"`
 }
 
 func (p *QosConfig) MarshalJSON() ([]byte, error) {
@@ -18321,7 +17639,7 @@ func NewQosConfig() *QosConfig {
 	p := new(QosConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.QosConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18331,15 +17649,11 @@ func NewQosConfig() *QosConfig {
 The restart schedule after installing or upgrading Nutanix Guest Tools.
 */
 type RebootPreference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Schedule *RebootPreferenceSchedule `json:"schedule,omitempty"`
-
-	ScheduleType *ScheduleType `json:"scheduleType,omitempty"`
+	ObjectType_    *string                   `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}    `json:"$unknownFields,omitempty"`
+	Schedule       *RebootPreferenceSchedule `json:"schedule,omitempty"`
+	ScheduleType   *ScheduleType             `json:"scheduleType,omitempty"`
 }
 
 func (p *RebootPreference) MarshalJSON() ([]byte, error) {
@@ -18420,7 +17734,7 @@ func NewRebootPreference() *RebootPreference {
 	p := new(RebootPreference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RebootPreference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18430,15 +17744,12 @@ func NewRebootPreference() *RebootPreference {
 Restart schedule.
 */
 type RebootPreferenceSchedule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The start time for a scheduled restart.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 }
 
 func (p *RebootPreferenceSchedule) MarshalJSON() ([]byte, error) {
@@ -18515,7 +17826,7 @@ func NewRebootPreferenceSchedule() *RebootPreferenceSchedule {
 	p := new(RebootPreferenceSchedule)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RebootPreferenceSchedule"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18601,22 +17912,17 @@ func (e RebootReason) Ref() *RebootReason {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/guest-reboot Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/guest-reboot Post operation
 */
 type RebootVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRebootVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRebootVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *RebootVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -18701,7 +18007,7 @@ func NewRebootVmApiResponse() *RebootVmApiResponse {
 	p := new(RebootVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RebootVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18729,22 +18035,17 @@ func (p *RebootVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/release-ip Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/release-ip Post operation
 */
 type ReleaseIpApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfReleaseIpApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfReleaseIpApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ReleaseIpApiResponse) MarshalJSON() ([]byte, error) {
@@ -18829,7 +18130,7 @@ func NewReleaseIpApiResponse() *ReleaseIpApiResponse {
 	p := new(ReleaseIpApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ReleaseIpApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18857,22 +18158,17 @@ func (p *ReleaseIpApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/remove-custom-attributes Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/remove-custom-attributes Post operation
 */
 type RemoveVmCustomAttributesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoveVmCustomAttributesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoveVmCustomAttributesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *RemoveVmCustomAttributesApiResponse) MarshalJSON() ([]byte, error) {
@@ -18957,7 +18253,7 @@ func NewRemoveVmCustomAttributesApiResponse() *RemoveVmCustomAttributesApiRespon
 	p := new(RemoveVmCustomAttributesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RemoveVmCustomAttributesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -18985,22 +18281,17 @@ func (p *RemoveVmCustomAttributesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/remove-custom-attributes Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/remove-custom-attributes Post operation
 */
 type RemoveVmDiskCustomAttributesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoveVmDiskCustomAttributesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoveVmDiskCustomAttributesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *RemoveVmDiskCustomAttributesApiResponse) MarshalJSON() ([]byte, error) {
@@ -19085,7 +18376,7 @@ func NewRemoveVmDiskCustomAttributesApiResponse() *RemoveVmDiskCustomAttributesA
 	p := new(RemoveVmDiskCustomAttributesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RemoveVmDiskCustomAttributesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19113,22 +18404,17 @@ func (p *RemoveVmDiskCustomAttributesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/reset Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/reset Post operation
 */
 type ResetVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfResetVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfResetVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *ResetVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -19213,7 +18499,7 @@ func NewResetVmApiResponse() *ResetVmApiResponse {
 	p := new(ResetVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ResetVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19241,22 +18527,17 @@ func (p *ResetVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-recovery-points/{extId}/$actions/restore Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-recovery-points/{extId}/$actions/restore Post operation
 */
 type RestoreVmRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRestoreVmRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRestoreVmRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *RestoreVmRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -19341,7 +18622,7 @@ func NewRestoreVmRecoveryPointApiResponse() *RestoreVmRecoveryPointApiResponse {
 	p := new(RestoreVmRecoveryPointApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RestoreVmRecoveryPointApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19372,16 +18653,12 @@ func (p *RestoreVmRecoveryPointApiResponse) SetData(v interface{}) error {
 Input parameters for the VM recovery point restore operation.
 */
 type RestoreVmRecoveryPointParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If set to false, any VM configuration in the VM recovery point that cannot be restored will be dropped or reset to system defaults. This currently applies to the following fields in the VM configuration: subnets, NIC profiles, and the project. It also handles dropping unknown features on older PEs. If set to true, the restore operation will run in normal mode, where any failures will be raised as errors, and the VM will not be restored until the issues are resolved.
-	*/
-	IsStrictMode *bool `json:"isStrictMode,omitempty"`
-
+	*/IsStrictMode       *bool                          `json:"isStrictMode,omitempty"`
 	VmConfigOverrideSpec *VmConfigOverrideSpecification `json:"vmConfigOverrideSpec,omitempty"`
 }
 
@@ -19463,7 +18740,7 @@ func NewRestoreVmRecoveryPointParams() *RestoreVmRecoveryPointParams {
 	p := new(RestoreVmRecoveryPointParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RestoreVmRecoveryPointParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsStrictMode = new(bool)
@@ -19476,17 +18753,13 @@ func NewRestoreVmRecoveryPointParams() *RestoreVmRecoveryPointParams {
 Input for the VM revert operation. Specify the VM Recovery Point ID to which the VM would be reverted.
 */
 type RevertParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	OverrideSpec *VmRevertOverrideSpec `json:"overrideSpec,omitempty"`
+	OverrideSpec   *VmRevertOverrideSpec  `json:"overrideSpec,omitempty"`
 	/*
-	  The external identifier of the VM Recovery Point.
-	*/
-	VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId"`
+	  The external identifier of the VM Recovery Point. (Required)
+	*/VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId"`
 }
 
 func (p *RevertParams) MarshalJSON() ([]byte, error) {
@@ -19574,29 +18847,24 @@ func NewRevertParams() *RevertParams {
 	p := new(RevertParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RevertParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/revert Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/revert Post operation
 */
 type RevertVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRevertVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRevertVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *RevertVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -19681,7 +18949,7 @@ func NewRevertVmApiResponse() *RevertVmApiResponse {
 	p := new(RevertVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.RevertVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19712,27 +18980,21 @@ func (p *RevertVmApiResponse) SetData(v interface{}) error {
 The (S)egment:(B)us:(D)evice.(F)unction hardware address. See https://wiki.xen.org/wiki/Bus:Device.Function_(BDF)_Notation for more details.
 */
 type SBDF struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  PCI Bus number in hexadecimal, often padded using a leading zeros to two or four digits.
-	*/
-	Bus *int `json:"bus,omitempty"`
+	*/Bus *int `json:"bus,omitempty"`
 	/*
 	  PCI Device number in hexadecimal, often padded using a leading zero to two digits . Sometimes this is also referred to as the slot number.
-	*/
-	Device *int `json:"device,omitempty"`
+	*/Device *int `json:"device,omitempty"`
 	/*
 	  PCI Function number in hexadecimal.
-	*/
-	Func *int `json:"func,omitempty"`
+	*/Func *int `json:"func,omitempty"`
 	/*
 	  PCI Segment.
-	*/
-	Segment *int `json:"segment,omitempty"`
+	*/Segment *int `json:"segment,omitempty"`
 }
 
 func (p *SBDF) MarshalJSON() ([]byte, error) {
@@ -19821,7 +19083,7 @@ func NewSBDF() *SBDF {
 	p := new(SBDF)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.SBDF"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -19914,31 +19176,24 @@ func (e ScheduleType) Ref() *ScheduleType {
 Indicates the configuration of serial ports of the VM.
 */
 type SerialPort struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Index of the serial port. Index 1 is reserved for internal usage.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 	/*
 	  Indicates whether the serial port is connected or not.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *SerialPort) MarshalJSON() ([]byte, error) {
@@ -20031,29 +19286,24 @@ func NewSerialPort() *SerialPort {
 	p := new(SerialPort)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.SerialPort"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-profiles/{extId}/$actions/share Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-profiles/{extId}/$actions/share Post operation
 */
 type ShareVmProfileWithProjectApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShareVmProfileWithProjectApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShareVmProfileWithProjectApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ShareVmProfileWithProjectApiResponse) MarshalJSON() ([]byte, error) {
@@ -20138,7 +19388,7 @@ func NewShareVmProfileWithProjectApiResponse() *ShareVmProfileWithProjectApiResp
 	p := new(ShareVmProfileWithProjectApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ShareVmProfileWithProjectApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20169,15 +19419,12 @@ func (p *ShareVmProfileWithProjectApiResponse) SetData(v interface{}) error {
 Parameters for sharing a VM Profile with a project.
 */
 type ShareVmProfileWithProjectParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the project to share the VM Profile with.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 }
 
 func (p *ShareVmProfileWithProjectParams) MarshalJSON() ([]byte, error) {
@@ -20254,29 +19501,24 @@ func NewShareVmProfileWithProjectParams() *ShareVmProfileWithProjectParams {
 	p := new(ShareVmProfileWithProjectParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ShareVmProfileWithProjectParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/guest-shutdown Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/guest-shutdown Post operation
 */
 type ShutdownVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShutdownVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShutdownVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ShutdownVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -20361,7 +19603,7 @@ func NewShutdownVmApiResponse() *ShutdownVmApiResponse {
 	p := new(ShutdownVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.ShutdownVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20392,22 +19634,17 @@ func (p *ShutdownVmApiResponse) SetData(v interface{}) error {
 Defines an SR-IOV NIC.
 */
 type SriovNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_             *string                  `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}   `json:"$unknownFields,omitempty"`
 	HostPcieDeviceReference *HostPcieDeviceReference `json:"hostPcieDeviceReference,omitempty"`
 	/*
 	  Indicates whether the NIC is connected or not. Default is True.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
-
+	*/MacAddress *string `json:"macAddress,omitempty"`
+	// (Required)
 	SriovProfileReference *NicProfileReference `json:"sriovProfileReference"`
 }
 
@@ -20504,7 +19741,7 @@ func NewSriovNic() *SriovNic {
 	p := new(SriovNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.SriovNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsConnected = new(bool)
@@ -20517,15 +19754,12 @@ func NewSriovNic() *SriovNic {
 Networking information object for an SR-IOV NIC.
 */
 type SriovNicNetworkInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  VLAN ID for the SR-IOV NIC.
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *SriovNicNetworkInfo) MarshalJSON() ([]byte, error) {
@@ -20602,7 +19836,7 @@ func NewSriovNicNetworkInfo() *SriovNicNetworkInfo {
 	p := new(SriovNicNetworkInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.SriovNicNetworkInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20612,14 +19846,10 @@ func NewSriovNicNetworkInfo() *SriovNicNetworkInfo {
 This optional field specifies the storage container mapping to apply when migrating a VM from the source cluster to the target cluster. It is supported on un-protected VMs only.
 */
 type StorageContainerMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_            *string                   `json:"$objectType,omitempty"`
+	Reserved_              map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_         map[string]interface{}    `json:"$unknownFields,omitempty"`
 	SourceStorageContainer *VmDiskContainerReference `json:"sourceStorageContainer,omitempty"`
-
 	TargetStorageContainer *VmDiskContainerReference `json:"targetStorageContainer,omitempty"`
 }
 
@@ -20701,7 +19931,7 @@ func NewStorageContainerMapping() *StorageContainerMapping {
 	p := new(StorageContainerMapping)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.StorageContainerMapping"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20711,13 +19941,10 @@ func NewStorageContainerMapping() *StorageContainerMapping {
 Represents information about the VM's storage location. StorageLocationInfo is only present for VMs using shared storage from a cluster different from the VM's cluster for compute.
 */
 type StorageLocationInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	StorageCluster *ClusterReference `json:"storageCluster,omitempty"`
+	StorageCluster *ClusterReference      `json:"storageCluster,omitempty"`
 }
 
 func (p *StorageLocationInfo) MarshalJSON() ([]byte, error) {
@@ -20794,7 +20021,7 @@ func NewStorageLocationInfo() *StorageLocationInfo {
 	p := new(StorageLocationInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.StorageLocationInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20804,15 +20031,12 @@ func NewStorageLocationInfo() *StorageLocationInfo {
 Network identifier for this adapter. Only valid if nic_type is NORMAL_NIC or DIRECT_NIC.
 */
 type SubnetReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of a subnet of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *SubnetReference) MarshalJSON() ([]byte, error) {
@@ -20889,7 +20113,7 @@ func NewSubnetReference() *SubnetReference {
 	p := new(SubnetReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.SubnetReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -20899,21 +20123,16 @@ func NewSubnetReference() *SubnetReference {
 If this field is set, the guest will be customized using Sysprep. Either unattend_xml or custom_key_values should be provided. If custom_key_values are provided then the unattended answer file will be generated using these key-value pairs.
 */
 type Sysprep struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	InstallType *InstallType `json:"installType,omitempty"`
+	InstallType    *InstallType           `json:"installType,omitempty"`
 	/*
 
-	 */
-	SysprepScriptItemDiscriminator_ *string `json:"$sysprepScriptItemDiscriminator,omitempty"`
+	 */SysprepScriptItemDiscriminator_ *string `json:"$sysprepScriptItemDiscriminator,omitempty"`
 	/*
 	  The Sysprep script for guest customisation of VM.
-	*/
-	SysprepScript *OneOfSysprepSysprepScript `json:"sysprepScript,omitempty"`
+	*/SysprepScript *OneOfSysprepSysprepScript `json:"sysprepScript,omitempty"`
 }
 
 func (p *Sysprep) MarshalJSON() ([]byte, error) {
@@ -20998,7 +20217,7 @@ func NewSysprep() *Sysprep {
 	p := new(Sysprep)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Sysprep"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21029,23 +20248,18 @@ func (p *Sysprep) SetSysprepScript(v interface{}) error {
 Specification for transferring a file to the guest VM.
 */
 type TransferFileAttributes struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Full path in the guest OS where the file will be written.
-	*/
-	DestinationPath *string `json:"destinationPath,omitempty"`
+	*/DestinationPath *string `json:"destinationPath,omitempty"`
 	/*
 	  Boolean flag to allow overwriting existing files.
-	*/
-	ShouldOverwrite *bool `json:"shouldOverwrite,omitempty"`
+	*/ShouldOverwrite *bool `json:"shouldOverwrite,omitempty"`
 	/*
 	  Path inside the provided data source to copy from and should be relative without disk drive letter.
-	*/
-	SourcePath *string `json:"sourcePath,omitempty"`
+	*/SourcePath *string `json:"sourcePath,omitempty"`
 }
 
 func (p *TransferFileAttributes) MarshalJSON() ([]byte, error) {
@@ -21130,7 +20344,7 @@ func NewTransferFileAttributes() *TransferFileAttributes {
 	p := new(TransferFileAttributes)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.TransferFileAttributes"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21140,19 +20354,15 @@ func NewTransferFileAttributes() *TransferFileAttributes {
 Reference to an external data source disk.
 */
 type TransferFilesExternalDataSourceDiskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The relative path of the external data source disk.
-	*/
-	ExternalDiskRelativePath *string `json:"externalDiskRelativePath"`
+	  The relative path of the external data source disk. (Required)
+	*/ExternalDiskRelativePath *string `json:"externalDiskRelativePath"`
 	/*
-	  A globally unique identifier of type UUID for the external repository.
-	*/
-	ExternalRepositoryExtId *string `json:"externalRepositoryExtId"`
+	  A globally unique identifier of type UUID for the external repository. (Required)
+	*/ExternalRepositoryExtId *string `json:"externalRepositoryExtId"`
 }
 
 func (p *TransferFilesExternalDataSourceDiskReference) MarshalJSON() ([]byte, error) {
@@ -21242,7 +20452,7 @@ func NewTransferFilesExternalDataSourceDiskReference() *TransferFilesExternalDat
 	p := new(TransferFilesExternalDataSourceDiskReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.TransferFilesExternalDataSourceDiskReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21252,14 +20462,12 @@ func NewTransferFilesExternalDataSourceDiskReference() *TransferFilesExternalDat
 Mounts a vdisk file from an external repository via NFS to copy data from a specified source path inside the disk to a destination path inside the VM.
 */
 type TransferFilesFromExternalDataSourceDisk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ExternalDataSourceDiskReference *TransferFilesExternalDataSourceDiskReference `json:"externalDataSourceDiskReference"`
-
+	// (Required)
 	FilesToTransfer []TransferFileAttributes `json:"filesToTransfer"`
 }
 
@@ -21350,7 +20558,7 @@ func NewTransferFilesFromExternalDataSourceDisk() *TransferFilesFromExternalData
 	p := new(TransferFilesFromExternalDataSourceDisk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.TransferFilesFromExternalDataSourceDisk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21360,14 +20568,12 @@ func NewTransferFilesFromExternalDataSourceDisk() *TransferFilesFromExternalData
 Mounts a vdisk file from an volume group to copy data from a specified source path inside the disk to a destination path inside the VM.
 */
 type TransferFilesFromVolumeDisk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	FilesToTransfer []TransferFileAttributes `json:"filesToTransfer"`
-
+	// (Required)
 	VolumeDiskReference *VolumeDiskReference `json:"volumeDiskReference"`
 }
 
@@ -21458,29 +20664,24 @@ func NewTransferFilesFromVolumeDisk() *TransferFilesFromVolumeDisk {
 	p := new(TransferFilesFromVolumeDisk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.TransferFilesFromVolumeDisk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/$actions/transfer-files-to-guest Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/$actions/transfer-files-to-guest Post operation
 */
 type TransferFilesToGuestApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfTransferFilesToGuestApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfTransferFilesToGuestApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *TransferFilesToGuestApiResponse) MarshalJSON() ([]byte, error) {
@@ -21565,7 +20766,7 @@ func NewTransferFilesToGuestApiResponse() *TransferFilesToGuestApiResponse {
 	p := new(TransferFilesToGuestApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.TransferFilesToGuestApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21596,27 +20797,21 @@ func (p *TransferFilesToGuestApiResponse) SetData(v interface{}) error {
 Specification for transferring files to the guest VM.
 */
 type TransferFilesToGuestSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	GuestAuthenticationItemDiscriminator_ *string `json:"$guestAuthenticationItemDiscriminator,omitempty"`
+	 */GuestAuthenticationItemDiscriminator_ *string `json:"$guestAuthenticationItemDiscriminator,omitempty"`
 	/*
-	  Authentication information for the guest VM.
-	*/
-	GuestAuthentication *OneOfTransferFilesToGuestSpecGuestAuthentication `json:"guestAuthentication"`
+	  Authentication information for the guest VM. (Required)
+	*/GuestAuthentication *OneOfTransferFilesToGuestSpecGuestAuthentication `json:"guestAuthentication"`
 	/*
 
-	 */
-	TransferFilesSpecItemDiscriminator_ *string `json:"$transferFilesSpecItemDiscriminator,omitempty"`
+	 */TransferFilesSpecItemDiscriminator_ *string `json:"$transferFilesSpecItemDiscriminator,omitempty"`
 	/*
-	  Specification for transferring files to the guest VM.
-	*/
-	TransferFilesSpec *OneOfTransferFilesToGuestSpecTransferFilesSpec `json:"transferFilesSpec"`
+	  Specification for transferring files to the guest VM. (Required)
+	*/TransferFilesSpec *OneOfTransferFilesToGuestSpecTransferFilesSpec `json:"transferFilesSpec"`
 }
 
 func (p *TransferFilesToGuestSpec) MarshalJSON() ([]byte, error) {
@@ -21714,7 +20909,7 @@ func NewTransferFilesToGuestSpec() *TransferFilesToGuestSpec {
 	p := new(TransferFilesToGuestSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.TransferFilesToGuestSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21745,29 +20940,22 @@ func (p *TransferFilesToGuestSpec) SetGuestAuthentication(v interface{}) error {
 UEFI boot mode and its associated configuration.
 */
 type UefiBoot struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BootDeviceItemDiscriminator_ *string `json:"$bootDeviceItemDiscriminator,omitempty"`
+	 */BootDeviceItemDiscriminator_ *string `json:"$bootDeviceItemDiscriminator,omitempty"`
 	/*
 	  The boot device used for UEFI boot of the VM.
-	*/
-	BootDevice *OneOfUefiBootBootDevice `json:"bootDevice,omitempty"`
+	*/BootDevice *OneOfUefiBootBootDevice `json:"bootDevice,omitempty"`
 	/*
 	  Indicates the order of device types in which the VM should try to boot from. If the boot device order is not provided the system will decide an appropriate boot device order.
-	*/
-	BootOrder []BootDeviceType `json:"bootOrder,omitempty"`
+	*/BootOrder []BootDeviceType `json:"bootOrder,omitempty"`
 	/*
 	  Indicate whether to enable secure boot or not.
-	*/
-	IsSecureBootEnabled *bool `json:"isSecureBootEnabled,omitempty"`
-
-	NvramDevice *NvramDevice `json:"nvramDevice,omitempty"`
+	*/IsSecureBootEnabled *bool        `json:"isSecureBootEnabled,omitempty"`
+	NvramDevice           *NvramDevice `json:"nvramDevice,omitempty"`
 }
 
 func (p *UefiBoot) MarshalJSON() ([]byte, error) {
@@ -21860,7 +21048,7 @@ func NewUefiBoot() *UefiBoot {
 	p := new(UefiBoot)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UefiBoot"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -21891,15 +21079,12 @@ func (p *UefiBoot) SetBootDevice(v interface{}) error {
 This field contains a Sysprep unattend xml definition, as a string. The value must be base64 encoded.
 */
 type Unattendxml struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Value of Sysprep unattend xml definition. The value must be base64 encoded.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *Unattendxml) MarshalJSON() ([]byte, error) {
@@ -21976,29 +21161,24 @@ func NewUnattendxml() *Unattendxml {
 	p := new(Unattendxml)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Unattendxml"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/uninstall Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/uninstall Post operation
 */
 type UninstallVmGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUninstallVmGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUninstallVmGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *UninstallVmGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -22083,7 +21263,7 @@ func NewUninstallVmGuestToolsApiResponse() *UninstallVmGuestToolsApiResponse {
 	p := new(UninstallVmGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UninstallVmGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22111,22 +21291,17 @@ func (p *UninstallVmGuestToolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-profiles/{extId}/$actions/unshare Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-profiles/{extId}/$actions/unshare Post operation
 */
 type UnshareVmProfileFromProjectApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnshareVmProfileFromProjectApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnshareVmProfileFromProjectApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *UnshareVmProfileFromProjectApiResponse) MarshalJSON() ([]byte, error) {
@@ -22211,7 +21386,7 @@ func NewUnshareVmProfileFromProjectApiResponse() *UnshareVmProfileFromProjectApi
 	p := new(UnshareVmProfileFromProjectApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UnshareVmProfileFromProjectApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22242,15 +21417,12 @@ func (p *UnshareVmProfileFromProjectApiResponse) SetData(v interface{}) error {
 Parameters for unsharing a VM Profile from a project.
 */
 type UnshareVmProfileFromProjectParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the project to unshare the VM Profile from.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 }
 
 func (p *UnshareVmProfileFromProjectParams) MarshalJSON() ([]byte, error) {
@@ -22327,7 +21499,7 @@ func NewUnshareVmProfileFromProjectParams() *UnshareVmProfileFromProjectParams {
 	p := new(UnshareVmProfileFromProjectParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UnshareVmProfileFromProjectParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22337,15 +21509,12 @@ func NewUnshareVmProfileFromProjectParams() *UnshareVmProfileFromProjectParams {
 List of custom attributes to be added/removed.
 */
 type UpdateCustomAttributesParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of custom attributes to be added/removed.
-	*/
-	CustomAttributes []string `json:"customAttributes"`
+	  List of custom attributes to be added/removed. (Required)
+	*/CustomAttributes []string `json:"customAttributes"`
 }
 
 func (p *UpdateCustomAttributesParams) MarshalJSON() ([]byte, error) {
@@ -22429,29 +21598,24 @@ func NewUpdateCustomAttributesParams() *UpdateCustomAttributesParams {
 	p := new(UpdateCustomAttributesParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateCustomAttributesParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId} Put operation
 */
 type UpdateDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -22536,7 +21700,7 @@ func NewUpdateDiskApiResponse() *UpdateDiskApiResponse {
 	p := new(UpdateDiskApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateDiskApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22564,22 +21728,17 @@ func (p *UpdateDiskApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/guest-tools Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/guest-tools Put operation
 */
 type UpdateGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -22664,7 +21823,7 @@ func NewUpdateGuestToolsApiResponse() *UpdateGuestToolsApiResponse {
 	p := new(UpdateGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22692,22 +21851,17 @@ func (p *UpdateGuestToolsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId} Put operation
 */
 type UpdateNicApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateNicApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateNicApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *UpdateNicApiResponse) MarshalJSON() ([]byte, error) {
@@ -22792,7 +21946,7 @@ func NewUpdateNicApiResponse() *UpdateNicApiResponse {
 	p := new(UpdateNicApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateNicApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22820,22 +21974,17 @@ func (p *UpdateNicApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports/{extId} Put operation
 */
 type UpdateSerialPortApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSerialPortApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSerialPortApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSerialPortApiResponse) MarshalJSON() ([]byte, error) {
@@ -22920,7 +22069,7 @@ func NewUpdateSerialPortApiResponse() *UpdateSerialPortApiResponse {
 	p := new(UpdateSerialPortApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateSerialPortApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -22948,22 +22097,17 @@ func (p *UpdateSerialPortApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId} Put operation
 */
 type UpdateVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -23048,7 +22192,7 @@ func NewUpdateVmApiResponse() *UpdateVmApiResponse {
 	p := new(UpdateVmApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateVmApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23076,22 +22220,17 @@ func (p *UpdateVmApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-guest-customization-profiles/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-guest-customization-profiles/{extId} Put operation
 */
 type UpdateVmGuestCustomizationProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVmGuestCustomizationProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVmGuestCustomizationProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -23176,7 +22315,7 @@ func NewUpdateVmGuestCustomizationProfileApiResponse() *UpdateVmGuestCustomizati
 	p := new(UpdateVmGuestCustomizationProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateVmGuestCustomizationProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23204,22 +22343,17 @@ func (p *UpdateVmGuestCustomizationProfileApiResponse) SetData(v interface{}) er
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vm-profiles/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vm-profiles/{extId} Put operation
 */
 type UpdateVmProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVmProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVmProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVmProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -23304,7 +22438,7 @@ func NewUpdateVmProfileApiResponse() *UpdateVmProfileApiResponse {
 	p := new(UpdateVmProfileApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpdateVmProfileApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23332,22 +22466,17 @@ func (p *UpdateVmProfileApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/upgrade Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/upgrade Post operation
 */
 type UpgradeVmGuestToolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpgradeVmGuestToolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpgradeVmGuestToolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpgradeVmGuestToolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -23432,7 +22561,7 @@ func NewUpgradeVmGuestToolsApiResponse() *UpgradeVmGuestToolsApiResponse {
 	p := new(UpgradeVmGuestToolsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UpgradeVmGuestToolsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23463,15 +22592,12 @@ func (p *UpgradeVmGuestToolsApiResponse) SetData(v interface{}) error {
 Reference to a user.
 */
 type UserReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the user.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *UserReference) MarshalJSON() ([]byte, error) {
@@ -23548,7 +22674,7 @@ func NewUserReference() *UserReference {
 	p := new(UserReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.UserReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23558,15 +22684,12 @@ func NewUserReference() *UserReference {
 The contents of the user_data configuration for cloud-init. This can be formatted as YAML, JSON, or could be a shell script. The value must be base64 encoded.
 */
 type Userdata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The value for the cloud-init user_data.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *Userdata) MarshalJSON() ([]byte, error) {
@@ -23643,7 +22766,7 @@ func NewUserdata() *Userdata {
 	p := new(Userdata)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Userdata"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -23653,25 +22776,19 @@ func NewUserdata() *Userdata {
 Defines a Virtual Ethernet NIC.
 */
 type VirtualEthernetNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether the NIC is connected or not. Default is True.
-	*/
-	IsConnected *bool `json:"isConnected,omitempty"`
+	*/IsConnected *bool `json:"isConnected,omitempty"`
 	/*
 	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
-
-	Model *VirtualEthernetNicModel `json:"model,omitempty"`
+	*/MacAddress *string                  `json:"macAddress,omitempty"`
+	Model        *VirtualEthernetNicModel `json:"model,omitempty"`
 	/*
 	  The number of Tx/Rx queue pairs for this NIC.
-	*/
-	NumQueues *int `json:"numQueues,omitempty"`
+	*/NumQueues *int `json:"numQueues,omitempty"`
 }
 
 func (p *VirtualEthernetNic) MarshalJSON() ([]byte, error) {
@@ -23760,7 +22877,7 @@ func NewVirtualEthernetNic() *VirtualEthernetNic {
 	p := new(VirtualEthernetNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VirtualEthernetNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.IsConnected = new(bool)
@@ -23854,35 +22971,23 @@ func (e VirtualEthernetNicModel) Ref() *VirtualEthernetNicModel {
 Networking information object for a Virtual Ethernet NIC.
 */
 type VirtualEthernetNicNetworkInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4Config *Ipv4Config `json:"ipv4Config,omitempty"`
-
-	Ipv4Info *Ipv4Info `json:"ipv4Info,omitempty"`
-
-	Ipv6Info *Ipv6Info `json:"ipv6Info,omitempty"`
-
-	NetworkFunctionChain *NetworkFunctionChainReference `json:"networkFunctionChain,omitempty"`
-
-	NetworkFunctionNicType *NetworkFunctionNicType `json:"networkFunctionNicType,omitempty"`
-
-	NicType *NicType `json:"nicType,omitempty"`
+	ObjectType_            *string                        `json:"$objectType,omitempty"`
+	Reserved_              map[string]interface{}         `json:"$reserved,omitempty"`
+	UnknownFields_         map[string]interface{}         `json:"$unknownFields,omitempty"`
+	Ipv4Config             *Ipv4Config                    `json:"ipv4Config,omitempty"`
+	Ipv4Info               *Ipv4Info                      `json:"ipv4Info,omitempty"`
+	Ipv6Info               *Ipv6Info                      `json:"ipv6Info,omitempty"`
+	NetworkFunctionChain   *NetworkFunctionChainReference `json:"networkFunctionChain,omitempty"`
+	NetworkFunctionNicType *NetworkFunctionNicType        `json:"networkFunctionNicType,omitempty"`
+	NicType                *NicType                       `json:"nicType,omitempty"`
 	/*
 	  Indicates whether an unknown unicast traffic is forwarded to this NIC or not. This is applicable only for the NICs on the overlay subnets.
-	*/
-	ShouldAllowUnknownMacs *bool `json:"shouldAllowUnknownMacs,omitempty"`
-
-	Subnet *SubnetReference `json:"subnet,omitempty"`
+	*/ShouldAllowUnknownMacs *bool            `json:"shouldAllowUnknownMacs,omitempty"`
+	Subnet                   *SubnetReference `json:"subnet,omitempty"`
 	/*
 	  List of networks to trunk if VLAN mode is marked as TRUNKED. If empty and VLAN mode is set to TRUNKED, all the VLANs are trunked.
-	*/
-	TrunkedVlans []int `json:"trunkedVlans,omitempty"`
-
-	VlanMode *VlanMode `json:"vlanMode,omitempty"`
+	*/TrunkedVlans []int     `json:"trunkedVlans,omitempty"`
+	VlanMode       *VlanMode `json:"vlanMode,omitempty"`
 }
 
 func (p *VirtualEthernetNicNetworkInfo) MarshalJSON() ([]byte, error) {
@@ -23995,7 +23100,7 @@ func NewVirtualEthernetNicNetworkInfo() *VirtualEthernetNicNetworkInfo {
 	p := new(VirtualEthernetNicNetworkInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VirtualEthernetNicNetworkInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24005,12 +23110,10 @@ func NewVirtualEthernetNicNetworkInfo() *VirtualEthernetNicNetworkInfo {
 Virtual GPU resource information for the virtual machine.
 */
 type VirtualGpu struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	VirtualGpuProfileReference *VirtualGpuProfileReference `json:"virtualGpuProfileReference"`
 }
 
@@ -24095,7 +23198,7 @@ func NewVirtualGpu() *VirtualGpu {
 	p := new(VirtualGpu)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VirtualGpu"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24105,15 +23208,12 @@ func NewVirtualGpu() *VirtualGpu {
 Reference to the virtual GPU profile.
 */
 type VirtualGpuProfileReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of the virtual GPU profile of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VirtualGpuProfileReference) MarshalJSON() ([]byte, error) {
@@ -24190,7 +23290,7 @@ func NewVirtualGpuProfileReference() *VirtualGpuProfileReference {
 	p := new(VirtualGpuProfileReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VirtualGpuProfileReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24279,199 +23379,141 @@ func (e VlanMode) Ref() *VlanMode {
 VM configuration.
 */
 type Vm struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ApcConfig *ApcConfig `json:"apcConfig,omitempty"`
-
+	ObjectType_      *string                    `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}     `json:"$unknownFields,omitempty"`
+	ApcConfig        *ApcConfig                 `json:"apcConfig,omitempty"`
 	AvailabilityZone *AvailabilityZoneReference `json:"availabilityZone,omitempty"`
 	/*
 	  BIOS UUID of the VM of type UUID.
-	*/
-	BiosUuid *string `json:"biosUuid,omitempty"`
+	*/BiosUuid *string `json:"biosUuid,omitempty"`
 	/*
 
-	 */
-	BootConfigItemDiscriminator_ *string `json:"$bootConfigItemDiscriminator,omitempty"`
+	 */BootConfigItemDiscriminator_ *string `json:"$bootConfigItemDiscriminator,omitempty"`
 	/*
 	  Indicates the order of device types in which the VM should try to boot from. If the boot device order is not provided the system will decide an appropriate boot device order.
-	*/
-	BootConfig *OneOfVmBootConfig `json:"bootConfig,omitempty"`
+	*/BootConfig *OneOfVmBootConfig `json:"bootConfig,omitempty"`
 	/*
 	  Categories for the VM.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 	/*
 	  CD-ROMs attached to the VM.
-	*/
-	CdRoms []CdRom `json:"cdRoms,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
+	*/CdRoms []CdRom           `json:"cdRoms,omitempty"`
+	Cluster  *ClusterReference `json:"cluster,omitempty"`
 	/*
 	  VM creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  A collection of user-defined key/value pairs as strings in the format 'key:value' representing custom attributes of the VM.
-	*/
-	CustomAttributes []string `json:"customAttributes,omitempty"`
+	*/CustomAttributes []string `json:"customAttributes,omitempty"`
 	/*
 	  VM description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Disks attached to the VM.
-	*/
-	Disks []Disk `json:"disks,omitempty"`
+	*/Disks []Disk `json:"disks,omitempty"`
 	/*
 	  The list of additional CPU features to be enabled.
-	*/
-	EnabledCpuFeatures []CpuFeature `json:"enabledCpuFeatures,omitempty"`
+	*/EnabledCpuFeatures []CpuFeature `json:"enabledCpuFeatures,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Generation UUID of the VM of type UUID.
-	*/
-	GenerationUuid *string `json:"generationUuid,omitempty"`
+	*/GenerationUuid *string `json:"generationUuid,omitempty"`
 	/*
 	  GPUs attached to the VM.
-	*/
-	Gpus []Gpu `json:"gpus,omitempty"`
-
+	*/Gpus             []Gpu                     `json:"gpus,omitempty"`
 	GuestCustomization *GuestCustomizationParams `json:"guestCustomization,omitempty"`
-
-	GuestTools *GuestTools `json:"guestTools,omitempty"`
+	GuestTools         *GuestTools               `json:"guestTools,omitempty"`
 	/*
 	  VM hardware clock timezone in IANA TZDB format (America/Los_Angeles).
-	*/
-	HardwareClockTimezone *string `json:"hardwareClockTimezone,omitempty"`
-
-	Host *HostReference `json:"host,omitempty"`
+	*/HardwareClockTimezone *string        `json:"hardwareClockTimezone,omitempty"`
+	Host                    *HostReference `json:"host,omitempty"`
 	/*
 	  Indicates whether the VM is an agent VM or not. When their host enters maintenance mode, once the normal VMs are evacuated, the agent VMs are powered off. When the host is restored, agent VMs are powered on before the normal VMs are restored. In other words, agent VMs cannot be HA-protected or live migrated.
-	*/
-	IsAgentVm *bool `json:"isAgentVm,omitempty"`
+	*/IsAgentVm *bool `json:"isAgentVm,omitempty"`
 	/*
 	  Indicates whether to remove AHV branding from VM firmware tables or not.
-	*/
-	IsBrandingEnabled *bool `json:"isBrandingEnabled,omitempty"`
+	*/IsBrandingEnabled *bool `json:"isBrandingEnabled,omitempty"`
 	/*
 	  Indicates whether the VM CPU hotplug is enabled.
-	*/
-	IsCpuHotplugEnabled *bool `json:"isCpuHotplugEnabled,omitempty"`
+	*/IsCpuHotplugEnabled *bool `json:"isCpuHotplugEnabled,omitempty"`
 	/*
 	  Indicates whether to passthrough the host CPU features to the guest or not. Enabling this will make VM incapable of live migration.
-	*/
-	IsCpuPassthroughEnabled *bool `json:"isCpuPassthroughEnabled,omitempty"`
+	*/IsCpuPassthroughEnabled *bool `json:"isCpuPassthroughEnabled,omitempty"`
 	/*
 	  Indicates whether the VM is currently undergoing cross cluster migration.
-	*/
-	IsCrossClusterMigrationInProgress *bool `json:"isCrossClusterMigrationInProgress,omitempty"`
+	*/IsCrossClusterMigrationInProgress *bool `json:"isCrossClusterMigrationInProgress,omitempty"`
 	/*
 	  Indicates whether the vGPU console is enabled or not.
-	*/
-	IsGpuConsoleEnabled *bool `json:"isGpuConsoleEnabled,omitempty"`
+	*/IsGpuConsoleEnabled *bool `json:"isGpuConsoleEnabled,omitempty"`
 	/*
 	  Indicates whether the VM is capable of live migrating to another host or not, based on its configuration.
-	*/
-	IsLiveMigrateCapable *bool `json:"isLiveMigrateCapable,omitempty"`
+	*/IsLiveMigrateCapable *bool `json:"isLiveMigrateCapable,omitempty"`
 	/*
 	  Indicates whether the memory overcommit feature should be enabled for the VM or not. If enabled, parts of the VM memory may reside outside of the hypervisor physical memory. Once enabled, it should be expected that the VM may suffer performance degradation.
-	*/
-	IsMemoryOvercommitEnabled *bool `json:"isMemoryOvercommitEnabled,omitempty"`
+	*/IsMemoryOvercommitEnabled *bool `json:"isMemoryOvercommitEnabled,omitempty"`
 	/*
 	  Indicates whether the VM SCSI controller is enabled.
-	*/
-	IsScsiControllerEnabled *bool `json:"isScsiControllerEnabled,omitempty"`
+	*/IsScsiControllerEnabled *bool `json:"isScsiControllerEnabled,omitempty"`
 	/*
 	  Indicates whether the vCPUs should be hard pinned to specific pCPUs or not.
-	*/
-	IsVcpuHardPinningEnabled *bool `json:"isVcpuHardPinningEnabled,omitempty"`
+	*/IsVcpuHardPinningEnabled *bool `json:"isVcpuHardPinningEnabled,omitempty"`
 	/*
 	  Indicates whether the VGA console should be disabled or not.
-	*/
-	IsVgaConsoleEnabled *bool `json:"isVgaConsoleEnabled,omitempty"`
+	*/IsVgaConsoleEnabled *bool `json:"isVgaConsoleEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	MachineType *MachineType `json:"machineType,omitempty"`
+	*/Links     []import3.ApiLink `json:"links,omitempty"`
+	MachineType *MachineType      `json:"machineType,omitempty"`
 	/*
 	  Memory size in bytes.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  VM name.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name              *string              `json:"name,omitempty"`
 	NextScheduledReboot *NextScheduledReboot `json:"nextScheduledReboot,omitempty"`
 	/*
 	  NICs attached to the VM.
-	*/
-	Nics []Nic `json:"nics,omitempty"`
+	*/Nics []Nic `json:"nics,omitempty"`
 	/*
 	  Number of cores per socket.
-	*/
-	NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
+	*/NumCoresPerSocket *int `json:"numCoresPerSocket,omitempty"`
 	/*
 	  Number of NUMA nodes. 0 means NUMA is disabled.
-	*/
-	NumNumaNodes *int `json:"numNumaNodes,omitempty"`
+	*/NumNumaNodes *int `json:"numNumaNodes,omitempty"`
 	/*
 	  Number of vCPU sockets.
-	*/
-	NumSockets *int `json:"numSockets,omitempty"`
+	*/NumSockets *int `json:"numSockets,omitempty"`
 	/*
 	  Number of threads per core.
-	*/
-	NumThreadsPerCore *int `json:"numThreadsPerCore,omitempty"`
-
-	OwnershipInfo *OwnershipInfo `json:"ownershipInfo,omitempty"`
+	*/NumThreadsPerCore *int           `json:"numThreadsPerCore,omitempty"`
+	OwnershipInfo       *OwnershipInfo `json:"ownershipInfo,omitempty"`
 	/*
 	  PCIe devices attached to the VM.
-	*/
-	PcieDevices []PcieDevice `json:"pcieDevices,omitempty"`
-
-	PowerState *PowerState `json:"powerState,omitempty"`
-
-	Project *ProjectReference `json:"project,omitempty"`
+	*/PcieDevices []PcieDevice      `json:"pcieDevices,omitempty"`
+	PowerState    *PowerState       `json:"powerState,omitempty"`
+	Project       *ProjectReference `json:"project,omitempty"`
 	/*
 	  Project associated with the VM.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId        *string                `json:"projectExtId,omitempty"`
 	ProtectionPolicyState *ProtectionPolicyState `json:"protectionPolicyState,omitempty"`
-
-	ProtectionType *ProtectionType `json:"protectionType,omitempty"`
+	ProtectionType        *ProtectionType        `json:"protectionType,omitempty"`
 	/*
 	  Serial ports configured on the VM.
-	*/
-	SerialPorts []SerialPort `json:"serialPorts,omitempty"`
-
-	Source *VmSourceReference `json:"source,omitempty"`
-
-	SourceVmProfile *VmProfileReference `json:"sourceVmProfile,omitempty"`
-
-	StorageConfig *ADSFVmStorageConfig `json:"storageConfig,omitempty"`
+	*/SerialPorts   []SerialPort         `json:"serialPorts,omitempty"`
+	Source          *VmSourceReference   `json:"source,omitempty"`
+	SourceVmProfile *VmProfileReference  `json:"sourceVmProfile,omitempty"`
+	StorageConfig   *ADSFVmStorageConfig `json:"storageConfig,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VM last updated time.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
-
+	*/UpdateTime               *time.Time                  `json:"updateTime,omitempty"`
 	VmGuestCustomizationStatus *VmGuestCustomizationStatus `json:"vmGuestCustomizationStatus,omitempty"`
-
-	VtpmConfig *VtpmConfig `json:"vtpmConfig,omitempty"`
+	VtpmConfig                 *VtpmConfig                 `json:"vtpmConfig,omitempty"`
 }
 
 func (p *Vm) MarshalJSON() ([]byte, error) {
@@ -24768,7 +23810,7 @@ func NewVm() *Vm {
 	p := new(Vm)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.Vm"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.HardwareClockTimezone = new(string)
@@ -24802,35 +23844,25 @@ func (p *Vm) SetBootConfig(v interface{}) error {
 To override the VM configuration captured in the snapshot (VM Recovery Point). Whatever values are specified in this object, will override the corresponding VM config entry from the snapshot. For example, if a new list of NICs are specified, the existing NIC details are replaced with the provided list. If the list of NICs is set to an empty list explicitly, the VM will be created with no NICs. For the case where the NICs are not set in the override spec at all, the NICs from the captured VM config will be attempted during restore.
 */
 type VmConfigOverrideSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BiosSpec *VmRestoreBiosSpecification `json:"biosSpec,omitempty"`
+	ObjectType_    *string                     `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}      `json:"$unknownFields,omitempty"`
+	BiosSpec       *VmRestoreBiosSpecification `json:"biosSpec,omitempty"`
 	/*
 	  Categories to be associated with the VM on successful restore. If not specified, the VM is provisioned without any categories.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 	/*
 	  VM description.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description  *string                           `json:"description,omitempty"`
 	GuestToolsSpec *VmRestoreGuestToolsSpecification `json:"guestToolsSpec,omitempty"`
 	/*
 	  Name of the VM to override with. If not specified, a name is chosen by the system and returned to the task entities when complete.
-	*/
-	Name *string `json:"name,omitempty"`
-
-	NicSpec *VmRestoreNicConfigSpecification `json:"nicSpec,omitempty"`
-
-	OwnershipInfo *OwnershipInfo `json:"ownershipInfo,omitempty"`
+	*/Name        *string                          `json:"name,omitempty"`
+	NicSpec       *VmRestoreNicConfigSpecification `json:"nicSpec,omitempty"`
+	OwnershipInfo *OwnershipInfo                   `json:"ownershipInfo,omitempty"`
 	/*
 	  Project to be associated with the VM on successful restore. Only the default project or the recovery point's original project can be provided in the override restore. If no project is provided, the system retains the project from the recovery point. If that project is unavailable and strictMode is set to false, the default project is used as a fallback.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 }
 
 func (p *VmConfigOverrideSpecification) MarshalJSON() ([]byte, error) {
@@ -24935,7 +23967,7 @@ func NewVmConfigOverrideSpecification() *VmConfigOverrideSpecification {
 	p := new(VmConfigOverrideSpecification)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmConfigOverrideSpecification"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -24945,19 +23977,15 @@ func NewVmConfigOverrideSpecification() *VmConfigOverrideSpecification {
 Cross cluster migration overrides the VM configuration.
 */
 type VmCrossClusterMigrateOverrides struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The NIC configuration to apply on the target cluster when migrating a VM from the source cluster to the target cluster.
-	*/
-	OverrideNicList []Nic `json:"overrideNicList,omitempty"`
+	*/OverrideNicList []Nic `json:"overrideNicList,omitempty"`
 	/*
 	  This optional field specifies the storage container mapping to apply when migrating a VM from the source cluster to the target cluster. It is supported on un-protected VMs only.
-	*/
-	StorageContainersMapping []StorageContainerMapping `json:"storageContainersMapping,omitempty"`
+	*/StorageContainersMapping []StorageContainerMapping `json:"storageContainersMapping,omitempty"`
 }
 
 func (p *VmCrossClusterMigrateOverrides) MarshalJSON() ([]byte, error) {
@@ -25038,7 +24066,7 @@ func NewVmCrossClusterMigrateOverrides() *VmCrossClusterMigrateOverrides {
 	p := new(VmCrossClusterMigrateOverrides)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmCrossClusterMigrateOverrides"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25048,25 +24076,19 @@ func NewVmCrossClusterMigrateOverrides() *VmCrossClusterMigrateOverrides {
 Input on how to migrate a VM across clusters.
 */
 type VmCrossClusterMigrateParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Indicates if the migration is performed with a running VM.
-	*/
-	IsLiveMigration *bool `json:"isLiveMigration"`
-
-	Overrides *VmCrossClusterMigrateOverrides `json:"overrides,omitempty"`
+	  Indicates if the migration is performed with a running VM. (Required)
+	*/IsLiveMigration *bool                           `json:"isLiveMigration"`
+	Overrides         *VmCrossClusterMigrateOverrides `json:"overrides,omitempty"`
 	/*
 	  Indicates if the VM storage is to be migrated to the target cluster or not.
-	*/
-	ShouldMigrateStorage *bool `json:"shouldMigrateStorage,omitempty"`
-
+	*/ShouldMigrateStorage *bool `json:"shouldMigrateStorage,omitempty"`
+	// (Required)
 	TargetAvailabilityZone *AvailabilityZoneReference `json:"targetAvailabilityZone"`
-
-	TargetCluster *ClusterReference `json:"targetCluster,omitempty"`
+	TargetCluster          *ClusterReference          `json:"targetCluster,omitempty"`
 }
 
 func (p *VmCrossClusterMigrateParams) MarshalJSON() ([]byte, error) {
@@ -25168,7 +24190,7 @@ func NewVmCrossClusterMigrateParams() *VmCrossClusterMigrateParams {
 	p := new(VmCrossClusterMigrateParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmCrossClusterMigrateParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldMigrateStorage = new(bool)
@@ -25181,37 +24203,26 @@ func NewVmCrossClusterMigrateParams() *VmCrossClusterMigrateParams {
 Storage provided by Nutanix ADSF.
 */
 type VmDisk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DataSource *DataSource `json:"dataSource,omitempty"`
+	DataSource     *DataSource            `json:"dataSource,omitempty"`
 	/*
 	  A globally unique identifier of a VM disk of type UUID.
-	*/
-	DiskExtId *string `json:"diskExtId,omitempty"`
+	*/DiskExtId *string `json:"diskExtId,omitempty"`
 	/*
 	  Size of the disk in bytes.
-	*/
-	DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
-
+	*/DiskSizeBytes     *int64               `json:"diskSizeBytes,omitempty"`
 	ExternalStorageInfo *ExternalStorageInfo `json:"externalStorageInfo,omitempty"`
 	/*
 	  Indicates if the disk is undergoing migration to another container.
-	*/
-	IsMigrationInProgress *bool `json:"isMigrationInProgress,omitempty"`
+	*/IsMigrationInProgress *bool `json:"isMigrationInProgress,omitempty"`
 	/*
 	  The disk serial ID is used to identify the disk in the hypervisor.
-	*/
-	SerialId *string `json:"serialId,omitempty"`
-
-	StorageConfig *VmDiskStorageConfig `json:"storageConfig,omitempty"`
-
-	StorageContainer *VmDiskContainerReference `json:"storageContainer,omitempty"`
-
-	VmDiskHydrationInfo *DiskHydrationInfo `json:"vmDiskHydrationInfo,omitempty"`
+	*/SerialId          *string                   `json:"serialId,omitempty"`
+	StorageConfig       *VmDiskStorageConfig      `json:"storageConfig,omitempty"`
+	StorageContainer    *VmDiskContainerReference `json:"storageContainer,omitempty"`
+	VmDiskHydrationInfo *DiskHydrationInfo        `json:"vmDiskHydrationInfo,omitempty"`
 }
 
 func (p *VmDisk) MarshalJSON() ([]byte, error) {
@@ -25320,7 +24331,7 @@ func NewVmDisk() *VmDisk {
 	p := new(VmDisk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmDisk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25330,15 +24341,12 @@ func NewVmDisk() *VmDisk {
 This reference is for disk level storage container preference. This preference specifies the storage container to which this disk belongs.
 */
 type VmDiskContainerReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM disk container. It should be of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmDiskContainerReference) MarshalJSON() ([]byte, error) {
@@ -25415,7 +24423,7 @@ func NewVmDiskContainerReference() *VmDiskContainerReference {
 	p := new(VmDiskContainerReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmDiskContainerReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25425,19 +24433,15 @@ func NewVmDiskContainerReference() *VmDiskContainerReference {
 Reference to a Disk Recovery Point of a VM disk.
 */
 type VmDiskRecoveryPointReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  An external identifier of the Disk Recovery Point for a VM disk. It should be of type UUID.
-	*/
-	DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
+	*/DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
 	/*
 	  A globally unique identifier of a VM recovery point. It should be of type UUID.
-	*/
-	VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId,omitempty"`
+	*/VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId,omitempty"`
 }
 
 func (p *VmDiskRecoveryPointReference) MarshalJSON() ([]byte, error) {
@@ -25518,7 +24522,7 @@ func NewVmDiskRecoveryPointReference() *VmDiskRecoveryPointReference {
 	p := new(VmDiskRecoveryPointReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmDiskRecoveryPointReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25528,18 +24532,13 @@ func NewVmDiskRecoveryPointReference() *VmDiskRecoveryPointReference {
 Reference to an existing VM disk.
 */
 type VmDiskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DiskAddress *DiskAddress `json:"diskAddress,omitempty"`
+	DiskAddress    *DiskAddress           `json:"diskAddress,omitempty"`
 	/*
 	  A globally unique identifier of a VM disk of type UUID.
-	*/
-	DiskExtId *string `json:"diskExtId,omitempty"`
-
+	*/DiskExtId *string      `json:"diskExtId,omitempty"`
 	VmReference *VmReference `json:"vmReference,omitempty"`
 }
 
@@ -25625,7 +24624,7 @@ func NewVmDiskReference() *VmDiskReference {
 	p := new(VmDiskReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmDiskReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25635,15 +24634,12 @@ func NewVmDiskReference() *VmDiskReference {
 Storage configuration for VM disks.
 */
 type VmDiskStorageConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether the virtual disk is pinned to the hot tier or not.
-	*/
-	IsFlashModeEnabled *bool `json:"isFlashModeEnabled,omitempty"`
+	*/IsFlashModeEnabled *bool `json:"isFlashModeEnabled,omitempty"`
 }
 
 func (p *VmDiskStorageConfig) MarshalJSON() ([]byte, error) {
@@ -25720,7 +24716,7 @@ func NewVmDiskStorageConfig() *VmDiskStorageConfig {
 	p := new(VmDiskStorageConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmDiskStorageConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25730,15 +24726,12 @@ func NewVmDiskStorageConfig() *VmDiskStorageConfig {
 Password to be configured for built-in Administrator account.
 */
 type VmGcProfileAdministratorPassword struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Administrator password value.
-	*/
-	Value *string `json:"value"`
+	  Administrator password value. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *VmGcProfileAdministratorPassword) MarshalJSON() ([]byte, error) {
@@ -25822,7 +24815,7 @@ func NewVmGcProfileAdministratorPassword() *VmGcProfileAdministratorPassword {
 	p := new(VmGcProfileAdministratorPassword)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileAdministratorPassword"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25832,15 +24825,12 @@ func NewVmGcProfileAdministratorPassword() *VmGcProfileAdministratorPassword {
 The answer file (unattend.xml) for sysprep configured the VM Guest Customization Profile.
 */
 type VmGcProfileAnswerFile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The unattend XML file as a string value. Note that double quotes in the XML file need to be escaped to maintain correctness.
-	*/
-	UnattendXml *string `json:"unattendXml"`
+	  The unattend XML file as a string value. Note that double quotes in the XML file need to be escaped to maintain correctness. (Required)
+	*/UnattendXml *string `json:"unattendXml"`
 }
 
 func (p *VmGcProfileAnswerFile) MarshalJSON() ([]byte, error) {
@@ -25924,7 +24914,7 @@ func NewVmGcProfileAnswerFile() *VmGcProfileAnswerFile {
 	p := new(VmGcProfileAnswerFile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileAnswerFile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -25934,15 +24924,12 @@ func NewVmGcProfileAnswerFile() *VmGcProfileAnswerFile {
 Custom unattend.xml file for sysprep configuration. When provided, this completely overrides the unattend.xml from the referenced profile.
 */
 type VmGcProfileAnswerFileOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The custom unattend.xml file content as a string. This replaces the unattend.xml from the referenced VM Guest Customization Profile. Note that double quotes in the XML file must be escaped to maintain correctness.
-	*/
-	UnattendXml *string `json:"unattendXml"`
+	  The custom unattend.xml file content as a string. This replaces the unattend.xml from the referenced VM Guest Customization Profile. Note that double quotes in the XML file must be escaped to maintain correctness. (Required)
+	*/UnattendXml *string `json:"unattendXml"`
 }
 
 func (p *VmGcProfileAnswerFileOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -26026,7 +25013,7 @@ func NewVmGcProfileAnswerFileOverrideSpec() *VmGcProfileAnswerFileOverrideSpec {
 	p := new(VmGcProfileAnswerFileOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileAnswerFileOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26036,15 +25023,12 @@ func NewVmGcProfileAnswerFileOverrideSpec() *VmGcProfileAnswerFileOverrideSpec {
 Autologon settings that need to be specified to enable autologon. Currently, it is for only the Administrator account, and the value for the Administrator Password should be provided in the General Settings section when configuring this setting.
 */
 type VmGcProfileAutoLogonSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The number of automatic logons allowed for the computer using the specified local account. The LogonCount must be specified if the AutoLogon setting is used.
-	*/
-	LogonCount *int `json:"logonCount"`
+	  The number of automatic logons allowed for the computer using the specified local account. The LogonCount must be specified if the AutoLogon setting is used. (Required)
+	*/LogonCount *int `json:"logonCount"`
 }
 
 func (p *VmGcProfileAutoLogonSettings) MarshalJSON() ([]byte, error) {
@@ -26128,7 +25112,7 @@ func NewVmGcProfileAutoLogonSettings() *VmGcProfileAutoLogonSettings {
 	p := new(VmGcProfileAutoLogonSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileAutoLogonSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26138,15 +25122,12 @@ func NewVmGcProfileAutoLogonSettings() *VmGcProfileAutoLogonSettings {
 Override specification for autologon settings. These settings override the corresponding autologon settings from the referenced profile. To completely discard the setting from the referenced profile, specify an empty object as the value.
 */
 type VmGcProfileAutoLogonSettingsOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Override value for the number of automatic logons allowed. This overrides the logon count from the referenced profile.
-	*/
-	LogonCount *int `json:"logonCount,omitempty"`
+	*/LogonCount *int `json:"logonCount,omitempty"`
 }
 
 func (p *VmGcProfileAutoLogonSettingsOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -26223,7 +25204,7 @@ func NewVmGcProfileAutoLogonSettingsOverrideSpec() *VmGcProfileAutoLogonSettings
 	p := new(VmGcProfileAutoLogonSettingsOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileAutoLogonSettingsOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26233,15 +25214,12 @@ func NewVmGcProfileAutoLogonSettingsOverrideSpec() *VmGcProfileAutoLogonSettings
 Computer name of the VM.
 */
 type VmGcProfileComputerName struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Computer name value.
-	*/
-	Value *string `json:"value"`
+	  Computer name value. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *VmGcProfileComputerName) MarshalJSON() ([]byte, error) {
@@ -26325,7 +25303,7 @@ func NewVmGcProfileComputerName() *VmGcProfileComputerName {
 	p := new(VmGcProfileComputerName)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileComputerName"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26335,20 +25313,16 @@ func NewVmGcProfileComputerName() *VmGcProfileComputerName {
 Override configuration for the VM Guest Customization Profile.
 */
 type VmGcProfileConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigOverrideSpecItemDiscriminator_ *string `json:"$configOverrideSpecItemDiscriminator,omitempty"`
+	 */ConfigOverrideSpecItemDiscriminator_ *string `json:"$configOverrideSpecItemDiscriminator,omitempty"`
 	/*
 	  Sysprep configuration override specification for Windows operating system customization.
-	*/
-	ConfigOverrideSpec *OneOfVmGcProfileConfigConfigOverrideSpec `json:"configOverrideSpec,omitempty"`
-
+	*/ConfigOverrideSpec *OneOfVmGcProfileConfigConfigOverrideSpec `json:"configOverrideSpec,omitempty"`
+	// (Required)
 	Profile *VmGcProfileReference `json:"profile"`
 }
 
@@ -26441,7 +25415,7 @@ func NewVmGcProfileConfig() *VmGcProfileConfig {
 	p := new(VmGcProfileConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26472,10 +25446,8 @@ func (p *VmGcProfileConfig) SetConfigOverrideSpec(v interface{}) error {
 Discard the corresponding setting from the referenced profile. When this is specified, the setting will be completely discarded during VM deployment.
 */
 type VmGcProfileDiscardSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -26549,7 +25521,7 @@ func NewVmGcProfileDiscardSettings() *VmGcProfileDiscardSettings {
 	p := new(VmGcProfileDiscardSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileDiscardSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26559,19 +25531,15 @@ func NewVmGcProfileDiscardSettings() *VmGcProfileDiscardSettings {
 DNS configuration to be applied to the NIC.
 */
 type VmGcProfileDnsConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of IPv4 addresses to look for after preferred DNS server when searching for the DNS server on the network.
-	*/
-	AlternateDnsServerAddresses []string `json:"alternateDnsServerAddresses,omitempty"`
+	*/AlternateDnsServerAddresses []string `json:"alternateDnsServerAddresses,omitempty"`
 	/*
-	  An IPv4 address is preferred to search first when searching for the DNS server on the network.
-	*/
-	PreferredDnsServerAddress *string `json:"preferredDnsServerAddress"`
+	  An IPv4 address is preferred to search first when searching for the DNS server on the network. (Required)
+	*/PreferredDnsServerAddress *string `json:"preferredDnsServerAddress"`
 }
 
 func (p *VmGcProfileDnsConfig) MarshalJSON() ([]byte, error) {
@@ -26659,7 +25627,7 @@ func NewVmGcProfileDnsConfig() *VmGcProfileDnsConfig {
 	p := new(VmGcProfileDnsConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileDnsConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26669,19 +25637,15 @@ func NewVmGcProfileDnsConfig() *VmGcProfileDnsConfig {
 Override specification for DNS configuration. This overrides the DNS settings from the referenced profile.
 */
 type VmGcProfileDnsConfigOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Override value for alternate DNS server addresses. This overrides the alternate DNS servers from the referenced profile.
-	*/
-	AlternateDnsServerAddresses []string `json:"alternateDnsServerAddresses,omitempty"`
+	*/AlternateDnsServerAddresses []string `json:"alternateDnsServerAddresses,omitempty"`
 	/*
 	  Override value for preferred DNS server address. This overrides the preferred DNS server from the referenced profile.
-	*/
-	PreferredDnsServerAddress *string `json:"preferredDnsServerAddress,omitempty"`
+	*/PreferredDnsServerAddress *string `json:"preferredDnsServerAddress,omitempty"`
 }
 
 func (p *VmGcProfileDnsConfigOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -26762,7 +25726,7 @@ func NewVmGcProfileDnsConfigOverrideSpec() *VmGcProfileDnsConfigOverrideSpec {
 	p := new(VmGcProfileDnsConfigOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileDnsConfigOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26772,23 +25736,18 @@ func NewVmGcProfileDnsConfigOverrideSpec() *VmGcProfileDnsConfigOverrideSpec {
 Credentials of the domain account to use to join the domain.
 */
 type VmGcProfileDomainCredentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The name of the domain to use for authentication of the account before the computer can be joined to a domain. A domain name can be the fully qualified DNS name or the NetBIOS name of the domain.
-	*/
-	DomainName *string `json:"domainName"`
+	  The name of the domain to use for authentication of the account before the computer can be joined to a domain. A domain name can be the fully qualified DNS name or the NetBIOS name of the domain. (Required)
+	*/DomainName *string `json:"domainName"`
 	/*
-	  The password of the domain user account to use for authenticating an account to the domain before the computer can be joined to a domain.
-	*/
-	Password *string `json:"password"`
+	  The password of the domain user account to use for authenticating an account to the domain before the computer can be joined to a domain. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  Name of the domain user account with permission to add the computer to a domain.
-	*/
-	Username *string `json:"username"`
+	  Name of the domain user account with permission to add the computer to a domain. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *VmGcProfileDomainCredentials) MarshalJSON() ([]byte, error) {
@@ -26884,7 +25843,7 @@ func NewVmGcProfileDomainCredentials() *VmGcProfileDomainCredentials {
 	p := new(VmGcProfileDomainCredentials)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileDomainCredentials"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -26894,23 +25853,18 @@ func NewVmGcProfileDomainCredentials() *VmGcProfileDomainCredentials {
 Override specification for domain credentials. This overrides the domain credentials from the referenced profile.
 */
 type VmGcProfileDomainCredentialsOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Override value for domain name. This overrides the domain name from the referenced profile. Can be either the fully qualified DNS name or NetBIOS name of the domain.
-	*/
-	DomainName *string `json:"domainName,omitempty"`
+	*/DomainName *string `json:"domainName,omitempty"`
 	/*
 	  Override value for domain password. This overrides the domain password from the referenced profile.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Override value for domain username. This overrides the domain username from the referenced profile.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *VmGcProfileDomainCredentialsOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -26995,7 +25949,7 @@ func NewVmGcProfileDomainCredentialsOverrideSpec() *VmGcProfileDomainCredentials
 	p := new(VmGcProfileDomainCredentialsOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileDomainCredentialsOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27005,12 +25959,10 @@ func NewVmGcProfileDomainCredentialsOverrideSpec() *VmGcProfileDomainCredentials
 Domain setting to be applied to the computer when joining the domain.
 */
 type VmGcProfileDomainSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credentials *VmGcProfileDomainCredentials `json:"credentials"`
 }
 
@@ -27095,7 +26047,7 @@ func NewVmGcProfileDomainSettings() *VmGcProfileDomainSettings {
 	p := new(VmGcProfileDomainSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileDomainSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27105,12 +26057,10 @@ func NewVmGcProfileDomainSettings() *VmGcProfileDomainSettings {
 Override specification for domain settings. This overrides the domain configuration from the referenced profile.
 */
 type VmGcProfileDomainSettingsOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credentials *VmGcProfileDomainCredentialsOverrideSpec `json:"credentials"`
 }
 
@@ -27195,7 +26145,7 @@ func NewVmGcProfileDomainSettingsOverrideSpec() *VmGcProfileDomainSettingsOverri
 	p := new(VmGcProfileDomainSettingsOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileDomainSettingsOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27205,41 +26155,31 @@ func NewVmGcProfileDomainSettingsOverrideSpec() *VmGcProfileDomainSettingsOverri
 A set of general unattended settings supported by Windows.
 */
 type VmGcProfileGeneralSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Password to be configured for built-in Administrator account.
-	*/
-	AdministratorPassword *string `json:"administratorPassword,omitempty"`
-
-	AutoLogonSettings *VmGcProfileAutoLogonSettings `json:"autoLogonSettings,omitempty"`
+	*/AdministratorPassword *string                       `json:"administratorPassword,omitempty"`
+	AutoLogonSettings       *VmGcProfileAutoLogonSettings `json:"autoLogonSettings,omitempty"`
 	/*
 
-	 */
-	ComputerNameItemDiscriminator_ *string `json:"$computerNameItemDiscriminator,omitempty"`
+	 */ComputerNameItemDiscriminator_ *string `json:"$computerNameItemDiscriminator,omitempty"`
 	/*
 	  Mechanism to use to generate the computer name of the VM. Either UseVmName or MustProvideDuringDeployment should be provided. If MustProvideDuringDeployment is specified, then the user must provide the value for the computer name during the VM deployment; otherwise, the deployment request fails. If the UseVmName is specified, then during VM deployment, the name of the VM needs to meet the sysprep's computer name requirements; otherwise, the request fails.
-	*/
-	ComputerName *OneOfVmGcProfileGeneralSettingsComputerName `json:"computerName,omitempty"`
+	*/ComputerName *OneOfVmGcProfileGeneralSettingsComputerName `json:"computerName,omitempty"`
 	/*
 	  Name of the organization of the end user.
-	*/
-	RegisteredOrganization *string `json:"registeredOrganization,omitempty"`
+	*/RegisteredOrganization *string `json:"registeredOrganization,omitempty"`
 	/*
 	  Full name of the end user. Note that this is the full name in the <Firstname Lastname> format, not only the username.
-	*/
-	RegisteredOwner *string `json:"registeredOwner,omitempty"`
+	*/RegisteredOwner *string `json:"registeredOwner,omitempty"`
 	/*
 	  The computer's time zone in string format. For different timezone values, refer to the Windows unattend installation documentation.
-	*/
-	Timezone *string `json:"timezone,omitempty"`
+	*/Timezone *string `json:"timezone,omitempty"`
 	/*
 	  The product key to use to install and activate Windows. Note that entering an invalid product key causes Windows Setup to fail.
-	*/
-	WindowsProductKey *string `json:"windowsProductKey,omitempty"`
+	*/WindowsProductKey *string `json:"windowsProductKey,omitempty"`
 }
 
 func (p *VmGcProfileGeneralSettings) MarshalJSON() ([]byte, error) {
@@ -27344,7 +26284,7 @@ func NewVmGcProfileGeneralSettings() *VmGcProfileGeneralSettings {
 	p := new(VmGcProfileGeneralSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileGeneralSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27375,61 +26315,46 @@ func (p *VmGcProfileGeneralSettings) SetComputerName(v interface{}) error {
 Override specification for general Windows unattended installation settings. These settings override the corresponding general settings from the referenced profile. To completely discard the setting from the referenced profile, specify an empty object as the value.
 */
 type VmGcProfileGeneralSettingsOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AdministratorPasswordItemDiscriminator_ *string `json:"$administratorPasswordItemDiscriminator,omitempty"`
+	 */AdministratorPasswordItemDiscriminator_ *string `json:"$administratorPasswordItemDiscriminator,omitempty"`
 	/*
 	  Override for administrator password. You can either provide a new password or discard the setting from the referenced profile.
-	*/
-	AdministratorPassword *OneOfVmGcProfileGeneralSettingsOverrideSpecAdministratorPassword `json:"administratorPassword,omitempty"`
-
-	AutoLogonSettings *VmGcProfileAutoLogonSettingsOverrideSpec `json:"autoLogonSettings,omitempty"`
+	*/AdministratorPassword *OneOfVmGcProfileGeneralSettingsOverrideSpecAdministratorPassword `json:"administratorPassword,omitempty"`
+	AutoLogonSettings       *VmGcProfileAutoLogonSettingsOverrideSpec                         `json:"autoLogonSettings,omitempty"`
 	/*
 
-	 */
-	ComputerNameItemDiscriminator_ *string `json:"$computerNameItemDiscriminator,omitempty"`
+	 */ComputerNameItemDiscriminator_ *string `json:"$computerNameItemDiscriminator,omitempty"`
 	/*
 	  Override mechanism for computer name generation. You can either use the VM name, provide a computer name, or discard the setting from the referenced profile. If using a VM name or computer name, meet the sysprep's computer name requirements; otherwise, the request would fail.
-	*/
-	ComputerName *OneOfVmGcProfileGeneralSettingsOverrideSpecComputerName `json:"computerName,omitempty"`
+	*/ComputerName *OneOfVmGcProfileGeneralSettingsOverrideSpecComputerName `json:"computerName,omitempty"`
 	/*
 
-	 */
-	RegisteredOrganizationItemDiscriminator_ *string `json:"$registeredOrganizationItemDiscriminator,omitempty"`
+	 */RegisteredOrganizationItemDiscriminator_ *string `json:"$registeredOrganizationItemDiscriminator,omitempty"`
 	/*
 	  Override for registered organization information. You can either provide new organization details or discard the setting from the referenced profile.
-	*/
-	RegisteredOrganization *OneOfVmGcProfileGeneralSettingsOverrideSpecRegisteredOrganization `json:"registeredOrganization,omitempty"`
+	*/RegisteredOrganization *OneOfVmGcProfileGeneralSettingsOverrideSpecRegisteredOrganization `json:"registeredOrganization,omitempty"`
 	/*
 
-	 */
-	RegisteredOwnerItemDiscriminator_ *string `json:"$registeredOwnerItemDiscriminator,omitempty"`
+	 */RegisteredOwnerItemDiscriminator_ *string `json:"$registeredOwnerItemDiscriminator,omitempty"`
 	/*
 	  Override for registered owner information. You can either provide new owner details or discard the setting from the referenced profile.
-	*/
-	RegisteredOwner *OneOfVmGcProfileGeneralSettingsOverrideSpecRegisteredOwner `json:"registeredOwner,omitempty"`
+	*/RegisteredOwner *OneOfVmGcProfileGeneralSettingsOverrideSpecRegisteredOwner `json:"registeredOwner,omitempty"`
 	/*
 
-	 */
-	TimezoneItemDiscriminator_ *string `json:"$timezoneItemDiscriminator,omitempty"`
+	 */TimezoneItemDiscriminator_ *string `json:"$timezoneItemDiscriminator,omitempty"`
 	/*
 	  Override for timezone setting. You can either provide a new timezone value or discard the setting from the referenced profile. For valid timezone values, refer to Windows sysprep documentation.
-	*/
-	Timezone *OneOfVmGcProfileGeneralSettingsOverrideSpecTimezone `json:"timezone,omitempty"`
+	*/Timezone *OneOfVmGcProfileGeneralSettingsOverrideSpecTimezone `json:"timezone,omitempty"`
 	/*
 
-	 */
-	WindowsProductKeyItemDiscriminator_ *string `json:"$windowsProductKeyItemDiscriminator,omitempty"`
+	 */WindowsProductKeyItemDiscriminator_ *string `json:"$windowsProductKeyItemDiscriminator,omitempty"`
 	/*
 	  Override for Windows product key. You can either provide a new product key or discard the setting from the referenced profile. Note that entering an invalid product key causes Windows Setup to fail.
-	*/
-	WindowsProductKey *OneOfVmGcProfileGeneralSettingsOverrideSpecWindowsProductKey `json:"windowsProductKey,omitempty"`
+	*/WindowsProductKey *OneOfVmGcProfileGeneralSettingsOverrideSpecWindowsProductKey `json:"windowsProductKey,omitempty"`
 }
 
 func (p *VmGcProfileGeneralSettingsOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -27554,7 +26479,7 @@ func NewVmGcProfileGeneralSettingsOverrideSpec() *VmGcProfileGeneralSettingsOver
 	p := new(VmGcProfileGeneralSettingsOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileGeneralSettingsOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27585,15 +26510,12 @@ func (p *VmGcProfileGeneralSettingsOverrideSpec) SetRegisteredOrganization(v int
 Locale setting value based on RFC 3066 language-tagging conventions, for example, en-US, fr-FR, es-ES.
 */
 type VmGcProfileLocaleSettingOverride struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Locale setting value.
-	*/
-	Value *string `json:"value"`
+	  Locale setting value. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *VmGcProfileLocaleSettingOverride) MarshalJSON() ([]byte, error) {
@@ -27677,7 +26599,7 @@ func NewVmGcProfileLocaleSettingOverride() *VmGcProfileLocaleSettingOverride {
 	p := new(VmGcProfileLocaleSettingOverride)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileLocaleSettingOverride"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27687,23 +26609,18 @@ func NewVmGcProfileLocaleSettingOverride() *VmGcProfileLocaleSettingOverride {
 Language and locale settings for the system and the user.
 */
 type VmGcProfileLocaleSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Default language to use for non-Unicode programs. Its value is based on the language-tagging conventions of RFC 3066. The pattern language-region is used, where language is a language code and region is a country or region identifier (for example, en-US, fr-FR, or es-ES).
-	*/
-	SystemLocale *string `json:"systemLocale,omitempty"`
+	*/SystemLocale *string `json:"systemLocale,omitempty"`
 	/*
 	  Default system language to use to display user interface (UI) items. Its value is based on the language-tagging conventions of RFC 3066. The pattern language-region is used, where language is a language code and region is a country or region identifier (for example, en-US, fr-FR, or es-ES).
-	*/
-	UiLanguage *string `json:"uiLanguage,omitempty"`
+	*/UiLanguage *string `json:"uiLanguage,omitempty"`
 	/*
 	  Per-user settings to be used for formatting dates, times, currency, and numbers. Its value is based on the language-tagging conventions of RFC 3066. The pattern language-region is used, where language is a language code and region is a country or region identifier (for example, en-US, fr-FR, or es-ES).
-	*/
-	UserLocale *string `json:"userLocale,omitempty"`
+	*/UserLocale *string `json:"userLocale,omitempty"`
 }
 
 func (p *VmGcProfileLocaleSettings) MarshalJSON() ([]byte, error) {
@@ -27788,7 +26705,7 @@ func NewVmGcProfileLocaleSettings() *VmGcProfileLocaleSettings {
 	p := new(VmGcProfileLocaleSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileLocaleSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27798,35 +26715,27 @@ func NewVmGcProfileLocaleSettings() *VmGcProfileLocaleSettings {
 Override specification for language and input locale settings. These settings override the corresponding locale settings from the referenced profile. To completely discard the setting from the referenced profile, specify an empty object as the value.
 */
 type VmGcProfileLocaleSettingsOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	SystemLocaleItemDiscriminator_ *string `json:"$systemLocaleItemDiscriminator,omitempty"`
+	 */SystemLocaleItemDiscriminator_ *string `json:"$systemLocaleItemDiscriminator,omitempty"`
 	/*
 	  Override for the default language used for non-Unicode programs. You can either provide a new locale value or discard the setting from the referenced profile. Value must follow RFC 3066 language-tagging conventions, for example, en-US, fr-FR, es-ES.
-	*/
-	SystemLocale *OneOfVmGcProfileLocaleSettingsOverrideSpecSystemLocale `json:"systemLocale,omitempty"`
+	*/SystemLocale *OneOfVmGcProfileLocaleSettingsOverrideSpecSystemLocale `json:"systemLocale,omitempty"`
 	/*
 
-	 */
-	UiLanguageItemDiscriminator_ *string `json:"$uiLanguageItemDiscriminator,omitempty"`
+	 */UiLanguageItemDiscriminator_ *string `json:"$uiLanguageItemDiscriminator,omitempty"`
 	/*
 	  Override for the default system language used to display user interface items. You can either provide a new language value or discard the setting from the referenced profile. Value must follow RFC 3066 language-tagging conventions, for example, en-US, fr-FR, es-ES.
-	*/
-	UiLanguage *OneOfVmGcProfileLocaleSettingsOverrideSpecUiLanguage `json:"uiLanguage,omitempty"`
+	*/UiLanguage *OneOfVmGcProfileLocaleSettingsOverrideSpecUiLanguage `json:"uiLanguage,omitempty"`
 	/*
 
-	 */
-	UserLocaleItemDiscriminator_ *string `json:"$userLocaleItemDiscriminator,omitempty"`
+	 */UserLocaleItemDiscriminator_ *string `json:"$userLocaleItemDiscriminator,omitempty"`
 	/*
 	  Override for per-user locale settings used for formatting dates, times, currency, and numbers. You can either provide a new locale value or discard the setting from the referenced profile. Value must follow RFC 3066 language-tagging conventions, for example, en-US, fr-FR, es-ES.
-	*/
-	UserLocale *OneOfVmGcProfileLocaleSettingsOverrideSpecUserLocale `json:"userLocale,omitempty"`
+	*/UserLocale *OneOfVmGcProfileLocaleSettingsOverrideSpecUserLocale `json:"userLocale,omitempty"`
 }
 
 func (p *VmGcProfileLocaleSettingsOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -27923,7 +26832,7 @@ func NewVmGcProfileLocaleSettingsOverrideSpec() *VmGcProfileLocaleSettingsOverri
 	p := new(VmGcProfileLocaleSettingsOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileLocaleSettingsOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -27954,10 +26863,8 @@ func (p *VmGcProfileLocaleSettingsOverrideSpec) SetUiLanguage(v interface{}) err
 The value for the attribute that must be provided during deployment.
 */
 type VmGcProfileMustProvideDuringDeployment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -28031,7 +26938,7 @@ func NewVmGcProfileMustProvideDuringDeployment() *VmGcProfileMustProvideDuringDe
 	p := new(VmGcProfileMustProvideDuringDeployment)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileMustProvideDuringDeployment"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28041,15 +26948,12 @@ func NewVmGcProfileMustProvideDuringDeployment() *VmGcProfileMustProvideDuringDe
 Network settings to apply to the NICs attached to the VM.
 */
 type VmGcProfileNetworkSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of NIC configurations to be applied to the NICs attached to the VM in serial order. The first configuration provided in the list is applied to the first NIC attached to the VM, and so on for other NICs.
-	*/
-	NicConfigList []VmGcProfileNicConfig `json:"nicConfigList"`
+	  List of NIC configurations to be applied to the NICs attached to the VM in serial order. The first configuration provided in the list is applied to the first NIC attached to the VM, and so on for other NICs. (Required)
+	*/NicConfigList []VmGcProfileNicConfig `json:"nicConfigList"`
 }
 
 func (p *VmGcProfileNetworkSettings) MarshalJSON() ([]byte, error) {
@@ -28133,7 +27037,7 @@ func NewVmGcProfileNetworkSettings() *VmGcProfileNetworkSettings {
 	p := new(VmGcProfileNetworkSettings)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileNetworkSettings"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28143,15 +27047,12 @@ func NewVmGcProfileNetworkSettings() *VmGcProfileNetworkSettings {
 Override specification for network settings. These settings override the corresponding network settings from the referenced profile. To completely discard the setting from the referenced profile, specify an empty object as the value.
 */
 type VmGcProfileNetworkSettingsOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Override specification for NIC configuration list. This overrides the NIC configurations from the referenced profile. Configurations are applied to NICs in serial order.
-	*/
-	NicConfigList []VmGcProfileNicConfigOverrideSpec `json:"nicConfigList,omitempty"`
+	*/NicConfigList []VmGcProfileNicConfigOverrideSpec `json:"nicConfigList,omitempty"`
 }
 
 func (p *VmGcProfileNetworkSettingsOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -28228,7 +27129,7 @@ func NewVmGcProfileNetworkSettingsOverrideSpec() *VmGcProfileNetworkSettingsOver
 	p := new(VmGcProfileNetworkSettingsOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileNetworkSettingsOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28238,21 +27139,16 @@ func NewVmGcProfileNetworkSettingsOverrideSpec() *VmGcProfileNetworkSettingsOver
 Network settings, such as DNS and IPv4 settings, are to be applied to a NIC attached to the VM.
 */
 type VmGcProfileNicConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DnsConfig *VmGcProfileDnsConfig `json:"dnsConfig,omitempty"`
+	DnsConfig      *VmGcProfileDnsConfig  `json:"dnsConfig,omitempty"`
 	/*
 
-	 */
-	Ipv4ConfigItemDiscriminator_ *string `json:"$ipv4ConfigItemDiscriminator,omitempty"`
+	 */Ipv4ConfigItemDiscriminator_ *string `json:"$ipv4ConfigItemDiscriminator,omitempty"`
 	/*
-	  Mechanism to configure IPv4 settings of the NIC. Either UseDhcp or MustProvideDuringDeployment should be specified as a value. If UseDhcp is specified, DhcpEnabled is set to True for the interface in the unattend XML. If MustProvideDuringDeployment is specified, the user must provide the IPv4 address with the prefix length and gateway details during the deployment.
-	*/
-	Ipv4Config *OneOfVmGcProfileNicConfigIpv4Config `json:"ipv4Config"`
+	  Mechanism to configure IPv4 settings of the NIC. Either UseDhcp or MustProvideDuringDeployment should be specified as a value. If UseDhcp is specified, DhcpEnabled is set to True for the interface in the unattend XML. If MustProvideDuringDeployment is specified, the user must provide the IPv4 address with the prefix length and gateway details during the deployment. (Required)
+	*/Ipv4Config *OneOfVmGcProfileNicConfigIpv4Config `json:"ipv4Config"`
 }
 
 func (p *VmGcProfileNicConfig) MarshalJSON() ([]byte, error) {
@@ -28344,7 +27240,7 @@ func NewVmGcProfileNicConfig() *VmGcProfileNicConfig {
 	p := new(VmGcProfileNicConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileNicConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28375,21 +27271,16 @@ func (p *VmGcProfileNicConfig) SetIpv4Config(v interface{}) error {
 Override specification for individual NIC configuration. This overrides the network settings for a specific NIC from the referenced profile.
 */
 type VmGcProfileNicConfigOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DnsConfig *VmGcProfileDnsConfigOverrideSpec `json:"dnsConfig,omitempty"`
+	ObjectType_    *string                           `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}            `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}            `json:"$unknownFields,omitempty"`
+	DnsConfig      *VmGcProfileDnsConfigOverrideSpec `json:"dnsConfig,omitempty"`
 	/*
 
-	 */
-	Ipv4ConfigItemDiscriminator_ *string `json:"$ipv4ConfigItemDiscriminator,omitempty"`
+	 */Ipv4ConfigItemDiscriminator_ *string `json:"$ipv4ConfigItemDiscriminator,omitempty"`
 	/*
-	  Override mechanism for IPv4 configuration. You can either use DHCP, provide a custom IPv4 configuration, or discard the setting from the referenced profile. If DHCP is specified, DhcpEnabled is set to True in the unattend.xml.
-	*/
-	Ipv4Config *OneOfVmGcProfileNicConfigOverrideSpecIpv4Config `json:"ipv4Config"`
+	  Override mechanism for IPv4 configuration. You can either use DHCP, provide a custom IPv4 configuration, or discard the setting from the referenced profile. If DHCP is specified, DhcpEnabled is set to True in the unattend.xml. (Required)
+	*/Ipv4Config *OneOfVmGcProfileNicConfigOverrideSpecIpv4Config `json:"ipv4Config"`
 }
 
 func (p *VmGcProfileNicConfigOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -28481,7 +27372,7 @@ func NewVmGcProfileNicConfigOverrideSpec() *VmGcProfileNicConfigOverrideSpec {
 	p := new(VmGcProfileNicConfigOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileNicConfigOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28512,17 +27403,13 @@ func (p *VmGcProfileNicConfigOverrideSpec) SetIpv4Config(v interface{}) error {
 Override specification for IPv4 configuration details. This overrides the IPv4 configuration from the referenced profile.
 */
 type VmGcProfileNicIpv4ConfigOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Override value for default gateways. This overrides the default gateway configuration from the referenced profile.
-	*/
-	DefaultGateways []string `json:"defaultGateways,omitempty"`
-
-	IpAddress *import4.IPv4Address `json:"ipAddress,omitempty"`
+	*/DefaultGateways []string             `json:"defaultGateways,omitempty"`
+	IpAddress         *import4.IPv4Address `json:"ipAddress,omitempty"`
 }
 
 func (p *VmGcProfileNicIpv4ConfigOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -28603,7 +27490,7 @@ func NewVmGcProfileNicIpv4ConfigOverrideSpec() *VmGcProfileNicIpv4ConfigOverride
 	p := new(VmGcProfileNicIpv4ConfigOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileNicIpv4ConfigOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28613,15 +27500,12 @@ func NewVmGcProfileNicIpv4ConfigOverrideSpec() *VmGcProfileNicIpv4ConfigOverride
 Reference to a VM Guest Customization profile.
 */
 type VmGcProfileReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the VM Guest Customization profile.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmGcProfileReference) MarshalJSON() ([]byte, error) {
@@ -28698,7 +27582,7 @@ func NewVmGcProfileReference() *VmGcProfileReference {
 	p := new(VmGcProfileReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28708,15 +27592,12 @@ func NewVmGcProfileReference() *VmGcProfileReference {
 Name of the organization of the end user.
 */
 type VmGcProfileRegisteredOrganization struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Registered organization value.
-	*/
-	Value *string `json:"value"`
+	  Registered organization value. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *VmGcProfileRegisteredOrganization) MarshalJSON() ([]byte, error) {
@@ -28800,7 +27681,7 @@ func NewVmGcProfileRegisteredOrganization() *VmGcProfileRegisteredOrganization {
 	p := new(VmGcProfileRegisteredOrganization)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileRegisteredOrganization"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28810,15 +27691,12 @@ func NewVmGcProfileRegisteredOrganization() *VmGcProfileRegisteredOrganization {
 Full name of the end user. Note that this is the full name in the <Firstname Lastname> format, not only the username.
 */
 type VmGcProfileRegisteredOwner struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Registered owner value.
-	*/
-	Value *string `json:"value"`
+	  Registered owner value. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *VmGcProfileRegisteredOwner) MarshalJSON() ([]byte, error) {
@@ -28902,7 +27780,7 @@ func NewVmGcProfileRegisteredOwner() *VmGcProfileRegisteredOwner {
 	p := new(VmGcProfileRegisteredOwner)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileRegisteredOwner"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -28912,19 +27790,15 @@ func NewVmGcProfileRegisteredOwner() *VmGcProfileRegisteredOwner {
 Configuration of the VM Guest Customization Profile for customization of a Windows guest operating system.
 */
 type VmGcProfileSysprepConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	CustomizationItemDiscriminator_ *string `json:"$customizationItemDiscriminator,omitempty"`
+	 */CustomizationItemDiscriminator_ *string `json:"$customizationItemDiscriminator,omitempty"`
 	/*
-	  Either specify the values for the parameters or an unattend XML file.
-	*/
-	Customization *OneOfVmGcProfileSysprepConfigCustomization `json:"customization"`
+	  Either specify the values for the parameters or an unattend XML file. (Required)
+	*/Customization *OneOfVmGcProfileSysprepConfigCustomization `json:"customization"`
 }
 
 func (p *VmGcProfileSysprepConfig) MarshalJSON() ([]byte, error) {
@@ -29012,7 +27886,7 @@ func NewVmGcProfileSysprepConfig() *VmGcProfileSysprepConfig {
 	p := new(VmGcProfileSysprepConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileSysprepConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29043,19 +27917,15 @@ func (p *VmGcProfileSysprepConfig) SetCustomization(v interface{}) error {
 Sysprep configuration override specification for Windows operating system customization.
 */
 type VmGcProfileSysprepConfigOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	CustomizationItemDiscriminator_ *string `json:"$customizationItemDiscriminator,omitempty"`
+	 */CustomizationItemDiscriminator_ *string `json:"$customizationItemDiscriminator,omitempty"`
 	/*
-	  Customization override information for the Windows operating system. You can either override specific sysprep parameters or provide a custom unattend.xml file to override the entire configuration.
-	*/
-	Customization *OneOfVmGcProfileSysprepConfigOverrideSpecCustomization `json:"customization"`
+	  Customization override information for the Windows operating system. You can either override specific sysprep parameters or provide a custom unattend.xml file to override the entire configuration. (Required)
+	*/Customization *OneOfVmGcProfileSysprepConfigOverrideSpecCustomization `json:"customization"`
 }
 
 func (p *VmGcProfileSysprepConfigOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -29143,7 +28013,7 @@ func NewVmGcProfileSysprepConfigOverrideSpec() *VmGcProfileSysprepConfigOverride
 	p := new(VmGcProfileSysprepConfigOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileSysprepConfigOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29174,29 +28044,21 @@ func (p *VmGcProfileSysprepConfigOverrideSpec) SetCustomization(v interface{}) e
 A set of various unattended settings supported by Windows. The unattend XML is generated based on the values provided for these elements.
 */
 type VmGcProfileSysprepParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of commands to be executed automatically when a user logs in for the first time after Windows setup. This is an ordered list. The first command in the list is given the order as 1, and so on, in FirstLogonCommands in the generated unattend XML. For more information, refer to Windows unattend installation documentation.
-	*/
-	FirstLogonCommands []string `json:"firstLogonCommands,omitempty"`
-
-	GeneralSettings *VmGcProfileGeneralSettings `json:"generalSettings,omitempty"`
-
-	LocaleSettings *VmGcProfileLocaleSettings `json:"localeSettings,omitempty"`
-
-	NetworkSettings *VmGcProfileNetworkSettings `json:"networkSettings,omitempty"`
+	*/FirstLogonCommands []string                    `json:"firstLogonCommands,omitempty"`
+	GeneralSettings      *VmGcProfileGeneralSettings `json:"generalSettings,omitempty"`
+	LocaleSettings       *VmGcProfileLocaleSettings  `json:"localeSettings,omitempty"`
+	NetworkSettings      *VmGcProfileNetworkSettings `json:"networkSettings,omitempty"`
 	/*
 
-	 */
-	WorkgroupOrDomainInfoItemDiscriminator_ *string `json:"$workgroupOrDomainInfoItemDiscriminator,omitempty"`
+	 */WorkgroupOrDomainInfoItemDiscriminator_ *string `json:"$workgroupOrDomainInfoItemDiscriminator,omitempty"`
 	/*
 	  JoinWorkgroup or JoinDomain settings of the computer.
-	*/
-	WorkgroupOrDomainInfo *OneOfVmGcProfileSysprepParamsWorkgroupOrDomainInfo `json:"workgroupOrDomainInfo,omitempty"`
+	*/WorkgroupOrDomainInfo *OneOfVmGcProfileSysprepParamsWorkgroupOrDomainInfo `json:"workgroupOrDomainInfo,omitempty"`
 }
 
 func (p *VmGcProfileSysprepParams) MarshalJSON() ([]byte, error) {
@@ -29293,7 +28155,7 @@ func NewVmGcProfileSysprepParams() *VmGcProfileSysprepParams {
 	p := new(VmGcProfileSysprepParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileSysprepParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29324,29 +28186,21 @@ func (p *VmGcProfileSysprepParams) SetWorkgroupOrDomainInfo(v interface{}) error
 Override specification for sysprep parameters. These settings override the corresponding parameters from the referenced profile. Any parameter not specified inherits from the referenced profile.
 */
 type VmGcProfileSysprepParamsOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Override for first logon commands. This overrides the first logon commands from the referenced profile. Commands are executed in the order specified. To completely discard the setting from the referenced profile, specify an empty array as the value.
-	*/
-	FirstLogonCommands []string `json:"firstLogonCommands,omitempty"`
-
-	GeneralSettings *VmGcProfileGeneralSettingsOverrideSpec `json:"generalSettings,omitempty"`
-
-	LocaleSettings *VmGcProfileLocaleSettingsOverrideSpec `json:"localeSettings,omitempty"`
-
-	NetworkSettings *VmGcProfileNetworkSettingsOverrideSpec `json:"networkSettings,omitempty"`
+	*/FirstLogonCommands []string                                `json:"firstLogonCommands,omitempty"`
+	GeneralSettings      *VmGcProfileGeneralSettingsOverrideSpec `json:"generalSettings,omitempty"`
+	LocaleSettings       *VmGcProfileLocaleSettingsOverrideSpec  `json:"localeSettings,omitempty"`
+	NetworkSettings      *VmGcProfileNetworkSettingsOverrideSpec `json:"networkSettings,omitempty"`
 	/*
 
-	 */
-	WorkgroupOrDomainInfoItemDiscriminator_ *string `json:"$workgroupOrDomainInfoItemDiscriminator,omitempty"`
+	 */WorkgroupOrDomainInfoItemDiscriminator_ *string `json:"$workgroupOrDomainInfoItemDiscriminator,omitempty"`
 	/*
 	  Override specification for workgroup or domain information. You can either provide a new workgroup or domain settings or discard the settings from the referenced profile.
-	*/
-	WorkgroupOrDomainInfo *OneOfVmGcProfileSysprepParamsOverrideSpecWorkgroupOrDomainInfo `json:"workgroupOrDomainInfo,omitempty"`
+	*/WorkgroupOrDomainInfo *OneOfVmGcProfileSysprepParamsOverrideSpecWorkgroupOrDomainInfo `json:"workgroupOrDomainInfo,omitempty"`
 }
 
 func (p *VmGcProfileSysprepParamsOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -29443,7 +28297,7 @@ func NewVmGcProfileSysprepParamsOverrideSpec() *VmGcProfileSysprepParamsOverride
 	p := new(VmGcProfileSysprepParamsOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileSysprepParamsOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29474,15 +28328,12 @@ func (p *VmGcProfileSysprepParamsOverrideSpec) SetWorkgroupOrDomainInfo(v interf
 The computer's time zone in string format. For different timezone values, refer to the Windows unattend installation documentation.
 */
 type VmGcProfileTimezone struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Timezone value.
-	*/
-	Value *string `json:"value"`
+	  Timezone value. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *VmGcProfileTimezone) MarshalJSON() ([]byte, error) {
@@ -29566,7 +28417,7 @@ func NewVmGcProfileTimezone() *VmGcProfileTimezone {
 	p := new(VmGcProfileTimezone)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileTimezone"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29576,10 +28427,8 @@ func NewVmGcProfileTimezone() *VmGcProfileTimezone {
 DHCP is enabled for the IPv4 protocol.
 */
 type VmGcProfileUseDhcp struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -29653,7 +28502,7 @@ func NewVmGcProfileUseDhcp() *VmGcProfileUseDhcp {
 	p := new(VmGcProfileUseDhcp)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileUseDhcp"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29663,10 +28512,8 @@ func NewVmGcProfileUseDhcp() *VmGcProfileUseDhcp {
 DHCP is enabled for the IPv4 protocol.
 */
 type VmGcProfileUseDhcpOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -29740,7 +28587,7 @@ func NewVmGcProfileUseDhcpOverrideSpec() *VmGcProfileUseDhcpOverrideSpec {
 	p := new(VmGcProfileUseDhcpOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileUseDhcpOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29750,10 +28597,8 @@ func NewVmGcProfileUseDhcpOverrideSpec() *VmGcProfileUseDhcpOverrideSpec {
 The computer name of the VM should be the same as the VM's name.
 */
 type VmGcProfileUseVmName struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -29827,7 +28672,7 @@ func NewVmGcProfileUseVmName() *VmGcProfileUseVmName {
 	p := new(VmGcProfileUseVmName)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileUseVmName"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29837,10 +28682,8 @@ func NewVmGcProfileUseVmName() *VmGcProfileUseVmName {
 The computer name of the VM should be the same as the VM's name.
 */
 type VmGcProfileUseVmNameOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -29914,7 +28757,7 @@ func NewVmGcProfileUseVmNameOverrideSpec() *VmGcProfileUseVmNameOverrideSpec {
 	p := new(VmGcProfileUseVmNameOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileUseVmNameOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -29924,15 +28767,12 @@ func NewVmGcProfileUseVmNameOverrideSpec() *VmGcProfileUseVmNameOverrideSpec {
 The product key to use to install and activate Windows. Note that entering an invalid product key causes Windows Setup to fail.
 */
 type VmGcProfileWindowsProductKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Windows product key value.
-	*/
-	Value *string `json:"value"`
+	  Windows product key value. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *VmGcProfileWindowsProductKey) MarshalJSON() ([]byte, error) {
@@ -30016,7 +28856,7 @@ func NewVmGcProfileWindowsProductKey() *VmGcProfileWindowsProductKey {
 	p := new(VmGcProfileWindowsProductKey)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileWindowsProductKey"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30026,15 +28866,12 @@ func NewVmGcProfileWindowsProductKey() *VmGcProfileWindowsProductKey {
 Details of the workgroup to apply to the computer during Windows Setup.
 */
 type VmGcProfileWorkgroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of workgroup to be applied to the computer when joining the workgroup. It must be a valid NetBIOS name.
-	*/
-	Name *string `json:"name"`
+	  Name of workgroup to be applied to the computer when joining the workgroup. It must be a valid NetBIOS name. (Required)
+	*/Name *string `json:"name"`
 }
 
 func (p *VmGcProfileWorkgroup) MarshalJSON() ([]byte, error) {
@@ -30118,7 +28955,7 @@ func NewVmGcProfileWorkgroup() *VmGcProfileWorkgroup {
 	p := new(VmGcProfileWorkgroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileWorkgroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30128,15 +28965,12 @@ func NewVmGcProfileWorkgroup() *VmGcProfileWorkgroup {
 Override specification for workgroup settings. This overrides the workgroup configuration from the referenced profile.
 */
 type VmGcProfileWorkgroupOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Override value for workgroup name. This overrides the workgroup name from the referenced profile. It must be a valid NetBIOS name.
-	*/
-	Name *string `json:"name"`
+	  Override value for workgroup name. This overrides the workgroup name from the referenced profile. It must be a valid NetBIOS name. (Required)
+	*/Name *string `json:"name"`
 }
 
 func (p *VmGcProfileWorkgroupOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -30220,7 +29054,7 @@ func NewVmGcProfileWorkgroupOverrideSpec() *VmGcProfileWorkgroupOverrideSpec {
 	p := new(VmGcProfileWorkgroupOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGcProfileWorkgroupOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30230,51 +29064,38 @@ func NewVmGcProfileWorkgroupOverrideSpec() *VmGcProfileWorkgroupOverrideSpec {
 VM Guest Customization Profile configuration.
 */
 type VmGuestCustomizationProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	 */ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
 	/*
 	  Configuration of the VM Guest Customization Profile. A Configuration should be provided for the customization of either Windows or Linux guest operating system.
-	*/
-	Config *OneOfVmGuestCustomizationProfileConfig `json:"config,omitempty"`
+	*/Config *OneOfVmGuestCustomizationProfileConfig `json:"config,omitempty"`
 	/*
 	  VM Guest Customization Profile creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *UserReference `json:"createdBy,omitempty"`
+	*/CreateTime *time.Time     `json:"createTime,omitempty"`
+	CreatedBy    *UserReference `json:"createdBy,omitempty"`
 	/*
 	  VM Guest Customization Profile description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the VM Guest Customization Profile.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VM Guest Customization Profile last updated time.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
-
-	UpdatedBy *UserReference `json:"updatedBy,omitempty"`
+	*/UpdateTime *time.Time     `json:"updateTime,omitempty"`
+	UpdatedBy    *UserReference `json:"updatedBy,omitempty"`
 }
 
 func (p *VmGuestCustomizationProfile) MarshalJSON() ([]byte, error) {
@@ -30391,7 +29212,7 @@ func NewVmGuestCustomizationProfile() *VmGuestCustomizationProfile {
 	p := new(VmGuestCustomizationProfile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmGuestCustomizationProfile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30497,12 +29318,10 @@ func (e VmGuestCustomizationStatus) Ref() *VmGuestCustomizationStatus {
 The destination host to which the VM is migrated.
 */
 type VmMigrateToHostParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Host *HostReference `json:"host"`
 }
 
@@ -30587,7 +29406,7 @@ func NewVmMigrateToHostParams() *VmMigrateToHostParams {
 	p := new(VmMigrateToHostParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmMigrateToHostParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30597,46 +29416,34 @@ func NewVmMigrateToHostParams() *VmMigrateToHostParams {
 VM Profile configuration.
 */
 type VmProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  VM Profile Description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  VM Profile name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The external ID (UUID) of the project.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  The list of projects the VM Profile is shared with.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The time when the VM Profile was last updated.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
-
-	UpdatedBy *UserReference `json:"updatedBy,omitempty"`
-
+	*/UpdateTime    *time.Time                `json:"updateTime,omitempty"`
+	UpdatedBy       *UserReference            `json:"updatedBy,omitempty"`
 	VmConfiguration *VmProfileVmConfiguration `json:"vmConfiguration,omitempty"`
 }
 
@@ -30750,7 +29557,7 @@ func NewVmProfile() *VmProfile {
 	p := new(VmProfile)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfile"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30760,19 +29567,15 @@ func NewVmProfile() *VmProfile {
 The disk to be attached to the VM deployed from the VM Profile.
 */
 type VmProfileDeployVmDisk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
+	 */BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
 	/*
 	  Supporting storage to create virtual disk on.
-	*/
-	BackingInfo *OneOfVmProfileDeployVmDiskBackingInfo `json:"backingInfo,omitempty"`
+	*/BackingInfo *OneOfVmProfileDeployVmDiskBackingInfo `json:"backingInfo,omitempty"`
 }
 
 func (p *VmProfileDeployVmDisk) MarshalJSON() ([]byte, error) {
@@ -30853,7 +29656,7 @@ func NewVmProfileDeployVmDisk() *VmProfileDeployVmDisk {
 	p := new(VmProfileDeployVmDisk)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileDeployVmDisk"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30884,17 +29687,13 @@ func (p *VmProfileDeployVmDisk) SetBackingInfo(v interface{}) error {
 The backing information for the disk to be attached to the VM deployed from the VM Profile.
 */
 type VmProfileDeployVmDiskBackingInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DataSource *VmProfileDeployVmDiskDataSource `json:"dataSource,omitempty"`
+	ObjectType_    *string                          `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}           `json:"$unknownFields,omitempty"`
+	DataSource     *VmProfileDeployVmDiskDataSource `json:"dataSource,omitempty"`
 	/*
 	  Size of the disk in bytes.
-	*/
-	DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
+	*/DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
 }
 
 func (p *VmProfileDeployVmDiskBackingInfo) MarshalJSON() ([]byte, error) {
@@ -30975,7 +29774,7 @@ func NewVmProfileDeployVmDiskBackingInfo() *VmProfileDeployVmDiskBackingInfo {
 	p := new(VmProfileDeployVmDiskBackingInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileDeployVmDiskBackingInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -30985,19 +29784,15 @@ func NewVmProfileDeployVmDiskBackingInfo() *VmProfileDeployVmDiskBackingInfo {
 The data source reference to clone the contents of the disk from.
 */
 type VmProfileDeployVmDiskDataSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ReferenceItemDiscriminator_ *string `json:"$referenceItemDiscriminator,omitempty"`
+	 */ReferenceItemDiscriminator_ *string `json:"$referenceItemDiscriminator,omitempty"`
 	/*
 	  The data source reference to clone the contents of the disk from.
-	*/
-	Reference *OneOfVmProfileDeployVmDiskDataSourceReference `json:"reference,omitempty"`
+	*/Reference *OneOfVmProfileDeployVmDiskDataSourceReference `json:"reference,omitempty"`
 }
 
 func (p *VmProfileDeployVmDiskDataSource) MarshalJSON() ([]byte, error) {
@@ -31078,7 +29873,7 @@ func NewVmProfileDeployVmDiskDataSource() *VmProfileDeployVmDiskDataSource {
 	p := new(VmProfileDeployVmDiskDataSource)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileDeployVmDiskDataSource"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31109,15 +29904,12 @@ func (p *VmProfileDeployVmDiskDataSource) SetReference(v interface{}) error {
 Reference to an IMAGE.
 */
 type VmProfileDeployVmDiskImageDataSourceReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an image of type UUID.
-	*/
-	ImageExtId *string `json:"imageExtId,omitempty"`
+	*/ImageExtId *string `json:"imageExtId,omitempty"`
 }
 
 func (p *VmProfileDeployVmDiskImageDataSourceReference) MarshalJSON() ([]byte, error) {
@@ -31194,7 +29986,7 @@ func NewVmProfileDeployVmDiskImageDataSourceReference() *VmProfileDeployVmDiskIm
 	p := new(VmProfileDeployVmDiskImageDataSourceReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileDeployVmDiskImageDataSourceReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31204,19 +29996,15 @@ func NewVmProfileDeployVmDiskImageDataSourceReference() *VmProfileDeployVmDiskIm
 The guest customization parameters for the VM deployed from the VM Profile. Accepts a 'cloud-init' configuration file to be used by the guest for the next boot. Doesn't accept a 'Sysprep' configuration file for now.
 */
 type VmProfileDeployVmGuestCustomizationParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	 */ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
 	/*
 	  The Nutanix Guest customization settings.
-	*/
-	Config *OneOfVmProfileDeployVmGuestCustomizationParamsConfig `json:"config,omitempty"`
+	*/Config *OneOfVmProfileDeployVmGuestCustomizationParamsConfig `json:"config,omitempty"`
 }
 
 func (p *VmProfileDeployVmGuestCustomizationParams) MarshalJSON() ([]byte, error) {
@@ -31297,7 +30085,7 @@ func NewVmProfileDeployVmGuestCustomizationParams() *VmProfileDeployVmGuestCusto
 	p := new(VmProfileDeployVmGuestCustomizationParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileDeployVmGuestCustomizationParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31328,17 +30116,13 @@ func (p *VmProfileDeployVmGuestCustomizationParams) SetConfig(v interface{}) err
 The NIC to be attached to the VM deployed from the VM Profile.
 */
 type VmProfileDeployVmNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Subnet *SubnetReference `json:"subnet,omitempty"`
+	Subnet         *SubnetReference       `json:"subnet,omitempty"`
 	/*
 	  The external ID (UUID) of the VM Profile NIC. This UUID would be used by user to associate the information they want to give during deployment with the NIC information inside the VM Profile.
-	*/
-	VmProfileNicExtId *string `json:"vmProfileNicExtId,omitempty"`
+	*/VmProfileNicExtId *string `json:"vmProfileNicExtId,omitempty"`
 }
 
 func (p *VmProfileDeployVmNic) MarshalJSON() ([]byte, error) {
@@ -31419,7 +30203,7 @@ func NewVmProfileDeployVmNic() *VmProfileDeployVmNic {
 	p := new(VmProfileDeployVmNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileDeployVmNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31429,13 +30213,10 @@ func NewVmProfileDeployVmNic() *VmProfileDeployVmNic {
 Backing information for the VM Profile DP Offload NIC.
 */
 type VmProfileDpOffloadNicBackingInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	NicProfileReference *NicProfileReference `json:"nicProfileReference,omitempty"`
+	ObjectType_         *string                `json:"$objectType,omitempty"`
+	Reserved_           map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_      map[string]interface{} `json:"$unknownFields,omitempty"`
+	NicProfileReference *NicProfileReference   `json:"nicProfileReference,omitempty"`
 }
 
 func (p *VmProfileDpOffloadNicBackingInfo) MarshalJSON() ([]byte, error) {
@@ -31512,7 +30293,7 @@ func NewVmProfileDpOffloadNicBackingInfo() *VmProfileDpOffloadNicBackingInfo {
 	p := new(VmProfileDpOffloadNicBackingInfo)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileDpOffloadNicBackingInfo"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31522,23 +30303,18 @@ func NewVmProfileDpOffloadNicBackingInfo() *VmProfileDpOffloadNicBackingInfo {
 Information about the NIC inside the VM Profile. Just alone, this is not sufficient to create a NIC object for the VM. The NIC object is created by combining this information with the information from VmProfileDeployVmNic object during the deployment of the VM.
 */
 type VmProfileNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
+	 */BackingInfoItemDiscriminator_ *string `json:"$backingInfoItemDiscriminator,omitempty"`
 	/*
 	  Backing information for the VM Profile NIC.
-	*/
-	BackingInfo *OneOfVmProfileNicBackingInfo `json:"backingInfo,omitempty"`
+	*/BackingInfo *OneOfVmProfileNicBackingInfo `json:"backingInfo,omitempty"`
 	/*
 	  The external ID (UUID) of the VM Profile NIC. This UUID would be used by user to associate the information they want to give during deployment with the NIC information inside the VM Profile.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmProfileNic) MarshalJSON() ([]byte, error) {
@@ -31623,7 +30399,7 @@ func NewVmProfileNic() *VmProfileNic {
 	p := new(VmProfileNic)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileNic"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31654,15 +30430,12 @@ func (p *VmProfileNic) SetBackingInfo(v interface{}) error {
 Reference to a VM Profile.
 */
 type VmProfileReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the VM Profile.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmProfileReference) MarshalJSON() ([]byte, error) {
@@ -31739,7 +30512,7 @@ func NewVmProfileReference() *VmProfileReference {
 	p := new(VmProfileReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31749,23 +30522,18 @@ func NewVmProfileReference() *VmProfileReference {
 VM configuration settings of the VM Profile.
 */
 type VmProfileVmConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Memory size in bytes.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  Information about the NICs inside the VM Profile. Just alone, this is not sufficient to create a NIC object for the VM. The NIC object is created by combining this information with the information from VmProfileDeployVmNic object during the deployment of the VM.
-	*/
-	Nics []VmProfileNic `json:"nics,omitempty"`
+	*/Nics []VmProfileNic `json:"nics,omitempty"`
 	/*
 	  Number of CPU cores.
-	*/
-	NumCores *int `json:"numCores,omitempty"`
+	*/NumCores *int `json:"numCores,omitempty"`
 }
 
 func (p *VmProfileVmConfiguration) MarshalJSON() ([]byte, error) {
@@ -31850,7 +30618,7 @@ func NewVmProfileVmConfiguration() *VmProfileVmConfiguration {
 	p := new(VmProfileVmConfiguration)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmProfileVmConfiguration"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -31860,77 +30628,56 @@ func NewVmProfileVmConfiguration() *VmProfileVmConfiguration {
 A model that represents VM Recovery Point properties.
 */
 type VmRecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ApplicationConsistentPropertiesItemDiscriminator_ *string `json:"$applicationConsistentPropertiesItemDiscriminator,omitempty"`
+	 */ApplicationConsistentPropertiesItemDiscriminator_ *string `json:"$applicationConsistentPropertiesItemDiscriminator,omitempty"`
 	/*
 	  User-defined application-consistent properties for the recovery point.
-	*/
-	ApplicationConsistentProperties *OneOfVmRecoveryPointApplicationConsistentProperties `json:"applicationConsistentProperties,omitempty"`
+	*/ApplicationConsistentProperties *OneOfVmRecoveryPointApplicationConsistentProperties `json:"applicationConsistentProperties,omitempty"`
 	/*
 	  External identifier of the consistency group that the VM was part of at the time of recovery point creation.
-	*/
-	ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
+	*/ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
-
+	*/CreationTime     *time.Time                  `json:"creationTime,omitempty"`
 	DiskRecoveryPoints []import5.DiskRecoveryPoint `json:"diskRecoveryPoints,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *import5.RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *import5.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *import5.RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                           `json:"projectExtId,omitempty"`
+	RecoveryPointType *import5.RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *import5.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *import5.RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
-
-	Vm *Vm `json:"vm,omitempty"`
+	*/TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
+	Vm                         *Vm    `json:"vm,omitempty"`
 	/*
 	  Category key-value pairs associated with the VM at the time of recovery point creation. The category key and value are separated by '/'. For example, a category with key 'dept' and value 'hr' is displayed as 'dept/hr'.
-	*/
-	VmCategories []string `json:"vmCategories,omitempty"`
+	*/VmCategories []string `json:"vmCategories,omitempty"`
 	/*
 	  VM external identifier which is captured as a part of this recovery point.
-	*/
-	VmExtId *string `json:"vmExtId,omitempty"`
+	*/VmExtId *string `json:"vmExtId,omitempty"`
 }
 
 func (p *VmRecoveryPoint) MarshalJSON() ([]byte, error) {
@@ -32079,7 +30826,7 @@ func NewVmRecoveryPoint() *VmRecoveryPoint {
 	p := new(VmRecoveryPoint)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRecoveryPoint"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32089,15 +30836,12 @@ func NewVmRecoveryPoint() *VmRecoveryPoint {
 This is a reference to a VM.
 */
 type VmReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmReference) MarshalJSON() ([]byte, error) {
@@ -32174,7 +30918,7 @@ func NewVmReference() *VmReference {
 	p := new(VmReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32184,19 +30928,15 @@ func NewVmReference() *VmReference {
 Specification for BIOS UUID related overrides for VM restore. Currently supports BIOS UUID preservation behavior when restoring a VM.
 */
 type VmRestoreBiosSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BiosSpecItemDiscriminator_ *string `json:"$biosSpecItemDiscriminator,omitempty"`
+	 */BiosSpecItemDiscriminator_ *string `json:"$biosSpecItemDiscriminator,omitempty"`
 	/*
 	  Configuration object that specifies whether to preserve or generate a new BIOS UUID when restoring a VM from a recovery point.
-	*/
-	BiosSpec *OneOfVmRestoreBiosSpecificationBiosSpec `json:"biosSpec,omitempty"`
+	*/BiosSpec *OneOfVmRestoreBiosSpecificationBiosSpec `json:"biosSpec,omitempty"`
 }
 
 func (p *VmRestoreBiosSpecification) MarshalJSON() ([]byte, error) {
@@ -32277,7 +31017,7 @@ func NewVmRestoreBiosSpecification() *VmRestoreBiosSpecification {
 	p := new(VmRestoreBiosSpecification)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreBiosSpecification"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32308,15 +31048,11 @@ func (p *VmRestoreBiosSpecification) SetBiosSpec(v interface{}) error {
 Guest NIC information object containing fields that can be overridden for a given VM NIC when restoring a VM.
 */
 type VmRestoreGuestNicInfoOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	GuestDnsConfigSpec *GuestDnsConfigSpec `json:"guestDnsConfigSpec,omitempty"`
-
-	GuestStaticIpList []GuestStaticIpSpec `json:"guestStaticIpList,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	GuestDnsConfigSpec *GuestDnsConfigSpec    `json:"guestDnsConfigSpec,omitempty"`
+	GuestStaticIpList  []GuestStaticIpSpec    `json:"guestStaticIpList,omitempty"`
 }
 
 func (p *VmRestoreGuestNicInfoOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -32397,7 +31133,7 @@ func NewVmRestoreGuestNicInfoOverrideSpec() *VmRestoreGuestNicInfoOverrideSpec {
 	p := new(VmRestoreGuestNicInfoOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreGuestNicInfoOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32407,15 +31143,12 @@ func NewVmRestoreGuestNicInfoOverrideSpec() *VmRestoreGuestNicInfoOverrideSpec {
 Guest tools parameters to override with. Currently, this is only applicable to VMs with NGT installed.
 */
 type VmRestoreGuestToolsSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If set to true, the VM will be restored with clearing all of the in-guest volume group attachments captured in the VM recovery point. Currently, this is only applicable to VMs with NGT installed.
-	*/
-	ShouldClearInGuestVolumeGroupAttachments *bool `json:"shouldClearInGuestVolumeGroupAttachments,omitempty"`
+	*/ShouldClearInGuestVolumeGroupAttachments *bool `json:"shouldClearInGuestVolumeGroupAttachments,omitempty"`
 }
 
 func (p *VmRestoreGuestToolsSpecification) MarshalJSON() ([]byte, error) {
@@ -32492,7 +31225,7 @@ func NewVmRestoreGuestToolsSpecification() *VmRestoreGuestToolsSpecification {
 	p := new(VmRestoreGuestToolsSpecification)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreGuestToolsSpecification"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldClearInGuestVolumeGroupAttachments = new(bool)
@@ -32505,17 +31238,13 @@ func NewVmRestoreGuestToolsSpecification() *VmRestoreGuestToolsSpecification {
 The IPv4 address configurations containing fields that can be overridden when restoring the VM.
 */
 type VmRestoreIpv4ConfigOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddress *import4.IPv4Address `json:"ipAddress,omitempty"`
+	IpAddress      *import4.IPv4Address   `json:"ipAddress,omitempty"`
 	/*
 	  Secondary IP addresses for the NIC.
-	*/
-	SecondaryIpAddressList []import4.IPv4Address `json:"secondaryIpAddressList,omitempty"`
+	*/SecondaryIpAddressList []import4.IPv4Address `json:"secondaryIpAddressList,omitempty"`
 }
 
 func (p *VmRestoreIpv4ConfigOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -32596,7 +31325,7 @@ func NewVmRestoreIpv4ConfigOverrideSpec() *VmRestoreIpv4ConfigOverrideSpec {
 	p := new(VmRestoreIpv4ConfigOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreIpv4ConfigOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32606,33 +31335,25 @@ func NewVmRestoreIpv4ConfigOverrideSpec() *VmRestoreIpv4ConfigOverrideSpec {
 NIC configuration parameters that can be overridden when restoring the VM.
 */
 type VmRestoreNicConfigOverrideParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	GuestNicInfo *VmRestoreGuestNicInfoOverrideSpec `json:"guestNicInfo,omitempty"`
+	ObjectType_    *string                            `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}             `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}             `json:"$unknownFields,omitempty"`
+	GuestNicInfo   *VmRestoreGuestNicInfoOverrideSpec `json:"guestNicInfo,omitempty"`
 	/*
 
-	 */
-	NicBackingInfoItemDiscriminator_ *string `json:"$nicBackingInfoItemDiscriminator,omitempty"`
+	 */NicBackingInfoItemDiscriminator_ *string `json:"$nicBackingInfoItemDiscriminator,omitempty"`
 	/*
 	  Information about how NIC is associated with a VM.
-	*/
-	NicBackingInfo *OneOfVmRestoreNicConfigOverrideParamsNicBackingInfo `json:"nicBackingInfo,omitempty"`
+	*/NicBackingInfo *OneOfVmRestoreNicConfigOverrideParamsNicBackingInfo `json:"nicBackingInfo,omitempty"`
 	/*
-	  External identifier of the NIC being overridden from the VM Recovery Point. This is not preserved but is only relevant for mapping the NIC being overridden.
-	*/
-	NicExtId *string `json:"nicExtId"`
+	  External identifier of the NIC being overridden from the VM Recovery Point. This is not preserved but is only relevant for mapping the NIC being overridden. (Required)
+	*/NicExtId *string `json:"nicExtId"`
 	/*
 
-	 */
-	NicNetworkInfoItemDiscriminator_ *string `json:"$nicNetworkInfoItemDiscriminator,omitempty"`
+	 */NicNetworkInfoItemDiscriminator_ *string `json:"$nicNetworkInfoItemDiscriminator,omitempty"`
 	/*
 	  Networking information object for a NIC.
-	*/
-	NicNetworkInfo *OneOfVmRestoreNicConfigOverrideParamsNicNetworkInfo `json:"nicNetworkInfo,omitempty"`
+	*/NicNetworkInfo *OneOfVmRestoreNicConfigOverrideParamsNicNetworkInfo `json:"nicNetworkInfo,omitempty"`
 }
 
 func (p *VmRestoreNicConfigOverrideParams) MarshalJSON() ([]byte, error) {
@@ -32736,7 +31457,7 @@ func NewVmRestoreNicConfigOverrideParams() *VmRestoreNicConfigOverrideParams {
 	p := new(VmRestoreNicConfigOverrideParams)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreNicConfigOverrideParams"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32767,19 +31488,15 @@ func (p *VmRestoreNicConfigOverrideParams) SetNicNetworkInfo(v interface{}) erro
 NIC configuration input for the restored VM. If not specified, the NICs in the VM Recovery Point will be restored.
 */
 type VmRestoreNicConfigSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of NIC parameters to override the corresponding NICs captured in the VM Recovery Point. NIC external identifiers are utilized to map the NICs in this list to the NICs from the VM Recovery Point
-	*/
-	NicOverrideList []VmRestoreNicConfigOverrideParams `json:"nicOverrideList,omitempty"`
+	*/NicOverrideList []VmRestoreNicConfigOverrideParams `json:"nicOverrideList,omitempty"`
 	/*
 	  List of NIC UUIDs from the VM Recovery Point to be dropped when restoring the VM.
-	*/
-	NicRemoveList []string `json:"nicRemoveList,omitempty"`
+	*/NicRemoveList []string `json:"nicRemoveList,omitempty"`
 }
 
 func (p *VmRestoreNicConfigSpecification) MarshalJSON() ([]byte, error) {
@@ -32860,7 +31577,7 @@ func NewVmRestoreNicConfigSpecification() *VmRestoreNicConfigSpecification {
 	p := new(VmRestoreNicConfigSpecification)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreNicConfigSpecification"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -32870,15 +31587,12 @@ func NewVmRestoreNicConfigSpecification() *VmRestoreNicConfigSpecification {
 BIOS UUID preservation parameters for VM restore. If specified, it controls whether the BIOS UUID from the recovery point should be preserved.
 */
 type VmRestorePreserveBios struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If true, preserve BIOS UUID from the recovery point; if false or omitted, generate a new BIOS UUID.
-	*/
-	ShouldPreserveBiosUuid *bool `json:"shouldPreserveBiosUuid,omitempty"`
+	*/ShouldPreserveBiosUuid *bool `json:"shouldPreserveBiosUuid,omitempty"`
 }
 
 func (p *VmRestorePreserveBios) MarshalJSON() ([]byte, error) {
@@ -32955,7 +31669,7 @@ func NewVmRestorePreserveBios() *VmRestorePreserveBios {
 	p := new(VmRestorePreserveBios)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestorePreserveBios"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldPreserveBiosUuid = new(bool)
@@ -32968,15 +31682,11 @@ func NewVmRestorePreserveBios() *VmRestorePreserveBios {
 Network information object for a Virtual Ethernet NIC, contains fields that can be overridden when restoring the VM.
 */
 type VmRestoreVirtualEthernetNicNetworkInfoOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4Config *VmRestoreIpv4ConfigOverrideSpec `json:"ipv4Config,omitempty"`
-
-	Subnet *SubnetReference `json:"subnet,omitempty"`
+	ObjectType_    *string                          `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}           `json:"$unknownFields,omitempty"`
+	Ipv4Config     *VmRestoreIpv4ConfigOverrideSpec `json:"ipv4Config,omitempty"`
+	Subnet         *SubnetReference                 `json:"subnet,omitempty"`
 }
 
 func (p *VmRestoreVirtualEthernetNicNetworkInfoOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -33057,7 +31767,7 @@ func NewVmRestoreVirtualEthernetNicNetworkInfoOverrideSpec() *VmRestoreVirtualEt
 	p := new(VmRestoreVirtualEthernetNicNetworkInfoOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreVirtualEthernetNicNetworkInfoOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33067,15 +31777,12 @@ func NewVmRestoreVirtualEthernetNicNetworkInfoOverrideSpec() *VmRestoreVirtualEt
 Defines a Virtual Ethernet NIC, contains fields that can be overridden when restoring the VM.
 */
 type VmRestoreVirtualEthernetNicOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 }
 
 func (p *VmRestoreVirtualEthernetNicOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -33152,7 +31859,7 @@ func NewVmRestoreVirtualEthernetNicOverrideSpec() *VmRestoreVirtualEthernetNicOv
 	p := new(VmRestoreVirtualEthernetNicOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRestoreVirtualEthernetNicOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33162,19 +31869,15 @@ func NewVmRestoreVirtualEthernetNicOverrideSpec() *VmRestoreVirtualEthernetNicOv
 Override specification for the VM configuration when reverting a VM to a specific VM Recovery Point.
 */
 type VmRevertOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether the VM categories should be reverted to the categories captured in the VM Recovery Point.
-	*/
-	ShouldRevertVmCategories *bool `json:"shouldRevertVmCategories,omitempty"`
+	*/ShouldRevertVmCategories *bool `json:"shouldRevertVmCategories,omitempty"`
 	/*
 	  Indicates whether the VM owner should be reverted to the owner captured as part of the VM Recovery Point.
-	*/
-	ShouldRevertVmOwner *bool `json:"shouldRevertVmOwner,omitempty"`
+	*/ShouldRevertVmOwner *bool `json:"shouldRevertVmOwner,omitempty"`
 }
 
 func (p *VmRevertOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -33255,7 +31958,7 @@ func NewVmRevertOverrideSpec() *VmRevertOverrideSpec {
 	p := new(VmRevertOverrideSpec)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmRevertOverrideSpec"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.ShouldRevertVmCategories = new(bool)
@@ -33270,17 +31973,13 @@ func NewVmRevertOverrideSpec() *VmRevertOverrideSpec {
 Reference to an entity from which the VM should be cloned or created.
 */
 type VmSourceReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EntityType *VmSourceReferenceEntityType `json:"entityType,omitempty"`
+	ObjectType_    *string                      `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}       `json:"$unknownFields,omitempty"`
+	EntityType     *VmSourceReferenceEntityType `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of a VM of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmSourceReference) MarshalJSON() ([]byte, error) {
@@ -33361,7 +32060,7 @@ func NewVmSourceReference() *VmSourceReference {
 	p := new(VmSourceReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VmSourceReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33450,19 +32149,15 @@ func (e VmSourceReferenceEntityType) Ref() *VmSourceReferenceEntityType {
 Reference to a disk Recovery Point of a Volume disk.
 */
 type VolumeDiskRecoveryPointReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  An external identifier of the Volume disk Recovery Point. It should be of type UUID.
-	*/
-	DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
+	*/DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier of the Volume Group Recovery Point. It should be of type UUID.
-	*/
-	VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId,omitempty"`
+	*/VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId,omitempty"`
 }
 
 func (p *VolumeDiskRecoveryPointReference) MarshalJSON() ([]byte, error) {
@@ -33543,7 +32238,7 @@ func NewVolumeDiskRecoveryPointReference() *VolumeDiskRecoveryPointReference {
 	p := new(VolumeDiskRecoveryPointReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VolumeDiskRecoveryPointReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33553,19 +32248,15 @@ func NewVolumeDiskRecoveryPointReference() *VolumeDiskRecoveryPointReference {
 Reference to a Volume Disk.
 */
 type VolumeDiskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  An external identifier of the Volume disk. It should be of type UUID.
-	*/
-	DiskExtId *string `json:"diskExtId,omitempty"`
+	*/DiskExtId *string `json:"diskExtId,omitempty"`
 	/*
 	  The external identifier of the Volume Group. It should be of type UUID.
-	*/
-	VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
+	*/VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
 }
 
 func (p *VolumeDiskReference) MarshalJSON() ([]byte, error) {
@@ -33646,7 +32337,7 @@ func NewVolumeDiskReference() *VolumeDiskReference {
 	p := new(VolumeDiskReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VolumeDiskReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33656,20 +32347,15 @@ func NewVolumeDiskReference() *VolumeDiskReference {
 Indicates how the vTPM for the VM should be configured.
 */
 type VtpmConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether the virtual trusted platform module is enabled for the Guest OS or not.
-	*/
-	IsVtpmEnabled *bool `json:"isVtpmEnabled,omitempty"`
+	*/IsVtpmEnabled *bool `json:"isVtpmEnabled,omitempty"`
 	/*
 	  Virtual trusted platform module version.
-	*/
-	Version *string `json:"version,omitempty"`
-
+	*/Version  *string     `json:"version,omitempty"`
 	VtpmDevice *VtpmDevice `json:"vtpmDevice,omitempty"`
 }
 
@@ -33755,7 +32441,7 @@ func NewVtpmConfig() *VtpmConfig {
 	p := new(VtpmConfig)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VtpmConfig"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -33765,17 +32451,13 @@ func NewVtpmConfig() *VtpmConfig {
 A disk for the Virtual trusted platform module.
 */
 type VtpmDevice struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                    *string                         `json:"$objectType,omitempty"`
+	Reserved_                      map[string]interface{}          `json:"$reserved,omitempty"`
+	UnknownFields_                 map[string]interface{}          `json:"$unknownFields,omitempty"`
 	BackingFirmwareDiskStorageInfo *BackingFirmwareDiskStorageInfo `json:"backingFirmwareDiskStorageInfo,omitempty"`
 	/*
 	  A globally unique identifier of a VM disk of type UUID.
-	*/
-	DiskExtId *string `json:"diskExtId,omitempty"`
+	*/DiskExtId *string `json:"diskExtId,omitempty"`
 }
 
 func (p *VtpmDevice) MarshalJSON() ([]byte, error) {
@@ -33856,7 +32538,7 @@ func NewVtpmDevice() *VtpmDevice {
 	p := new(VtpmDevice)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.config.VtpmDevice"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

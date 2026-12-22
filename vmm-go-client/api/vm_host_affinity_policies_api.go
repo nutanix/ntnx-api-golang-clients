@@ -77,7 +77,7 @@ func (api *VmHostAffinityPoliciesServiceApi) CreateVmHostAffinityPolicy(ctx cont
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-host-affinity-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-host-affinity-policies"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *VmHostAffinityPoliciesServiceApi) DeleteVmHostAffinityPolicyById(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *VmHostAffinityPoliciesServiceApi) GetVmHostAffinityPolicyById(ctx con
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -276,7 +276,7 @@ func (api *VmHostAffinityPoliciesServiceApi) ListVmHostAffinityPolicies(ctx cont
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-host-affinity-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-host-affinity-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -350,7 +350,7 @@ func (api *VmHostAffinityPoliciesServiceApi) ListVmHostAffinityPolicyVmComplianc
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-host-affinity-policies/{vmHostAffinityPolicyExtId}/vm-compliance-states"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-host-affinity-policies/{vmHostAffinityPolicyExtId}/vm-compliance-states"
 
 	// verify the required parameter 'vmHostAffinityPolicyExtId' is set
 	if nil == request.VmHostAffinityPolicyExtId {
@@ -423,7 +423,7 @@ func (api *VmHostAffinityPoliciesServiceApi) ReEnforceVmHostAffinityPolicyById(c
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId}/$actions/re-enforce"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId}/$actions/re-enforce"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -490,7 +490,7 @@ func (api *VmHostAffinityPoliciesServiceApi) UpdateVmHostAffinityPolicyById(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

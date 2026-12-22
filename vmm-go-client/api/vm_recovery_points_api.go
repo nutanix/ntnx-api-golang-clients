@@ -77,7 +77,7 @@ func (api *VmRecoveryPointsServiceApi) CreateVmRecoveryPoint(ctx context.Context
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-recovery-points"
+	uri := "/api/vmm/v4.4/ahv/config/vm-recovery-points"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *VmRecoveryPointsServiceApi) DeleteVmRecoveryPointByExtId(ctx context.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-recovery-points/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vm-recovery-points/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *VmRecoveryPointsServiceApi) GetVmRecoveryPointByExtId(ctx context.Con
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-recovery-points/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vm-recovery-points/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *VmRecoveryPointsServiceApi) ListVmRecoveryPoints(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-recovery-points"
+	uri := "/api/vmm/v4.4/ahv/config/vm-recovery-points"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -353,7 +353,7 @@ func (api *VmRecoveryPointsServiceApi) RestoreVmRecoveryPoint(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-recovery-points/{extId}/$actions/restore"
+	uri := "/api/vmm/v4.4/ahv/config/vm-recovery-points/{extId}/$actions/restore"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

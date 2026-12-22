@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -26,22 +26,17 @@ import (
 )
 
 /*
-REST response for all response codes in API path /vmm/v4.3/config/template-placement-policies Post operation
+REST response for all response codes in API path /vmm/v4.4/config/template-placement-policies Post operation
 */
 type CreateTemplatePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *CreateTemplatePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -126,7 +121,7 @@ func NewCreateTemplatePlacementPolicyApiResponse() *CreateTemplatePlacementPolic
 	p := new(CreateTemplatePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.config.CreateTemplatePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -154,22 +149,17 @@ func (p *CreateTemplatePlacementPolicyApiResponse) SetData(v interface{}) error 
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/config/template-placement-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/config/template-placement-policies/{extId} Delete operation
 */
 type DeleteTemplatePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *DeleteTemplatePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -254,7 +244,7 @@ func NewDeleteTemplatePlacementPolicyApiResponse() *DeleteTemplatePlacementPolic
 	p := new(DeleteTemplatePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.config.DeleteTemplatePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -282,22 +272,17 @@ func (p *DeleteTemplatePlacementPolicyApiResponse) SetData(v interface{}) error 
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/config/template-placement-policies/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/config/template-placement-policies/{extId} Get operation
 */
 type GetTemplatePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *GetTemplatePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -382,7 +367,7 @@ func NewGetTemplatePlacementPolicyApiResponse() *GetTemplatePlacementPolicyApiRe
 	p := new(GetTemplatePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.config.GetTemplatePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -410,22 +395,17 @@ func (p *GetTemplatePlacementPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/config/template-placement-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/config/template-placement-policies Get operation
 */
 type ListTemplatePlacementPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTemplatePlacementPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTemplatePlacementPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *ListTemplatePlacementPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -510,7 +490,7 @@ func NewListTemplatePlacementPoliciesApiResponse() *ListTemplatePlacementPolicie
 	p := new(ListTemplatePlacementPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.config.ListTemplatePlacementPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -538,57 +518,42 @@ func (p *ListTemplatePlacementPoliciesApiResponse) SetData(v interface{}) error 
 }
 
 type TemplatePlacementPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ClusterFilter *import4.CategoriesFilter `json:"clusterFilter,omitempty"`
-
-	ContentFilter *import4.CategoriesFilter `json:"contentFilter,omitempty"`
+	ObjectType_    *string                   `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}    `json:"$unknownFields,omitempty"`
+	ClusterFilter  *import4.CategoriesFilter `json:"clusterFilter,omitempty"`
+	ContentFilter  *import4.CategoriesFilter `json:"contentFilter,omitempty"`
 	/*
 	  The time when the placement policy was created.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  External identifier of the user who created the placement policy.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Description of the placement policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the placement policy.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  This readonly attribute is unused.
-	*/
-	Phony *string `json:"phony,omitempty"`
-
+	*/Phony       *string                       `json:"phony,omitempty"`
 	PlacementType *import4.ContentPlacementType `json:"placementType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The time when the placement policy was last updated.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
+	*/UpdateTime *time.Time `json:"updateTime,omitempty"`
 	/*
 	  External identifier of the user who updated the placement policy.
-	*/
-	UpdatedBy *string `json:"updatedBy,omitempty"`
+	*/UpdatedBy *string `json:"updatedBy,omitempty"`
 }
 
 func (p *TemplatePlacementPolicy) MarshalJSON() ([]byte, error) {
@@ -713,29 +678,24 @@ func NewTemplatePlacementPolicy() *TemplatePlacementPolicy {
 	p := new(TemplatePlacementPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.config.TemplatePlacementPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/config/template-placement-policies/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/config/template-placement-policies/{extId} Put operation
 */
 type UpdateTemplatePlacementPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateTemplatePlacementPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *UpdateTemplatePlacementPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -820,7 +780,7 @@ func NewUpdateTemplatePlacementPolicyApiResponse() *UpdateTemplatePlacementPolic
 	p := new(UpdateTemplatePlacementPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.config.UpdateTemplatePlacementPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

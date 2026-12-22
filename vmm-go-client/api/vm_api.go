@@ -78,7 +78,7 @@ func (api *VmServiceApi) AddVmCustomAttributes(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/add-custom-attributes"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/add-custom-attributes"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -150,7 +150,7 @@ func (api *VmServiceApi) AddVmDiskCustomAttributes(ctx context.Context, request 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/add-custom-attributes"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/add-custom-attributes"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -227,7 +227,7 @@ func (api *VmServiceApi) AssignIpById(ctx context.Context, request *import22.Ass
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/assign-ip"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/assign-ip"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -303,7 +303,7 @@ func (api *VmServiceApi) AssignVmOwner(ctx context.Context, request *import22.As
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/assign-owner"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/assign-owner"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -374,7 +374,7 @@ func (api *VmServiceApi) AssociateCategories(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/associate-categories"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/associate-categories"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -445,7 +445,7 @@ func (api *VmServiceApi) CloneVm(ctx context.Context, request *import22.CloneVmR
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/clone"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/clone"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -516,7 +516,7 @@ func (api *VmServiceApi) CreateCdRom(ctx context.Context, request *import22.Crea
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -587,7 +587,7 @@ func (api *VmServiceApi) CreateDisk(ctx context.Context, request *import22.Creat
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -658,7 +658,7 @@ func (api *VmServiceApi) CreateGpu(ctx context.Context, request *import22.Create
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/gpus"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/gpus"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -729,7 +729,7 @@ func (api *VmServiceApi) CreateNic(ctx context.Context, request *import22.Create
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -800,7 +800,7 @@ func (api *VmServiceApi) CreatePcieDevice(ctx context.Context, request *import22
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -871,7 +871,7 @@ func (api *VmServiceApi) CreateSerialPort(ctx context.Context, request *import22
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -941,7 +941,7 @@ func (api *VmServiceApi) CreateVm(ctx context.Context, request *import22.CreateV
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms"
+	uri := "/api/vmm/v4.4/ahv/config/vms"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -1007,7 +1007,7 @@ func (api *VmServiceApi) CrossClusterMigrateVm(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/migrate"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/migrate"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -1082,7 +1082,7 @@ func (api *VmServiceApi) CustomizeGuestVm(ctx context.Context, request *import22
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/customize-guest"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/customize-guest"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -1153,7 +1153,7 @@ func (api *VmServiceApi) DeleteCdRomById(ctx context.Context, request *import22.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1225,7 +1225,7 @@ func (api *VmServiceApi) DeleteDiskById(ctx context.Context, request *import22.D
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1297,7 +1297,7 @@ func (api *VmServiceApi) DeleteGpuById(ctx context.Context, request *import22.De
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/gpus/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/gpus/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1369,7 +1369,7 @@ func (api *VmServiceApi) DeleteNicById(ctx context.Context, request *import22.De
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1441,7 +1441,7 @@ func (api *VmServiceApi) DeletePcieDeviceById(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1513,7 +1513,7 @@ func (api *VmServiceApi) DeleteSerialPortById(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1584,7 +1584,7 @@ func (api *VmServiceApi) DeleteVmById(ctx context.Context, request *import22.Del
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -1651,7 +1651,7 @@ func (api *VmServiceApi) DisableVmCdRomHydration(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/disable-hydration"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/disable-hydration"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1723,7 +1723,7 @@ func (api *VmServiceApi) DisableVmDiskHydration(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/disable-hydration"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/disable-hydration"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1795,7 +1795,7 @@ func (api *VmServiceApi) DisassociateCategories(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/disassociate-categories"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/disassociate-categories"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -1866,7 +1866,7 @@ func (api *VmServiceApi) EjectCdRomById(ctx context.Context, request *import22.E
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/eject"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/eject"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -1938,7 +1938,7 @@ func (api *VmServiceApi) EnableVmCdRomHydration(ctx context.Context, request *im
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/enable-hydration"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/enable-hydration"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2010,7 +2010,7 @@ func (api *VmServiceApi) EnableVmDiskHydration(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/enable-hydration"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/enable-hydration"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2081,7 +2081,7 @@ func (api *VmServiceApi) GenerateConsoleTokenById(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/generate-console-token"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/generate-console-token"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -2148,7 +2148,7 @@ func (api *VmServiceApi) GetCdRomById(ctx context.Context, request *import22.Get
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2220,7 +2220,7 @@ func (api *VmServiceApi) GetDiskById(ctx context.Context, request *import22.GetD
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2292,7 +2292,7 @@ func (api *VmServiceApi) GetGpuById(ctx context.Context, request *import22.GetGp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/gpus/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/gpus/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2363,7 +2363,7 @@ func (api *VmServiceApi) GetGuestToolsById(ctx context.Context, request *import2
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/guest-tools"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/guest-tools"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -2430,7 +2430,7 @@ func (api *VmServiceApi) GetNicById(ctx context.Context, request *import22.GetNi
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2502,7 +2502,7 @@ func (api *VmServiceApi) GetPcieDeviceById(ctx context.Context, request *import2
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2574,7 +2574,7 @@ func (api *VmServiceApi) GetSerialPortById(ctx context.Context, request *import2
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2645,7 +2645,7 @@ func (api *VmServiceApi) GetVmById(ctx context.Context, request *import22.GetVmB
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -2713,7 +2713,7 @@ func (api *VmServiceApi) InsertCdRomById(ctx context.Context, request *import22.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/insert"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms/{extId}/$actions/insert"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -2789,7 +2789,7 @@ func (api *VmServiceApi) InsertVmGuestTools(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/insert-iso"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/insert-iso"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -2860,7 +2860,7 @@ func (api *VmServiceApi) InstallVmGuestTools(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/install"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/install"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -2932,7 +2932,7 @@ func (api *VmServiceApi) ListCdRomsByVmId(ctx context.Context, request *import22
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/cd-roms"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/cd-roms"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -3007,7 +3007,7 @@ func (api *VmServiceApi) ListDisksByVmId(ctx context.Context, request *import22.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -3083,7 +3083,7 @@ func (api *VmServiceApi) ListGpusByVmId(ctx context.Context, request *import22.L
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/gpus"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/gpus"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -3162,7 +3162,7 @@ func (api *VmServiceApi) ListNicsByVmId(ctx context.Context, request *import22.L
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -3240,7 +3240,7 @@ func (api *VmServiceApi) ListPcieDevicesByVmId(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/pcie-devices"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/pcie-devices"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -3315,7 +3315,7 @@ func (api *VmServiceApi) ListSerialPortsByVmId(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -3392,7 +3392,7 @@ func (api *VmServiceApi) ListVms(ctx context.Context, request *import22.ListVmsR
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms"
+	uri := "/api/vmm/v4.4/ahv/config/vms"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -3469,7 +3469,7 @@ func (api *VmServiceApi) MigrateNicById(ctx context.Context, request *import22.M
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/migrate"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/migrate"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -3545,7 +3545,7 @@ func (api *VmServiceApi) MigrateVmDisks(ctx context.Context, request *import22.M
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/migrate-vm-disks"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/migrate-vm-disks"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -3616,7 +3616,7 @@ func (api *VmServiceApi) MigrateVmToHost(ctx context.Context, request *import22.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/migrate-to-host"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/migrate-to-host"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -3686,7 +3686,7 @@ func (api *VmServiceApi) PowerCycleVm(ctx context.Context, request *import22.Pow
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/power-cycle"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/power-cycle"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -3752,7 +3752,7 @@ func (api *VmServiceApi) PowerOffVm(ctx context.Context, request *import22.Power
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/power-off"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/power-off"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -3818,7 +3818,7 @@ func (api *VmServiceApi) PowerOnVm(ctx context.Context, request *import22.PowerO
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/power-on"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/power-on"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -3885,7 +3885,7 @@ func (api *VmServiceApi) RebootGuestVm(ctx context.Context, request *import22.Re
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/guest-reboot"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/guest-reboot"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -3955,7 +3955,7 @@ func (api *VmServiceApi) RebootVm(ctx context.Context, request *import22.RebootV
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/reboot"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/reboot"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4022,7 +4022,7 @@ func (api *VmServiceApi) ReleaseIpById(ctx context.Context, request *import22.Re
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/release-ip"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}/$actions/release-ip"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -4094,7 +4094,7 @@ func (api *VmServiceApi) RemoveVmCustomAttributes(ctx context.Context, request *
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/remove-custom-attributes"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/remove-custom-attributes"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4166,7 +4166,7 @@ func (api *VmServiceApi) RemoveVmDiskCustomAttributes(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/remove-custom-attributes"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}/$actions/remove-custom-attributes"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -4241,7 +4241,7 @@ func (api *VmServiceApi) ResetVm(ctx context.Context, request *import22.ResetVmR
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/reset"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/reset"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4308,7 +4308,7 @@ func (api *VmServiceApi) RevertVm(ctx context.Context, request *import22.RevertV
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/revert"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/revert"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4379,7 +4379,7 @@ func (api *VmServiceApi) ShutdownGuestVm(ctx context.Context, request *import22.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/guest-shutdown"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/guest-shutdown"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4449,7 +4449,7 @@ func (api *VmServiceApi) ShutdownVm(ctx context.Context, request *import22.Shutd
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/shutdown"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/shutdown"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4516,7 +4516,7 @@ func (api *VmServiceApi) TransferFilesToGuest(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/$actions/transfer-files-to-guest"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/$actions/transfer-files-to-guest"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4586,7 +4586,7 @@ func (api *VmServiceApi) UninstallVmGuestTools(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/uninstall"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/uninstall"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4654,7 +4654,7 @@ func (api *VmServiceApi) UpdateDiskById(ctx context.Context, request *import22.U
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/disks/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/disks/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -4730,7 +4730,7 @@ func (api *VmServiceApi) UpdateGuestToolsById(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/guest-tools"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/guest-tools"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -4802,7 +4802,7 @@ func (api *VmServiceApi) UpdateNicById(ctx context.Context, request *import22.Up
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/nics/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/nics/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -4879,7 +4879,7 @@ func (api *VmServiceApi) UpdateSerialPortById(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{vmExtId}/serial-ports/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{vmExtId}/serial-ports/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -4955,7 +4955,7 @@ func (api *VmServiceApi) UpdateVmById(ctx context.Context, request *import22.Upd
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -5026,7 +5026,7 @@ func (api *VmServiceApi) UpgradeVmGuestTools(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vms/{extId}/guest-tools/$actions/upgrade"
+	uri := "/api/vmm/v4.4/ahv/config/vms/{extId}/guest-tools/$actions/upgrade"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

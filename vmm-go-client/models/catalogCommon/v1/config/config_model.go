@@ -1,7 +1,7 @@
 /*
  * Generated file models/catalogCommon/v1/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -27,16 +27,13 @@ import (
 Category-based entity filter.
 */
 type CategoriesFilter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Filter to match entities based on the provided categories.
-	*/
-	CategoryExtIds []string `json:"categoryExtIds"`
-
+	  Filter to match entities based on the provided categories. (Required)
+	*/CategoryExtIds []string `json:"categoryExtIds"`
+	// (Required)
 	Type *CategoriesMatchType `json:"type"`
 }
 
@@ -216,53 +213,39 @@ func (e CategoriesMatchType) Ref() *CategoriesMatchType {
 Placement policy model.
 */
 type CommonPlacementPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ClusterFilter *CategoriesFilter `json:"clusterFilter,omitempty"`
-
-	ContentFilter *CategoriesFilter `json:"contentFilter,omitempty"`
+	ClusterFilter  *CategoriesFilter      `json:"clusterFilter,omitempty"`
+	ContentFilter  *CategoriesFilter      `json:"contentFilter,omitempty"`
 	/*
 	  The time when the placement policy was created.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  External identifier of the user who created the placement policy.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Description of the placement policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the placement policy.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name        *string               `json:"name,omitempty"`
 	PlacementType *ContentPlacementType `json:"placementType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The time when the placement policy was last updated.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
+	*/UpdateTime *time.Time `json:"updateTime,omitempty"`
 	/*
 	  External identifier of the user who updated the placement policy.
-	*/
-	UpdatedBy *string `json:"updatedBy,omitempty"`
+	*/UpdatedBy *string `json:"updatedBy,omitempty"`
 }
 
 func (p *CommonPlacementPolicy) MarshalJSON() ([]byte, error) {

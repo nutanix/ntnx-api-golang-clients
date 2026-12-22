@@ -77,7 +77,7 @@ func (api *VmStartupPoliciesServiceApi) CreateVmStartupPolicy(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *VmStartupPoliciesServiceApi) DeleteVmStartupPolicyById(ctx context.Co
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *VmStartupPoliciesServiceApi) GetVmStartupPolicyById(ctx context.Conte
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -274,7 +274,7 @@ func (api *VmStartupPoliciesServiceApi) GetVmStartupPolicyDependencyConflictById
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{extId}"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -346,7 +346,7 @@ func (api *VmStartupPoliciesServiceApi) GetVmStartupPolicyStartConditionConflict
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{extId}"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -420,7 +420,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicies(ctx context.Contex
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -495,7 +495,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicyDependencyConflictDep
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependee-vms"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependee-vms"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -576,7 +576,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicyDependencyConflictDep
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependent-vms"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependent-vms"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -656,7 +656,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicyDependencyConflicts(c
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -732,7 +732,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicyStartConditionConflic
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependee-vms"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependee-vms"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -813,7 +813,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicyStartConditionConflic
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependent-vms"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependent-vms"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -893,7 +893,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicyStartConditionConflic
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -968,7 +968,7 @@ func (api *VmStartupPoliciesServiceApi) ListVmStartupPolicyVmComplianceStates(ct
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/vm-compliance-states"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/vm-compliance-states"
 
 	// verify the required parameter 'vmStartupPolicyExtId' is set
 	if nil == request.VmStartupPolicyExtId {
@@ -1042,7 +1042,7 @@ func (api *VmStartupPoliciesServiceApi) UpdateVmStartupPolicyById(ctx context.Co
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-startup-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-startup-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

@@ -77,7 +77,7 @@ func (api *TemplatePlacementPoliciesServiceApi) CreateTemplatePlacementPolicy(ct
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/config/template-placement-policies"
+	uri := "/api/vmm/v4.4/config/template-placement-policies"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *TemplatePlacementPoliciesServiceApi) DeleteTemplatePlacementPolicyByI
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/config/template-placement-policies/{extId}"
+	uri := "/api/vmm/v4.4/config/template-placement-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *TemplatePlacementPoliciesServiceApi) GetTemplatePlacementPolicyById(c
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/config/template-placement-policies/{extId}"
+	uri := "/api/vmm/v4.4/config/template-placement-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -277,7 +277,7 @@ func (api *TemplatePlacementPoliciesServiceApi) ListTemplatePlacementPolicies(ct
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/config/template-placement-policies"
+	uri := "/api/vmm/v4.4/config/template-placement-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -353,7 +353,7 @@ func (api *TemplatePlacementPoliciesServiceApi) UpdateTemplatePlacementPolicyByI
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/config/template-placement-policies/{extId}"
+	uri := "/api/vmm/v4.4/config/template-placement-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

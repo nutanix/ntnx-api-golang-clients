@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/esxi/stats/stats_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -24,22 +24,17 @@ import (
 )
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/stats/vms/{vmExtId}/disks/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/esxi/stats/vms/{vmExtId}/disks/{extId} Get operation
 */
 type GetDiskStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDiskStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDiskStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetDiskStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -124,7 +119,7 @@ func NewGetDiskStatsApiResponse() *GetDiskStatsApiResponse {
 	p := new(GetDiskStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.GetDiskStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -152,22 +147,17 @@ func (p *GetDiskStatsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/stats/vms/{vmExtId}/nics/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/esxi/stats/vms/{vmExtId}/nics/{extId} Get operation
 */
 type GetNicStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNicStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNicStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *GetNicStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -252,7 +242,7 @@ func NewGetNicStatsApiResponse() *GetNicStatsApiResponse {
 	p := new(GetNicStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.GetNicStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -280,22 +270,17 @@ func (p *GetNicStatsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/stats/vms/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/esxi/stats/vms/{extId} Get operation
 */
 type GetVmStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetVmStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -380,7 +365,7 @@ func NewGetVmStatsApiResponse() *GetVmStatsApiResponse {
 	p := new(GetVmStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.GetVmStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -408,22 +393,17 @@ func (p *GetVmStatsApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/esxi/stats/vms Get operation
+REST response for all response codes in API path /vmm/v4.4/esxi/stats/vms Get operation
 */
 type ListVmStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -508,7 +488,7 @@ func NewListVmStatsApiResponse() *ListVmStatsApiResponse {
 	p := new(ListVmStatsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.ListVmStatsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -539,31 +519,24 @@ func (p *ListVmStatsApiResponse) SetData(v interface{}) error {
 A collection of VM disk stats.
 */
 type VmDiskStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Stats []VmDiskStatsTuple `json:"stats,omitempty"`
+	*/Stats []VmDiskStatsTuple `json:"stats,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The VM external ID associated with the VM Disk stats.
-	*/
-	VmExtId *string `json:"vmExtId,omitempty"`
+	*/VmExtId *string `json:"vmExtId,omitempty"`
 }
 
 func (p *VmDiskStats) MarshalJSON() ([]byte, error) {
@@ -656,7 +629,7 @@ func NewVmDiskStats() *VmDiskStats {
 	p := new(VmDiskStats)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmDiskStats"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -666,115 +639,87 @@ func NewVmDiskStats() *VmDiskStats {
 A collection of VM disk stats.
 */
 type VmDiskStatsTuple struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The VM disk controller average I/O latency in microseconds.
-	*/
-	ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
+	*/ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
 	/*
 	  The VM disk controller average read I/O latency in microseconds.
-	*/
-	ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
+	*/ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
 	/*
 	  The VM disk controller average read I/O size in kilobytes.
-	*/
-	ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
+	*/ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller average write I/O latency in microseconds.
-	*/
-	ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
+	*/ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
 	/*
 	  The VM disk controller average write I/O size in kilobytes.
-	*/
-	ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
+	*/ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller number of I/O bandwidth in kilobytes per second.
-	*/
-	ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
+	*/ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
 	/*
 	  The VM disk controller number of I/O.
-	*/
-	ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
+	*/ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
 	/*
 	  The VM disk controller number of I/O operations per second.
-	*/
-	ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
+	*/ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
 	/*
 	  The VM disk controller number of read I/O.
-	*/
-	ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
+	*/ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
 	/*
 	  The VM disk controller number of read I/O operations per second.
-	*/
-	ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
+	*/ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
 	/*
 	  The VM disk controller number of sequential I/O.
-	*/
-	ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
+	*/ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
 	/*
 	  The VM disk controller number of write I/O.
-	*/
-	ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
+	*/ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
 	/*
 	  The VM disk controller number of write I/O operations per second.
-	*/
-	ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
+	*/ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
 	/*
 	  The VM disk controller percentage of random I/O in parts per million.
-	*/
-	ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
+	*/ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
 	/*
 	  The VM disk controller number of read I/O bandwidth in kilobytes per second.
-	*/
-	ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
+	*/ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
 	/*
 	  The VM disk controller percentage of read I/O in parts per million.
-	*/
-	ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
+	*/ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
 	/*
 	  The VM disk controller percentage of sequential I/O in parts per million.
-	*/
-	ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
+	*/ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
 	/*
 	  The VM disk controller timespan in microseconds.
-	*/
-	ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
+	*/ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
 	/*
 	  The VM disk controller total I/O size in kilobytes.
-	*/
-	ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
+	*/ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller total I/O time in microseconds.
-	*/
-	ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
+	*/ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
 	/*
 	  The VM disk controller total read I/O size in kilobytes.
-	*/
-	ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
+	*/ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller total read I/O time in microseconds.
-	*/
-	ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
+	*/ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
 	/*
 	  The VM disk controller user bytes.
-	*/
-	ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
 	/*
 	  The VM disk controller write I/O bandwidth in kilobytes per second.
-	*/
-	ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
+	*/ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
 	/*
 	  The VM disk controller percentage of write I/O in parts per million.
-	*/
-	ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
+	*/ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *VmDiskStatsTuple) MarshalJSON() ([]byte, error) {
@@ -951,122 +896,94 @@ func NewVmDiskStatsTuple() *VmDiskStatsTuple {
 	p := new(VmDiskStatsTuple)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmDiskStatsTuple"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type VmDiskStatsTupleProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The VM disk controller average I/O latency in microseconds.
-	*/
-	ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
+	*/ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
 	/*
 	  The VM disk controller average read I/O latency in microseconds.
-	*/
-	ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
+	*/ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
 	/*
 	  The VM disk controller average read I/O size in kilobytes.
-	*/
-	ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
+	*/ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller average write I/O latency in microseconds.
-	*/
-	ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
+	*/ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
 	/*
 	  The VM disk controller average write I/O size in kilobytes.
-	*/
-	ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
+	*/ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller number of I/O bandwidth in kilobytes per second.
-	*/
-	ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
+	*/ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
 	/*
 	  The VM disk controller number of I/O.
-	*/
-	ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
+	*/ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
 	/*
 	  The VM disk controller number of I/O operations per second.
-	*/
-	ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
+	*/ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
 	/*
 	  The VM disk controller number of read I/O.
-	*/
-	ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
+	*/ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
 	/*
 	  The VM disk controller number of read I/O operations per second.
-	*/
-	ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
+	*/ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
 	/*
 	  The VM disk controller number of sequential I/O.
-	*/
-	ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
+	*/ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
 	/*
 	  The VM disk controller number of write I/O.
-	*/
-	ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
+	*/ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
 	/*
 	  The VM disk controller number of write I/O operations per second.
-	*/
-	ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
+	*/ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
 	/*
 	  The VM disk controller percentage of random I/O in parts per million.
-	*/
-	ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
+	*/ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
 	/*
 	  The VM disk controller number of read I/O bandwidth in kilobytes per second.
-	*/
-	ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
+	*/ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
 	/*
 	  The VM disk controller percentage of read I/O in parts per million.
-	*/
-	ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
+	*/ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
 	/*
 	  The VM disk controller percentage of sequential I/O in parts per million.
-	*/
-	ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
+	*/ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
 	/*
 	  The VM disk controller timespan in microseconds.
-	*/
-	ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
+	*/ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
 	/*
 	  The VM disk controller total I/O size in kilobytes.
-	*/
-	ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
+	*/ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller total I/O time in microseconds.
-	*/
-	ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
+	*/ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
 	/*
 	  The VM disk controller total read I/O size in kilobytes.
-	*/
-	ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
+	*/ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
 	/*
 	  The VM disk controller total read I/O time in microseconds.
-	*/
-	ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
+	*/ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
 	/*
 	  The VM disk controller user bytes.
-	*/
-	ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
 	/*
 	  The VM disk controller write I/O bandwidth in kilobytes per second.
-	*/
-	ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
+	*/ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
 	/*
 	  The VM disk controller percentage of write I/O in parts per million.
-	*/
-	ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
+	*/ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *VmDiskStatsTupleProjection) MarshalJSON() ([]byte, error) {
@@ -1243,7 +1160,7 @@ func NewVmDiskStatsTupleProjection() *VmDiskStatsTupleProjection {
 	p := new(VmDiskStatsTupleProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmDiskStatsTupleProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1253,31 +1170,24 @@ func NewVmDiskStatsTupleProjection() *VmDiskStatsTupleProjection {
 A collection of VM NIC stats.
 */
 type VmNicStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Stats []VmNicStatsTuple `json:"stats,omitempty"`
+	*/Stats []VmNicStatsTuple `json:"stats,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The VM external ID associated with the VM NIC stats.
-	*/
-	VmExtId *string `json:"vmExtId,omitempty"`
+	*/VmExtId *string `json:"vmExtId,omitempty"`
 }
 
 func (p *VmNicStats) MarshalJSON() ([]byte, error) {
@@ -1370,7 +1280,7 @@ func NewVmNicStats() *VmNicStats {
 	p := new(VmNicStats)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmNicStats"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1380,23 +1290,18 @@ func NewVmNicStats() *VmNicStats {
 A collection of VM NIC stats.
 */
 type VmNicStatsTuple struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The VM NIC number of dropped received packets.
-	*/
-	NetworkDroppedReceivedPackets *int64 `json:"networkDroppedReceivedPackets,omitempty"`
+	*/NetworkDroppedReceivedPackets *int64 `json:"networkDroppedReceivedPackets,omitempty"`
 	/*
 	  The VM NIC number of dropped transmitted packets.
-	*/
-	NetworkDroppedTransmittedPackets *int64 `json:"networkDroppedTransmittedPackets,omitempty"`
+	*/NetworkDroppedTransmittedPackets *int64 `json:"networkDroppedTransmittedPackets,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *VmNicStatsTuple) MarshalJSON() ([]byte, error) {
@@ -1481,30 +1386,25 @@ func NewVmNicStatsTuple() *VmNicStatsTuple {
 	p := new(VmNicStatsTuple)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmNicStatsTuple"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type VmNicStatsTupleProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The VM NIC number of dropped received packets.
-	*/
-	NetworkDroppedReceivedPackets *int64 `json:"networkDroppedReceivedPackets,omitempty"`
+	*/NetworkDroppedReceivedPackets *int64 `json:"networkDroppedReceivedPackets,omitempty"`
 	/*
 	  The VM NIC number of dropped transmitted packets.
-	*/
-	NetworkDroppedTransmittedPackets *int64 `json:"networkDroppedTransmittedPackets,omitempty"`
+	*/NetworkDroppedTransmittedPackets *int64 `json:"networkDroppedTransmittedPackets,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *VmNicStatsTupleProjection) MarshalJSON() ([]byte, error) {
@@ -1589,7 +1489,7 @@ func NewVmNicStatsTupleProjection() *VmNicStatsTupleProjection {
 	p := new(VmNicStatsTupleProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmNicStatsTupleProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1599,27 +1499,21 @@ func NewVmNicStatsTupleProjection() *VmNicStatsTupleProjection {
 A collection of VM stats.
 */
 type VmStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Stats []VmStatsTuple `json:"stats,omitempty"`
+	*/Stats []VmStatsTuple `json:"stats,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VmStats) MarshalJSON() ([]byte, error) {
@@ -1708,7 +1602,7 @@ func NewVmStats() *VmStats {
 	p := new(VmStats)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmStats"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1718,227 +1612,171 @@ func NewVmStats() *VmStats {
 A collection of VM stats.
 */
 type VmStatsTuple struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The VM NCC health check score.
-	*/
-	CheckScore *int64 `json:"checkScore,omitempty"`
+	*/CheckScore *int64 `json:"checkScore,omitempty"`
 	/*
 	  The UUID of the cluster on which the VM resides.
-	*/
-	Cluster *string `json:"cluster,omitempty"`
+	*/Cluster *string `json:"cluster,omitempty"`
 	/*
 	  The VM controller average I/O latency in microseconds.
-	*/
-	ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
+	*/ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
 	/*
 	  The VM controller average read I/O latency in microseconds.
-	*/
-	ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
+	*/ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
 	/*
 	  The VM controller average read I/O size in kilobytes.
-	*/
-	ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
+	*/ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
 	/*
 	  The VM controller average write I/O latency in microseconds.
-	*/
-	ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
+	*/ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
 	/*
 	  The VM controller average write I/O size in kilobytes.
-	*/
-	ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
+	*/ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
 	/*
 	  The VM controller I/O bandwidth in kilobytes per second.
-	*/
-	ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
+	*/ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
 	/*
 	  The VM controller number of I/O requests.
-	*/
-	ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
+	*/ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
 	/*
 	  The VM controller number of I/O operations per second.
-	*/
-	ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
+	*/ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
 	/*
 	  The VM controller number of random I/O.
-	*/
-	ControllerNumRandomIo *int64 `json:"controllerNumRandomIo,omitempty"`
+	*/ControllerNumRandomIo *int64 `json:"controllerNumRandomIo,omitempty"`
 	/*
 	  The VM controller number of read I/O.
-	*/
-	ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
+	*/ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
 	/*
 	  The VM controller number of read I/O operations per second.
-	*/
-	ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
+	*/ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
 	/*
 	  The VM controller number of sequential I/Os.
-	*/
-	ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
+	*/ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
 	/*
 	  The VM controller number of write I/O.
-	*/
-	ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
+	*/ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
 	/*
 	  The VM controller number of write I/O operations per second.
-	*/
-	ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
+	*/ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
 	/*
 	  The VM controller number of random I/O PPM.
-	*/
-	ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
+	*/ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
 	/*
 	  The VM controller number of read I/O bandwidth in kilobytes per second.
-	*/
-	ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
+	*/ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
 	/*
 	  The VM controller number of read I/O PPM.
-	*/
-	ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
+	*/ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
 	/*
 	  The VM controller number of sequential I/O PPM.
-	*/
-	ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
+	*/ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
 	/*
 	  The VM controller total usage on SSD tier for the VM.
-	*/
-	ControllerStorageTierSsdUsageBytes *int64 `json:"controllerStorageTierSsdUsageBytes,omitempty"`
+	*/ControllerStorageTierSsdUsageBytes *int64 `json:"controllerStorageTierSsdUsageBytes,omitempty"`
 	/*
 	  The VM controller timespan in microseconds.
-	*/
-	ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
+	*/ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
 	/*
 	  The VM controller number of total I/O size in kilobytes.
-	*/
-	ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
+	*/ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
 	/*
 	  The VM controller number of total I/O time in microseconds.
-	*/
-	ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
+	*/ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
 	/*
 	  The VM controller number of total read I/O size in kilobytes.
-	*/
-	ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
+	*/ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
 	/*
 	  The VM controller number of total read I/O time in microseconds.
-	*/
-	ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
+	*/ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
 	/*
 	  The VM controller number of total transformed usage in bytes.
-	*/
-	ControllerTotalTransformedUsageBytes *int64 `json:"controllerTotalTransformedUsageBytes,omitempty"`
+	*/ControllerTotalTransformedUsageBytes *int64 `json:"controllerTotalTransformedUsageBytes,omitempty"`
 	/*
 	  The VM controller user bytes.
-	*/
-	ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
 	/*
 	  The VM controller write I/O bandwidth in kilobytes per second.
-	*/
-	ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
+	*/ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
 	/*
 	  The VM controller percentage of write I/O in parts per million.
-	*/
-	ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
+	*/ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
 	/*
 	  The average I/O latency of the VM in microseconds
-	*/
-	HypervisorAvgIoLatencyMicros *int64 `json:"hypervisorAvgIoLatencyMicros,omitempty"`
+	*/HypervisorAvgIoLatencyMicros *int64 `json:"hypervisorAvgIoLatencyMicros,omitempty"`
 	/*
 	  Percentage of time that the VM was ready, but could not get scheduled to run.
-	*/
-	HypervisorCpuReadyTimePpm *int64 `json:"hypervisorCpuReadyTimePpm,omitempty"`
+	*/HypervisorCpuReadyTimePpm *int64 `json:"hypervisorCpuReadyTimePpm,omitempty"`
 	/*
 	  The CPU usage of the VM in parts per million.
-	*/
-	HypervisorCpuUsagePpm *int64 `json:"hypervisorCpuUsagePpm,omitempty"`
+	*/HypervisorCpuUsagePpm *int64 `json:"hypervisorCpuUsagePpm,omitempty"`
 	/*
 	  The I/O bandwidth of the VM in kilobytes per second.
-	*/
-	HypervisorIoBandwidthKbps *int64 `json:"hypervisorIoBandwidthKbps,omitempty"`
+	*/HypervisorIoBandwidthKbps *int64 `json:"hypervisorIoBandwidthKbps,omitempty"`
 	/*
 	  Consolidated guest memory usage in percentage.
-	*/
-	HypervisorMemoryUsagePpm *int64 `json:"hypervisorMemoryUsagePpm,omitempty"`
+	*/HypervisorMemoryUsagePpm *int64 `json:"hypervisorMemoryUsagePpm,omitempty"`
 	/*
 	  The number of I/O by the VM.
-	*/
-	HypervisorNumIo *int64 `json:"hypervisorNumIo,omitempty"`
+	*/HypervisorNumIo *int64 `json:"hypervisorNumIo,omitempty"`
 	/*
 	  The number of I/O operations by the VM per second.
-	*/
-	HypervisorNumIops *int64 `json:"hypervisorNumIops,omitempty"`
+	*/HypervisorNumIops *int64 `json:"hypervisorNumIops,omitempty"`
 	/*
 	  The number of read I/O operations by the VM.
-	*/
-	HypervisorNumReadIo *int64 `json:"hypervisorNumReadIo,omitempty"`
+	*/HypervisorNumReadIo *int64 `json:"hypervisorNumReadIo,omitempty"`
 	/*
 	  The number of read I/O operations by the VM per second.
-	*/
-	HypervisorNumReadIops *int64 `json:"hypervisorNumReadIops,omitempty"`
+	*/HypervisorNumReadIops *int64 `json:"hypervisorNumReadIops,omitempty"`
 	/*
 	  The number of bytes received by the VM.
-	*/
-	HypervisorNumReceivedBytes *int64 `json:"hypervisorNumReceivedBytes,omitempty"`
+	*/HypervisorNumReceivedBytes *int64 `json:"hypervisorNumReceivedBytes,omitempty"`
 	/*
 	  The number of bytes transmitted by the VM.
-	*/
-	HypervisorNumTransmittedBytes *int64 `json:"hypervisorNumTransmittedBytes,omitempty"`
+	*/HypervisorNumTransmittedBytes *int64 `json:"hypervisorNumTransmittedBytes,omitempty"`
 	/*
 	  The number of write I/O by the VM.
-	*/
-	HypervisorNumWriteIo *int64 `json:"hypervisorNumWriteIo,omitempty"`
+	*/HypervisorNumWriteIo *int64 `json:"hypervisorNumWriteIo,omitempty"`
 	/*
 	  The number of write I/O operations by the VM per second.
-	*/
-	HypervisorNumWriteIops *int64 `json:"hypervisorNumWriteIops,omitempty"`
+	*/HypervisorNumWriteIops *int64 `json:"hypervisorNumWriteIops,omitempty"`
 	/*
 	  The number of read I/O bandwidth of the VM in kilobytes per second.
-	*/
-	HypervisorReadIoBandwidthKbps *int64 `json:"hypervisorReadIoBandwidthKbps,omitempty"`
+	*/HypervisorReadIoBandwidthKbps *int64 `json:"hypervisorReadIoBandwidthKbps,omitempty"`
 	/*
 	  The swap in rate of the VM in kilobytes per second.
-	*/
-	HypervisorSwapInRateKbps *int64 `json:"hypervisorSwapInRateKbps,omitempty"`
+	*/HypervisorSwapInRateKbps *int64 `json:"hypervisorSwapInRateKbps,omitempty"`
 	/*
 	  The swap out rate of the VM in kilobytes per second.
-	*/
-	HypervisorSwapOutRateKbps *int64 `json:"hypervisorSwapOutRateKbps,omitempty"`
+	*/HypervisorSwapOutRateKbps *int64 `json:"hypervisorSwapOutRateKbps,omitempty"`
 	/*
 	  The timespan of the VM in microseconds.
-	*/
-	HypervisorTimespanMicros *int64 `json:"hypervisorTimespanMicros,omitempty"`
+	*/HypervisorTimespanMicros *int64 `json:"hypervisorTimespanMicros,omitempty"`
 	/*
 	  The total I/O size of the VM in kilobytes.
-	*/
-	HypervisorTotalIoSizeKb *int64 `json:"hypervisorTotalIoSizeKb,omitempty"`
+	*/HypervisorTotalIoSizeKb *int64 `json:"hypervisorTotalIoSizeKb,omitempty"`
 	/*
 	  The total I/O time of the VM in microseconds.
-	*/
-	HypervisorTotalIoTimeMicros *int64 `json:"hypervisorTotalIoTimeMicros,omitempty"`
+	*/HypervisorTotalIoTimeMicros *int64 `json:"hypervisorTotalIoTimeMicros,omitempty"`
 	/*
 	  The total read I/O size of the VM in kilobytes.
-	*/
-	HypervisorTotalReadIoSizeKb *int64 `json:"hypervisorTotalReadIoSizeKb,omitempty"`
+	*/HypervisorTotalReadIoSizeKb *int64 `json:"hypervisorTotalReadIoSizeKb,omitempty"`
 	/*
 	  Hypervisor type of the VM.
-	*/
-	HypervisorType *string `json:"hypervisorType,omitempty"`
+	*/HypervisorType *string `json:"hypervisorType,omitempty"`
 	/*
 	  The write I/O bandwidth of the VM in kilobytes per second.
-	*/
-	HypervisorWriteIoBandwidthKbps *int64 `json:"hypervisorWriteIoBandwidthKbps,omitempty"`
+	*/HypervisorWriteIoBandwidthKbps *int64 `json:"hypervisorWriteIoBandwidthKbps,omitempty"`
 	/*
 	  The VM memory usage in PPM.
-	*/
-	MemoryUsagePpm *int64 `json:"memoryUsagePpm,omitempty"`
+	*/MemoryUsagePpm *int64 `json:"memoryUsagePpm,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *VmStatsTuple) MarshalJSON() ([]byte, error) {
@@ -2227,234 +2065,178 @@ func NewVmStatsTuple() *VmStatsTuple {
 	p := new(VmStatsTuple)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmStatsTuple"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 type VmStatsTupleProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The VM NCC health check score.
-	*/
-	CheckScore *int64 `json:"checkScore,omitempty"`
+	*/CheckScore *int64 `json:"checkScore,omitempty"`
 	/*
 	  The UUID of the cluster on which the VM resides.
-	*/
-	Cluster *string `json:"cluster,omitempty"`
+	*/Cluster *string `json:"cluster,omitempty"`
 	/*
 	  The VM controller average I/O latency in microseconds.
-	*/
-	ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
+	*/ControllerAvgIoLatencyMicros *int64 `json:"controllerAvgIoLatencyMicros,omitempty"`
 	/*
 	  The VM controller average read I/O latency in microseconds.
-	*/
-	ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
+	*/ControllerAvgReadIoLatencyMicros *int64 `json:"controllerAvgReadIoLatencyMicros,omitempty"`
 	/*
 	  The VM controller average read I/O size in kilobytes.
-	*/
-	ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
+	*/ControllerAvgReadIoSizeKb *int64 `json:"controllerAvgReadIoSizeKb,omitempty"`
 	/*
 	  The VM controller average write I/O latency in microseconds.
-	*/
-	ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
+	*/ControllerAvgWriteIoLatencyMicros *int64 `json:"controllerAvgWriteIoLatencyMicros,omitempty"`
 	/*
 	  The VM controller average write I/O size in kilobytes.
-	*/
-	ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
+	*/ControllerAvgWriteIoSizeKb *int64 `json:"controllerAvgWriteIoSizeKb,omitempty"`
 	/*
 	  The VM controller I/O bandwidth in kilobytes per second.
-	*/
-	ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
+	*/ControllerIoBandwidthKbps *int64 `json:"controllerIoBandwidthKbps,omitempty"`
 	/*
 	  The VM controller number of I/O requests.
-	*/
-	ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
+	*/ControllerNumIo *int64 `json:"controllerNumIo,omitempty"`
 	/*
 	  The VM controller number of I/O operations per second.
-	*/
-	ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
+	*/ControllerNumIops *int64 `json:"controllerNumIops,omitempty"`
 	/*
 	  The VM controller number of random I/O.
-	*/
-	ControllerNumRandomIo *int64 `json:"controllerNumRandomIo,omitempty"`
+	*/ControllerNumRandomIo *int64 `json:"controllerNumRandomIo,omitempty"`
 	/*
 	  The VM controller number of read I/O.
-	*/
-	ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
+	*/ControllerNumReadIo *int64 `json:"controllerNumReadIo,omitempty"`
 	/*
 	  The VM controller number of read I/O operations per second.
-	*/
-	ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
+	*/ControllerNumReadIops *int64 `json:"controllerNumReadIops,omitempty"`
 	/*
 	  The VM controller number of sequential I/Os.
-	*/
-	ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
+	*/ControllerNumSeqIo *int64 `json:"controllerNumSeqIo,omitempty"`
 	/*
 	  The VM controller number of write I/O.
-	*/
-	ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
+	*/ControllerNumWriteIo *int64 `json:"controllerNumWriteIo,omitempty"`
 	/*
 	  The VM controller number of write I/O operations per second.
-	*/
-	ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
+	*/ControllerNumWriteIops *int64 `json:"controllerNumWriteIops,omitempty"`
 	/*
 	  The VM controller number of random I/O PPM.
-	*/
-	ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
+	*/ControllerRandomIoPpm *int64 `json:"controllerRandomIoPpm,omitempty"`
 	/*
 	  The VM controller number of read I/O bandwidth in kilobytes per second.
-	*/
-	ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
+	*/ControllerReadIoBandwidthKbps *int64 `json:"controllerReadIoBandwidthKbps,omitempty"`
 	/*
 	  The VM controller number of read I/O PPM.
-	*/
-	ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
+	*/ControllerReadIoPpm *int64 `json:"controllerReadIoPpm,omitempty"`
 	/*
 	  The VM controller number of sequential I/O PPM.
-	*/
-	ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
+	*/ControllerSeqIoPpm *int64 `json:"controllerSeqIoPpm,omitempty"`
 	/*
 	  The VM controller total usage on SSD tier for the VM.
-	*/
-	ControllerStorageTierSsdUsageBytes *int64 `json:"controllerStorageTierSsdUsageBytes,omitempty"`
+	*/ControllerStorageTierSsdUsageBytes *int64 `json:"controllerStorageTierSsdUsageBytes,omitempty"`
 	/*
 	  The VM controller timespan in microseconds.
-	*/
-	ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
+	*/ControllerTimespanMicros *int64 `json:"controllerTimespanMicros,omitempty"`
 	/*
 	  The VM controller number of total I/O size in kilobytes.
-	*/
-	ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
+	*/ControllerTotalIoSizeKb *int64 `json:"controllerTotalIoSizeKb,omitempty"`
 	/*
 	  The VM controller number of total I/O time in microseconds.
-	*/
-	ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
+	*/ControllerTotalIoTimeMicros *int64 `json:"controllerTotalIoTimeMicros,omitempty"`
 	/*
 	  The VM controller number of total read I/O size in kilobytes.
-	*/
-	ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
+	*/ControllerTotalReadIoSizeKb *int64 `json:"controllerTotalReadIoSizeKb,omitempty"`
 	/*
 	  The VM controller number of total read I/O time in microseconds.
-	*/
-	ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
+	*/ControllerTotalReadIoTimeMicros *int64 `json:"controllerTotalReadIoTimeMicros,omitempty"`
 	/*
 	  The VM controller number of total transformed usage in bytes.
-	*/
-	ControllerTotalTransformedUsageBytes *int64 `json:"controllerTotalTransformedUsageBytes,omitempty"`
+	*/ControllerTotalTransformedUsageBytes *int64 `json:"controllerTotalTransformedUsageBytes,omitempty"`
 	/*
 	  The VM controller user bytes.
-	*/
-	ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes *int64 `json:"controllerUserBytes,omitempty"`
 	/*
 	  The VM controller write I/O bandwidth in kilobytes per second.
-	*/
-	ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
+	*/ControllerWriteIoBandwidthKbps *int64 `json:"controllerWriteIoBandwidthKbps,omitempty"`
 	/*
 	  The VM controller percentage of write I/O in parts per million.
-	*/
-	ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
+	*/ControllerWriteIoPpm *int64 `json:"controllerWriteIoPpm,omitempty"`
 	/*
 	  The average I/O latency of the VM in microseconds
-	*/
-	HypervisorAvgIoLatencyMicros *int64 `json:"hypervisorAvgIoLatencyMicros,omitempty"`
+	*/HypervisorAvgIoLatencyMicros *int64 `json:"hypervisorAvgIoLatencyMicros,omitempty"`
 	/*
 	  Percentage of time that the VM was ready, but could not get scheduled to run.
-	*/
-	HypervisorCpuReadyTimePpm *int64 `json:"hypervisorCpuReadyTimePpm,omitempty"`
+	*/HypervisorCpuReadyTimePpm *int64 `json:"hypervisorCpuReadyTimePpm,omitempty"`
 	/*
 	  The CPU usage of the VM in parts per million.
-	*/
-	HypervisorCpuUsagePpm *int64 `json:"hypervisorCpuUsagePpm,omitempty"`
+	*/HypervisorCpuUsagePpm *int64 `json:"hypervisorCpuUsagePpm,omitempty"`
 	/*
 	  The I/O bandwidth of the VM in kilobytes per second.
-	*/
-	HypervisorIoBandwidthKbps *int64 `json:"hypervisorIoBandwidthKbps,omitempty"`
+	*/HypervisorIoBandwidthKbps *int64 `json:"hypervisorIoBandwidthKbps,omitempty"`
 	/*
 	  Consolidated guest memory usage in percentage.
-	*/
-	HypervisorMemoryUsagePpm *int64 `json:"hypervisorMemoryUsagePpm,omitempty"`
+	*/HypervisorMemoryUsagePpm *int64 `json:"hypervisorMemoryUsagePpm,omitempty"`
 	/*
 	  The number of I/O by the VM.
-	*/
-	HypervisorNumIo *int64 `json:"hypervisorNumIo,omitempty"`
+	*/HypervisorNumIo *int64 `json:"hypervisorNumIo,omitempty"`
 	/*
 	  The number of I/O operations by the VM per second.
-	*/
-	HypervisorNumIops *int64 `json:"hypervisorNumIops,omitempty"`
+	*/HypervisorNumIops *int64 `json:"hypervisorNumIops,omitempty"`
 	/*
 	  The number of read I/O operations by the VM.
-	*/
-	HypervisorNumReadIo *int64 `json:"hypervisorNumReadIo,omitempty"`
+	*/HypervisorNumReadIo *int64 `json:"hypervisorNumReadIo,omitempty"`
 	/*
 	  The number of read I/O operations by the VM per second.
-	*/
-	HypervisorNumReadIops *int64 `json:"hypervisorNumReadIops,omitempty"`
+	*/HypervisorNumReadIops *int64 `json:"hypervisorNumReadIops,omitempty"`
 	/*
 	  The number of bytes received by the VM.
-	*/
-	HypervisorNumReceivedBytes *int64 `json:"hypervisorNumReceivedBytes,omitempty"`
+	*/HypervisorNumReceivedBytes *int64 `json:"hypervisorNumReceivedBytes,omitempty"`
 	/*
 	  The number of bytes transmitted by the VM.
-	*/
-	HypervisorNumTransmittedBytes *int64 `json:"hypervisorNumTransmittedBytes,omitempty"`
+	*/HypervisorNumTransmittedBytes *int64 `json:"hypervisorNumTransmittedBytes,omitempty"`
 	/*
 	  The number of write I/O by the VM.
-	*/
-	HypervisorNumWriteIo *int64 `json:"hypervisorNumWriteIo,omitempty"`
+	*/HypervisorNumWriteIo *int64 `json:"hypervisorNumWriteIo,omitempty"`
 	/*
 	  The number of write I/O operations by the VM per second.
-	*/
-	HypervisorNumWriteIops *int64 `json:"hypervisorNumWriteIops,omitempty"`
+	*/HypervisorNumWriteIops *int64 `json:"hypervisorNumWriteIops,omitempty"`
 	/*
 	  The number of read I/O bandwidth of the VM in kilobytes per second.
-	*/
-	HypervisorReadIoBandwidthKbps *int64 `json:"hypervisorReadIoBandwidthKbps,omitempty"`
+	*/HypervisorReadIoBandwidthKbps *int64 `json:"hypervisorReadIoBandwidthKbps,omitempty"`
 	/*
 	  The swap in rate of the VM in kilobytes per second.
-	*/
-	HypervisorSwapInRateKbps *int64 `json:"hypervisorSwapInRateKbps,omitempty"`
+	*/HypervisorSwapInRateKbps *int64 `json:"hypervisorSwapInRateKbps,omitempty"`
 	/*
 	  The swap out rate of the VM in kilobytes per second.
-	*/
-	HypervisorSwapOutRateKbps *int64 `json:"hypervisorSwapOutRateKbps,omitempty"`
+	*/HypervisorSwapOutRateKbps *int64 `json:"hypervisorSwapOutRateKbps,omitempty"`
 	/*
 	  The timespan of the VM in microseconds.
-	*/
-	HypervisorTimespanMicros *int64 `json:"hypervisorTimespanMicros,omitempty"`
+	*/HypervisorTimespanMicros *int64 `json:"hypervisorTimespanMicros,omitempty"`
 	/*
 	  The total I/O size of the VM in kilobytes.
-	*/
-	HypervisorTotalIoSizeKb *int64 `json:"hypervisorTotalIoSizeKb,omitempty"`
+	*/HypervisorTotalIoSizeKb *int64 `json:"hypervisorTotalIoSizeKb,omitempty"`
 	/*
 	  The total I/O time of the VM in microseconds.
-	*/
-	HypervisorTotalIoTimeMicros *int64 `json:"hypervisorTotalIoTimeMicros,omitempty"`
+	*/HypervisorTotalIoTimeMicros *int64 `json:"hypervisorTotalIoTimeMicros,omitempty"`
 	/*
 	  The total read I/O size of the VM in kilobytes.
-	*/
-	HypervisorTotalReadIoSizeKb *int64 `json:"hypervisorTotalReadIoSizeKb,omitempty"`
+	*/HypervisorTotalReadIoSizeKb *int64 `json:"hypervisorTotalReadIoSizeKb,omitempty"`
 	/*
 	  Hypervisor type of the VM.
-	*/
-	HypervisorType *string `json:"hypervisorType,omitempty"`
+	*/HypervisorType *string `json:"hypervisorType,omitempty"`
 	/*
 	  The write I/O bandwidth of the VM in kilobytes per second.
-	*/
-	HypervisorWriteIoBandwidthKbps *int64 `json:"hypervisorWriteIoBandwidthKbps,omitempty"`
+	*/HypervisorWriteIoBandwidthKbps *int64 `json:"hypervisorWriteIoBandwidthKbps,omitempty"`
 	/*
 	  The VM memory usage in PPM.
-	*/
-	MemoryUsagePpm *int64 `json:"memoryUsagePpm,omitempty"`
+	*/MemoryUsagePpm *int64 `json:"memoryUsagePpm,omitempty"`
 	/*
 	  The timestamp of a specific VM stats response data point.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *VmStatsTupleProjection) MarshalJSON() ([]byte, error) {
@@ -2743,7 +2525,7 @@ func NewVmStatsTupleProjection() *VmStatsTupleProjection {
 	p := new(VmStatsTupleProjection)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.esxi.stats.VmStatsTupleProjection"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

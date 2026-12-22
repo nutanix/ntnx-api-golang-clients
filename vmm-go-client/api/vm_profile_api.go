@@ -78,7 +78,7 @@ func (api *VmProfileServiceApi) DeployVmFromVmProfile(ctx context.Context, reque
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-profiles/{extId}/$actions/deploy"
+	uri := "/api/vmm/v4.4/ahv/config/vm-profiles/{extId}/$actions/deploy"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -148,7 +148,7 @@ func (api *VmProfileServiceApi) GetVmProfileById(ctx context.Context, request *i
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-profiles/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vm-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -218,7 +218,7 @@ func (api *VmProfileServiceApi) ListVmProfiles(ctx context.Context, request *imp
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-profiles"
+	uri := "/api/vmm/v4.4/ahv/config/vm-profiles"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -294,7 +294,7 @@ func (api *VmProfileServiceApi) ShareVmProfileWithProject(ctx context.Context, r
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-profiles/{extId}/$actions/share"
+	uri := "/api/vmm/v4.4/ahv/config/vm-profiles/{extId}/$actions/share"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -365,7 +365,7 @@ func (api *VmProfileServiceApi) UnshareVmProfileFromProject(ctx context.Context,
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-profiles/{extId}/$actions/unshare"
+	uri := "/api/vmm/v4.4/ahv/config/vm-profiles/{extId}/$actions/unshare"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -436,7 +436,7 @@ func (api *VmProfileServiceApi) UpdateVmProfileById(ctx context.Context, request
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/config/vm-profiles/{extId}"
+	uri := "/api/vmm/v4.4/ahv/config/vm-profiles/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

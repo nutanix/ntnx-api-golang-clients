@@ -79,7 +79,7 @@ func (api *OvasServiceApi) CreateOva(ctx context.Context, request *import15.Crea
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/ovas"
+	uri := "/api/vmm/v4.4/content/ovas"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -143,7 +143,7 @@ func (api *OvasServiceApi) DeleteOvaById(ctx context.Context, request *import15.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/ovas/{extId}"
+	uri := "/api/vmm/v4.4/content/ovas/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -210,7 +210,7 @@ func (api *OvasServiceApi) DeployOva(ctx context.Context, request *import15.Depl
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/ovas/{extId}/$actions/deploy"
+	uri := "/api/vmm/v4.4/content/ovas/{extId}/$actions/deploy"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -280,7 +280,7 @@ func (api *OvasServiceApi) GetFileByOvaId(ctx context.Context, request *import15
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/ovas/{ovaExtId}/file"
+	uri := "/api/vmm/v4.4/content/ovas/{ovaExtId}/file"
 
 	// verify the required parameter 'ovaExtId' is set
 	if nil == request.OvaExtId {
@@ -375,7 +375,7 @@ func (api *OvasServiceApi) GetOvaById(ctx context.Context, request *import15.Get
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/ovas/{extId}"
+	uri := "/api/vmm/v4.4/content/ovas/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -445,7 +445,7 @@ func (api *OvasServiceApi) ListOvas(ctx context.Context, request *import15.ListO
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/ovas"
+	uri := "/api/vmm/v4.4/content/ovas"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -521,7 +521,7 @@ func (api *OvasServiceApi) UpdateOvaById(ctx context.Context, request *import15.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/ovas/{extId}"
+	uri := "/api/vmm/v4.4/content/ovas/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

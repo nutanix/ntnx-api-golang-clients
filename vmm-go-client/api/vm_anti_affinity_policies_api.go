@@ -77,7 +77,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) CreateVmAntiAffinityPolicy(ctx cont
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-anti-affinity-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-anti-affinity-policies"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -141,7 +141,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) DeleteLegacyVmAntiAffinityPolicyByI
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/legacy-vm-anti-affinity-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/legacy-vm-anti-affinity-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -207,7 +207,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) DeleteVmAntiAffinityPolicyById(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -273,7 +273,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) GetVmAntiAffinityPolicyById(ctx con
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -341,7 +341,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) ListLegacyVmAntiAffinityPolicies(ct
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/legacy-vm-anti-affinity-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/legacy-vm-anti-affinity-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -413,7 +413,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) ListVmAntiAffinityPolicies(ctx cont
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-anti-affinity-policies"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-anti-affinity-policies"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -487,7 +487,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) ListVmAntiAffinityPolicyVmComplianc
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{vmAntiAffinityPolicyExtId}/vm-compliance-states"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{vmAntiAffinityPolicyExtId}/vm-compliance-states"
 
 	// verify the required parameter 'vmAntiAffinityPolicyExtId' is set
 	if nil == request.VmAntiAffinityPolicyExtId {
@@ -561,7 +561,7 @@ func (api *VmAntiAffinityPoliciesServiceApi) UpdateVmAntiAffinityPolicyById(ctx 
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{extId}"
+	uri := "/api/vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

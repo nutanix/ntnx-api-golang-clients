@@ -79,7 +79,7 @@ func (api *ImagesServiceApi) CreateImage(ctx context.Context, request *import14.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images"
+	uri := "/api/vmm/v4.4/content/images"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -143,7 +143,7 @@ func (api *ImagesServiceApi) DeleteImageById(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images/{extId}"
+	uri := "/api/vmm/v4.4/content/images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -209,7 +209,7 @@ func (api *ImagesServiceApi) GetFileByImageId(ctx context.Context, request *impo
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images/{imageExtId}/file"
+	uri := "/api/vmm/v4.4/content/images/{imageExtId}/file"
 
 	// verify the required parameter 'imageExtId' is set
 	if nil == request.ImageExtId {
@@ -304,7 +304,7 @@ func (api *ImagesServiceApi) GetImageById(ctx context.Context, request *import14
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images/{extId}"
+	uri := "/api/vmm/v4.4/content/images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -370,7 +370,7 @@ func (api *ImagesServiceApi) ImportImage(ctx context.Context, request *import14.
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images/$actions/import"
+	uri := "/api/vmm/v4.4/content/images/$actions/import"
 
 	// verify the required parameter 'body' is set
 	if nil == request.Body {
@@ -438,7 +438,7 @@ func (api *ImagesServiceApi) ListImages(ctx context.Context, request *import14.L
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images"
+	uri := "/api/vmm/v4.4/content/images"
 
 	headerParams := make(map[string]string)
 	queryParams := url.Values{}
@@ -514,7 +514,7 @@ func (api *ImagesServiceApi) MigrateImage(ctx context.Context, request *import14
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images/{extId}/$actions/migrate"
+	uri := "/api/vmm/v4.4/content/images/{extId}/$actions/migrate"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -585,7 +585,7 @@ func (api *ImagesServiceApi) UpdateImageById(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/content/images/{extId}"
+	uri := "/api/vmm/v4.4/content/images/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {

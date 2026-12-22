@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/ahv/policies/policies_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.4.1
  *
  * Part of the Nutanix Virtual Machine Management APIs
  *
@@ -29,17 +29,12 @@ import (
 The dependency between two categories.
 */
 type CategoryDependency struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DependeeCategory *CategoryReference `json:"dependeeCategory,omitempty"`
-
-	DependentCategory *CategoryReference `json:"dependentCategory,omitempty"`
-
-	Policy *VmStartupPolicyReference `json:"policy,omitempty"`
+	ObjectType_       *string                   `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{}    `json:"$unknownFields,omitempty"`
+	DependeeCategory  *CategoryReference        `json:"dependeeCategory,omitempty"`
+	DependentCategory *CategoryReference        `json:"dependentCategory,omitempty"`
+	Policy            *VmStartupPolicyReference `json:"policy,omitempty"`
 }
 
 func (p *CategoryDependency) MarshalJSON() ([]byte, error) {
@@ -124,7 +119,7 @@ func NewCategoryDependency() *CategoryDependency {
 	p := new(CategoryDependency)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CategoryDependency"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -134,15 +129,12 @@ func NewCategoryDependency() *CategoryDependency {
 Reference to a category.
 */
 type CategoryReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the category.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *CategoryReference) MarshalJSON() ([]byte, error) {
@@ -219,7 +211,7 @@ func NewCategoryReference() *CategoryReference {
 	p := new(CategoryReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CategoryReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -229,10 +221,8 @@ func NewCategoryReference() *CategoryReference {
 The VM-VM anti-affinity policy is not compliant for the VM as the cluster hosting the VM is not running on a supported AOS version.
 */
 type ClusterNotSupportedForVmAntiAffinity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -306,7 +296,7 @@ func NewClusterNotSupportedForVmAntiAffinity() *ClusterNotSupportedForVmAntiAffi
 	p := new(ClusterNotSupportedForVmAntiAffinity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ClusterNotSupportedForVmAntiAffinity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -316,15 +306,12 @@ func NewClusterNotSupportedForVmAntiAffinity() *ClusterNotSupportedForVmAntiAffi
 Reference to a cluster.
 */
 type ClusterReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the cluster.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *ClusterReference) MarshalJSON() ([]byte, error) {
@@ -401,7 +388,7 @@ func NewClusterReference() *ClusterReference {
 	p := new(ClusterReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ClusterReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -411,10 +398,8 @@ func NewClusterReference() *ClusterReference {
 The compliance status of the VM is compliant.
 */
 type CompliantVmAntiAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -488,7 +473,7 @@ func NewCompliantVmAntiAffinityPolicy() *CompliantVmAntiAffinityPolicy {
 	p := new(CompliantVmAntiAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CompliantVmAntiAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -498,10 +483,8 @@ func NewCompliantVmAntiAffinityPolicy() *CompliantVmAntiAffinityPolicy {
 VM is compliant with the VM-host affinity policy.
 */
 type CompliantVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -575,7 +558,7 @@ func NewCompliantVmHostAffinityPolicy() *CompliantVmHostAffinityPolicy {
 	p := new(CompliantVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CompliantVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -585,15 +568,12 @@ func NewCompliantVmHostAffinityPolicy() *CompliantVmHostAffinityPolicy {
 The current VM-VM anti-affinity policy is not applied on the VM as the VM is already part of a legacy VM Group.
 */
 type ConflictingLegacyVmAntiAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID of the legacy VM Group which the VM is the part of.
-	*/
-	LegacyVmAntiAffinityPolicyExtId *string `json:"legacyVmAntiAffinityPolicyExtId,omitempty"`
+	*/LegacyVmAntiAffinityPolicyExtId *string `json:"legacyVmAntiAffinityPolicyExtId,omitempty"`
 }
 
 func (p *ConflictingLegacyVmAntiAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -670,7 +650,7 @@ func NewConflictingLegacyVmAntiAffinityPolicy() *ConflictingLegacyVmAntiAffinity
 	p := new(ConflictingLegacyVmAntiAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ConflictingLegacyVmAntiAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -680,10 +660,8 @@ func NewConflictingLegacyVmAntiAffinityPolicy() *ConflictingLegacyVmAntiAffinity
 The current VM-host affinity policy is not applied to the VM because the VM is already part of a legacy VM-host affinity policy.
 */
 type ConflictingLegacyVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -757,7 +735,7 @@ func NewConflictingLegacyVmHostAffinityPolicy() *ConflictingLegacyVmHostAffinity
 	p := new(ConflictingLegacyVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ConflictingLegacyVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -767,15 +745,12 @@ func NewConflictingLegacyVmHostAffinityPolicy() *ConflictingLegacyVmHostAffinity
 The current VM-VM anti-affinity policy is not applied on the VM as another conflicting policy has already been applied to the VM.
 */
 type ConflictingVmAntiAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID of the conflicting VM-VM anti-affinity policy which is applied on the VM.
-	*/
-	ConflictingVmAntiAffinityPolicyExtId *string `json:"conflictingVmAntiAffinityPolicyExtId,omitempty"`
+	*/ConflictingVmAntiAffinityPolicyExtId *string `json:"conflictingVmAntiAffinityPolicyExtId,omitempty"`
 }
 
 func (p *ConflictingVmAntiAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -852,7 +827,7 @@ func NewConflictingVmAntiAffinityPolicy() *ConflictingVmAntiAffinityPolicy {
 	p := new(ConflictingVmAntiAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ConflictingVmAntiAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -862,15 +837,12 @@ func NewConflictingVmAntiAffinityPolicy() *ConflictingVmAntiAffinityPolicy {
 The current VM-host affinity policy is not applied to the VM because another policy with an earlier creation time is applied to the VM.
 */
 type ConflictingVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the conflicting VM-host affinity policy which is applied on the VM.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *ConflictingVmHostAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -947,29 +919,24 @@ func NewConflictingVmHostAffinityPolicy() *ConflictingVmHostAffinityPolicy {
 	p := new(ConflictingVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ConflictingVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/guest-reboot-policies Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/guest-reboot-policies Post operation
 */
 type CreateGuestRebootPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateGuestRebootPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateGuestRebootPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *CreateGuestRebootPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1054,7 +1021,7 @@ func NewCreateGuestRebootPolicyApiResponse() *CreateGuestRebootPolicyApiResponse
 	p := new(CreateGuestRebootPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CreateGuestRebootPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1082,22 +1049,17 @@ func (p *CreateGuestRebootPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-anti-affinity-policies Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-anti-affinity-policies Post operation
 */
 type CreateVmAntiAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *CreateVmAntiAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1182,7 +1144,7 @@ func NewCreateVmAntiAffinityPolicyApiResponse() *CreateVmAntiAffinityPolicyApiRe
 	p := new(CreateVmAntiAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CreateVmAntiAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1210,22 +1172,17 @@ func (p *CreateVmAntiAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-host-affinity-policies Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-host-affinity-policies Post operation
 */
 type CreateVmHostAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *CreateVmHostAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1310,7 +1267,7 @@ func NewCreateVmHostAffinityPolicyApiResponse() *CreateVmHostAffinityPolicyApiRe
 	p := new(CreateVmHostAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CreateVmHostAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1338,22 +1295,17 @@ func (p *CreateVmHostAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies Post operation
 */
 type CreateVmStartupPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVmStartupPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVmStartupPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *CreateVmStartupPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1438,7 +1390,7 @@ func NewCreateVmStartupPolicyApiResponse() *CreateVmStartupPolicyApiResponse {
 	p := new(CreateVmStartupPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.CreateVmStartupPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1466,22 +1418,17 @@ func (p *CreateVmStartupPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/guest-reboot-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/guest-reboot-policies/{extId} Delete operation
 */
 type DeleteGuestRebootPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteGuestRebootPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteGuestRebootPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *DeleteGuestRebootPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1566,7 +1513,7 @@ func NewDeleteGuestRebootPolicyApiResponse() *DeleteGuestRebootPolicyApiResponse
 	p := new(DeleteGuestRebootPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.DeleteGuestRebootPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1594,22 +1541,17 @@ func (p *DeleteGuestRebootPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/legacy-vm-anti-affinity-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/legacy-vm-anti-affinity-policies/{extId} Delete operation
 */
 type DeleteLegacyVmAntiAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteLegacyVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteLegacyVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteLegacyVmAntiAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1694,7 +1636,7 @@ func NewDeleteLegacyVmAntiAffinityPolicyApiResponse() *DeleteLegacyVmAntiAffinit
 	p := new(DeleteLegacyVmAntiAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.DeleteLegacyVmAntiAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1722,22 +1664,17 @@ func (p *DeleteLegacyVmAntiAffinityPolicyApiResponse) SetData(v interface{}) err
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{extId} Delete operation
 */
 type DeleteVmAntiAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVmAntiAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1822,7 +1759,7 @@ func NewDeleteVmAntiAffinityPolicyApiResponse() *DeleteVmAntiAffinityPolicyApiRe
 	p := new(DeleteVmAntiAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.DeleteVmAntiAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1850,22 +1787,17 @@ func (p *DeleteVmAntiAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId} Delete operation
 */
 type DeleteVmHostAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVmHostAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1950,7 +1882,7 @@ func NewDeleteVmHostAffinityPolicyApiResponse() *DeleteVmHostAffinityPolicyApiRe
 	p := new(DeleteVmHostAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.DeleteVmHostAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -1978,22 +1910,17 @@ func (p *DeleteVmHostAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{extId} Delete operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{extId} Delete operation
 */
 type DeleteVmStartupPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVmStartupPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVmStartupPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVmStartupPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2078,7 +2005,7 @@ func NewDeleteVmStartupPolicyApiResponse() *DeleteVmStartupPolicyApiResponse {
 	p := new(DeleteVmStartupPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.DeleteVmStartupPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2109,39 +2036,29 @@ func (p *DeleteVmStartupPolicyApiResponse) SetData(v interface{}) error {
 The dependency is not satisfied as it might lead to a circular dependency between VMs.
 */
 type DependencyConflict struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The category dependencies chain that leads to the circular dependency.
-	*/
-	CategoryDependencyChain []CategoryDependency `json:"categoryDependencyChain,omitempty"`
-
-	DependeeCategory *CategoryReference `json:"dependeeCategory,omitempty"`
+	*/CategoryDependencyChain []CategoryDependency `json:"categoryDependencyChain,omitempty"`
+	DependeeCategory          *CategoryReference   `json:"dependeeCategory,omitempty"`
 	/*
 	  The categories through which the dependee VMs are associated with the policies.
-	*/
-	DependeeVmsAssociatedCategories []CategoryReference `json:"dependeeVmsAssociatedCategories,omitempty"`
-
-	DependentCategory *CategoryReference `json:"dependentCategory,omitempty"`
+	*/DependeeVmsAssociatedCategories []CategoryReference `json:"dependeeVmsAssociatedCategories,omitempty"`
+	DependentCategory                 *CategoryReference  `json:"dependentCategory,omitempty"`
 	/*
 	  The categories through which the dependent VMs are associated with the policies.
-	*/
-	DependentVmsAssociatedCategories []CategoryReference `json:"dependentVmsAssociatedCategories,omitempty"`
+	*/DependentVmsAssociatedCategories []CategoryReference `json:"dependentVmsAssociatedCategories,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DependencyConflict) MarshalJSON() ([]byte, error) {
@@ -2246,7 +2163,7 @@ func NewDependencyConflict() *DependencyConflict {
 	p := new(DependencyConflict)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.DependencyConflict"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2256,15 +2173,12 @@ func NewDependencyConflict() *DependencyConflict {
 A group of categories that map to a set of VMs that form a group in the dependency chain.
 */
 type DependencyGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Categories configured for the group.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 }
 
 func (p *DependencyGroup) MarshalJSON() ([]byte, error) {
@@ -2341,29 +2255,24 @@ func NewDependencyGroup() *DependencyGroup {
 	p := new(DependencyGroup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.DependencyGroup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/guest-reboot-policies/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/guest-reboot-policies/{extId} Get operation
 */
 type GetGuestRebootPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetGuestRebootPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetGuestRebootPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetGuestRebootPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2448,7 +2357,7 @@ func NewGetGuestRebootPolicyApiResponse() *GetGuestRebootPolicyApiResponse {
 	p := new(GetGuestRebootPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.GetGuestRebootPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2476,22 +2385,17 @@ func (p *GetGuestRebootPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{extId} Get operation
 */
 type GetVmAntiAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *GetVmAntiAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2576,7 +2480,7 @@ func NewGetVmAntiAffinityPolicyApiResponse() *GetVmAntiAffinityPolicyApiResponse
 	p := new(GetVmAntiAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.GetVmAntiAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2604,22 +2508,17 @@ func (p *GetVmAntiAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId} Get operation
 */
 type GetVmHostAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *GetVmHostAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2704,7 +2603,7 @@ func NewGetVmHostAffinityPolicyApiResponse() *GetVmHostAffinityPolicyApiResponse
 	p := new(GetVmHostAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.GetVmHostAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2732,22 +2631,17 @@ func (p *GetVmHostAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{extId} Get operation
 */
 type GetVmStartupPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmStartupPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmStartupPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetVmStartupPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2832,7 +2726,7 @@ func NewGetVmStartupPolicyApiResponse() *GetVmStartupPolicyApiResponse {
 	p := new(GetVmStartupPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.GetVmStartupPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2860,22 +2754,17 @@ func (p *GetVmStartupPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{extId} Get operation
 */
 type GetVmStartupPolicyDependencyConflictApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmStartupPolicyDependencyConflictApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmStartupPolicyDependencyConflictApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                              `json:"metadata,omitempty"`
 }
 
 func (p *GetVmStartupPolicyDependencyConflictApiResponse) MarshalJSON() ([]byte, error) {
@@ -2960,7 +2849,7 @@ func NewGetVmStartupPolicyDependencyConflictApiResponse() *GetVmStartupPolicyDep
 	p := new(GetVmStartupPolicyDependencyConflictApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.GetVmStartupPolicyDependencyConflictApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -2988,22 +2877,17 @@ func (p *GetVmStartupPolicyDependencyConflictApiResponse) SetData(v interface{})
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{extId} Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{extId} Get operation
 */
 type GetVmStartupPolicyStartConditionConflictApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmStartupPolicyStartConditionConflictApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmStartupPolicyStartConditionConflictApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                  `json:"metadata,omitempty"`
 }
 
 func (p *GetVmStartupPolicyStartConditionConflictApiResponse) MarshalJSON() ([]byte, error) {
@@ -3088,7 +2972,7 @@ func NewGetVmStartupPolicyStartConditionConflictApiResponse() *GetVmStartupPolic
 	p := new(GetVmStartupPolicyStartConditionConflictApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.GetVmStartupPolicyStartConditionConflictApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3119,59 +3003,44 @@ func (p *GetVmStartupPolicyStartConditionConflictApiResponse) SetData(v interfac
 Guest Reboot Policy configuration.
 */
 type GuestRebootPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Categories of the Guest Reboot Policy.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 	/*
 	  Guest Reboot Policy creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *UserReference `json:"createdBy,omitempty"`
+	*/CreateTime *time.Time     `json:"createTime,omitempty"`
+	CreatedBy    *UserReference `json:"createdBy,omitempty"`
 	/*
 	  Guest Reboot Policy description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the Guest Reboot Policy.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The external ID (UUID) of the project.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 
-	 */
-	RebootScheduleItemDiscriminator_ *string `json:"$rebootScheduleItemDiscriminator,omitempty"`
+	 */RebootScheduleItemDiscriminator_ *string `json:"$rebootScheduleItemDiscriminator,omitempty"`
 	/*
 	  Reboot schedule of the Guest Reboot Policy. Either immediate or later.
-	*/
-	RebootSchedule *OneOfGuestRebootPolicyRebootSchedule `json:"rebootSchedule,omitempty"`
+	*/RebootSchedule *OneOfGuestRebootPolicyRebootSchedule `json:"rebootSchedule,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Guest Reboot Policy last updated time.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
-
-	UpdatedBy *UserReference `json:"updatedBy,omitempty"`
+	*/UpdateTime *time.Time     `json:"updateTime,omitempty"`
+	UpdatedBy    *UserReference `json:"updatedBy,omitempty"`
 }
 
 func (p *GuestRebootPolicy) MarshalJSON() ([]byte, error) {
@@ -3296,7 +3165,7 @@ func NewGuestRebootPolicy() *GuestRebootPolicy {
 	p := new(GuestRebootPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.GuestRebootPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3327,15 +3196,12 @@ func (p *GuestRebootPolicy) SetRebootSchedule(v interface{}) error {
 Reference to a host.
 */
 type HostReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the host.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *HostReference) MarshalJSON() ([]byte, error) {
@@ -3412,7 +3278,7 @@ func NewHostReference() *HostReference {
 	p := new(HostReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.HostReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3422,33 +3288,25 @@ func NewHostReference() *HostReference {
 Legacy VM-VM Anti-Affinity policy configuration.
 */
 type LegacyVmAntiAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
+	Cluster        *ClusterReference      `json:"cluster,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  VM Anti-Affinity policy name corresponding to a legacy VM-VM Anti-Affinity policy.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VMs that are part of the legacy VM-VM Anti-Affinity policy.
-	*/
-	Vms []VmReference `json:"vms,omitempty"`
+	*/Vms []VmReference `json:"vms,omitempty"`
 }
 
 func (p *LegacyVmAntiAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -3545,29 +3403,24 @@ func NewLegacyVmAntiAffinityPolicy() *LegacyVmAntiAffinityPolicy {
 	p := new(LegacyVmAntiAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.LegacyVmAntiAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/guest-reboot-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/guest-reboot-policies Get operation
 */
 type ListGuestRebootPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListGuestRebootPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListGuestRebootPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListGuestRebootPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -3652,7 +3505,7 @@ func NewListGuestRebootPoliciesApiResponse() *ListGuestRebootPoliciesApiResponse
 	p := new(ListGuestRebootPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListGuestRebootPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3680,22 +3533,17 @@ func (p *ListGuestRebootPoliciesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/legacy-vm-anti-affinity-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/legacy-vm-anti-affinity-policies Get operation
 */
 type ListLegacyVmAntiAffinityPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLegacyVmAntiAffinityPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLegacyVmAntiAffinityPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                          `json:"metadata,omitempty"`
 }
 
 func (p *ListLegacyVmAntiAffinityPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -3780,7 +3628,7 @@ func NewListLegacyVmAntiAffinityPoliciesApiResponse() *ListLegacyVmAntiAffinityP
 	p := new(ListLegacyVmAntiAffinityPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListLegacyVmAntiAffinityPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3808,22 +3656,17 @@ func (p *ListLegacyVmAntiAffinityPoliciesApiResponse) SetData(v interface{}) err
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-anti-affinity-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-anti-affinity-policies Get operation
 */
 type ListVmAntiAffinityPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmAntiAffinityPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmAntiAffinityPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *ListVmAntiAffinityPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -3908,7 +3751,7 @@ func NewListVmAntiAffinityPoliciesApiResponse() *ListVmAntiAffinityPoliciesApiRe
 	p := new(ListVmAntiAffinityPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmAntiAffinityPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -3936,22 +3779,17 @@ func (p *ListVmAntiAffinityPoliciesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{vmAntiAffinityPolicyExtId}/vm-compliance-states Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{vmAntiAffinityPolicyExtId}/vm-compliance-states Get operation
 */
 type ListVmAntiAffinityPolicyVmComplianceStatesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmAntiAffinityPolicyVmComplianceStatesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmAntiAffinityPolicyVmComplianceStatesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                    `json:"metadata,omitempty"`
 }
 
 func (p *ListVmAntiAffinityPolicyVmComplianceStatesApiResponse) MarshalJSON() ([]byte, error) {
@@ -4036,7 +3874,7 @@ func NewListVmAntiAffinityPolicyVmComplianceStatesApiResponse() *ListVmAntiAffin
 	p := new(ListVmAntiAffinityPolicyVmComplianceStatesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmAntiAffinityPolicyVmComplianceStatesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4064,22 +3902,17 @@ func (p *ListVmAntiAffinityPolicyVmComplianceStatesApiResponse) SetData(v interf
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-host-affinity-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-host-affinity-policies Get operation
 */
 type ListVmHostAffinityPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmHostAffinityPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmHostAffinityPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *ListVmHostAffinityPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -4164,7 +3997,7 @@ func NewListVmHostAffinityPoliciesApiResponse() *ListVmHostAffinityPoliciesApiRe
 	p := new(ListVmHostAffinityPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmHostAffinityPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4192,22 +4025,17 @@ func (p *ListVmHostAffinityPoliciesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-host-affinity-policies/{vmHostAffinityPolicyExtId}/vm-compliance-states Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-host-affinity-policies/{vmHostAffinityPolicyExtId}/vm-compliance-states Get operation
 */
 type ListVmHostAffinityPolicyVmComplianceStatesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmHostAffinityPolicyVmComplianceStatesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmHostAffinityPolicyVmComplianceStatesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                    `json:"metadata,omitempty"`
 }
 
 func (p *ListVmHostAffinityPolicyVmComplianceStatesApiResponse) MarshalJSON() ([]byte, error) {
@@ -4292,7 +4120,7 @@ func NewListVmHostAffinityPolicyVmComplianceStatesApiResponse() *ListVmHostAffin
 	p := new(ListVmHostAffinityPolicyVmComplianceStatesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmHostAffinityPolicyVmComplianceStatesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4320,22 +4148,17 @@ func (p *ListVmHostAffinityPolicyVmComplianceStatesApiResponse) SetData(v interf
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies Get operation
 */
 type ListVmStartupPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -4420,7 +4243,7 @@ func NewListVmStartupPoliciesApiResponse() *ListVmStartupPoliciesApiResponse {
 	p := new(ListVmStartupPoliciesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPoliciesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4448,22 +4271,17 @@ func (p *ListVmStartupPoliciesApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependee-vms Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependee-vms Get operation
 */
 type ListVmStartupPolicyDependencyConflictDependeeVmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPolicyDependencyConflictDependeeVmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPolicyDependencyConflictDependeeVmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                          `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPolicyDependencyConflictDependeeVmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4548,7 +4366,7 @@ func NewListVmStartupPolicyDependencyConflictDependeeVmsApiResponse() *ListVmSta
 	p := new(ListVmStartupPolicyDependencyConflictDependeeVmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPolicyDependencyConflictDependeeVmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4576,22 +4394,17 @@ func (p *ListVmStartupPolicyDependencyConflictDependeeVmsApiResponse) SetData(v 
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependent-vms Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts/{dependencyConflictExtId}/dependent-vms Get operation
 */
 type ListVmStartupPolicyDependencyConflictDependentVmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPolicyDependencyConflictDependentVmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPolicyDependencyConflictDependentVmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                           `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPolicyDependencyConflictDependentVmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4676,7 +4489,7 @@ func NewListVmStartupPolicyDependencyConflictDependentVmsApiResponse() *ListVmSt
 	p := new(ListVmStartupPolicyDependencyConflictDependentVmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPolicyDependencyConflictDependentVmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4704,22 +4517,17 @@ func (p *ListVmStartupPolicyDependencyConflictDependentVmsApiResponse) SetData(v
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/dependency-conflicts Get operation
 */
 type ListVmStartupPolicyDependencyConflictsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPolicyDependencyConflictsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPolicyDependencyConflictsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPolicyDependencyConflictsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4804,7 +4612,7 @@ func NewListVmStartupPolicyDependencyConflictsApiResponse() *ListVmStartupPolicy
 	p := new(ListVmStartupPolicyDependencyConflictsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPolicyDependencyConflictsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4832,22 +4640,17 @@ func (p *ListVmStartupPolicyDependencyConflictsApiResponse) SetData(v interface{
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependee-vms Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependee-vms Get operation
 */
 type ListVmStartupPolicyStartConditionConflictDependeeVmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPolicyStartConditionConflictDependeeVmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPolicyStartConditionConflictDependeeVmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                              `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPolicyStartConditionConflictDependeeVmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4932,7 +4735,7 @@ func NewListVmStartupPolicyStartConditionConflictDependeeVmsApiResponse() *ListV
 	p := new(ListVmStartupPolicyStartConditionConflictDependeeVmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPolicyStartConditionConflictDependeeVmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -4960,22 +4763,17 @@ func (p *ListVmStartupPolicyStartConditionConflictDependeeVmsApiResponse) SetDat
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependent-vms Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts/{startConditionConflictExtId}/dependent-vms Get operation
 */
 type ListVmStartupPolicyStartConditionConflictDependentVmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPolicyStartConditionConflictDependentVmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPolicyStartConditionConflictDependentVmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                               `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPolicyStartConditionConflictDependentVmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5060,7 +4858,7 @@ func NewListVmStartupPolicyStartConditionConflictDependentVmsApiResponse() *List
 	p := new(ListVmStartupPolicyStartConditionConflictDependentVmsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPolicyStartConditionConflictDependentVmsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5088,22 +4886,17 @@ func (p *ListVmStartupPolicyStartConditionConflictDependentVmsApiResponse) SetDa
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/start-condition-conflicts Get operation
 */
 type ListVmStartupPolicyStartConditionConflictsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPolicyStartConditionConflictsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPolicyStartConditionConflictsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                                    `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPolicyStartConditionConflictsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5188,7 +4981,7 @@ func NewListVmStartupPolicyStartConditionConflictsApiResponse() *ListVmStartupPo
 	p := new(ListVmStartupPolicyStartConditionConflictsApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPolicyStartConditionConflictsApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5216,22 +5009,17 @@ func (p *ListVmStartupPolicyStartConditionConflictsApiResponse) SetData(v interf
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/vm-compliance-states Get operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{vmStartupPolicyExtId}/vm-compliance-states Get operation
 */
 type ListVmStartupPolicyVmComplianceStatesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmStartupPolicyVmComplianceStatesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmStartupPolicyVmComplianceStatesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                               `json:"metadata,omitempty"`
 }
 
 func (p *ListVmStartupPolicyVmComplianceStatesApiResponse) MarshalJSON() ([]byte, error) {
@@ -5316,7 +5104,7 @@ func NewListVmStartupPolicyVmComplianceStatesApiResponse() *ListVmStartupPolicyV
 	p := new(ListVmStartupPolicyVmComplianceStatesApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ListVmStartupPolicyVmComplianceStatesApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5347,10 +5135,8 @@ func (p *ListVmStartupPolicyVmComplianceStatesApiResponse) SetData(v interface{}
 There are no hosts linked with the VM-host affinity policy.
 */
 type NoHostsForVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -5424,7 +5210,7 @@ func NewNoHostsForVmHostAffinityPolicy() *NoHostsForVmHostAffinityPolicy {
 	p := new(NoHostsForVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.NoHostsForVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5434,19 +5220,15 @@ func NewNoHostsForVmHostAffinityPolicy() *NoHostsForVmHostAffinityPolicy {
 The compliance status of the VM is non-compliant.
 */
 type NonCompliantVmAntiAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	NonComplianceReasonItemDiscriminator_ *string `json:"$nonComplianceReasonItemDiscriminator,omitempty"`
+	 */NonComplianceReasonItemDiscriminator_ *string `json:"$nonComplianceReasonItemDiscriminator,omitempty"`
 	/*
 	  The reason for non-compliance of the VM-VM anti-affinity policy for the VM.
-	*/
-	NonComplianceReason *OneOfNonCompliantVmAntiAffinityPolicyNonComplianceReason `json:"nonComplianceReason,omitempty"`
+	*/NonComplianceReason *OneOfNonCompliantVmAntiAffinityPolicyNonComplianceReason `json:"nonComplianceReason,omitempty"`
 }
 
 func (p *NonCompliantVmAntiAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -5527,7 +5309,7 @@ func NewNonCompliantVmAntiAffinityPolicy() *NonCompliantVmAntiAffinityPolicy {
 	p := new(NonCompliantVmAntiAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.NonCompliantVmAntiAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5558,19 +5340,15 @@ func (p *NonCompliantVmAntiAffinityPolicy) SetNonComplianceReason(v interface{})
 VM is non-compliant with the VM-host affinity policy.
 */
 type NonCompliantVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	NonComplianceReasonItemDiscriminator_ *string `json:"$nonComplianceReasonItemDiscriminator,omitempty"`
+	 */NonComplianceReasonItemDiscriminator_ *string `json:"$nonComplianceReasonItemDiscriminator,omitempty"`
 	/*
 	  The reason why the VM does not comply with the VM host affinity policy.
-	*/
-	NonComplianceReason *OneOfNonCompliantVmHostAffinityPolicyNonComplianceReason `json:"nonComplianceReason,omitempty"`
+	*/NonComplianceReason *OneOfNonCompliantVmHostAffinityPolicyNonComplianceReason `json:"nonComplianceReason,omitempty"`
 }
 
 func (p *NonCompliantVmHostAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -5651,7 +5429,7 @@ func NewNonCompliantVmHostAffinityPolicy() *NonCompliantVmHostAffinityPolicy {
 	p := new(NonCompliantVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.NonCompliantVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5682,10 +5460,8 @@ func (p *NonCompliantVmHostAffinityPolicy) SetNonComplianceReason(v interface{})
 The VM-VM anti-affinity policy cannot be made compliant for the VM as the number of VMs in the policy are more than the number of hosts on the cluster which is hosting the current VM.
 */
 type NotEnoughHostsForVmAntiAffinity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -5759,7 +5535,7 @@ func NewNotEnoughHostsForVmAntiAffinity() *NotEnoughHostsForVmAntiAffinity {
 	p := new(NotEnoughHostsForVmAntiAffinity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.NotEnoughHostsForVmAntiAffinity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5769,10 +5545,8 @@ func NewNotEnoughHostsForVmAntiAffinity() *NotEnoughHostsForVmAntiAffinity {
 The VM-VM anti-affinity policy cannot be made compliant for the VM as there are not enough resources on the cluster to enforce the policy. This may be related to pinned VMs, VM-Host affinity policies, etc.
 */
 type NotEnoughResourcesForVmAntiAffinity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -5846,7 +5620,7 @@ func NewNotEnoughResourcesForVmAntiAffinity() *NotEnoughResourcesForVmAntiAffini
 	p := new(NotEnoughResourcesForVmAntiAffinity)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.NotEnoughResourcesForVmAntiAffinity"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5856,10 +5630,8 @@ func NewNotEnoughResourcesForVmAntiAffinity() *NotEnoughResourcesForVmAntiAffini
 The VM-host affinity policy cannot be applied on the VM as there are not enough resources on the hosts in the cluster associated with the policy.
 */
 type NotEnoughResourcesForVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -5933,7 +5705,7 @@ func NewNotEnoughResourcesForVmHostAffinityPolicy() *NotEnoughResourcesForVmHost
 	p := new(NotEnoughResourcesForVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.NotEnoughResourcesForVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -5943,10 +5715,8 @@ func NewNotEnoughResourcesForVmHostAffinityPolicy() *NotEnoughResourcesForVmHost
 The VM-VM anti-affinity policy cannot be made compliant for the VM due to some other issue.
 */
 type OtherVmAntiAffinityPolicyNonComplianceReason struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -6020,7 +5790,7 @@ func NewOtherVmAntiAffinityPolicyNonComplianceReason() *OtherVmAntiAffinityPolic
 	p := new(OtherVmAntiAffinityPolicyNonComplianceReason)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.OtherVmAntiAffinityPolicyNonComplianceReason"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6030,10 +5800,8 @@ func NewOtherVmAntiAffinityPolicyNonComplianceReason() *OtherVmAntiAffinityPolic
 VM is non-compliant with the VM-host affinity policy due to an internal error.
 */
 type OtherVmHostAffinityPolicyVmNonComplianceReason struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -6107,7 +5875,7 @@ func NewOtherVmHostAffinityPolicyVmNonComplianceReason() *OtherVmHostAffinityPol
 	p := new(OtherVmHostAffinityPolicyVmNonComplianceReason)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.OtherVmHostAffinityPolicyVmNonComplianceReason"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6117,15 +5885,12 @@ func NewOtherVmHostAffinityPolicyVmNonComplianceReason() *OtherVmHostAffinityPol
 PE is of an older version which doesn't support category based VM-Host Affinity policies. Re-enforce Host Affinity policy after upgrading PE to supported version.
 */
 type PeNotCapableForVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Minimum AOS version which supports category based VM-Host Affinity policies.
-	*/
-	MinimumAosVersionRequired *string `json:"minimumAosVersionRequired,omitempty"`
+	*/MinimumAosVersionRequired *string `json:"minimumAosVersionRequired,omitempty"`
 }
 
 func (p *PeNotCapableForVmHostAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -6202,7 +5967,7 @@ func NewPeNotCapableForVmHostAffinityPolicy() *PeNotCapableForVmHostAffinityPoli
 	p := new(PeNotCapableForVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.PeNotCapableForVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6212,10 +5977,8 @@ func NewPeNotCapableForVmHostAffinityPolicy() *PeNotCapableForVmHostAffinityPoli
 The compliance status of the VM is PendingVmAntiAffinityPolicy. Policy enforcement is still in progress.
 */
 type PendingVmAntiAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -6289,7 +6052,7 @@ func NewPendingVmAntiAffinityPolicy() *PendingVmAntiAffinityPolicy {
 	p := new(PendingVmAntiAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.PendingVmAntiAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6299,10 +6062,8 @@ func NewPendingVmAntiAffinityPolicy() *PendingVmAntiAffinityPolicy {
 The compliance status of VM is pending. The policy enforcement is still in-progress.
 */
 type PendingVmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -6376,7 +6137,7 @@ func NewPendingVmHostAffinityPolicy() *PendingVmHostAffinityPolicy {
 	p := new(PendingVmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.PendingVmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6386,15 +6147,12 @@ func NewPendingVmHostAffinityPolicy() *PendingVmHostAffinityPolicy {
 The VM's Guest OS must be booted up before the dependent VMs are started. Guest bootup is detected using Nutanix Guest Tools (NGT).
 */
 type PowerStateCriteriaGuestBootup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The timeout in seconds in which the VM's Guest OS boot up should be detected successfully.
-	*/
-	TimeoutDurationSecs *int `json:"timeoutDurationSecs,omitempty"`
+	*/TimeoutDurationSecs *int `json:"timeoutDurationSecs,omitempty"`
 }
 
 func (p *PowerStateCriteriaGuestBootup) MarshalJSON() ([]byte, error) {
@@ -6471,7 +6229,7 @@ func NewPowerStateCriteriaGuestBootup() *PowerStateCriteriaGuestBootup {
 	p := new(PowerStateCriteriaGuestBootup)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.PowerStateCriteriaGuestBootup"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.TimeoutDurationSecs = new(int)
@@ -6484,10 +6242,8 @@ func NewPowerStateCriteriaGuestBootup() *PowerStateCriteriaGuestBootup {
 The VM must be powered on before the dependent VMs are started.
 */
 type PowerStateCriteriaPowerOn struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -6561,29 +6317,24 @@ func NewPowerStateCriteriaPowerOn() *PowerStateCriteriaPowerOn {
 	p := new(PowerStateCriteriaPowerOn)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.PowerStateCriteriaPowerOn"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId}/$actions/re-enforce Post operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId}/$actions/re-enforce Post operation
 */
 type ReEnforceVmHostAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfReEnforceVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfReEnforceVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *ReEnforceVmHostAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -6668,7 +6419,7 @@ func NewReEnforceVmHostAffinityPolicyApiResponse() *ReEnforceVmHostAffinityPolic
 	p := new(ReEnforceVmHostAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.ReEnforceVmHostAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6699,10 +6450,8 @@ func (p *ReEnforceVmHostAffinityPolicyApiResponse) SetData(v interface{}) error 
 Immediately reboot the guest once the reboot-required flag is set.
 */
 type RebootScheduleImmediate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -6776,7 +6525,7 @@ func NewRebootScheduleImmediate() *RebootScheduleImmediate {
 	p := new(RebootScheduleImmediate)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.RebootScheduleImmediate"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6786,17 +6535,14 @@ func NewRebootScheduleImmediate() *RebootScheduleImmediate {
 Reboot the guest at the specified time of the day, once the reboot-required flag is set.
 */
 type RebootScheduleLater struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	DayOfWeek *RebootScheduleLaterDayOfWeek `json:"dayOfWeek"`
 	/*
-	  Time of the day to reboot, in the Guest Reboot Policy.
-	*/
-	TimeOfDay *string `json:"timeOfDay"`
+	  Time of the day to reboot, in the Guest Reboot Policy. (Required)
+	*/TimeOfDay *string `json:"timeOfDay"`
 }
 
 func (p *RebootScheduleLater) MarshalJSON() ([]byte, error) {
@@ -6886,7 +6632,7 @@ func NewRebootScheduleLater() *RebootScheduleLater {
 	p := new(RebootScheduleLater)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.RebootScheduleLater"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -6995,23 +6741,18 @@ func (e RebootScheduleLaterDayOfWeek) Ref() *RebootScheduleLaterDayOfWeek {
 The condition that needs to be satisfied for the VMs in the group before the dependent VMs are started.
 */
 type StartCondition struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The delay in seconds after the power state criteria is met before the dependent VMs are started.
-	*/
-	DelayDurationSecs *int `json:"delayDurationSecs,omitempty"`
+	*/DelayDurationSecs *int `json:"delayDurationSecs,omitempty"`
 	/*
 
-	 */
-	PowerStateCriteriaItemDiscriminator_ *string `json:"$powerStateCriteriaItemDiscriminator,omitempty"`
+	 */PowerStateCriteriaItemDiscriminator_ *string `json:"$powerStateCriteriaItemDiscriminator,omitempty"`
 	/*
 	  The power state criteria that the VM must attain before the dependent VMs are started.
-	*/
-	PowerStateCriteria *OneOfStartConditionPowerStateCriteria `json:"powerStateCriteria,omitempty"`
+	*/PowerStateCriteria *OneOfStartConditionPowerStateCriteria `json:"powerStateCriteria,omitempty"`
 }
 
 func (p *StartCondition) MarshalJSON() ([]byte, error) {
@@ -7096,7 +6837,7 @@ func NewStartCondition() *StartCondition {
 	p := new(StartCondition)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.StartCondition"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	p.DelayDurationSecs = new(int)
@@ -7130,41 +6871,29 @@ func (p *StartCondition) SetPowerStateCriteria(v interface{}) error {
 The start condition conflict for a dependency has conflict with other start condition.
 */
 type StartConditionConflict struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ConflictingPolicy *VmStartupPolicyReference `json:"conflictingPolicy,omitempty"`
-
-	ConflictingStartCondition *StartCondition `json:"conflictingStartCondition,omitempty"`
-
-	DependeeCategory *CategoryReference `json:"dependeeCategory,omitempty"`
+	ObjectType_               *string                   `json:"$objectType,omitempty"`
+	Reserved_                 map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_            map[string]interface{}    `json:"$unknownFields,omitempty"`
+	ConflictingPolicy         *VmStartupPolicyReference `json:"conflictingPolicy,omitempty"`
+	ConflictingStartCondition *StartCondition           `json:"conflictingStartCondition,omitempty"`
+	DependeeCategory          *CategoryReference        `json:"dependeeCategory,omitempty"`
 	/*
 	  The categories through which the dependee VMs are associated with the policies.
-	*/
-	DependeeVmsAssociatedCategories []CategoryReference `json:"dependeeVmsAssociatedCategories,omitempty"`
-
-	DependentCategory *CategoryReference `json:"dependentCategory,omitempty"`
+	*/DependeeVmsAssociatedCategories []CategoryReference `json:"dependeeVmsAssociatedCategories,omitempty"`
+	DependentCategory                 *CategoryReference  `json:"dependentCategory,omitempty"`
 	/*
 	  The categories through which the dependent VMs are associated with the policies.
-	*/
-	DependentVmsAssociatedCategories []CategoryReference `json:"dependentVmsAssociatedCategories,omitempty"`
+	*/DependentVmsAssociatedCategories []CategoryReference `json:"dependentVmsAssociatedCategories,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	StartCondition *StartCondition `json:"startCondition,omitempty"`
+	*/Links        []import3.ApiLink `json:"links,omitempty"`
+	StartCondition *StartCondition   `json:"startCondition,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *StartConditionConflict) MarshalJSON() ([]byte, error) {
@@ -7277,29 +7006,24 @@ func NewStartConditionConflict() *StartConditionConflict {
 	p := new(StartConditionConflict)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.StartConditionConflict"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/guest-reboot-policies/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/guest-reboot-policies/{extId} Put operation
 */
 type UpdateGuestRebootPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateGuestRebootPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateGuestRebootPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *UpdateGuestRebootPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -7384,7 +7108,7 @@ func NewUpdateGuestRebootPolicyApiResponse() *UpdateGuestRebootPolicyApiResponse
 	p := new(UpdateGuestRebootPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.UpdateGuestRebootPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7412,22 +7136,17 @@ func (p *UpdateGuestRebootPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-anti-affinity-policies/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-anti-affinity-policies/{extId} Put operation
 */
 type UpdateVmAntiAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVmAntiAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVmAntiAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -7512,7 +7231,7 @@ func NewUpdateVmAntiAffinityPolicyApiResponse() *UpdateVmAntiAffinityPolicyApiRe
 	p := new(UpdateVmAntiAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.UpdateVmAntiAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7540,22 +7259,17 @@ func (p *UpdateVmAntiAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-host-affinity-policies/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-host-affinity-policies/{extId} Put operation
 */
 type UpdateVmHostAffinityPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVmHostAffinityPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVmHostAffinityPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -7640,7 +7354,7 @@ func NewUpdateVmHostAffinityPolicyApiResponse() *UpdateVmHostAffinityPolicyApiRe
 	p := new(UpdateVmHostAffinityPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.UpdateVmHostAffinityPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7668,22 +7382,17 @@ func (p *UpdateVmHostAffinityPolicyApiResponse) SetData(v interface{}) error {
 }
 
 /*
-REST response for all response codes in API path /vmm/v4.3/ahv/policies/vm-startup-policies/{extId} Put operation
+REST response for all response codes in API path /vmm/v4.4/ahv/policies/vm-startup-policies/{extId} Put operation
 */
 type UpdateVmStartupPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVmStartupPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVmStartupPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVmStartupPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -7768,7 +7477,7 @@ func NewUpdateVmStartupPolicyApiResponse() *UpdateVmStartupPolicyApiResponse {
 	p := new(UpdateVmStartupPolicyApiResponse)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.UpdateVmStartupPolicyApiResponse"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7799,15 +7508,12 @@ func (p *UpdateVmStartupPolicyApiResponse) SetData(v interface{}) error {
 Reference to a user.
 */
 type UserReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the user.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *UserReference) MarshalJSON() ([]byte, error) {
@@ -7884,7 +7590,7 @@ func NewUserReference() *UserReference {
 	p := new(UserReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.UserReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -7894,63 +7600,47 @@ func NewUserReference() *UserReference {
 VM-VM anti-affinity policy configuration.
 */
 type VmAntiAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Categories configured for the VM-VM anti-affinity policy.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 	/*
 	  VM-VM anti-affinity policy creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *UserReference `json:"createdBy,omitempty"`
+	*/CreateTime *time.Time     `json:"createTime,omitempty"`
+	CreatedBy    *UserReference `json:"createdBy,omitempty"`
 	/*
 	  VM-VM anti-affinity policy description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  VM-VM anti-affinity policy name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Number of compliant VMs which are part of the VM-VM anti-affinity policy.
-	*/
-	NumCompliantVms *int64 `json:"numCompliantVms,omitempty"`
+	*/NumCompliantVms *int64 `json:"numCompliantVms,omitempty"`
 	/*
 	  Number of non-compliant VMs which are part of the VM-VM anti-affinity policy.
-	*/
-	NumNonCompliantVms *int64 `json:"numNonCompliantVms,omitempty"`
+	*/NumNonCompliantVms *int64 `json:"numNonCompliantVms,omitempty"`
 	/*
 	  Number of VMs with compliance state as pending, which are part of the VM-VM anti-affinity policy.
-	*/
-	NumPendingVms *int64 `json:"numPendingVms,omitempty"`
+	*/NumPendingVms *int64 `json:"numPendingVms,omitempty"`
 	/*
 	  The external ID (UUID) of the project.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VM-VM anti-affinity policy last updated time.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
-
-	UpdatedBy *UserReference `json:"updatedBy,omitempty"`
+	*/UpdateTime *time.Time     `json:"updateTime,omitempty"`
+	UpdatedBy    *UserReference `json:"updatedBy,omitempty"`
 }
 
 func (p *VmAntiAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -8079,7 +7769,7 @@ func NewVmAntiAffinityPolicy() *VmAntiAffinityPolicy {
 	p := new(VmAntiAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmAntiAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8089,39 +7779,29 @@ func NewVmAntiAffinityPolicy() *VmAntiAffinityPolicy {
 Compliance information of a VM which is part of the VM-VM anti-affinity policy.
 */
 type VmAntiAffinityPolicyVmComplianceState struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of categories through which the VM is associated to the VM-VM anti-affinity policy.
-	*/
-	AssociatedCategories []CategoryReference `json:"associatedCategories,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
+	*/AssociatedCategories []CategoryReference `json:"associatedCategories,omitempty"`
+	Cluster                *ClusterReference   `json:"cluster,omitempty"`
 	/*
 
-	 */
-	ComplianceStatusItemDiscriminator_ *string `json:"$complianceStatusItemDiscriminator,omitempty"`
+	 */ComplianceStatusItemDiscriminator_ *string `json:"$complianceStatusItemDiscriminator,omitempty"`
 	/*
 	  The compliance status of the VM.
-	*/
-	ComplianceStatus *OneOfVmAntiAffinityPolicyVmComplianceStateComplianceStatus `json:"complianceStatus,omitempty"`
+	*/ComplianceStatus *OneOfVmAntiAffinityPolicyVmComplianceStateComplianceStatus `json:"complianceStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	Host *HostReference `json:"host,omitempty"`
+	*/ExtId *string        `json:"extId,omitempty"`
+	Host    *HostReference `json:"host,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VmAntiAffinityPolicyVmComplianceState) MarshalJSON() ([]byte, error) {
@@ -8226,7 +7906,7 @@ func NewVmAntiAffinityPolicyVmComplianceState() *VmAntiAffinityPolicyVmComplianc
 	p := new(VmAntiAffinityPolicyVmComplianceState)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmAntiAffinityPolicyVmComplianceState"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8257,67 +7937,50 @@ func (p *VmAntiAffinityPolicyVmComplianceState) SetComplianceStatus(v interface{
 VM-Host Affinity policy configuration.
 */
 type VmHostAffinityPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  VM-Host Affinity policy creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *UserReference `json:"createdBy,omitempty"`
+	*/CreateTime *time.Time     `json:"createTime,omitempty"`
+	CreatedBy    *UserReference `json:"createdBy,omitempty"`
 	/*
 	  VM-Host Affinity policy description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Categories through which host is associated with the VM-host affinity policy.
-	*/
-	HostCategories []CategoryReference `json:"hostCategories,omitempty"`
-
-	LastUpdatedBy *UserReference `json:"lastUpdatedBy,omitempty"`
+	*/HostCategories []CategoryReference `json:"hostCategories,omitempty"`
+	LastUpdatedBy    *UserReference      `json:"lastUpdatedBy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  VM-Host Affinity policy name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Number of VMs which are compliant with the VM-host affinity policy.
-	*/
-	NumCompliantVms *int64 `json:"numCompliantVms,omitempty"`
+	*/NumCompliantVms *int64 `json:"numCompliantVms,omitempty"`
 	/*
 	  Number of hosts associated with the VM-host affinity policy.
-	*/
-	NumHosts *int64 `json:"numHosts,omitempty"`
+	*/NumHosts *int64 `json:"numHosts,omitempty"`
 	/*
 	  Number of VMs which are not compliant with the VM-host affinity policy.
-	*/
-	NumNonCompliantVms *int64 `json:"numNonCompliantVms,omitempty"`
+	*/NumNonCompliantVms *int64 `json:"numNonCompliantVms,omitempty"`
 	/*
 	  Number of VMs associated with the VM-host affinity policy.
-	*/
-	NumVms *int64 `json:"numVms,omitempty"`
+	*/NumVms *int64 `json:"numVms,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VM-Host Affinity policy last updated time.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
+	*/UpdateTime *time.Time `json:"updateTime,omitempty"`
 	/*
 	  Categories through which VM is associated with the VM-host affinity policy.
-	*/
-	VmCategories []CategoryReference `json:"vmCategories,omitempty"`
+	*/VmCategories []CategoryReference `json:"vmCategories,omitempty"`
 }
 
 func (p *VmHostAffinityPolicy) MarshalJSON() ([]byte, error) {
@@ -8450,7 +8113,7 @@ func NewVmHostAffinityPolicy() *VmHostAffinityPolicy {
 	p := new(VmHostAffinityPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmHostAffinityPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8460,39 +8123,29 @@ func NewVmHostAffinityPolicy() *VmHostAffinityPolicy {
 Compliance information of the VM associated with the VM-host affinity policy.
 */
 type VmHostAffinityPolicyVmComplianceState struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of categories by which VM is associated to the VM-host affinity policy.
-	*/
-	AssociatedCategories []CategoryReference `json:"associatedCategories,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
+	*/AssociatedCategories []CategoryReference `json:"associatedCategories,omitempty"`
+	Cluster                *ClusterReference   `json:"cluster,omitempty"`
 	/*
 
-	 */
-	ComplianceStatusItemDiscriminator_ *string `json:"$complianceStatusItemDiscriminator,omitempty"`
+	 */ComplianceStatusItemDiscriminator_ *string `json:"$complianceStatusItemDiscriminator,omitempty"`
 	/*
 	  The compliance status of the VM.
-	*/
-	ComplianceStatus *OneOfVmHostAffinityPolicyVmComplianceStateComplianceStatus `json:"complianceStatus,omitempty"`
+	*/ComplianceStatus *OneOfVmHostAffinityPolicyVmComplianceStateComplianceStatus `json:"complianceStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	Host *HostReference `json:"host,omitempty"`
+	*/ExtId *string        `json:"extId,omitempty"`
+	Host    *HostReference `json:"host,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VmHostAffinityPolicyVmComplianceState) MarshalJSON() ([]byte, error) {
@@ -8597,7 +8250,7 @@ func NewVmHostAffinityPolicyVmComplianceState() *VmHostAffinityPolicyVmComplianc
 	p := new(VmHostAffinityPolicyVmComplianceState)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmHostAffinityPolicyVmComplianceState"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8628,15 +8281,12 @@ func (p *VmHostAffinityPolicyVmComplianceState) SetComplianceStatus(v interface{
 Reference to a VM.
 */
 type VmReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the VM.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmReference) MarshalJSON() ([]byte, error) {
@@ -8713,7 +8363,7 @@ func NewVmReference() *VmReference {
 	p := new(VmReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8723,75 +8373,56 @@ func NewVmReference() *VmReference {
 VM startup policy configuration.
 */
 type VmStartupPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  VM startup policy creation time.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
-
-	CreatedBy *UserReference `json:"createdBy,omitempty"`
+	*/CreateTime *time.Time     `json:"createTime,omitempty"`
+	CreatedBy    *UserReference `json:"createdBy,omitempty"`
 	/*
 	  Description of the VM startup policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Ordered list of groups configured for the VM startup policy. Each group is represented by one or more Categories which VMs are expected to be associated with. The list should be ordered in the order in which VMs should be started in an HA event or Cluster restart event.
-	*/
-	Groups []DependencyGroup `json:"groups,omitempty"`
+	*/Groups []DependencyGroup `json:"groups,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the VM startup policy.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Number of compliant VMs in the VM startup policy.
-	*/
-	NumCompliantVms *int64 `json:"numCompliantVms,omitempty"`
+	*/NumCompliantVms *int64 `json:"numCompliantVms,omitempty"`
 	/*
 	  Number of dependency conflicts of the VM startup policy.
-	*/
-	NumDependencyConflicts *int64 `json:"numDependencyConflicts,omitempty"`
+	*/NumDependencyConflicts *int64 `json:"numDependencyConflicts,omitempty"`
 	/*
 	  Number of non-compliant VMs in the VM startup policy.
-	*/
-	NumNonCompliantVms *int64 `json:"numNonCompliantVms,omitempty"`
+	*/NumNonCompliantVms *int64 `json:"numNonCompliantVms,omitempty"`
 	/*
 	  Number of pending VMs in the VM startup policy.
-	*/
-	NumPendingVms *int64 `json:"numPendingVms,omitempty"`
+	*/NumPendingVms *int64 `json:"numPendingVms,omitempty"`
 	/*
 	  Number of start condition conflicts of the VM startup policy.
-	*/
-	NumStartConditionConflicts *int64 `json:"numStartConditionConflicts,omitempty"`
+	*/NumStartConditionConflicts *int64 `json:"numStartConditionConflicts,omitempty"`
 	/*
 	  The external ID (UUID) of the project.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Ordered list of start conditions for the VM startup policy.
-	*/
-	StartConditions []StartCondition `json:"startConditions,omitempty"`
+	*/StartConditions []StartCondition `json:"startConditions,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VM startup policy last updated time.
-	*/
-	UpdateTime *time.Time `json:"updateTime,omitempty"`
-
-	UpdatedBy *UserReference `json:"updatedBy,omitempty"`
+	*/UpdateTime *time.Time     `json:"updateTime,omitempty"`
+	UpdatedBy    *UserReference `json:"updatedBy,omitempty"`
 }
 
 func (p *VmStartupPolicy) MarshalJSON() ([]byte, error) {
@@ -8932,7 +8563,7 @@ func NewVmStartupPolicy() *VmStartupPolicy {
 	p := new(VmStartupPolicy)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicy"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -8942,10 +8573,8 @@ func NewVmStartupPolicy() *VmStartupPolicy {
 The VM is running on a cluster that does not support VM startup policy. Please upgrade AOS to a supported version.
 */
 type VmStartupPolicyClusterNotSupported struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -9019,7 +8648,7 @@ func NewVmStartupPolicyClusterNotSupported() *VmStartupPolicyClusterNotSupported
 	p := new(VmStartupPolicyClusterNotSupported)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyClusterNotSupported"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9029,10 +8658,8 @@ func NewVmStartupPolicyClusterNotSupported() *VmStartupPolicyClusterNotSupported
 The compliance status of the VM is compliant.
 */
 type VmStartupPolicyCompliantVm struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -9106,7 +8733,7 @@ func NewVmStartupPolicyCompliantVm() *VmStartupPolicyCompliantVm {
 	p := new(VmStartupPolicyCompliantVm)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyCompliantVm"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9116,15 +8743,12 @@ func NewVmStartupPolicyCompliantVm() *VmStartupPolicyCompliantVm {
 The VM does not have guaranteed HA supported.
 */
 type VmStartupPolicyHaNotSupported struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The reasons due to which the VM does not have guaranteed HA supported.
-	*/
-	HaNotSupportedReasons []VmStartupPolicyHaNotSupportedReason `json:"haNotSupportedReasons,omitempty"`
+	*/HaNotSupportedReasons []VmStartupPolicyHaNotSupportedReason `json:"haNotSupportedReasons,omitempty"`
 }
 
 func (p *VmStartupPolicyHaNotSupported) MarshalJSON() ([]byte, error) {
@@ -9201,7 +8825,7 @@ func NewVmStartupPolicyHaNotSupported() *VmStartupPolicyHaNotSupported {
 	p := new(VmStartupPolicyHaNotSupported)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyHaNotSupported"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9294,10 +8918,8 @@ func (e VmStartupPolicyHaNotSupportedReason) Ref() *VmStartupPolicyHaNotSupporte
 The VM has power state criteria configured as Guest Bootup but does not have Nutanix Guest Tools (NGT) enabled due to which the guest boot up cannot be detected. The power state criteria would fall back to Power On only.
 */
 type VmStartupPolicyNgtNotEnabled struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -9371,7 +8993,7 @@ func NewVmStartupPolicyNgtNotEnabled() *VmStartupPolicyNgtNotEnabled {
 	p := new(VmStartupPolicyNgtNotEnabled)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyNgtNotEnabled"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9381,19 +9003,15 @@ func NewVmStartupPolicyNgtNotEnabled() *VmStartupPolicyNgtNotEnabled {
 The compliance status of the VM is non-compliant.
 */
 type VmStartupPolicyNonCompliantVm struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	NonComplianceReasonItemDiscriminator_ *string `json:"$nonComplianceReasonItemDiscriminator,omitempty"`
+	 */NonComplianceReasonItemDiscriminator_ *string `json:"$nonComplianceReasonItemDiscriminator,omitempty"`
 	/*
 	  The reason for non-compliance of the VM-VM anti-affinity policy for the VM.
-	*/
-	NonComplianceReason *OneOfVmStartupPolicyNonCompliantVmNonComplianceReason `json:"nonComplianceReason,omitempty"`
+	*/NonComplianceReason *OneOfVmStartupPolicyNonCompliantVmNonComplianceReason `json:"nonComplianceReason,omitempty"`
 }
 
 func (p *VmStartupPolicyNonCompliantVm) MarshalJSON() ([]byte, error) {
@@ -9474,7 +9092,7 @@ func NewVmStartupPolicyNonCompliantVm() *VmStartupPolicyNonCompliantVm {
 	p := new(VmStartupPolicyNonCompliantVm)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyNonCompliantVm"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9505,10 +9123,8 @@ func (p *VmStartupPolicyNonCompliantVm) SetNonComplianceReason(v interface{}) er
 The policy application on the VM is pending.
 */
 type VmStartupPolicyPendingVm struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -9582,7 +9198,7 @@ func NewVmStartupPolicyPendingVm() *VmStartupPolicyPendingVm {
 	p := new(VmStartupPolicyPendingVm)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyPendingVm"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9592,15 +9208,12 @@ func NewVmStartupPolicyPendingVm() *VmStartupPolicyPendingVm {
 The reference of the VM startup policy.
 */
 type VmStartupPolicyReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external ID (UUID) of the host.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *VmStartupPolicyReference) MarshalJSON() ([]byte, error) {
@@ -9677,7 +9290,7 @@ func NewVmStartupPolicyReference() *VmStartupPolicyReference {
 	p := new(VmStartupPolicyReference)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyReference"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p
@@ -9687,37 +9300,28 @@ func NewVmStartupPolicyReference() *VmStartupPolicyReference {
 The VM compliance states of a policy.
 */
 type VmStartupPolicyVmComplianceState struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The categories through which the VM is associated with the policy.
-	*/
-	AssociatedCategories []CategoryReference `json:"associatedCategories,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
+	*/AssociatedCategories []CategoryReference `json:"associatedCategories,omitempty"`
+	Cluster                *ClusterReference   `json:"cluster,omitempty"`
 	/*
 
-	 */
-	ComplianceStatusItemDiscriminator_ *string `json:"$complianceStatusItemDiscriminator,omitempty"`
+	 */ComplianceStatusItemDiscriminator_ *string `json:"$complianceStatusItemDiscriminator,omitempty"`
 	/*
 	  The compliance status of the VM.
-	*/
-	ComplianceStatus *OneOfVmStartupPolicyVmComplianceStateComplianceStatus `json:"complianceStatus,omitempty"`
+	*/ComplianceStatus *OneOfVmStartupPolicyVmComplianceStateComplianceStatus `json:"complianceStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VmStartupPolicyVmComplianceState) MarshalJSON() ([]byte, error) {
@@ -9818,7 +9422,7 @@ func NewVmStartupPolicyVmComplianceState() *VmStartupPolicyVmComplianceState {
 	p := new(VmStartupPolicyVmComplianceState)
 	p.ObjectType_ = new(string)
 	*p.ObjectType_ = "vmm.v4.ahv.policies.VmStartupPolicyVmComplianceState"
-	p.Reserved_ = map[string]interface{}{"$fv": "v4.r3"}
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r4"}
 	p.UnknownFields_ = map[string]interface{}{}
 
 	return p

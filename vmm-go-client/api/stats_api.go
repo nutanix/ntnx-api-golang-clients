@@ -85,7 +85,7 @@ func (api *StatsServiceApi) GetDiskStatsById(ctx context.Context, request *impor
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/stats/vms/{vmExtId}/disks/{extId}"
+	uri := "/api/vmm/v4.4/ahv/stats/vms/{vmExtId}/disks/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -183,7 +183,7 @@ func (api *StatsServiceApi) GetNicStatsById(ctx context.Context, request *import
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/stats/vms/{vmExtId}/nics/{extId}"
+	uri := "/api/vmm/v4.4/ahv/stats/vms/{vmExtId}/nics/{extId}"
 
 	// verify the required parameter 'vmExtId' is set
 	if nil == request.VmExtId {
@@ -280,7 +280,7 @@ func (api *StatsServiceApi) GetVmStatsById(ctx context.Context, request *import1
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/stats/vms/{extId}"
+	uri := "/api/vmm/v4.4/ahv/stats/vms/{extId}"
 
 	// verify the required parameter 'extId' is set
 	if nil == request.ExtId {
@@ -375,7 +375,7 @@ func (api *StatsServiceApi) ListVmStats(ctx context.Context, request *import17.L
 		argMap = args[0]
 	}
 
-	uri := "/api/vmm/v4.3/ahv/stats/vms"
+	uri := "/api/vmm/v4.4/ahv/stats/vms"
 
 	// verify the required parameter 'startTime_' is set
 	if nil == request.StartTime_ {
