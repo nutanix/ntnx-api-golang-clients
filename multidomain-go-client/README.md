@@ -10,7 +10,7 @@ The Go client for Nutanix Multidomain Versioned APIs is designed for Go client a
 
 ## Version
 - API version: v4.4.b1
-- Package version: v4.4.2-beta.1
+- Package version: v4.4.3-beta.1
 ## Version Negotiation
 
 By default, the client negotiates the API version with the server to ensure compatibility. Version negotiation is **enabled by default**. To disable version negotiation and use a fixed API version, set the `AllowVersionNegotiation` property to `false` in the client configuration:
@@ -52,7 +52,7 @@ $ go get github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4/...
 ##### Install a specific version
 
 ```shell
-$ go get github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4/...@v4.4.2-beta.1
+$ go get github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4/...@v4.4.3-beta.1
 ```
 
 #### Using go modules
@@ -81,7 +81,7 @@ module your-module
 go {GO_VERSION}
 
 require (
-	github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4 v4.4.2-beta.1
+	github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4 v4.4.3-beta.1
 )
 ```
 
@@ -116,6 +116,126 @@ A Proxy can be configured with the following parameters
 | Proxy.Port     | Port of the proxy to which the client will connect to                  | Yes      | N/A          |
 | Proxy.Username | Username to connect to the proxy                                       | -        | N/A          |
 | Proxy.Password | Password to connect to the proxy                                       | -        | N/A          |
+
+### Logging
+
+By default, the client logs to `stderr` using [logrus](https://github.com/sirupsen/logrus). You can plug in any logger, silence all output, or restore the default at any time.
+
+#### Use a custom logger
+
+Implement the `client.Logger` interface (8 methods matching the logrus API) and pass it to `SetLogger`. Any logger that already exposes `Debug/Info/Warn/Error` and `Debugf/Infof/Warnf/Errorf` with the same signatures works without an adapter — including `*logrus.Logger` itself.
+
+The example below uses [zap](https://github.com/uber-go/zap):
+
+```go
+import (
+	"go.uber.org/zap"
+	"github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4/client"
+)
+
+// zapAdapter bridges zap's SugaredLogger to the client.Logger interface.
+type zapAdapter struct{ l *zap.SugaredLogger }
+
+func (z *zapAdapter) Debug(args ...interface{})                 { z.l.Debug(args...) }
+func (z *zapAdapter) Info(args ...interface{})                  { z.l.Info(args...) }
+func (z *zapAdapter) Warn(args ...interface{})                  { z.l.Warn(args...) }
+func (z *zapAdapter) Error(args ...interface{})                 { z.l.Error(args...) }
+func (z *zapAdapter) Debugf(f string, args ...interface{})      { z.l.Debugf(f, args...) }
+func (z *zapAdapter) Infof(f string, args ...interface{})       { z.l.Infof(f, args...) }
+func (z *zapAdapter) Warnf(f string, args ...interface{})       { z.l.Warnf(f, args...) }
+func (z *zapAdapter) Errorf(f string, args ...interface{})      { z.l.Errorf(f, args...) }
+
+func main() {
+	zapLogger, _ := zap.NewProduction()
+	defer zapLogger.Sync()
+
+	ApiClientInstance = client.NewApiClient()
+	ApiClientInstance.Host = "{host ip}"
+	ApiClientInstance.Username = "{username}"
+	ApiClientInstance.Password = "{password}"
+	ApiClientInstance.SetLogger(&zapAdapter{l: zapLogger.Sugar()})
+}
+```
+
+Once `SetLogger` is called, `LoggerFile` and the `Debug` flag no longer affect log output — the provided logger is fully in charge of its own destination, format, and level.
+
+> **Note:** `SetLogger` is not safe for concurrent use. Call it once during initialization, before issuing any requests.
+
+> **Retry log messages:** When a custom logger is active, retry and backoff messages from the underlying HTTP client are also routed through it.
+
+#### Customizing the log format
+
+Because you control each method body in the adapter, you can apply any format your logger supports — structured fields, custom timestamps, log levels, and so on. For example, using zap's structured logging:
+
+```go
+import (
+	"go.uber.org/zap"
+	"github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4/client"
+)
+
+type zapAdapter struct {
+	l   *zap.Logger
+	svc string
+}
+
+// Each method can add structured fields or reformat args as needed.
+func (z *zapAdapter) Debug(args ...interface{}) {
+	z.l.Sugar().With("service", z.svc).Debug(args...)
+}
+func (z *zapAdapter) Info(args ...interface{}) {
+	z.l.Sugar().With("service", z.svc).Info(args...)
+}
+func (z *zapAdapter) Warn(args ...interface{}) {
+	z.l.Sugar().With("service", z.svc).Warn(args...)
+}
+func (z *zapAdapter) Error(args ...interface{}) {
+	z.l.Sugar().With("service", z.svc).Error(args...)
+}
+func (z *zapAdapter) Debugf(f string, args ...interface{}) { z.l.Sugar().Debugf(f, args...) }
+func (z *zapAdapter) Infof(f string, args ...interface{})  { z.l.Sugar().Infof(f, args...) }
+func (z *zapAdapter) Warnf(f string, args ...interface{})  { z.l.Sugar().Warnf(f, args...) }
+func (z *zapAdapter) Errorf(f string, args ...interface{}) { z.l.Sugar().Errorf(f, args...) }
+
+func main() {
+	// zap.NewProduction() emits structured JSON; swap with zap.NewDevelopment() for
+	// human-readable console output.
+	zapLogger, _ := zap.NewProduction()
+	defer zapLogger.Sync()
+
+	ApiClientInstance = client.NewApiClient()
+	ApiClientInstance.SetLogger(&zapAdapter{l: zapLogger, svc: "vmm"})
+}
+```
+
+The SDK calls `Debug/Info/Warn/Error` and their `*f` variants with the message already formed; each method body decides how that message is formatted and where it goes.
+
+#### Disable all SDK logging
+
+Use the built-in `NopLogger` to silently discard all SDK log output:
+
+```go
+import "github.com/nutanix/ntnx-api-golang-clients/multidomain-go-client/v4/client"
+
+func main() {
+	ApiClientInstance = client.NewApiClient()
+	ApiClientInstance.SetLogger(client.NopLogger{})
+}
+```
+
+#### Restore the default logger
+
+`ResetLogger` removes the custom logger and reinstates the default logrus-based logger. `LoggerFile` and the `Debug` flag resume control of log output after this call:
+
+```go
+func main() {
+	// Restore default logrus logger (respects LoggerFile and Debug flag)
+	ApiClientInstance.ResetLogger()
+
+	// Optionally reconfigure the default logger before resetting
+	ApiClientInstance.LoggerFile = "/var/log/ntnx-sdk.log"
+	ApiClientInstance.ResetLogger()
+}
+```
 
 ### Sample Configuration
 ```go
@@ -262,7 +382,7 @@ ApiClientInstance = client.NewApiClient()
 
 // Initialize the API
 ContentRepositoriesApiInstance = api.NewContentRepositoriesApi(ApiClientInstance)
-extId := "af3efAaf-0B1A-f7cA-Bdcc-aeA5f1aC1fA4"
+extId := "4EEc7D8c-ecfC-aBd2-Ef8C-c9DC6cEFAC7A"
 
 // 
 getResponse, err := ContentRepositoriesApiInstance.GetContentRepositoryById(&extId)
@@ -310,7 +430,7 @@ ApiClientInstance = client.NewApiClient()
 
 // Initialize the API
 ContentRepositoriesApiInstance = api.NewContentRepositoriesApi(ApiClientInstance)
-extId := "af3efAaf-0B1A-f7cA-Bdcc-aeA5f1aC1fA4"
+extId := "4EEc7D8c-ecfC-aBd2-Ef8C-c9DC6cEFAC7A"
 
 // 
 getResponse, err := ContentRepositoriesApiInstance.GetContentRepositoryById(&extId)

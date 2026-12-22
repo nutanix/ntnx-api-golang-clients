@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/config/config_model.go.
  *
- * Product version: 4.4.2-beta-1
+ * Product version: 4.4.3-beta-1
  *
  * Part of the Nutanix Multidomain Versioned APIs
  *
@@ -30,22 +30,18 @@ import (
 This model would abstract away the common attributes as part of internal and external networks.
 */
 type BaseNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	DefaultGateway *import1.IPAddressOrFQDN `json:"defaultGateway"`
 	/*
 	  List of Node (VM) IP addresses used for Prism Central network setup.
-	*/
-	IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
+	*/IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
 	/*
 	  Range of IPs used for Prism Central network setup.
-	*/
-	IpRanges []import1.IpRange `json:"ipRanges,omitempty"`
-
+	*/IpRanges []import1.IpRange `json:"ipRanges,omitempty"`
+	// (Required)
 	SubnetMask *import1.IPAddressOrFQDN `json:"subnetMask"`
 }
 
@@ -154,17 +150,13 @@ func NewBaseNetwork() *BaseNetwork {
 Bootstrap configuration details for the domain manager (Prism Central).
 */
 type BootstrapConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of cloud-init commands required to bootstrap the domain manager (Prism Central) cluster on a startup.
-	*/
-	CloudInitConfig []import2.CloudInit `json:"cloudInitConfig,omitempty"`
-
-	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty"`
+	*/CloudInitConfig []import2.CloudInit `json:"cloudInitConfig,omitempty"`
+	EnvironmentInfo   *EnvironmentInfo    `json:"environmentInfo,omitempty"`
 }
 
 func (p *BootstrapConfig) MarshalJSON() ([]byte, error) {
@@ -255,47 +247,37 @@ func NewBootstrapConfig() *BootstrapConfig {
 Domain manager (Prism Central) details.
 */
 type DomainManager struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Config *DomainManagerClusterConfig `json:"config"`
 	/*
 	  The timestamp when the domain manager (Prism Central) was created.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The external identifier of the cluster hosting the domain manager (Prism Central) instance.
-	*/
-	HostingClusterExtId *string `json:"hostingClusterExtId,omitempty"`
+	*/HostingClusterExtId *string `json:"hostingClusterExtId,omitempty"`
 	/*
 	  Boolean value indicating if the domain manager (Prism Central) is registered with the hosting cluster, that is, Prism Element.
-	*/
-	IsRegisteredWithHostingCluster *bool `json:"isRegisteredWithHostingCluster,omitempty"`
+	*/IsRegisteredWithHostingCluster *bool `json:"isRegisteredWithHostingCluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
+	*/Links []import3.ApiLink `json:"links,omitempty"`
+	// (Required)
 	Network *DomainManagerNetwork `json:"network"`
 	/*
 	  Domain manager (Prism Central) nodes external identifier.
-	*/
-	NodeExtIds []string `json:"nodeExtIds,omitempty"`
+	*/NodeExtIds []string `json:"nodeExtIds,omitempty"`
 	/*
 	  This configuration enables Prism Central to be deployed in scale-out mode.
-	*/
-	ShouldEnableHighAvailability *bool `json:"shouldEnableHighAvailability,omitempty"`
+	*/ShouldEnableHighAvailability *bool `json:"shouldEnableHighAvailability,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DomainManager) MarshalJSON() ([]byte, error) {
@@ -430,31 +412,22 @@ func NewDomainManager() *DomainManager {
 Domain manager (Prism Central) cluster configuration details.
 */
 type DomainManagerClusterConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BootstrapConfig *BootstrapConfig `json:"bootstrapConfig,omitempty"`
-
-	BuildInfo *import4.BuildInfo `json:"buildInfo,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	BootstrapConfig *BootstrapConfig       `json:"bootstrapConfig,omitempty"`
+	BuildInfo       *import4.BuildInfo     `json:"buildInfo,omitempty"`
 	/*
 	  The credentials consist of a username and password for a particular user like admin. Users can pass the credentials of admin users currently which will be configured in the create domain manager operation.
-	*/
-	Credentials []import1.BasicAuth `json:"credentials,omitempty"`
+	*/Credentials []import1.BasicAuth `json:"credentials,omitempty"`
 	/*
 	  Name of the domain manager (Prism Central).
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name         *string                      `json:"name,omitempty"`
 	ResourceConfig *DomainManagerResourceConfig `json:"resourceConfig,omitempty"`
 	/*
 	  A boolean value indicating whether to enable lockdown mode for a cluster.
-	*/
-	ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
-
-	Size *Size `json:"size,omitempty"`
+	*/ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
+	Size                       *Size `json:"size,omitempty"`
 }
 
 func (p *DomainManagerClusterConfig) MarshalJSON() ([]byte, error) {
@@ -565,43 +538,32 @@ func NewDomainManagerClusterConfig() *DomainManagerClusterConfig {
 Domain manager (Prism Central) network configuration details.
 */
 type DomainManagerNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Capability *NetworkCapability `json:"capability,omitempty"`
-
-	ExternalAddress *import1.IPAddress `json:"externalAddress,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	Capability      *NetworkCapability     `json:"capability,omitempty"`
+	ExternalAddress *import1.IPAddress     `json:"externalAddress,omitempty"`
 	/*
 	  This configuration is used to manage Prism Central.
-	*/
-	ExternalNetworks []ExternalNetwork `json:"externalNetworks,omitempty"`
+	*/ExternalNetworks []ExternalNetwork `json:"externalNetworks,omitempty"`
 	/*
 	  Cluster fully qualified domain name. This is part of payload for cluster update operation only.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  List of HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	HttpProxyConfig []import4.HttpProxyConfig `json:"httpProxyConfig,omitempty"`
+	*/HttpProxyConfig []import4.HttpProxyConfig `json:"httpProxyConfig,omitempty"`
 	/*
 	  Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
-	*/
-	HttpProxyWhiteListConfig []import4.HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
+	*/HttpProxyWhiteListConfig []import4.HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
 	/*
 	  This configuration is used to internally manage Prism Central network.
-	*/
-	InternalNetworks []BaseNetwork `json:"internalNetworks,omitempty"`
+	*/InternalNetworks []BaseNetwork `json:"internalNetworks,omitempty"`
 	/*
 	  List of name servers on a cluster. This is a part of payload for both clusters create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NameServers []import1.IPAddressOrFQDN `json:"nameServers,omitempty"`
+	*/NameServers []import1.IPAddressOrFQDN `json:"nameServers,omitempty"`
 	/*
 	  List of NTP servers on a cluster. This is a part of payload for both cluster create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *DomainManagerNetwork) MarshalJSON() ([]byte, error) {
@@ -720,27 +682,21 @@ func NewDomainManagerNetwork() *DomainManagerNetwork {
 This configuration is used to provide the resource-related details like container external identifiers, number of VCPUs, memory size, data disk size of the domain manager (Prism Central). In the case of a multi-node setup, the sum of resources like number of VCPUs, memory size and data disk size are provided.
 */
 type DomainManagerResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the container that will be used to create the domain manager (Prism Central) cluster.
-	*/
-	ContainerExtIds []string `json:"containerExtIds,omitempty"`
+	*/ContainerExtIds []string `json:"containerExtIds,omitempty"`
 	/*
 	  This property is used for readOnly purposes to display Prism Central data disk size allocation at a cluster level.
-	*/
-	DataDiskSizeBytes *int64 `json:"dataDiskSizeBytes,omitempty"`
+	*/DataDiskSizeBytes *int64 `json:"dataDiskSizeBytes,omitempty"`
 	/*
 	  This property is used for readOnly purposes to display Prism Central RAM allocation at the cluster level.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  This property is used for readOnly purposes to display Prism Central number of VCPUs allocation.
-	*/
-	NumVcpus *int `json:"numVcpus,omitempty"`
+	*/NumVcpus *int `json:"numVcpus,omitempty"`
 }
 
 func (p *DomainManagerResourceConfig) MarshalJSON() ([]byte, error) {
@@ -842,17 +798,12 @@ An object denoting the environment information of the PC. It contains the follow
 - instanceObj: Enums denoting the instance type of the cloud PC.<br>
 */
 type EnvironmentInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ProviderType *ProviderType `json:"providerType,omitempty"`
-
-	ProvisioningType *ProvisioningType `json:"provisioningType,omitempty"`
-
-	Type *EnvironmentType `json:"type,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	ProviderType     *ProviderType          `json:"providerType,omitempty"`
+	ProvisioningType *ProvisioningType      `json:"provisioningType,omitempty"`
+	Type             *EnvironmentType       `json:"type,omitempty"`
 }
 
 func (p *EnvironmentInfo) MarshalJSON() ([]byte, error) {
@@ -1029,26 +980,21 @@ func (e EnvironmentType) Ref() *EnvironmentType {
 This configuration is used to manage Prism Central.
 */
 type ExternalNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	DefaultGateway *import1.IPAddressOrFQDN `json:"defaultGateway"`
 	/*
 	  List of Node (VM) IP addresses used for Prism Central network setup.
-	*/
-	IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
+	*/IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
 	/*
 	  Range of IPs used for Prism Central network setup.
-	*/
-	IpRanges []import1.IpRange `json:"ipRanges,omitempty"`
+	*/IpRanges []import1.IpRange `json:"ipRanges,omitempty"`
 	/*
-	  The network external identifier to which Domain Manager (Prism Central) is to be deployed or is already configured.
-	*/
-	NetworkExtId *string `json:"networkExtId"`
-
+	  The network external identifier to which Domain Manager (Prism Central) is to be deployed or is already configured. (Required)
+	*/NetworkExtId *string `json:"networkExtId"`
+	// (Required)
 	SubnetMask *import1.IPAddressOrFQDN `json:"subnetMask"`
 }
 
@@ -1512,15 +1458,12 @@ func (e Size) Ref() *Size {
 A reference to a task tracking an asynchronous operation. The status of the task can be queried by making a GET request to the task URI provided in the metadata section of the API response.
 */
 type TaskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier for a task.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *TaskReference) MarshalJSON() ([]byte, error) {

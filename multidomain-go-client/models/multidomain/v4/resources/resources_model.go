@@ -1,7 +1,7 @@
 /*
  * Generated file models/multidomain/v4/resources/resources_model.go.
  *
- * Product version: 4.4.2-beta-1
+ * Product version: 4.4.3-beta-1
  *
  * Part of the Nutanix Multidomain Versioned APIs
  *
@@ -27,51 +27,37 @@ import (
 Information for domain
 */
 type Domain struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DomainAuditTrail *DomainAuditTrail `json:"domainAuditTrail,omitempty"`
-
-	DomainDetails *DomainDetails `json:"domainDetails,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	DomainAuditTrail *DomainAuditTrail      `json:"domainAuditTrail,omitempty"`
+	DomainDetails    *DomainDetails         `json:"domainDetails,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Whether domain is reachable from Nutanix central or not.
-	*/
-	IsReachable *bool `json:"isReachable,omitempty"`
+	*/IsReachable *bool `json:"isReachable,omitempty"`
 	/*
 	  API keyId Reference of domain
-	*/
-	KeyIdReference *string `json:"keyIdReference,omitempty"`
+	*/KeyIdReference *string `json:"keyIdReference,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	Location *Location `json:"location,omitempty"`
+	*/Links  []import1.ApiLink `json:"links,omitempty"`
+	Location *Location         `json:"location,omitempty"`
 	/*
 
-	 */
-	PlatformDataItemDiscriminator_ *string `json:"$platformDataItemDiscriminator,omitempty"`
+	 */PlatformDataItemDiscriminator_ *string `json:"$platformDataItemDiscriminator,omitempty"`
 	/*
 	  Platform specific Data.
-	*/
-	PlatformData *OneOfDomainPlatformData `json:"platformData,omitempty"`
-
+	*/PlatformData    *OneOfDomainPlatformData `json:"platformData,omitempty"`
 	RegistrationState *DomainRegistrationState `json:"registrationState,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Communication between Nutanix Central and Prism central will be done through the use of a tunnel provider.
-	*/
-	TunnelProvider []string `json:"tunnelProvider,omitempty"`
+	*/TunnelProvider []string `json:"tunnelProvider,omitempty"`
 }
 
 func (p *Domain) MarshalJSON() ([]byte, error) {
@@ -226,23 +212,18 @@ func (p *Domain) SetPlatformData(v interface{}) error {
 Audit trail information of domain such as created at and updated at etc.
 */
 type DomainAuditTrail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User/Service which created this domain
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Domain registration date
-	*/
-	RegisteredAt *time.Time `json:"registeredAt,omitempty"`
+	*/RegisteredAt *time.Time `json:"registeredAt,omitempty"`
 	/*
 	  User/Service which registered this domain to Nutanix central.
-	*/
-	RegisteredBy *string `json:"registeredBy,omitempty"`
+	*/RegisteredBy *string `json:"registeredBy,omitempty"`
 }
 
 func (p *DomainAuditTrail) MarshalJSON() ([]byte, error) {
@@ -337,12 +318,10 @@ func NewDomainAuditTrail() *DomainAuditTrail {
 Request payload to update state of the domain.
 */
 type DomainChangeStateRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	RegistrationState *DomainRegistrationState `json:"registrationState"`
 }
 
@@ -437,15 +416,12 @@ func NewDomainChangeStateRequest() *DomainChangeStateRequest {
 Domain state change operation response
 */
 type DomainChangeStateResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *DomainChangeStateResponse) MarshalJSON() ([]byte, error) {
@@ -539,23 +515,18 @@ func NewDomainChangeStateResponse() *DomainChangeStateResponse {
 Domain delete response data
 */
 type DomainDeleteResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Delete error list
-	*/
-	ErrorList []string `json:"errorList,omitempty"`
+	*/ErrorList []string `json:"errorList,omitempty"`
 	/*
 	  Domain's status
-	*/
-	Status *string `json:"status,omitempty"`
+	*/Status *string `json:"status,omitempty"`
 	/*
 	  Task UUID of async register task
-	*/
-	TaskUuid *string `json:"taskUuid,omitempty"`
+	*/TaskUuid *string `json:"taskUuid,omitempty"`
 }
 
 func (p *DomainDeleteResponse) MarshalJSON() ([]byte, error) {
@@ -650,23 +621,18 @@ func NewDomainDeleteResponse() *DomainDeleteResponse {
 This contains the basic information about the domain
 */
 type DomainDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  DNS name of domain
-	*/
-	DnsName *string `json:"dnsName,omitempty"`
+	*/DnsName *string `json:"dnsName,omitempty"`
 	/*
 	  Fully qualified domain name of domain
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  Name of the domain
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *DomainDetails) MarshalJSON() ([]byte, error) {
@@ -761,15 +727,12 @@ func NewDomainDetails() *DomainDetails {
 Domain export response
 */
 type DomainExportResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  File containing details about API credentials and tenant information for the domain.
-	*/
-	File *string `json:"file,omitempty"`
+	*/File *string `json:"file,omitempty"`
 }
 
 func (p *DomainExportResponse) MarshalJSON() ([]byte, error) {
@@ -853,49 +816,35 @@ func NewDomainExportResponse() *DomainExportResponse {
 }
 
 type DomainProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DomainAuditTrail *DomainAuditTrail `json:"domainAuditTrail,omitempty"`
-
-	DomainDetails *DomainDetails `json:"domainDetails,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	DomainAuditTrail *DomainAuditTrail      `json:"domainAuditTrail,omitempty"`
+	DomainDetails    *DomainDetails         `json:"domainDetails,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Whether domain is reachable from Nutanix central or not.
-	*/
-	IsReachable *bool `json:"isReachable,omitempty"`
+	*/IsReachable *bool `json:"isReachable,omitempty"`
 	/*
 	  API keyId Reference of domain
-	*/
-	KeyIdReference *string `json:"keyIdReference,omitempty"`
+	*/KeyIdReference *string `json:"keyIdReference,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	Location *Location `json:"location,omitempty"`
-
-	PlatformDataItemDiscriminator_ *string `json:"$platformDataItemDiscriminator,omitempty"`
+	*/Links                        []import1.ApiLink `json:"links,omitempty"`
+	Location                       *Location         `json:"location,omitempty"`
+	PlatformDataItemDiscriminator_ *string           `json:"$platformDataItemDiscriminator,omitempty"`
 	/*
 	  Platform specific Data.
-	*/
-	PlatformData *OneOfDomainProjectionPlatformData `json:"platformData,omitempty"`
-
-	RegistrationState *DomainRegistrationState `json:"registrationState,omitempty"`
+	*/PlatformData    *OneOfDomainProjectionPlatformData `json:"platformData,omitempty"`
+	RegistrationState *DomainRegistrationState           `json:"registrationState,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Communication between Nutanix Central and Prism central will be done through the use of a tunnel provider.
-	*/
-	TunnelProvider []string `json:"tunnelProvider,omitempty"`
+	*/TunnelProvider []string `json:"tunnelProvider,omitempty"`
 }
 
 func (p *DomainProjection) MarshalJSON() ([]byte, error) {
@@ -1029,15 +978,12 @@ func NewDomainProjection() *DomainProjection {
 Domain register request payload
 */
 type DomainRegisterRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  CSR for the domain register request
-	*/
-	Csr *string `json:"csr"`
+	  CSR for the domain register request (Required)
+	*/Csr *string `json:"csr"`
 }
 
 func (p *DomainRegisterRequest) MarshalJSON() ([]byte, error) {
@@ -1131,33 +1077,26 @@ func NewDomainRegisterRequest() *DomainRegisterRequest {
 Domain register on cloud response
 */
 type DomainRegisterResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Client certificate value for domain registration to be used by ikat on pc
-	*/
-	ClientCertificate *string `json:"clientCertificate"`
+	  Client certificate value for domain registration to be used by ikat on pc (Required)
+	*/ClientCertificate *string `json:"clientCertificate"`
 	/*
-	  Cloud IAM's URL. This is used by domain to establish federation between domain IAM and cloud IAM.
-	*/
-	CloudIAMURL *string `json:"cloudIAMURL"`
+	  Cloud IAM's URL. This is used by domain to establish federation between domain IAM and cloud IAM. (Required)
+	*/CloudIAMURL *string `json:"cloudIAMURL"`
 	/*
-	  Ikat Hub Certificate chain value for domain registration to be used by ikat on domain
-	*/
-	HubCertChain *string `json:"hubCertChain"`
+	  Ikat Hub Certificate chain value for domain registration to be used by ikat on domain (Required)
+	*/HubCertChain *string `json:"hubCertChain"`
 	/*
-	  Ikat hub endpoint for tunnel connectivity.
-	*/
-	HubEndpoint *string `json:"hubEndpoint"`
-
+	  Ikat hub endpoint for tunnel connectivity. (Required)
+	*/HubEndpoint *string `json:"hubEndpoint"`
+	// (Required)
 	Location *Location `json:"location"`
 	/*
-	  The domain has a subdomain assigned to it. This is used by the domain to form the Ikat Hub address.
-	*/
-	SubDomainName *string `json:"subDomainName"`
+	  The domain has a subdomain assigned to it. This is used by the domain to form the Ikat Hub address. (Required)
+	*/SubDomainName *string `json:"subDomainName"`
 }
 
 func (p *DomainRegisterResponse) MarshalJSON() ([]byte, error) {
@@ -1376,27 +1315,21 @@ func (e DomainRegistrationState) Ref() *DomainRegistrationState {
 Location information.
 */
 type Location struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The location coordinates, that is latitude and longitude.
-	*/
-	Coordinates *string `json:"coordinates,omitempty"`
+	*/Coordinates *string `json:"coordinates,omitempty"`
 	/*
-	  Location Country.
-	*/
-	Country *string `json:"country"`
+	  Location Country. (Required)
+	*/Country *string `json:"country"`
 	/*
-	  Location name
-	*/
-	Name *string `json:"name"`
+	  Location name (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Location state.
-	*/
-	SubCountry *string `json:"subCountry,omitempty"`
+	*/SubCountry *string `json:"subCountry,omitempty"`
 }
 
 func (p *Location) MarshalJSON() ([]byte, error) {
@@ -1504,19 +1437,15 @@ func NewLocation() *Location {
 Prism Central information such as cluster count, pc version etc.
 */
 type PrismCentral struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of clusters in the domain
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  PC Version of the domain
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *PrismCentral) MarshalJSON() ([]byte, error) {

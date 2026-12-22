@@ -1,7 +1,7 @@
 /*
  * Generated file models/multidomain/v4/config/config_model.go.
  *
- * Product version: 4.4.2-beta-1
+ * Product version: 4.4.3-beta-1
  *
  * Part of the Nutanix Multidomain Versioned APIs
  *
@@ -117,43 +117,32 @@ func (e ApiCredentialStatus) Ref() *ApiCredentialStatus {
 Application entity
 */
 type Application struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Display name for the application
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Fully Qualified Domain Name for the application
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Name for the application
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name       *string                  `json:"name,omitempty"`
 	Reachability *ApplicationReachability `json:"reachability,omitempty"`
 	/*
 	  Source Relative URL for the application
-	*/
-	SourceRelativeURL *string `json:"sourceRelativeURL,omitempty"`
-
-	State *ApplicationState `json:"state,omitempty"`
+	*/SourceRelativeURL *string           `json:"sourceRelativeURL,omitempty"`
+	State               *ApplicationState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Application) MarshalJSON() ([]byte, error) {
@@ -269,43 +258,32 @@ func NewApplication() *Application {
 }
 
 type ApplicationProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Display name for the application
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Fully Qualified Domain Name for the application
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Name for the application
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name       *string                  `json:"name,omitempty"`
 	Reachability *ApplicationReachability `json:"reachability,omitempty"`
 	/*
 	  Source Relative URL for the application
-	*/
-	SourceRelativeURL *string `json:"sourceRelativeURL,omitempty"`
-
-	State *ApplicationState `json:"state,omitempty"`
+	*/SourceRelativeURL *string           `json:"sourceRelativeURL,omitempty"`
+	State               *ApplicationState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ApplicationProjection) MarshalJSON() ([]byte, error) {
@@ -582,31 +560,24 @@ func (e ApplicationState) Ref() *ApplicationState {
 Bill of materials which describes the various products and their versions compataible with each other
 */
 type Bom struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Bill of materials content i.e list of products and their versions
-	*/
-	Content *string `json:"content,omitempty"`
+	*/Content *string `json:"content,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Bill of materials version
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *Bom) MarshalJSON() ([]byte, error) {
@@ -706,31 +677,24 @@ func NewBom() *Bom {
 }
 
 type BomProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Bill of materials content i.e list of products and their versions
-	*/
-	Content *string `json:"content,omitempty"`
+	*/Content *string `json:"content,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Bill of materials version
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *BomProjection) MarshalJSON() ([]byte, error) {
@@ -1012,23 +976,18 @@ func (e ClusterAttributeName) Ref() *ClusterAttributeName {
 Cluster object details of cluster to be registered to App Domain PC
 */
 type CreateClusterSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of clusters to be created.
-	*/
-	Clusters []import2.Cluster `json:"clusters"`
+	  List of clusters to be created. (Required)
+	*/Clusters []import2.Cluster `json:"clusters"`
 	/*
 	  List of posthook operations to be run during app domain creation workflow
-	*/
-	PostHookOps []HookDetails `json:"postHookOps,omitempty"`
+	*/PostHookOps []HookDetails `json:"postHookOps,omitempty"`
 	/*
 	  List of prehook operations to be run during app domain creation workflow
-	*/
-	PreHookOps []HookDetails `json:"preHookOps,omitempty"`
+	*/PreHookOps []HookDetails `json:"preHookOps,omitempty"`
 }
 
 func (p *CreateClusterSpec) MarshalJSON() ([]byte, error) {
@@ -1130,19 +1089,14 @@ func NewCreateClusterSpec() *CreateClusterSpec {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/external-repositories Post operation
 */
 type CreateExternalRepositoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateExternalRepositoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateExternalRepositoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *CreateExternalRepositoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -1258,19 +1212,14 @@ func (p *CreateExternalRepositoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/projects Post operation
 */
 type CreateProjectApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateProjectApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateProjectApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *CreateProjectApiResponse) MarshalJSON() ([]byte, error) {
@@ -1386,19 +1335,14 @@ func (p *CreateProjectApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/registered-domains Post operation
 */
 type CreateRegisteredDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateRegisteredDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateRegisteredDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *CreateRegisteredDomainApiResponse) MarshalJSON() ([]byte, error) {
@@ -1514,19 +1458,14 @@ func (p *CreateRegisteredDomainApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/resource-groups Post operation
 */
 type CreateResourceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateResourceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateResourceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *CreateResourceGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -1642,19 +1581,14 @@ func (p *CreateResourceGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/external-repositories/{extId} Delete operation
 */
 type DeleteExternalRepositoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteExternalRepositoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteExternalRepositoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *DeleteExternalRepositoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -1770,19 +1704,14 @@ func (p *DeleteExternalRepositoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/projects/{extId} Delete operation
 */
 type DeleteProjectApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteProjectApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteProjectApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *DeleteProjectApiResponse) MarshalJSON() ([]byte, error) {
@@ -1898,19 +1827,14 @@ func (p *DeleteProjectApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/registered-domains/{extId} Delete operation
 */
 type DeleteRegisteredDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRegisteredDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRegisteredDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRegisteredDomainApiResponse) MarshalJSON() ([]byte, error) {
@@ -2026,19 +1950,14 @@ func (p *DeleteRegisteredDomainApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/resource-groups/{extId} Delete operation
 */
 type DeleteResourceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteResourceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteResourceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *DeleteResourceGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -2151,62 +2070,47 @@ func (p *DeleteResourceGroupApiResponse) SetData(v interface{}) error {
 }
 
 type Domain struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Bill of materials ExtID
-	*/
-	BomExtId *string `json:"bomExtId"`
+	  Bill of materials ExtID (Required)
+	*/BomExtId *string `json:"bomExtId"`
 	/*
 	  Total number of clusters registered to this domain
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  List of clusters managed by App Domain PC/ Management PC
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
-	  Cluster Profile External ID is a unique identifier for a cluster profile used to apply common settings to a Domain.
-	*/
-	ClusterProfileExtId *string `json:"clusterProfileExtId"`
+	  Cluster Profile External ID is a unique identifier for a cluster profile used to apply common settings to a Domain. (Required)
+	*/ClusterProfileExtId *string `json:"clusterProfileExtId"`
 	/*
 	  The user who created the Domain
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Created Time of Domain
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	DomainManagerItemDiscriminator_ *string `json:"$domainManagerItemDiscriminator,omitempty"`
+	*/CreatedTime                   *time.Time `json:"createdTime,omitempty"`
+	DomainManagerItemDiscriminator_ *string    `json:"$domainManagerItemDiscriminator,omitempty"`
 	/*
 	  Domain Manager can be one of the following: - DomainManager object which is required to take input for creating a new domain manager (Prism Central) for App Domain PC creation. - RemoteClusterSpec  is mainly required for ingestion usecase of existing PC - RemoteCluster is used for output only to show basic details of existing app domain PC
-	*/
-	DomainManager *OneOfDomainDomainManager `json:"domainManager,omitempty"`
+	*/DomainManager *OneOfDomainDomainManager `json:"domainManager,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  List of posthook operations to be run during app domain creation workflow
-	*/
-	PostHookOps []HookDetails `json:"postHookOps,omitempty"`
+	*/PostHookOps []HookDetails `json:"postHookOps,omitempty"`
 	/*
 	  List of prehook operations to be run during app domain creation workflow
-	*/
-	PreHookOps []HookDetails `json:"preHookOps,omitempty"`
+	*/PreHookOps []HookDetails `json:"preHookOps,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *DomainType `json:"type"`
 }
 
@@ -2553,113 +2457,84 @@ func (e DomainAttributeName) Ref() *DomainAttributeName {
 Domain platform data
 */
 type DomainPlatformData struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of clusters in the domain
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  Domain connectivity status
-	*/
-	ConnectivityStatus *string `json:"connectivityStatus,omitempty"`
+	*/ConnectivityStatus *string `json:"connectivityStatus,omitempty"`
 	/*
 	  CPU capacity of the domain
-	*/
-	CpuCount *int `json:"cpuCount,omitempty"`
+	*/CpuCount *int `json:"cpuCount,omitempty"`
 	/*
 	  CPU usage of the domain
-	*/
-	CpuUsage *float64 `json:"cpuUsage,omitempty"`
+	*/CpuUsage *float64 `json:"cpuUsage,omitempty"`
 	/*
 	  User/Service which created this domain
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Number of alerts in the domain
-	*/
-	CriticalAlertCount *int `json:"criticalAlertCount,omitempty"`
+	*/CriticalAlertCount *int `json:"criticalAlertCount,omitempty"`
 	/*
 	  DNS name of domain
-	*/
-	DnsName *string `json:"dnsName,omitempty"`
+	*/DnsName *string `json:"dnsName,omitempty"`
 	/*
 	  Error messages from domain
-	*/
-	ErrorMessage *string `json:"errorMessage,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
+	*/ErrorMessage *string `json:"errorMessage,omitempty"`
+	ExtId          *string `json:"extId,omitempty"`
 	/*
 	  Number of hosts in the domain
-	*/
-	HostCount *int `json:"hostCount,omitempty"`
+	*/HostCount *int `json:"hostCount,omitempty"`
 	/*
 	  Domain last synced date
-	*/
-	LastSyncedAt *time.Time `json:"lastSyncedAt,omitempty"`
-
-	Location *Location `json:"location,omitempty"`
+	*/LastSyncedAt *time.Time `json:"lastSyncedAt,omitempty"`
+	Location       *Location  `json:"location,omitempty"`
 	/*
 	  Memory capacity of the domain
-	*/
-	MemoryCapacity *int64 `json:"memoryCapacity,omitempty"`
+	*/MemoryCapacity *int64 `json:"memoryCapacity,omitempty"`
 	/*
 	  Memory usage of the domain
-	*/
-	MemoryUsage *float64 `json:"memoryUsage,omitempty"`
+	*/MemoryUsage *float64 `json:"memoryUsage,omitempty"`
 	/*
 	  Name of the registered domain.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  PC Environment Type of the domain
-	*/
-	PcEnvType *string `json:"pcEnvType,omitempty"`
+	*/PcEnvType *string `json:"pcEnvType,omitempty"`
 	/*
 	  The IP address of the Prism Central.
-	*/
-	PcIpAddress *string `json:"pcIpAddress,omitempty"`
+	*/PcIpAddress *string `json:"pcIpAddress,omitempty"`
 	/*
 	  PC Provider Type of the domain
-	*/
-	PcProviderType *string `json:"pcProviderType,omitempty"`
-
-	PcSize *PCSize `json:"pcSize,omitempty"`
+	*/PcProviderType *string `json:"pcProviderType,omitempty"`
+	PcSize           *PCSize `json:"pcSize,omitempty"`
 	/*
 	  PC Version of the domain
-	*/
-	PcVersion *string `json:"pcVersion,omitempty"`
+	*/PcVersion *string `json:"pcVersion,omitempty"`
 	/*
 	  VM count of Prism Central
-	*/
-	PcVmCount *int `json:"pcVmCount,omitempty"`
+	*/PcVmCount *int `json:"pcVmCount,omitempty"`
 	/*
 	  Domain registration date
-	*/
-	RegisteredAt *time.Time `json:"registeredAt,omitempty"`
+	*/RegisteredAt *time.Time `json:"registeredAt,omitempty"`
 	/*
 	  Storage capacity of the domain
-	*/
-	StorageCapacity *int64 `json:"storageCapacity,omitempty"`
+	*/StorageCapacity *int64 `json:"storageCapacity,omitempty"`
 	/*
 	  Storage usage of the domain
-	*/
-	StorageUsage *float64 `json:"storageUsage,omitempty"`
+	*/StorageUsage *float64 `json:"storageUsage,omitempty"`
 	/*
 	  Number of VLANs in the domain
-	*/
-	VlanCount *int `json:"vlanCount,omitempty"`
+	*/VlanCount *int `json:"vlanCount,omitempty"`
 	/*
 	  Number of VMs in the domain
-	*/
-	VmCount *int `json:"vmCount,omitempty"`
+	*/VmCount *int `json:"vmCount,omitempty"`
 	/*
 	  Number of VPCs in the domain
-	*/
-	VpcCount *int `json:"vpcCount,omitempty"`
+	*/VpcCount *int `json:"vpcCount,omitempty"`
 }
 
 func (p *DomainPlatformData) MarshalJSON() ([]byte, error) {
@@ -2847,115 +2722,85 @@ func NewDomainPlatformData() *DomainPlatformData {
 }
 
 type DomainPlatformDataProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of clusters in the domain
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  Domain connectivity status
-	*/
-	ConnectivityStatus *string `json:"connectivityStatus,omitempty"`
+	*/ConnectivityStatus *string `json:"connectivityStatus,omitempty"`
 	/*
 	  CPU capacity of the domain
-	*/
-	CpuCount *int `json:"cpuCount,omitempty"`
+	*/CpuCount *int `json:"cpuCount,omitempty"`
 	/*
 	  CPU usage of the domain
-	*/
-	CpuUsage *float64 `json:"cpuUsage,omitempty"`
+	*/CpuUsage *float64 `json:"cpuUsage,omitempty"`
 	/*
 	  User/Service which created this domain
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Number of alerts in the domain
-	*/
-	CriticalAlertCount *int `json:"criticalAlertCount,omitempty"`
+	*/CriticalAlertCount *int `json:"criticalAlertCount,omitempty"`
 	/*
 	  DNS name of domain
-	*/
-	DnsName *string `json:"dnsName,omitempty"`
-
+	*/DnsName        *string                   `json:"dnsName,omitempty"`
 	DomainProjection *import6.DomainProjection `json:"domainProjection,omitempty"`
 	/*
 	  Error messages from domain
-	*/
-	ErrorMessage *string `json:"errorMessage,omitempty"`
-
-	ExtId *string `json:"extId,omitempty"`
+	*/ErrorMessage *string `json:"errorMessage,omitempty"`
+	ExtId          *string `json:"extId,omitempty"`
 	/*
 	  Number of hosts in the domain
-	*/
-	HostCount *int `json:"hostCount,omitempty"`
+	*/HostCount *int `json:"hostCount,omitempty"`
 	/*
 	  Domain last synced date
-	*/
-	LastSyncedAt *time.Time `json:"lastSyncedAt,omitempty"`
-
-	Location *Location `json:"location,omitempty"`
+	*/LastSyncedAt *time.Time `json:"lastSyncedAt,omitempty"`
+	Location       *Location  `json:"location,omitempty"`
 	/*
 	  Memory capacity of the domain
-	*/
-	MemoryCapacity *int64 `json:"memoryCapacity,omitempty"`
+	*/MemoryCapacity *int64 `json:"memoryCapacity,omitempty"`
 	/*
 	  Memory usage of the domain
-	*/
-	MemoryUsage *float64 `json:"memoryUsage,omitempty"`
+	*/MemoryUsage *float64 `json:"memoryUsage,omitempty"`
 	/*
 	  Name of the registered domain.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  PC Environment Type of the domain
-	*/
-	PcEnvType *string `json:"pcEnvType,omitempty"`
+	*/PcEnvType *string `json:"pcEnvType,omitempty"`
 	/*
 	  The IP address of the Prism Central.
-	*/
-	PcIpAddress *string `json:"pcIpAddress,omitempty"`
+	*/PcIpAddress *string `json:"pcIpAddress,omitempty"`
 	/*
 	  PC Provider Type of the domain
-	*/
-	PcProviderType *string `json:"pcProviderType,omitempty"`
-
-	PcSize *PCSize `json:"pcSize,omitempty"`
+	*/PcProviderType *string `json:"pcProviderType,omitempty"`
+	PcSize           *PCSize `json:"pcSize,omitempty"`
 	/*
 	  PC Version of the domain
-	*/
-	PcVersion *string `json:"pcVersion,omitempty"`
+	*/PcVersion *string `json:"pcVersion,omitempty"`
 	/*
 	  VM count of Prism Central
-	*/
-	PcVmCount *int `json:"pcVmCount,omitempty"`
+	*/PcVmCount *int `json:"pcVmCount,omitempty"`
 	/*
 	  Domain registration date
-	*/
-	RegisteredAt *time.Time `json:"registeredAt,omitempty"`
+	*/RegisteredAt *time.Time `json:"registeredAt,omitempty"`
 	/*
 	  Storage capacity of the domain
-	*/
-	StorageCapacity *int64 `json:"storageCapacity,omitempty"`
+	*/StorageCapacity *int64 `json:"storageCapacity,omitempty"`
 	/*
 	  Storage usage of the domain
-	*/
-	StorageUsage *float64 `json:"storageUsage,omitempty"`
+	*/StorageUsage *float64 `json:"storageUsage,omitempty"`
 	/*
 	  Number of VLANs in the domain
-	*/
-	VlanCount *int `json:"vlanCount,omitempty"`
+	*/VlanCount *int `json:"vlanCount,omitempty"`
 	/*
 	  Number of VMs in the domain
-	*/
-	VmCount *int `json:"vmCount,omitempty"`
+	*/VmCount *int `json:"vmCount,omitempty"`
 	/*
 	  Number of VPCs in the domain
-	*/
-	VpcCount *int `json:"vpcCount,omitempty"`
+	*/VpcCount *int `json:"vpcCount,omitempty"`
 }
 
 func (p *DomainPlatformDataProjection) MarshalJSON() ([]byte, error) {
@@ -3147,64 +2992,48 @@ func NewDomainPlatformDataProjection() *DomainPlatformDataProjection {
 }
 
 type DomainProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Bill of materials ExtID
-	*/
-	BomExtId *string `json:"bomExtId"`
-
+	  Bill of materials ExtID (Required)
+	*/BomExtId    *string        `json:"bomExtId"`
 	BomProjection *BomProjection `json:"bomProjection,omitempty"`
 	/*
 	  Total number of clusters registered to this domain
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  List of clusters managed by App Domain PC/ Management PC
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
-	  Cluster Profile External ID is a unique identifier for a cluster profile used to apply common settings to a Domain.
-	*/
-	ClusterProfileExtId *string `json:"clusterProfileExtId"`
+	  Cluster Profile External ID is a unique identifier for a cluster profile used to apply common settings to a Domain. (Required)
+	*/ClusterProfileExtId *string `json:"clusterProfileExtId"`
 	/*
 	  The user who created the Domain
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Created Time of Domain
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	DomainManagerItemDiscriminator_ *string `json:"$domainManagerItemDiscriminator,omitempty"`
+	*/CreatedTime                   *time.Time `json:"createdTime,omitempty"`
+	DomainManagerItemDiscriminator_ *string    `json:"$domainManagerItemDiscriminator,omitempty"`
 	/*
 	  Domain Manager can be one of the following: - DomainManager object which is required to take input for creating a new domain manager (Prism Central) for App Domain PC creation. - RemoteClusterSpec  is mainly required for ingestion usecase of existing PC - RemoteCluster is used for output only to show basic details of existing app domain PC
-	*/
-	DomainManager *OneOfDomainProjectionDomainManager `json:"domainManager,omitempty"`
+	*/DomainManager *OneOfDomainProjectionDomainManager `json:"domainManager,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  List of posthook operations to be run during app domain creation workflow
-	*/
-	PostHookOps []HookDetails `json:"postHookOps,omitempty"`
+	*/PostHookOps []HookDetails `json:"postHookOps,omitempty"`
 	/*
 	  List of prehook operations to be run during app domain creation workflow
-	*/
-	PreHookOps []HookDetails `json:"preHookOps,omitempty"`
+	*/PreHookOps []HookDetails `json:"preHookOps,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *DomainType `json:"type"`
 }
 
@@ -3359,17 +3188,13 @@ func NewDomainProjection() *DomainProjection {
 Contains details about the tunnel used for the domain.
 */
 type DomainTunnel struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Tunnel endpoint for connectivity. Prism Central make use of this endpoint to reach tunnel.
-	*/
-	Endpoint *string `json:"endpoint,omitempty"`
-
-	Provider *import7.TunnelProvider `json:"provider,omitempty"`
+	*/Endpoint *string                 `json:"endpoint,omitempty"`
+	Provider   *import7.TunnelProvider `json:"provider,omitempty"`
 }
 
 func (p *DomainTunnel) MarshalJSON() ([]byte, error) {
@@ -3536,37 +3361,28 @@ func (e DomainType) Ref() *DomainType {
 }
 
 type ExternalRepository struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	LocationItemDiscriminator_ *string `json:"$locationItemDiscriminator,omitempty"`
+	*/Links                    []import1.ApiLink `json:"links,omitempty"`
+	LocationItemDiscriminator_ *string           `json:"$locationItemDiscriminator,omitempty"`
 	/*
-	  Location details.
-	*/
-	Location *OneOfExternalRepositoryLocation `json:"location"`
+	  Location details. (Required)
+	*/Location *OneOfExternalRepositoryLocation `json:"location"`
 	/*
-	  External repository name.
-	*/
-	Name *string `json:"name"`
+	  External repository name. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  External identifier of the owner of the repository.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ExternalRepository) MarshalJSON() ([]byte, error) {
@@ -3707,19 +3523,15 @@ func (p *ExternalRepository) SetLocation(v interface{}) error {
 The location coordinates, that is latitude and longitude.
 */
 type GeographicCoordinates struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The latitude part of the location.
-	*/
-	Latitude *float64 `json:"latitude,omitempty"`
+	*/Latitude *float64 `json:"latitude,omitempty"`
 	/*
 	  The longitude part of the location.
-	*/
-	Longitude *float64 `json:"longitude,omitempty"`
+	*/Longitude *float64 `json:"longitude,omitempty"`
 }
 
 func (p *GeographicCoordinates) MarshalJSON() ([]byte, error) {
@@ -3810,19 +3622,14 @@ func NewGeographicCoordinates() *GeographicCoordinates {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/external-repositories/{extId} Get operation
 */
 type GetExternalRepositoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetExternalRepositoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetExternalRepositoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetExternalRepositoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -3938,19 +3745,14 @@ func (p *GetExternalRepositoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/projects/{extId} Get operation
 */
 type GetProjectApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetProjectApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetProjectApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetProjectApiResponse) MarshalJSON() ([]byte, error) {
@@ -4066,19 +3868,14 @@ func (p *GetProjectApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/registered-domains/{extId} Get operation
 */
 type GetRegisteredDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRegisteredDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRegisteredDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetRegisteredDomainApiResponse) MarshalJSON() ([]byte, error) {
@@ -4194,19 +3991,14 @@ func (p *GetRegisteredDomainApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/resource-groups/{extId} Get operation
 */
 type GetResourceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetResourceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetResourceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetResourceGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -4322,33 +4114,25 @@ func (p *GetResourceGroupApiResponse) SetData(v interface{}) error {
 Information about the group view.
 */
 type GroupView struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attribute list for the group view.
-	*/
-	Attributes []GroupViewAttribute `json:"attributes,omitempty"`
-
-	EntityType *GroupViewEntityType `json:"entityType,omitempty"`
+	*/Attributes []GroupViewAttribute `json:"attributes,omitempty"`
+	EntityType   *GroupViewEntityType `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Name for the group view.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *GroupView) MarshalJSON() ([]byte, error) {
@@ -4455,31 +4239,24 @@ func NewGroupView() *GroupView {
 Attribute of a group-view
 */
 type GroupViewAttribute struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  This represents the user-facing display name for the view group attribute.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  This represents API model key for the attribute.
-	*/
-	ModelPropertyName *string `json:"modelPropertyName,omitempty"`
+	*/ModelPropertyName *string `json:"modelPropertyName,omitempty"`
 	/*
 
-	 */
-	NameItemDiscriminator_ *string `json:"$nameItemDiscriminator,omitempty"`
+	 */NameItemDiscriminator_ *string `json:"$nameItemDiscriminator,omitempty"`
 	/*
-	  This represents the name for the group attribute used in the database table.
-	*/
-	Name *OneOfGroupViewAttributeName `json:"name"`
+	  This represents the name for the group attribute used in the database table. (Required)
+	*/Name *OneOfGroupViewAttributeName `json:"name"`
 	/*
 	  This represents the parent model name for the attribute.
-	*/
-	ParentModelName *string `json:"parentModelName,omitempty"`
+	*/ParentModelName *string `json:"parentModelName,omitempty"`
 }
 
 func (p *GroupViewAttribute) MarshalJSON() ([]byte, error) {
@@ -4689,18 +4466,13 @@ func (e GroupViewEntityType) Ref() *GroupViewEntityType {
 Hook is a wrapper model over prehook/post hook model to avoid duplication
 */
 type HookDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	OperationType *OperationType `json:"operationType,omitempty"`
+	OperationType  *OperationType         `json:"operationType,omitempty"`
 	/*
 	  Prehook/Posthook script name
-	*/
-	Script *string `json:"script,omitempty"`
-
+	*/Script   *string     `json:"script,omitempty"`
 	ScriptType *ScriptType `json:"scriptType,omitempty"`
 }
 
@@ -4796,19 +4568,14 @@ func NewHookDetails() *HookDetails {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/external-repositories Get operation
 */
 type ListExternalRepositoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListExternalRepositoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListExternalRepositoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ListExternalRepositoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -4924,19 +4691,14 @@ func (p *ListExternalRepositoriesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/locations Get operation
 */
 type ListLocationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLocationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLocationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *ListLocationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5052,19 +4814,14 @@ func (p *ListLocationsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/projects Get operation
 */
 type ListProjectsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListProjectsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListProjectsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListProjectsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5180,19 +4937,14 @@ func (p *ListProjectsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/registered-domains Get operation
 */
 type ListRegisteredDomainsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRegisteredDomainsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRegisteredDomainsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListRegisteredDomainsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5308,19 +5060,14 @@ func (p *ListRegisteredDomainsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/resource-groups Get operation
 */
 type ListResourceGroupsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListResourceGroupsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListResourceGroupsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ListResourceGroupsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5436,37 +5183,28 @@ func (p *ListResourceGroupsApiResponse) SetData(v interface{}) error {
 Location information.
 */
 type Location struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Coordinates *GeographicCoordinates `json:"coordinates,omitempty"`
+	Coordinates    *GeographicCoordinates `json:"coordinates,omitempty"`
 	/*
 	  Location Country.
-	*/
-	Country *string `json:"country,omitempty"`
+	*/Country *string `json:"country,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Location name
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Location state.
-	*/
-	State *string `json:"state,omitempty"`
+	*/State *string `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Location) MarshalJSON() ([]byte, error) {
@@ -5574,37 +5312,28 @@ func NewLocation() *Location {
 }
 
 type LocationProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Coordinates *GeographicCoordinates `json:"coordinates,omitempty"`
+	Coordinates    *GeographicCoordinates `json:"coordinates,omitempty"`
 	/*
 	  Location Country.
-	*/
-	Country *string `json:"country,omitempty"`
+	*/Country *string `json:"country,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Location name
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Location state.
-	*/
-	State *string `json:"state,omitempty"`
+	*/State *string `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *LocationProjection) MarshalJSON() ([]byte, error) {
@@ -5715,17 +5444,14 @@ func NewLocationProjection() *LocationProjection {
 NFS server address details in FQDN:Port Number format.
 */
 type NFSServerAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Address *import8.IPAddressOrFQDN `json:"address"`
 	/*
-	  Server port number.
-	*/
-	Port *int `json:"port"`
+	  Server port number. (Required)
+	*/Port *int `json:"port"`
 }
 
 func (p *NFSServerAddress) MarshalJSON() ([]byte, error) {
@@ -5825,19 +5551,15 @@ func NewNFSServerAddress() *NFSServerAddress {
 NFS configuration details.
 */
 type NfsRepository struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of NFS server addresses.
-	*/
-	Addresses []NFSServerAddress `json:"addresses"`
+	  List of NFS server addresses. (Required)
+	*/Addresses []NFSServerAddress `json:"addresses"`
 	/*
-	  NFS repository export name details.
-	*/
-	ExportName *string `json:"exportName"`
+	  NFS repository export name details. (Required)
+	*/ExportName *string `json:"exportName"`
 }
 
 func (p *NfsRepository) MarshalJSON() ([]byte, error) {
@@ -6099,31 +5821,24 @@ func (e PCSize) Ref() *PCSize {
 Platform data for the domain.
 */
 type PlatformData struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of clusters in the domain
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  Domain connectivity status
-	*/
-	ConnectivityStatus *string `json:"connectivityStatus,omitempty"`
+	*/ConnectivityStatus *string `json:"connectivityStatus,omitempty"`
 	/*
 	  PC Environment Type of the domain
-	*/
-	PcEnvType *string `json:"pcEnvType,omitempty"`
+	*/PcEnvType *string `json:"pcEnvType,omitempty"`
 	/*
 	  PC Provider Type of the domain
-	*/
-	PcProviderType *string `json:"pcProviderType,omitempty"`
+	*/PcProviderType *string `json:"pcProviderType,omitempty"`
 	/*
 	  PC Version of the domain
-	*/
-	PcVersion *string `json:"pcVersion,omitempty"`
+	*/PcVersion *string `json:"pcVersion,omitempty"`
 }
 
 func (p *PlatformData) MarshalJSON() ([]byte, error) {
@@ -6226,61 +5941,46 @@ func NewPlatformData() *PlatformData {
 A logical grouping construct
 */
 type Project struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The ID of the user who created the project
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The timestamp when the project was created
-	*/
-	CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
+	*/CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
 	/*
 	  Description of the project
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
-	  ID of the project. This field is immutable.
-	*/
-	Id *string `json:"id"`
+	  ID of the project. This field is immutable. (Required)
+	*/Id *string `json:"id"`
 	/*
 	  Indicates if the project is the default project
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
 	  Indicates if the project is system defined
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The timestamp when the project was last modified
-	*/
-	ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
+	*/ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
 	/*
-	  Name of the project. This field is immutable.
-	*/
-	Name *string `json:"name"`
-
-	State *ProjectState `json:"state,omitempty"`
+	  Name of the project. This field is immutable. (Required)
+	*/Name *string       `json:"name"`
+	State  *ProjectState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The ID of the user who last updated the project
-	*/
-	UpdatedBy *string `json:"updatedBy,omitempty"`
+	*/UpdatedBy *string `json:"updatedBy,omitempty"`
 }
 
 func (p *Project) MarshalJSON() ([]byte, error) {
@@ -6421,61 +6121,46 @@ func NewProject() *Project {
 }
 
 type ProjectProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The ID of the user who created the project
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The timestamp when the project was created
-	*/
-	CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
+	*/CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
 	/*
 	  Description of the project
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
-	  ID of the project. This field is immutable.
-	*/
-	Id *string `json:"id"`
+	  ID of the project. This field is immutable. (Required)
+	*/Id *string `json:"id"`
 	/*
 	  Indicates if the project is the default project
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
 	  Indicates if the project is system defined
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The timestamp when the project was last modified
-	*/
-	ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
+	*/ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
 	/*
-	  Name of the project. This field is immutable.
-	*/
-	Name *string `json:"name"`
-
-	State *ProjectState `json:"state,omitempty"`
+	  Name of the project. This field is immutable. (Required)
+	*/Name *string       `json:"name"`
+	State  *ProjectState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The ID of the user who last updated the project
-	*/
-	UpdatedBy *string `json:"updatedBy,omitempty"`
+	*/UpdatedBy *string `json:"updatedBy,omitempty"`
 }
 
 func (p *ProjectProjection) MarshalJSON() ([]byte, error) {
@@ -6698,19 +6383,14 @@ func (e ProjectState) Ref() *ProjectState {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/registered-domains/{extId}/$actions/refresh-api-credentials Post operation
 */
 type RefreshApiCredentialsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRefreshApiCredentialsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRefreshApiCredentialsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *RefreshApiCredentialsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6826,65 +6506,47 @@ func (p *RefreshApiCredentialsApiResponse) SetData(v interface{}) error {
 Information of the registered domain.
 */
 type RegisteredDomain struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ApiCredentialStatus *ApiCredentialStatus `json:"apiCredentialStatus,omitempty"`
+	ObjectType_         *string                `json:"$objectType,omitempty"`
+	Reserved_           map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_      map[string]interface{} `json:"$unknownFields,omitempty"`
+	ApiCredentialStatus *ApiCredentialStatus   `json:"apiCredentialStatus,omitempty"`
 	/*
 	  The user that created the registered domain on Nutanix Central.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The entity that issued the credentials for the domain to use as authentication for Nutanix central communication.
-	*/
-	CredentialIssuer *string `json:"credentialIssuer,omitempty"`
+	*/CredentialIssuer *string `json:"credentialIssuer,omitempty"`
 	/*
 	  DNS name of the registered domain.
-	*/
-	DnsName *string `json:"dnsName,omitempty"`
+	*/DnsName *string `json:"dnsName,omitempty"`
 	/*
 	  The external ID of the domain
-	*/
-	DomainExtId *string `json:"domainExtId,omitempty"`
+	*/DomainExtId *string `json:"domainExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Fully qualified domain name  of the registered domain.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Location UUID of the domain.
-	*/
-	LocationExtId *string `json:"locationExtId,omitempty"`
+	*/LocationExtId *string `json:"locationExtId,omitempty"`
 	/*
 	  Name of the registered domain.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name       *string       `json:"name,omitempty"`
 	PlatformData *PlatformData `json:"platformData,omitempty"`
 	/*
 	  Date and time of domain registration.
-	*/
-	RegisteredTime *time.Time `json:"registeredTime,omitempty"`
-
-	RegistrationConfig *RegistrationConfig `json:"registrationConfig,omitempty"`
-
-	RegistrationState *import7.RegistrationState `json:"registrationState,omitempty"`
+	*/RegisteredTime   *time.Time                 `json:"registeredTime,omitempty"`
+	RegistrationConfig *RegistrationConfig        `json:"registrationConfig,omitempty"`
+	RegistrationState  *import7.RegistrationState `json:"registrationState,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Tunnel *DomainTunnel `json:"tunnel,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Tunnel     *DomainTunnel `json:"tunnel,omitempty"`
 }
 
 func (p *RegisteredDomain) MarshalJSON() ([]byte, error) {
@@ -7031,12 +6693,10 @@ func NewRegisteredDomain() *RegisteredDomain {
 Request payload to update state of the registered domain.
 */
 type RegisteredDomainChangeStateSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	RegistrationState *import7.RegistrationState `json:"registrationState"`
 }
 
@@ -7128,67 +6788,48 @@ func NewRegisteredDomainChangeStateSpec() *RegisteredDomainChangeStateSpec {
 }
 
 type RegisteredDomainProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ApiCredentialStatus *ApiCredentialStatus `json:"apiCredentialStatus,omitempty"`
+	ObjectType_         *string                `json:"$objectType,omitempty"`
+	Reserved_           map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_      map[string]interface{} `json:"$unknownFields,omitempty"`
+	ApiCredentialStatus *ApiCredentialStatus   `json:"apiCredentialStatus,omitempty"`
 	/*
 	  The user that created the registered domain on Nutanix Central.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The entity that issued the credentials for the domain to use as authentication for Nutanix central communication.
-	*/
-	CredentialIssuer *string `json:"credentialIssuer,omitempty"`
+	*/CredentialIssuer *string `json:"credentialIssuer,omitempty"`
 	/*
 	  DNS name of the registered domain.
-	*/
-	DnsName *string `json:"dnsName,omitempty"`
+	*/DnsName *string `json:"dnsName,omitempty"`
 	/*
 	  The external ID of the domain
-	*/
-	DomainExtId *string `json:"domainExtId,omitempty"`
+	*/DomainExtId *string `json:"domainExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Fully qualified domain name  of the registered domain.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Location UUID of the domain.
-	*/
-	LocationExtId *string `json:"locationExtId,omitempty"`
-
+	*/LocationExtId    *string             `json:"locationExtId,omitempty"`
 	LocationProjection *LocationProjection `json:"locationProjection,omitempty"`
 	/*
 	  Name of the registered domain.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name       *string       `json:"name,omitempty"`
 	PlatformData *PlatformData `json:"platformData,omitempty"`
 	/*
 	  Date and time of domain registration.
-	*/
-	RegisteredTime *time.Time `json:"registeredTime,omitempty"`
-
-	RegistrationConfig *RegistrationConfig `json:"registrationConfig,omitempty"`
-
-	RegistrationState *import7.RegistrationState `json:"registrationState,omitempty"`
+	*/RegisteredTime   *time.Time                 `json:"registeredTime,omitempty"`
+	RegistrationConfig *RegistrationConfig        `json:"registrationConfig,omitempty"`
+	RegistrationState  *import7.RegistrationState `json:"registrationState,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Tunnel *DomainTunnel `json:"tunnel,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Tunnel     *DomainTunnel `json:"tunnel,omitempty"`
 }
 
 func (p *RegisteredDomainProjection) MarshalJSON() ([]byte, error) {
@@ -7339,15 +6980,12 @@ func NewRegisteredDomainProjection() *RegisteredDomainProjection {
 Registered domain trust request payload
 */
 type RegisteredDomainTrustSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The request value signed by the client for domain registration.
-	*/
-	ClientSigningRequest *string `json:"clientSigningRequest"`
+	  The request value signed by the client for domain registration. (Required)
+	*/ClientSigningRequest *string `json:"clientSigningRequest"`
 }
 
 func (p *RegisteredDomainTrustSpec) MarshalJSON() ([]byte, error) {
@@ -7441,25 +7079,19 @@ func NewRegisteredDomainTrustSpec() *RegisteredDomainTrustSpec {
 Configuration information for the domain registration.
 */
 type RegistrationConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Credentials *import7.RegistrationCredentials `json:"credentials,omitempty"`
+	ObjectType_    *string                          `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}           `json:"$unknownFields,omitempty"`
+	Credentials    *import7.RegistrationCredentials `json:"credentials,omitempty"`
 	/*
 	  Unique identifier for the Prism Central.
-	*/
-	DomainExtId *string `json:"domainExtId,omitempty"`
+	*/DomainExtId *string `json:"domainExtId,omitempty"`
 	/*
 	  Prism Central should use this URL to communicate with Nutanix Central.
-	*/
-	TargetUrl *string `json:"targetUrl,omitempty"`
+	*/TargetUrl *string `json:"targetUrl,omitempty"`
 	/*
 	  Unique identifier of the tenant.
-	*/
-	TenantExtId *string `json:"tenantExtId,omitempty"`
+	*/TenantExtId *string `json:"tenantExtId,omitempty"`
 }
 
 func (p *RegistrationConfig) MarshalJSON() ([]byte, error) {
@@ -7558,55 +7190,42 @@ func NewRegistrationConfig() *RegistrationConfig {
 Resource Group entity with its attributes.
 */
 type ResourceGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Capabilities and features for this Resource Group.
-	*/
-	Capabilities []import8.KVPair `json:"capabilities,omitempty"`
+	*/Capabilities []import8.KVPair `json:"capabilities,omitempty"`
 	/*
 	  The time when the resource group was created in ISO 8601 format.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  UUID of the user who created this Resource Group.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The time when the resource group was last updated in ISO 8601 format.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  UUID of the user who last updated this Resource Group.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the Resource Group.
-	*/
-	Name *string `json:"name"`
+	  Name of the Resource Group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of placement targets that define where resources from this Resource Group can be deployed.
-	*/
-	PlacementTargets []TargetDetails `json:"placementTargets,omitempty"`
+	*/PlacementTargets []TargetDetails `json:"placementTargets,omitempty"`
 	/*
-	  UUID of the project that owns this Resource Group.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  UUID of the project that owns this Resource Group. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ResourceGroup) MarshalJSON() ([]byte, error) {
@@ -7739,55 +7358,42 @@ func NewResourceGroup() *ResourceGroup {
 }
 
 type ResourceGroupProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Capabilities and features for this Resource Group.
-	*/
-	Capabilities []import8.KVPair `json:"capabilities,omitempty"`
+	*/Capabilities []import8.KVPair `json:"capabilities,omitempty"`
 	/*
 	  The time when the resource group was created in ISO 8601 format.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  UUID of the user who created this Resource Group.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The time when the resource group was last updated in ISO 8601 format.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  UUID of the user who last updated this Resource Group.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the Resource Group.
-	*/
-	Name *string `json:"name"`
+	  Name of the Resource Group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of placement targets that define where resources from this Resource Group can be deployed.
-	*/
-	PlacementTargets []TargetDetails `json:"placementTargets,omitempty"`
+	*/PlacementTargets []TargetDetails `json:"placementTargets,omitempty"`
 	/*
-	  UUID of the project that owns this Resource Group.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  UUID of the project that owns this Resource Group. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ResourceGroupProjection) MarshalJSON() ([]byte, error) {
@@ -7998,19 +7604,15 @@ func (e ScriptType) Ref() *ScriptType {
 Storage container that provides persistent storage resources.
 */
 type StorageContainerDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Capabilities and features of the storage container.
-	*/
-	Capabilities []import8.KVPair `json:"capabilities,omitempty"`
+	*/Capabilities []import8.KVPair `json:"capabilities,omitempty"`
 	/*
 	  UUID of the storage container.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *StorageContainerDetails) MarshalJSON() ([]byte, error) {
@@ -8101,23 +7703,18 @@ func NewStorageContainerDetails() *StorageContainerDetails {
 Target details containing cluster configuration and storage resources.
 */
 type TargetDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Capabilities and features available at this Placement Target.
-	*/
-	Capabilities []import8.KVPair `json:"capabilities,omitempty"`
+	*/Capabilities []import8.KVPair `json:"capabilities,omitempty"`
 	/*
 	  UUID of the AOS cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  List of storage containers available for this cluster target.
-	*/
-	StorageContainers []StorageContainerDetails `json:"storageContainers,omitempty"`
+	*/StorageContainers []StorageContainerDetails `json:"storageContainers,omitempty"`
 }
 
 func (p *TargetDetails) MarshalJSON() ([]byte, error) {
@@ -8212,19 +7809,14 @@ func NewTargetDetails() *TargetDetails {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/external-repositories/{extId} Put operation
 */
 type UpdateExternalRepositoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateExternalRepositoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateExternalRepositoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *UpdateExternalRepositoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -8340,19 +7932,14 @@ func (p *UpdateExternalRepositoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/projects/{extId} Put operation
 */
 type UpdateProjectApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateProjectApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateProjectApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *UpdateProjectApiResponse) MarshalJSON() ([]byte, error) {
@@ -8468,19 +8055,14 @@ func (p *UpdateProjectApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/registered-domains/{extId} Put operation
 */
 type UpdateRegisteredDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateRegisteredDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateRegisteredDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *UpdateRegisteredDomainApiResponse) MarshalJSON() ([]byte, error) {
@@ -8596,19 +8178,14 @@ func (p *UpdateRegisteredDomainApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /multidomain/v4.4.b1/config/resource-groups/{extId} Put operation
 */
 type UpdateResourceGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateResourceGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateResourceGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpdateResourceGroupApiResponse) MarshalJSON() ([]byte, error) {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/catalogCommon/v1/config/config_model.go.
  *
- * Product version: 4.4.2-beta-1
+ * Product version: 4.4.3-beta-1
  *
  * Part of the Nutanix Multidomain Versioned APIs
  *
@@ -22,15 +22,12 @@ import (
 The Object details for creating entity.
 */
 type ObjectStoreSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Key that identifies the source Object in the bucket.
-	*/
-	Key *string `json:"key"`
+	  Key that identifies the source Object in the bucket. (Required)
+	*/Key *string `json:"key"`
 }
 
 func (p *ObjectStoreSource) MarshalJSON() ([]byte, error) {
@@ -124,19 +121,15 @@ func NewObjectStoreSource() *ObjectStoreSource {
 The source URL details for creating an entity.
 */
 type UrlSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Ignore the certificate errors, if the value is true. Default is false.
-	*/
-	ShouldAllowInsecureUrl *bool `json:"shouldAllowInsecureUrl,omitempty"`
+	*/ShouldAllowInsecureUrl *bool `json:"shouldAllowInsecureUrl,omitempty"`
 	/*
-	  URL to create an entity.
-	*/
-	Url *string `json:"url"`
+	  URL to create an entity. (Required)
+	*/Url *string `json:"url"`
 }
 
 func (p *UrlSource) MarshalJSON() ([]byte, error) {

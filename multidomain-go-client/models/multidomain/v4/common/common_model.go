@@ -1,7 +1,7 @@
 /*
  * Generated file models/multidomain/v4/common/common_model.go.
  *
- * Product version: 4.4.2-beta-1
+ * Product version: 4.4.3-beta-1
  *
  * Part of the Nutanix Multidomain Versioned APIs
  *
@@ -25,15 +25,12 @@ import (
 Base model for action API response.
 */
 type ActionBaseResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *ActionBaseResponse) MarshalJSON() ([]byte, error) {
@@ -127,23 +124,18 @@ func NewActionBaseResponse() *ActionBaseResponse {
 API response for the domain.
 */
 type DomainError struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User friendly error message against error received from domain
-	*/
-	ErrorMessage *string `json:"errorMessage,omitempty"`
+	*/ErrorMessage *string `json:"errorMessage,omitempty"`
 	/*
 	  Original response received from the domain.
-	*/
-	RawError *string `json:"rawError,omitempty"`
+	*/RawError *string `json:"rawError,omitempty"`
 	/*
 	  Resource article URL for domain error handling. for example KB article link
-	*/
-	ResourceURL *string `json:"resourceURL,omitempty"`
+	*/ResourceURL *string `json:"resourceURL,omitempty"`
 }
 
 func (p *DomainError) MarshalJSON() ([]byte, error) {
@@ -238,19 +230,15 @@ func NewDomainError() *DomainError {
 This contains the basic information about the domain
 */
 type DomainInformation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  This stores the uuid of the domain
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the domain
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *DomainInformation) MarshalJSON() ([]byte, error) {
@@ -341,19 +329,15 @@ func NewDomainInformation() *DomainInformation {
 Contains details about credentials to be used by the registered domain (i.e. Prism Central) to talk to Nutanix Central.
 */
 type RegistrationCredentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  API key which is used by Prism Central as authentication for Nutanix Central communication.
-	*/
-	ApiKey *string `json:"apiKey"`
+	  API key which is used by Prism Central as authentication for Nutanix Central communication. (Required)
+	*/ApiKey *string `json:"apiKey"`
 	/*
-	  This is used by Prism Central to form authentication token for Nutanix Central communication.
-	*/
-	KeyId *string `json:"keyId"`
+	  This is used by Prism Central to form authentication token for Nutanix Central communication. (Required)
+	*/KeyId *string `json:"keyId"`
 }
 
 func (p *RegistrationCredentials) MarshalJSON() ([]byte, error) {
@@ -552,19 +536,15 @@ func (e RegistrationState) Ref() *RegistrationState {
 Contains information about the tenant under which the domain is added on Nutanix Central.
 */
 type TenantInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The tenant's unique identifier.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The tenant's name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *TenantInfo) MarshalJSON() ([]byte, error) {

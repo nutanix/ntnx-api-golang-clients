@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/management/management_model.go.
  *
- * Product version: 4.4.2-beta-1
+ * Product version: 4.4.3-beta-1
  *
  * Part of the Nutanix Multidomain Versioned APIs
  *
@@ -113,43 +113,33 @@ func (e ClusterType) Ref() *ClusterType {
 This includes the attributes of a remote cluster, such as the cluster name, cluster type, and address details. The address details comprise the external address (either a virtual IP or FQDN), the port.
 */
 type RemoteCluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ClusterType *ClusterType `json:"clusterType,omitempty"`
+	ClusterType    *ClusterType           `json:"clusterType,omitempty"`
 	/*
 	  Version of the cluster. This could be a version of AOS cluster, Domain Manager, or WitnessVM.
-	*/
-	ClusterVersion *string `json:"clusterVersion,omitempty"`
+	*/ClusterVersion *string `json:"clusterVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	ExternalAddress *import1.IPAddressOrFQDN `json:"externalAddress"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Cluster name of a remote cluster.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Node IP addresses of a registered cluster.
-	*/
-	NodeIpAddresses []import1.IPAddressOrFQDN `json:"nodeIpAddresses,omitempty"`
+	*/NodeIpAddresses []import1.IPAddressOrFQDN `json:"nodeIpAddresses,omitempty"`
 	/*
 	  Port of the cluster exposed externally. This would be 9440 by default.
-	*/
-	Port *int64 `json:"port,omitempty"`
+	*/Port *int64 `json:"port,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RemoteCluster) MarshalJSON() ([]byte, error) {

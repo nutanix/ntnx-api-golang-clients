@@ -1,7 +1,7 @@
 /*
  * Generated file models/multidomain/v4/management/management_model.go.
  *
- * Product version: 4.4.2-beta-1
+ * Product version: 4.4.3-beta-1
  *
  * Part of the Nutanix Multidomain Versioned APIs
  *
@@ -109,19 +109,14 @@ func (e ConnectionStatus) Ref() *ConnectionStatus {
 REST response for all response codes in API path /multidomain/v4.4.b1/management/local-domain Get operation
 */
 type GetLocalDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetLocalDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetLocalDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetLocalDomainApiResponse) MarshalJSON() ([]byte, error) {
@@ -237,25 +232,18 @@ func (p *GetLocalDomainApiResponse) SetData(v interface{}) error {
 Represents the entity that manages the registration with Nutanix Central.
 */
 type LocalDomain struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                      `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}       `json:"$unknownFields,omitempty"`
 	ConnectionStatus *LocalDomainConnectionStatus `json:"connectionStatus,omitempty"`
-
-	Location *import3.Location `json:"location,omitempty"`
+	Location         *import3.Location            `json:"location,omitempty"`
 	/*
 	  Name of the domain on Nutanix Central.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name             *string                        `json:"name,omitempty"`
 	RegistrationStatus *LocalDomainRegistrationStatus `json:"registrationStatus,omitempty"`
 	/*
 	  Prism Central should use this URL to communicate with Nutanix Central.
-	*/
-	TargetUrl *string `json:"targetUrl,omitempty"`
+	*/TargetUrl *string `json:"targetUrl,omitempty"`
 }
 
 func (p *LocalDomain) MarshalJSON() ([]byte, error) {
@@ -358,15 +346,11 @@ func NewLocalDomain() *LocalDomain {
 It stores functional connectivity between Prism Central and Nutanix Central(and its components).
 */
 type LocalDomainConnectionStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ServiceStatuses []ServiceStatus `json:"serviceStatuses,omitempty"`
-
-	Status *ConnectionStatus `json:"status,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	ServiceStatuses []ServiceStatus        `json:"serviceStatuses,omitempty"`
+	Status          *ConnectionStatus      `json:"status,omitempty"`
 }
 
 func (p *LocalDomainConnectionStatus) MarshalJSON() ([]byte, error) {
@@ -457,29 +441,23 @@ func NewLocalDomainConnectionStatus() *LocalDomainConnectionStatus {
 Information for domain register operation.
 */
 type LocalDomainRegistrationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credentials *import4.RegistrationCredentials `json:"credentials"`
 	/*
-	  Unique identifier for the Prism Central.
-	*/
-	DomainExtId *string `json:"domainExtId"`
+	  Unique identifier for the Prism Central. (Required)
+	*/DomainExtId *string `json:"domainExtId"`
 	/*
-	  Identity provider unique identifier. Identity provider can be directory-service or SAML based identity provider.
-	*/
-	IdentityProviderExtId *string `json:"identityProviderExtId"`
+	  Identity provider unique identifier. Identity provider can be directory-service or SAML based identity provider. (Required)
+	*/IdentityProviderExtId *string `json:"identityProviderExtId"`
 	/*
-	  Prism Central should use this URL to communicate with Nutanix Central.
-	*/
-	TargetUrl *string `json:"targetUrl"`
+	  Prism Central should use this URL to communicate with Nutanix Central. (Required)
+	*/TargetUrl *string `json:"targetUrl"`
 	/*
-	  Unique identifier of the tenant.
-	*/
-	TenantExtId *string `json:"tenantExtId"`
+	  Unique identifier of the tenant. (Required)
+	*/TenantExtId *string `json:"tenantExtId"`
 }
 
 func (p *LocalDomainRegistrationSpec) MarshalJSON() ([]byte, error) {
@@ -597,23 +575,17 @@ func NewLocalDomainRegistrationSpec() *LocalDomainRegistrationSpec {
 Represents the registration status of a domain with Nutanix Central.
 */
 type LocalDomainRegistrationStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates remaining days to domain credential expiry, 0 means expired
-	*/
-	DaysToExpiry *int `json:"daysToExpiry,omitempty"`
-
-	ErrorStage *OperationStage `json:"errorStage,omitempty"`
+	*/DaysToExpiry *int            `json:"daysToExpiry,omitempty"`
+	ErrorStage     *OperationStage `json:"errorStage,omitempty"`
 	/*
 	  Identity provider unique identifier. Identity provider can be directory-service or SAML based identity provider.
-	*/
-	IdentityProviderExtId *string `json:"identityProviderExtId,omitempty"`
-
-	State *import4.RegistrationState `json:"state,omitempty"`
+	*/IdentityProviderExtId *string                    `json:"identityProviderExtId,omitempty"`
+	State                   *import4.RegistrationState `json:"state,omitempty"`
 }
 
 func (p *LocalDomainRegistrationStatus) MarshalJSON() ([]byte, error) {
@@ -819,19 +791,14 @@ func (e OperationStage) Ref() *OperationStage {
 REST response for all response codes in API path /multidomain/v4.4.b1/management/local-domain/$actions/register Post operation
 */
 type RegisterLocalDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRegisterLocalDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRegisterLocalDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *RegisterLocalDomainApiResponse) MarshalJSON() ([]byte, error) {
@@ -1026,15 +993,11 @@ func (e ServiceName) Ref() *ServiceName {
 Stores connectivity status of a service with Nutanix Central.
 */
 type ServiceStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ServiceName *ServiceName `json:"serviceName,omitempty"`
-
-	Status *ConnectionStatus `json:"status,omitempty"`
+	ServiceName    *ServiceName           `json:"serviceName,omitempty"`
+	Status         *ConnectionStatus      `json:"status,omitempty"`
 }
 
 func (p *ServiceStatus) MarshalJSON() ([]byte, error) {
@@ -1125,19 +1088,14 @@ func NewServiceStatus() *ServiceStatus {
 REST response for all response codes in API path /multidomain/v4.4.b1/management/local-domain/$actions/unregister Post operation
 */
 type UnregisterLocalDomainApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnregisterLocalDomainApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnregisterLocalDomainApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *UnregisterLocalDomainApiResponse) MarshalJSON() ([]byte, error) {
