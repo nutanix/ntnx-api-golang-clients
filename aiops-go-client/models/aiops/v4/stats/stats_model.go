@@ -1,7 +1,7 @@
 /*
  * Generated file models/aiops/v4/stats/stats_model.go.
  *
- * Product version: 4.2.4-beta-1
+ * Product version: 4.2.5-beta-1
  *
  * Part of the Nutanix AIOps APIs
  *
@@ -24,15 +24,12 @@ import (
 )
 
 type BoolList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is a list of booleans.
-	*/
-	BoolList []bool `json:"boolList"`
+	  Value is a list of booleans. (Required)
+	*/BoolList []bool `json:"boolList"`
 }
 
 func (p *BoolList) MarshalJSON() ([]byte, error) {
@@ -123,15 +120,12 @@ func NewBoolList() *BoolList {
 }
 
 type BoolVal struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is boolean.
-	*/
-	BoolValue *bool `json:"boolValue"`
+	  Value is boolean. (Required)
+	*/BoolValue *bool `json:"boolValue"`
 }
 
 func (p *BoolVal) MarshalJSON() ([]byte, error) {
@@ -222,15 +216,12 @@ func NewBoolVal() *BoolVal {
 }
 
 type DoubleList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is a list of doubles.
-	*/
-	DoubleList []float64 `json:"doubleList"`
+	  Value is a list of doubles. (Required)
+	*/DoubleList []float64 `json:"doubleList"`
 }
 
 func (p *DoubleList) MarshalJSON() ([]byte, error) {
@@ -321,15 +312,12 @@ func NewDoubleList() *DoubleList {
 }
 
 type DoubleVal struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is double.
-	*/
-	DoubleValue *float64 `json:"doubleValue"`
+	  Value is double. (Required)
+	*/DoubleValue *float64 `json:"doubleValue"`
 }
 
 func (p *DoubleVal) MarshalJSON() ([]byte, error) {
@@ -420,39 +408,30 @@ func NewDoubleVal() *DoubleVal {
 }
 
 type Entity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Entity type of the data supported for a given source. For example VM, cluster etc.
-	*/
-	EntityType *string `json:"entityType,omitempty"`
+	*/EntityType *string `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Metrics data for the entity.
-	*/
-	Metrics []Metric `json:"metrics,omitempty"`
+	*/Metrics []Metric `json:"metrics,omitempty"`
 	/*
 	  Parent entity types for the given entity.
-	*/
-	Parents []Entity `json:"parents,omitempty"`
+	*/Parents []Entity `json:"parents,omitempty"`
 	/*
 	  Source name for the vendors. For example 'Nutanix'.
-	*/
-	Source *string `json:"source,omitempty"`
+	*/Source *string `json:"source,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Entity) MarshalJSON() ([]byte, error) {
@@ -563,19 +542,14 @@ func NewEntity() *Entity {
 REST response for all response codes in API path /aiops/v4.2.b1/stats/sources/{sourceExtId}/entities/{extId} Get operation
 */
 type EntityListApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfEntityListApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfEntityListApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *EntityListApiResponse) MarshalJSON() ([]byte, error) {
@@ -688,15 +662,12 @@ func (p *EntityListApiResponse) SetData(v interface{}) error {
 }
 
 type IntList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is a list of integers.
-	*/
-	IntList []int64 `json:"intList"`
+	  Value is a list of integers. (Required)
+	*/IntList []int64 `json:"intList"`
 }
 
 func (p *IntList) MarshalJSON() ([]byte, error) {
@@ -787,15 +758,12 @@ func NewIntList() *IntList {
 }
 
 type IntVal struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is integer.
-	*/
-	IntValue *int64 `json:"intValue"`
+	  Value is integer. (Required)
+	*/IntValue *int64 `json:"intValue"`
 }
 
 func (p *IntVal) MarshalJSON() ([]byte, error) {
@@ -886,16 +854,12 @@ func NewIntVal() *IntVal {
 }
 
 type Metric struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the metric.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name     *string     `json:"name,omitempty"`
 	TimeSeries *TimeSeries `json:"timeSeries,omitempty"`
 }
 
@@ -984,21 +948,16 @@ func NewMetric() *Metric {
 }
 
 type Point struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The timestamp of the metric value.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
-
-	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
+	*/Timestamp             *time.Time `json:"timestamp,omitempty"`
+	ValueItemDiscriminator_ *string    `json:"$valueItemDiscriminator,omitempty"`
 	/*
 	  The data point value at the specified timestamp, this value can either be an integer, boolean, string, double, or a list of these types.
-	*/
-	Value *OneOfPointValue `json:"value,omitempty"`
+	*/Value *OneOfPointValue `json:"value,omitempty"`
 }
 
 func (p *Point) MarshalJSON() ([]byte, error) {
@@ -1111,15 +1070,12 @@ func (p *Point) SetValue(v interface{}) error {
 }
 
 type StrList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is a list of strings.
-	*/
-	StrList []string `json:"strList"`
+	  Value is a list of strings. (Required)
+	*/StrList []string `json:"strList"`
 }
 
 func (p *StrList) MarshalJSON() ([]byte, error) {
@@ -1210,15 +1166,12 @@ func NewStrList() *StrList {
 }
 
 type StrVal struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Value is string.
-	*/
-	StrValue *string `json:"strValue"`
+	  Value is string. (Required)
+	*/StrValue *string `json:"strValue"`
 }
 
 func (p *StrVal) MarshalJSON() ([]byte, error) {
@@ -1312,19 +1265,15 @@ func NewStrVal() *StrVal {
 List of points for the time series data.
 */
 type TimeSeries struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The interval value is used to resample the queried time series data by using down_sampling_operator operator. The default is 86400 seconds.
-	*/
-	SamplingIntervalSecs *int `json:"samplingIntervalSecs,omitempty"`
+	*/SamplingIntervalSecs *int `json:"samplingIntervalSecs,omitempty"`
 	/*
 	  The data point value at the specified timestamp, this value can either be an integer, boolean, string, double, or a list of these types.
-	*/
-	Values []Point `json:"values,omitempty"`
+	*/Values []Point `json:"values,omitempty"`
 }
 
 func (p *TimeSeries) MarshalJSON() ([]byte, error) {

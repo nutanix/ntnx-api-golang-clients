@@ -1,7 +1,7 @@
 /*
  * Generated file models/aiops/v4/config/config_model.go.
  *
- * Product version: 4.2.4-beta-1
+ * Product version: 4.2.5-beta-1
  *
  * Part of the Nutanix AIOps APIs
  *
@@ -197,17 +197,14 @@ func (e CapacityUnit) Ref() *CapacityUnit {
 CapacityUpdateConfig workload.
 */
 type CapacityUpdateConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ChangeType *CapacityUpdateType `json:"changeType"`
 	/*
-	  Percentage change in demand in case of capacity update workload.
-	*/
-	PercentageChange *int `json:"percentageChange"`
+	  Percentage change in demand in case of capacity update workload. (Required)
+	*/PercentageChange *int `json:"percentageChange"`
 }
 
 func (p *CapacityUpdateConfig) MarshalJSON() ([]byte, error) {
@@ -465,36 +462,29 @@ func (e CitrixXenProvisionType) Ref() *CitrixXenProvisionType {
 Xen workload with Citrix as a vendor.
 */
 type CitrixXenWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Size in GB for MCS different disk per VM.
-	*/
-	McsDiffSizeGb *int `json:"mcsDiffSizeGb"`
-
+	  Size in GB for MCS different disk per VM. (Required)
+	*/McsDiffSizeGb *int `json:"mcsDiffSizeGb"`
+	// (Required)
 	OperatingSystem *XenOperatingSystem `json:"operatingSystem"`
-
+	// (Required)
 	ProvisionType *CitrixXenProvisionType `json:"provisionType"`
 	/*
-	  Size of PVS cache write per VM in GB.
-	*/
-	PvsWriteCacheSizeGb *int `json:"pvsWriteCacheSizeGb"`
+	  Size of PVS cache write per VM in GB. (Required)
+	*/PvsWriteCacheSizeGb *int `json:"pvsWriteCacheSizeGb"`
 	/*
-	  Space consumed by each Xen Server Image.
-	*/
-	SystemDataGb *int `json:"systemDataGb"`
+	  Space consumed by each Xen Server Image. (Required)
+	*/SystemDataGb *int `json:"systemDataGb"`
 	/*
-	  Number of users for Xen workload.
-	*/
-	UserCount *int `json:"userCount"`
+	  Number of users for Xen workload. (Required)
+	*/UserCount *int `json:"userCount"`
 	/*
-	  Size for the per user profile data in MB.
-	*/
-	UserProfileDataMb *int `json:"userProfileDataMb"`
-
+	  Size for the per user profile data in MB. (Required)
+	*/UserProfileDataMb *int `json:"userProfileDataMb"`
+	// (Required)
 	Vendor *CitrixXenWorkloadVendor `json:"vendor"`
 }
 
@@ -706,17 +696,13 @@ func (e CitrixXenWorkloadVendor) Ref() *CitrixXenWorkloadVendor {
 Cluster specification.
 */
 type ClusterConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DataStoreConfig *DataStoreConfig `json:"dataStoreConfig,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	DataStoreConfig *DataStoreConfig       `json:"dataStoreConfig,omitempty"`
 	/*
 	  List containing the metadata about the nodes in a cluster. Nodes can be user added or existing.
-	*/
-	NodeConfigs []NodeConfig `json:"nodeConfigs,omitempty"`
+	*/NodeConfigs []NodeConfig `json:"nodeConfigs,omitempty"`
 }
 
 func (p *ClusterConfig) MarshalJSON() ([]byte, error) {
@@ -886,19 +872,14 @@ func (e ClusterType) Ref() *ClusterType {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios Post operation
 */
 type CreateScenarioApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateScenarioApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateScenarioApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *CreateScenarioApiResponse) MarshalJSON() ([]byte, error) {
@@ -1014,19 +995,14 @@ func (p *CreateScenarioApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/simulations Post operation
 */
 type CreateSimulationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateSimulationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateSimulationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CreateSimulationApiResponse) MarshalJSON() ([]byte, error) {
@@ -1142,49 +1118,38 @@ func (p *CreateSimulationApiResponse) SetData(v interface{}) error {
 The data store configuration. For example, compression saving percentage, CPU over-commit ratio and so on.
 */
 type DataStoreConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Compression saving percentage of the cluster resources.
-	*/
-	CompressionSavingPercent *float64 `json:"compressionSavingPercent"`
+	  Compression saving percentage of the cluster resources. (Required)
+	*/CompressionSavingPercent *float64 `json:"compressionSavingPercent"`
 	/*
-	  CPU overcommit ratio.
-	*/
-	CpuOverCommitRatio *float64 `json:"cpuOverCommitRatio"`
+	  CPU overcommit ratio. (Required)
+	*/CpuOverCommitRatio *float64 `json:"cpuOverCommitRatio"`
 	/*
-	  CPU reservation percentage.
-	*/
-	CpuReservationPercentage *float64 `json:"cpuReservationPercentage"`
+	  CPU reservation percentage. (Required)
+	*/CpuReservationPercentage *float64 `json:"cpuReservationPercentage"`
 	/*
-	  De-dupe saving percentage of the cluster resources.
-	*/
-	DedupSavingPercent *float64 `json:"dedupSavingPercent"`
+	  De-dupe saving percentage of the cluster resources. (Required)
+	*/DedupSavingPercent *float64 `json:"dedupSavingPercent"`
 	/*
-	  Erasure coding saving percentage of the cluster resources.
-	*/
-	ErasureCodingSavingPercent *float64 `json:"erasureCodingSavingPercent"`
+	  Erasure coding saving percentage of the cluster resources. (Required)
+	*/ErasureCodingSavingPercent *float64 `json:"erasureCodingSavingPercent"`
 	/*
-	  Overall saving percentage of the cluster resources.
-	*/
-	OverallSavingPercent *float64 `json:"overallSavingPercent"`
+	  Overall saving percentage of the cluster resources. (Required)
+	*/OverallSavingPercent *float64 `json:"overallSavingPercent"`
 	/*
-	  RAM overcommit ratio.
-	*/
-	RamOverCommitRatio *float64 `json:"ramOverCommitRatio"`
+	  RAM overcommit ratio. (Required)
+	*/RamOverCommitRatio *float64 `json:"ramOverCommitRatio"`
 	/*
-	  RAM reservation percentage.
-	*/
-	RamReservationPercentage *float64 `json:"ramReservationPercentage"`
-
+	  RAM reservation percentage. (Required)
+	*/RamReservationPercentage *float64 `json:"ramReservationPercentage"`
+	// (Required)
 	ReplicationFactor *ReplicationFactor `json:"replicationFactor"`
 	/*
-	  Storage reservation percentage.
-	*/
-	StorageReservationPercentage *float64 `json:"storageReservationPercentage"`
+	  Storage reservation percentage. (Required)
+	*/StorageReservationPercentage *float64 `json:"storageReservationPercentage"`
 }
 
 func (p *DataStoreConfig) MarshalJSON() ([]byte, error) {
@@ -1351,19 +1316,14 @@ func NewDataStoreConfig() *DataStoreConfig {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios/{extId} Delete operation
 */
 type DeleteScenarioApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteScenarioApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteScenarioApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *DeleteScenarioApiResponse) MarshalJSON() ([]byte, error) {
@@ -1479,19 +1439,14 @@ func (p *DeleteScenarioApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/simulations/{extId} Delete operation
 */
 type DeleteSimulationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteSimulationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteSimulationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteSimulationApiResponse) MarshalJSON() ([]byte, error) {
@@ -1604,43 +1559,33 @@ func (p *DeleteSimulationApiResponse) SetData(v interface{}) error {
 }
 
 type EntityDescriptor struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Readable name for the entity.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Entity type of the data supported for a given source. For example VM, cluster etc.
-	*/
-	EntityType *string `json:"entityType,omitempty"`
+	*/EntityType *string `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Metrics data for the entity.
-	*/
-	Metrics []MetricDescriptor `json:"metrics,omitempty"`
+	*/Metrics []MetricDescriptor `json:"metrics,omitempty"`
 	/*
 	  Parent entity types for the given entity.
-	*/
-	Parents []EntityDescriptor `json:"parents,omitempty"`
+	*/Parents []EntityDescriptor `json:"parents,omitempty"`
 	/*
 	  Source name for the vendors. For example 'Nutanix'.
-	*/
-	Source *string `json:"source,omitempty"`
+	*/Source *string `json:"source,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *EntityDescriptor) MarshalJSON() ([]byte, error) {
@@ -1755,19 +1700,14 @@ func NewEntityDescriptor() *EntityDescriptor {
 REST response for all response codes in API path /aiops/v4.2.b1/config/sources/{sourceExtId}/entity-descriptors Get operation
 */
 type EntityDescriptorListApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfEntityDescriptorListApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfEntityDescriptorListApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *EntityDescriptorListApiResponse) MarshalJSON() ([]byte, error) {
@@ -1880,27 +1820,20 @@ func (p *EntityDescriptorListApiResponse) SetData(v interface{}) error {
 }
 
 type EntityDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	IsDefaultAIOpsPolicyEntity *bool `json:"isDefaultAIOpsPolicyEntity,omitempty"`
+	*/ExtId                    *string `json:"extId,omitempty"`
+	IsDefaultAIOpsPolicyEntity *bool   `json:"isDefaultAIOpsPolicyEntity,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	Name *string `json:"name,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
+	Name    *string           `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *EntityDetail) MarshalJSON() ([]byte, error) {
@@ -2000,27 +1933,21 @@ func NewEntityDetail() *EntityDetail {
 }
 
 type EntityType struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Entity type of the data supported for a given source. For example VM, cluster etc.
-	*/
-	EntityTypeName *string `json:"entityTypeName,omitempty"`
+	*/EntityTypeName *string `json:"entityTypeName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *EntityType) MarshalJSON() ([]byte, error) {
@@ -2119,19 +2046,14 @@ func NewEntityType() *EntityType {
 REST response for all response codes in API path /aiops/v4.2.b1/config/sources/{sourceExtId}/entity-types Get operation
 */
 type EntityTypeListApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfEntityTypeListApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfEntityTypeListApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *EntityTypeListApiResponse) MarshalJSON() ([]byte, error) {
@@ -2247,19 +2169,14 @@ func (p *EntityTypeListApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios/{extId}/$actions/generate-recommendation Post operation
 */
 type GenerateRecommendationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGenerateRecommendationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGenerateRecommendationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *GenerateRecommendationApiResponse) MarshalJSON() ([]byte, error) {
@@ -2375,19 +2292,14 @@ func (p *GenerateRecommendationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios/{extId}/$actions/generate-report Post operation
 */
 type GenerateReportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGenerateReportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGenerateReportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GenerateReportApiResponse) MarshalJSON() ([]byte, error) {
@@ -2503,19 +2415,14 @@ func (p *GenerateReportApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios/{extId}/$actions/generate-runway Post operation
 */
 type GenerateRunwayApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGenerateRunwayApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGenerateRunwayApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GenerateRunwayApiResponse) MarshalJSON() ([]byte, error) {
@@ -2631,19 +2538,14 @@ func (p *GenerateRunwayApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios/{extId} Get operation
 */
 type GetScenarioApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetScenarioApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetScenarioApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *GetScenarioApiResponse) MarshalJSON() ([]byte, error) {
@@ -2759,19 +2661,14 @@ func (p *GetScenarioApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios/{scenarioExtId}/reports Get operation
 */
 type GetScenarioReportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetScenarioReportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetScenarioReportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetScenarioReportApiResponse) MarshalJSON() ([]byte, error) {
@@ -2887,19 +2784,14 @@ func (p *GetScenarioReportApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/simulations/{extId} Get operation
 */
 type GetSimulationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSimulationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSimulationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetSimulationApiResponse) MarshalJSON() ([]byte, error) {
@@ -3015,19 +2907,14 @@ func (p *GetSimulationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios Get operation
 */
 type ListScenariosApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListScenariosApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListScenariosApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *ListScenariosApiResponse) MarshalJSON() ([]byte, error) {
@@ -3143,19 +3030,14 @@ func (p *ListScenariosApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/simulations Get operation
 */
 type ListSimulationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSimulationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSimulationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListSimulationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3268,49 +3150,36 @@ func (p *ListSimulationsApiResponse) SetData(v interface{}) error {
 }
 
 type MetricDescriptor struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Additional properties for metric descriptor definition. Like anomaly metric, alert metric and search UI metric.
-	*/
-	AdditionalProperties []import4.KVPair `json:"additionalProperties,omitempty"`
+	*/AdditionalProperties []import4.KVPair `json:"additionalProperties,omitempty"`
 	/*
 	  Default value of the metric.
-	*/
-	DefaultValue *string `json:"defaultValue,omitempty"`
+	*/DefaultValue *string `json:"defaultValue,omitempty"`
 	/*
 	  Readable name for the entity.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
-
+	*/DisplayName        *string                       `json:"displayName,omitempty"`
 	DownsamplingOperator *import5.DownSamplingOperator `json:"downsamplingOperator,omitempty"`
 	/*
 	  Indicates whether it is an attribute or not.
-	*/
-	IsAttribute *bool `json:"isAttribute,omitempty"`
+	*/IsAttribute *bool `json:"isAttribute,omitempty"`
 	/*
 	  Indicator to specify whether the attribute should be persisted as time series data or not.
-	*/
-	IsAttributePersistedAsTimeSeries *bool `json:"isAttributePersistedAsTimeSeries,omitempty"`
+	*/IsAttributePersistedAsTimeSeries *bool `json:"isAttributePersistedAsTimeSeries,omitempty"`
 	/*
 	  Name of the metric.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The interval value is used to resample the queried time series data by using down_sampling_operator operator. The default is 86400 seconds.
-	*/
-	SamplingIntervalSecs *int `json:"samplingIntervalSecs,omitempty"`
+	*/SamplingIntervalSecs *int `json:"samplingIntervalSecs,omitempty"`
 	/*
 	  Unit for the metric.
-	*/
-	Unit *string `json:"unit,omitempty"`
-
+	*/Unit     *string     `json:"unit,omitempty"`
 	ValueRange *ValueRange `json:"valueRange,omitempty"`
-
-	ValueType *ValueType `json:"valueType,omitempty"`
+	ValueType  *ValueType  `json:"valueType,omitempty"`
 }
 
 func (p *MetricDescriptor) MarshalJSON() ([]byte, error) {
@@ -3512,36 +3381,29 @@ func (e MicrosoftXenProvisionType) Ref() *MicrosoftXenProvisionType {
 Xen workload with Microsoft as a vendor.
 */
 type MicrosoftXenWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Size in GB for MCS different disk per VM.
-	*/
-	McsDiffSizeGb *int `json:"mcsDiffSizeGb"`
-
+	  Size in GB for MCS different disk per VM. (Required)
+	*/McsDiffSizeGb *int `json:"mcsDiffSizeGb"`
+	// (Required)
 	OperatingSystem *XenOperatingSystem `json:"operatingSystem"`
-
+	// (Required)
 	ProvisionType *MicrosoftXenProvisionType `json:"provisionType"`
 	/*
-	  Size of PVS cache write per VM in GB.
-	*/
-	PvsWriteCacheSizeGb *int `json:"pvsWriteCacheSizeGb"`
+	  Size of PVS cache write per VM in GB. (Required)
+	*/PvsWriteCacheSizeGb *int `json:"pvsWriteCacheSizeGb"`
 	/*
-	  Space consumed by each Xen Server Image.
-	*/
-	SystemDataGb *int `json:"systemDataGb"`
+	  Space consumed by each Xen Server Image. (Required)
+	*/SystemDataGb *int `json:"systemDataGb"`
 	/*
-	  Number of users for Xen workload.
-	*/
-	UserCount *int `json:"userCount"`
+	  Number of users for Xen workload. (Required)
+	*/UserCount *int `json:"userCount"`
 	/*
-	  Size for the per user profile data in MB.
-	*/
-	UserProfileDataMb *int `json:"userProfileDataMb"`
-
+	  Size for the per user profile data in MB. (Required)
+	*/UserProfileDataMb *int `json:"userProfileDataMb"`
+	// (Required)
 	Vendor *MicrosoftXenWorkloadVendor `json:"vendor"`
 }
 
@@ -3753,35 +3615,27 @@ func (e MicrosoftXenWorkloadVendor) Ref() *MicrosoftXenWorkloadVendor {
 Node specification.
 */
 type NodeConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Flag indicating whether the added node is an existing node from the cluster that should be excluded from the scenario. This flag must be used only when disregarding an existing node.
-	*/
-	IsDisregarded *bool `json:"isDisregarded,omitempty"`
+	*/IsDisregarded *bool `json:"isDisregarded,omitempty"`
 	/*
-	  Flag to indicate if node is to be taken into account while performing capacity scenario analysis.
-	*/
-	IsEnabled *bool `json:"isEnabled"`
+	  Flag to indicate if node is to be taken into account while performing capacity scenario analysis. (Required)
+	*/IsEnabled *bool `json:"isEnabled"`
 	/*
-	  Model name of a node.
-	*/
-	Model *string `json:"model"`
+	  Model name of a node. (Required)
+	*/Model *string `json:"model"`
 	/*
-	  Number of nodes in a model.
-	*/
-	NodeCount *int `json:"nodeCount"`
-
+	  Number of nodes in a model. (Required)
+	*/NodeCount          *int              `json:"nodeCount"`
 	NodeResourceCapacity *ResourceCapacity `json:"nodeResourceCapacity,omitempty"`
-
+	// (Required)
 	NodeSource *NodeSource `json:"nodeSource"`
 	/*
 	  Recommended time when a node should be live in a cluster.
-	*/
-	TargetOnlineTime *time.Time `json:"targetOnlineTime,omitempty"`
+	*/TargetOnlineTime *time.Time `json:"targetOnlineTime,omitempty"`
 }
 
 func (p *NodeConfig) MarshalJSON() ([]byte, error) {
@@ -4151,31 +4005,24 @@ func (e ReplicationFactor) Ref() *ReplicationFactor {
 Resource specification.
 */
 type ResourceCapacity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  CPU capacity in GHz.
-	*/
-	CpuGhz *float64 `json:"cpuGhz"`
+	  CPU capacity in GHz. (Required)
+	*/CpuGhz *float64 `json:"cpuGhz"`
 	/*
-	  HDD capacity in GB.
-	*/
-	HddGb *float64 `json:"hddGb"`
+	  HDD capacity in GB. (Required)
+	*/HddGb *float64 `json:"hddGb"`
 	/*
-	  NVMe capacity in GB.
-	*/
-	NvmeGb *float64 `json:"nvmeGb"`
+	  NVMe capacity in GB. (Required)
+	*/NvmeGb *float64 `json:"nvmeGb"`
 	/*
-	  RAM capacity in GB.
-	*/
-	RamGb *float64 `json:"ramGb"`
+	  RAM capacity in GB. (Required)
+	*/RamGb *float64 `json:"ramGb"`
 	/*
-	  SSD capacity in GB.
-	*/
-	SsdGb *float64 `json:"ssdGb"`
+	  SSD capacity in GB. (Required)
+	*/SsdGb *float64 `json:"ssdGb"`
 }
 
 func (p *ResourceCapacity) MarshalJSON() ([]byte, error) {
@@ -4293,31 +4140,24 @@ func NewResourceCapacity() *ResourceCapacity {
 Runway in a scenario.
 */
 type Runway struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Number of days the CPU can sustain the added and existing workload. If the value is -1, it indicates that the runway is not yet calculated for CPU.
-	*/
-	CpuRunwayDays *int `json:"cpuRunwayDays"`
+	  Number of days the CPU can sustain the added and existing workload. If the value is -1, it indicates that the runway is not yet calculated for CPU. (Required)
+	*/CpuRunwayDays *int `json:"cpuRunwayDays"`
 	/*
-	  Number of days the memory can sustain the added and existing workload. If the value is -1, it indicates that the runway is not yet calculated for memory.
-	*/
-	MemoryRunwayDays *int `json:"memoryRunwayDays"`
+	  Number of days the memory can sustain the added and existing workload. If the value is -1, it indicates that the runway is not yet calculated for memory. (Required)
+	*/MemoryRunwayDays *int `json:"memoryRunwayDays"`
 	/*
-	  Number of days the cluster will be able to sustain the existing and added workloads. If the value is -1, it indicates that the runway has not yet been calculated for one or more resources.
-	*/
-	MinimumRunwayDays *int `json:"minimumRunwayDays"`
+	  Number of days the cluster will be able to sustain the existing and added workloads. If the value is -1, it indicates that the runway has not yet been calculated for one or more resources. (Required)
+	*/MinimumRunwayDays *int `json:"minimumRunwayDays"`
 	/*
-	  The starting time of the usage, capacity, and effective capacity forecasts. It is used as the start-time in stats API to query scenario statistics.
-	*/
-	RunwayStartTime *time.Time `json:"runwayStartTime"`
+	  The starting time of the usage, capacity, and effective capacity forecasts. It is used as the start-time in stats API to query scenario statistics. (Required)
+	*/RunwayStartTime *time.Time `json:"runwayStartTime"`
 	/*
-	  Number of days the storage can sustain the added and existing workload. If the value is -1, it indicates that the runway is not yet calculated for storage.
-	*/
-	StorageRunwayDays *int `json:"storageRunwayDays"`
+	  Number of days the storage can sustain the added and existing workload. If the value is -1, it indicates that the runway is not yet calculated for storage. (Required)
+	*/StorageRunwayDays *int `json:"storageRunwayDays"`
 }
 
 func (p *Runway) MarshalJSON() ([]byte, error) {
@@ -4435,63 +4275,47 @@ func NewRunway() *Runway {
 WhatIf Scenario.
 */
 type Scenario struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Account ID of the cluster.
-	*/
-	AccountId *string `json:"accountId,omitempty"`
-
+	*/AccountId   *string        `json:"accountId,omitempty"`
 	ClusterConfig *ClusterConfig `json:"clusterConfig,omitempty"`
 	/*
 	  UUID of the cluster for which Whatif analysis is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Domain ID of the cluster.
-	*/
-	DomainId *string `json:"domainId,omitempty"`
+	*/DomainId *string `json:"domainId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of capacity planning scenario.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Provider ID of the cluster.
-	*/
-	ProviderId *string `json:"providerId,omitempty"`
-
-	Runway *Runway `json:"runway,omitempty"`
+	*/ProviderId *string `json:"providerId,omitempty"`
+	Runway       *Runway `json:"runway,omitempty"`
 	/*
 	  Number of days a cluster is expected to sustain the workload in a capacity planning scenario.
-	*/
-	TargetRunwayDays *int `json:"targetRunwayDays,omitempty"`
+	*/TargetRunwayDays *int `json:"targetRunwayDays,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Timestamp when the capacity planning scenario is updated. The value should be in ISO-8601 format. For example, 2022-02-20T00:00:00.458Z.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 	/*
 	  A list of allowed vendors whose model can be requested to sustain the workload in a capacity planning scenario. This is an optional attribute but must be provided in case clusterExtId is not provided.
-	*/
-	Vendors []Vendor `json:"vendors,omitempty"`
+	*/Vendors []Vendor `json:"vendors,omitempty"`
 	/*
 	  List of workloads for which runway analysis is being done. It can be considered an additional resource requirement required to run a specific use case. For example, a SQL server.
-	*/
-	Workloads []Workload `json:"workloads,omitempty"`
+	*/Workloads []Workload `json:"workloads,omitempty"`
 }
 
 func (p *Scenario) MarshalJSON() ([]byte, error) {
@@ -4627,63 +4451,47 @@ func NewScenario() *Scenario {
 }
 
 type ScenarioProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Account ID of the cluster.
-	*/
-	AccountId *string `json:"accountId,omitempty"`
-
+	*/AccountId   *string        `json:"accountId,omitempty"`
 	ClusterConfig *ClusterConfig `json:"clusterConfig,omitempty"`
 	/*
 	  UUID of the cluster for which Whatif analysis is being performed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Domain ID of the cluster.
-	*/
-	DomainId *string `json:"domainId,omitempty"`
+	*/DomainId *string `json:"domainId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of capacity planning scenario.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Provider ID of the cluster.
-	*/
-	ProviderId *string `json:"providerId,omitempty"`
-
-	Runway *Runway `json:"runway,omitempty"`
+	*/ProviderId *string `json:"providerId,omitempty"`
+	Runway       *Runway `json:"runway,omitempty"`
 	/*
 	  Number of days a cluster is expected to sustain the workload in a capacity planning scenario.
-	*/
-	TargetRunwayDays *int `json:"targetRunwayDays,omitempty"`
+	*/TargetRunwayDays *int `json:"targetRunwayDays,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Timestamp when the capacity planning scenario is updated. The value should be in ISO-8601 format. For example, 2022-02-20T00:00:00.458Z.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 	/*
 	  A list of allowed vendors whose model can be requested to sustain the workload in a capacity planning scenario. This is an optional attribute but must be provided in case clusterExtId is not provided.
-	*/
-	Vendors []Vendor `json:"vendors,omitempty"`
+	*/Vendors []Vendor `json:"vendors,omitempty"`
 	/*
 	  List of workloads for which runway analysis is being done. It can be considered an additional resource requirement required to run a specific use case. For example, a SQL server.
-	*/
-	Workloads []Workload `json:"workloads,omitempty"`
+	*/Workloads []Workload `json:"workloads,omitempty"`
 }
 
 func (p *ScenarioProjection) MarshalJSON() ([]byte, error) {
@@ -4822,27 +4630,21 @@ func NewScenarioProjection() *ScenarioProjection {
 Simulated resource specification for a VM workload.
 */
 type SimulatedVmResourceSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  HDD capacity in GB.
-	*/
-	HddGb *float64 `json:"hddGb"`
+	  HDD capacity in GB. (Required)
+	*/HddGb *float64 `json:"hddGb"`
 	/*
-	  RAM capacity in GB.
-	*/
-	RamGb *float64 `json:"ramGb"`
+	  RAM capacity in GB. (Required)
+	*/RamGb *float64 `json:"ramGb"`
 	/*
 	  SSD capacity in GB.
-	*/
-	SsdGb *float64 `json:"ssdGb,omitempty"`
+	*/SsdGb *float64 `json:"ssdGb,omitempty"`
 	/*
-	  Number of vCPUs.
-	*/
-	VcpuCount *int `json:"vcpuCount"`
+	  Number of vCPUs. (Required)
+	*/VcpuCount *int `json:"vcpuCount"`
 }
 
 func (p *SimulatedVmResourceSpec) MarshalJSON() ([]byte, error) {
@@ -4949,27 +4751,21 @@ func NewSimulatedVmResourceSpec() *SimulatedVmResourceSpec {
 }
 
 type SimulatedVmResourceSpecProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  HDD capacity in GB.
-	*/
-	HddGb *float64 `json:"hddGb"`
+	  HDD capacity in GB. (Required)
+	*/HddGb *float64 `json:"hddGb"`
 	/*
-	  RAM capacity in GB.
-	*/
-	RamGb *float64 `json:"ramGb"`
+	  RAM capacity in GB. (Required)
+	*/RamGb *float64 `json:"ramGb"`
 	/*
 	  SSD capacity in GB.
-	*/
-	SsdGb *float64 `json:"ssdGb,omitempty"`
+	*/SsdGb *float64 `json:"ssdGb,omitempty"`
 	/*
-	  Number of vCPUs.
-	*/
-	VcpuCount *int `json:"vcpuCount"`
+	  Number of vCPUs. (Required)
+	*/VcpuCount *int `json:"vcpuCount"`
 }
 
 func (p *SimulatedVmResourceSpecProjection) MarshalJSON() ([]byte, error) {
@@ -5079,29 +4875,22 @@ func NewSimulatedVmResourceSpecProjection() *SimulatedVmResourceSpecProjection {
 Simulation of a workload and its resource requirements.
 */
 type Simulation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the resource used in a scenario.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name         *string                  `json:"name,omitempty"`
 	SimulationSpec *SimulatedVmResourceSpec `json:"simulationSpec,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Simulation) MarshalJSON() ([]byte, error) {
@@ -5201,29 +4990,22 @@ func NewSimulation() *Simulation {
 }
 
 type SimulationProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the resource used in a scenario.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name         *string                  `json:"name,omitempty"`
 	SimulationSpec *SimulatedVmResourceSpec `json:"simulationSpec,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *SimulationProjection) MarshalJSON() ([]byte, error) {
@@ -5323,27 +5105,21 @@ func NewSimulationProjection() *SimulationProjection {
 }
 
 type Source struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Source name for the vendors. For example 'Nutanix'.
-	*/
-	SourceName *string `json:"sourceName,omitempty"`
+	*/SourceName *string `json:"sourceName,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Source) MarshalJSON() ([]byte, error) {
@@ -5442,19 +5218,14 @@ func NewSource() *Source {
 REST response for all response codes in API path /aiops/v4.2.b1/config/sources Get operation
 */
 type SourceListApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfSourceListApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfSourceListApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *SourceListApiResponse) MarshalJSON() ([]byte, error) {
@@ -5570,27 +5341,21 @@ func (p *SourceListApiResponse) SetData(v interface{}) error {
 Splunk workload description.
 */
 type SplunkWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Number of days to retain cold data.
-	*/
-	ColdRetentionDays *int `json:"coldRetentionDays"`
+	  Number of days to retain cold data. (Required)
+	*/ColdRetentionDays *int `json:"coldRetentionDays"`
 	/*
-	  Daily average index size in Splunk workload.
-	*/
-	DailyAverageIndexingRateGb *int `json:"dailyAverageIndexingRateGb"`
+	  Daily average index size in Splunk workload. (Required)
+	*/DailyAverageIndexingRateGb *int `json:"dailyAverageIndexingRateGb"`
 	/*
-	  Number of days to retain hot data.
-	*/
-	HotRetentionDays *int `json:"hotRetentionDays"`
+	  Number of days to retain hot data. (Required)
+	*/HotRetentionDays *int `json:"hotRetentionDays"`
 	/*
-	  Number of users of Splunk workload.
-	*/
-	UserCount *int `json:"userCount"`
+	  Number of users of Splunk workload. (Required)
+	*/UserCount *int `json:"userCount"`
 }
 
 func (p *SplunkWorkload) MarshalJSON() ([]byte, error) {
@@ -5873,22 +5638,18 @@ func (e SqlTransactionType) Ref() *SqlTransactionType {
 SQL workload description.
 */
 type SqlWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Number of SQL instances.
-	*/
-	DbCount *int `json:"dbCount"`
+	  Number of SQL instances. (Required)
+	*/DbCount *int `json:"dbCount"`
 	/*
-	  Whether the SQL instance is critical to business or not.
-	*/
-	IsBusinessCritical *bool `json:"isBusinessCritical"`
-
+	  Whether the SQL instance is critical to business or not. (Required)
+	*/IsBusinessCritical *bool `json:"isBusinessCritical"`
+	// (Required)
 	ProfileType *SqlProfileType `json:"profileType"`
-
+	// (Required)
 	TransactionType *SqlTransactionType `json:"transactionType"`
 }
 
@@ -6004,19 +5765,14 @@ func NewSqlWorkload() *SqlWorkload {
 REST response for all response codes in API path /aiops/v4.2.b1/config/scenarios/{extId} Put operation
 */
 type UpdateScenarioApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateScenarioApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateScenarioApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *UpdateScenarioApiResponse) MarshalJSON() ([]byte, error) {
@@ -6132,19 +5888,14 @@ func (p *UpdateScenarioApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /aiops/v4.2.b1/config/simulations/{extId} Put operation
 */
 type UpdateSimulationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSimulationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSimulationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSimulationApiResponse) MarshalJSON() ([]byte, error) {
@@ -6260,19 +6011,15 @@ func (p *UpdateSimulationApiResponse) SetData(v interface{}) error {
 Range of the values for the metric.
 */
 type ValueRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Maximum value in the value range.
-	*/
-	Max *float64 `json:"max,omitempty"`
+	*/Max *float64 `json:"max,omitempty"`
 	/*
 	  Minimum value in the value range.
-	*/
-	Min *float64 `json:"min,omitempty"`
+	*/Min *float64 `json:"min,omitempty"`
 }
 
 func (p *ValueRange) MarshalJSON() ([]byte, error) {
@@ -6723,20 +6470,17 @@ func (e VdiVendor) Ref() *VdiVendor {
 VDI workload description.
 */
 type VdiWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ProvisionType *VdiProvisionType `json:"provisionType"`
 	/*
-	  Number of VDI workload users.
-	*/
-	UserCount *int `json:"userCount"`
-
+	  Number of VDI workload users. (Required)
+	*/UserCount *int `json:"userCount"`
+	// (Required)
 	UserType *VdiUserType `json:"userType"`
-
+	// (Required)
 	Vendor *VdiVendor `json:"vendor"`
 }
 
@@ -6956,23 +6700,18 @@ func (e Vendor) Ref() *Vendor {
 VM category workload.
 */
 type VmCategoryWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the VM category.
-	*/
-	CategoryExtId *string `json:"categoryExtId"`
+	  External identifier of the VM category. (Required)
+	*/CategoryExtId *string `json:"categoryExtId"`
 	/*
 	  Number of VMs in category.
-	*/
-	CurrentVmCount *int `json:"currentVmCount,omitempty"`
+	*/CurrentVmCount *int `json:"currentVmCount,omitempty"`
 	/*
 	  Number of VMs considered in category.
-	*/
-	TargetVmCount *int `json:"targetVmCount,omitempty"`
+	*/TargetVmCount *int `json:"targetVmCount,omitempty"`
 }
 
 func (p *VmCategoryWorkload) MarshalJSON() ([]byte, error) {
@@ -7074,19 +6813,15 @@ func NewVmCategoryWorkload() *VmCategoryWorkload {
 VM workload description.
 */
 type VmWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The UUID of the simulation that is created manually.
-	*/
-	SimulationExtId *string `json:"simulationExtId"`
+	  The UUID of the simulation that is created manually. (Required)
+	*/SimulationExtId *string `json:"simulationExtId"`
 	/*
-	  Number of VMs in a VM workload.
-	*/
-	VmCount *int `json:"vmCount"`
+	  Number of VMs in a VM workload. (Required)
+	*/VmCount *int `json:"vmCount"`
 }
 
 func (p *VmWorkload) MarshalJSON() ([]byte, error) {
@@ -7186,29 +6921,22 @@ func NewVmWorkload() *VmWorkload {
 Workload in a scenario.
 */
 type Workload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Flag to indicate whether the added workload in the planned capacity scenario is to be included in whatif analysis or to be ignored.
-	*/
-	IsEnabled *bool `json:"isEnabled"`
-
+	  Flag to indicate whether the added workload in the planned capacity scenario is to be included in whatif analysis or to be ignored. (Required)
+	*/IsEnabled                  *bool             `json:"isEnabled"`
 	ProjectedResourceRequirement *ResourceCapacity `json:"projectedResourceRequirement,omitempty"`
 	/*
-	  Time since the workload is planned to run on a cluster.
-	*/
-	ScheduleDate *time.Time `json:"scheduleDate"`
+	  Time since the workload is planned to run on a cluster. (Required)
+	*/ScheduleDate *time.Time `json:"scheduleDate"`
 	/*
 
-	 */
-	WorkloadPropertiesItemDiscriminator_ *string `json:"$workloadPropertiesItemDiscriminator,omitempty"`
+	 */WorkloadPropertiesItemDiscriminator_ *string `json:"$workloadPropertiesItemDiscriminator,omitempty"`
 	/*
-	  Metadata about the workload in a capacity planning scenario. For example, if SQL is added as a workload, then the number of users and database transaction type will be metadata for it.
-	*/
-	WorkloadProperties *OneOfWorkloadWorkloadProperties `json:"workloadProperties"`
+	  Metadata about the workload in a capacity planning scenario. For example, if SQL is added as a workload, then the number of users and database transaction type will be metadata for it. (Required)
+	*/WorkloadProperties *OneOfWorkloadWorkloadProperties `json:"workloadProperties"`
 }
 
 func (p *Workload) MarshalJSON() ([]byte, error) {
@@ -7463,33 +7191,26 @@ func (e XenOperatingSystem) Ref() *XenOperatingSystem {
 Xen workload description.
 */
 type XenWorkload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Size in GB for MCS different disk per VM.
-	*/
-	McsDiffSizeGb *int `json:"mcsDiffSizeGb"`
-
+	  Size in GB for MCS different disk per VM. (Required)
+	*/McsDiffSizeGb *int `json:"mcsDiffSizeGb"`
+	// (Required)
 	OperatingSystem *XenOperatingSystem `json:"operatingSystem"`
 	/*
-	  Size of PVS cache write per VM in GB.
-	*/
-	PvsWriteCacheSizeGb *int `json:"pvsWriteCacheSizeGb"`
+	  Size of PVS cache write per VM in GB. (Required)
+	*/PvsWriteCacheSizeGb *int `json:"pvsWriteCacheSizeGb"`
 	/*
-	  Space consumed by each Xen Server Image.
-	*/
-	SystemDataGb *int `json:"systemDataGb"`
+	  Space consumed by each Xen Server Image. (Required)
+	*/SystemDataGb *int `json:"systemDataGb"`
 	/*
-	  Number of users for Xen workload.
-	*/
-	UserCount *int `json:"userCount"`
+	  Number of users for Xen workload. (Required)
+	*/UserCount *int `json:"userCount"`
 	/*
-	  Size for the per user profile data in MB.
-	*/
-	UserProfileDataMb *int `json:"userProfileDataMb"`
+	  Size for the per user profile data in MB. (Required)
+	*/UserProfileDataMb *int `json:"userProfileDataMb"`
 }
 
 func (p *XenWorkload) MarshalJSON() ([]byte, error) {
@@ -7610,53 +7331,40 @@ func NewXenWorkload() *XenWorkload {
 }
 
 type XfitPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The description of the policy.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description *string `json:"description,omitempty"`
+	// (Required)
 	Entities []EntityDetail `json:"entities"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the policy is applied by default.
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
-	  Indicates if the policy is enabled or disabled.
-	*/
-	IsEnabled *bool `json:"isEnabled"`
+	  Indicates if the policy is enabled or disabled. (Required)
+	*/IsEnabled *bool `json:"isEnabled"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  The name of the policy.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Key value pairs for the relevant properties of a policy. For example, it can hold the lookback period for an Inefficiency exclusion policy.
-	*/
-	Parameters []import4.KVStringPair `json:"parameters,omitempty"`
-
-	PolicyType *PolicyType `json:"policyType,omitempty"`
+	*/Parameters []import4.KVStringPair `json:"parameters,omitempty"`
+	PolicyType   *PolicyType            `json:"policyType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	ToRemove *bool `json:"toRemove,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
+	ToRemove   *bool   `json:"toRemove,omitempty"`
 	/*
 	  Last updated time of the policy in ISO-8601 format.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 }
 
 func (p *XfitPolicy) MarshalJSON() ([]byte, error) {
@@ -7798,53 +7506,40 @@ func NewXfitPolicy() *XfitPolicy {
 }
 
 type XfitPolicyProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The description of the policy.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description *string `json:"description,omitempty"`
+	// (Required)
 	Entities []EntityDetail `json:"entities"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the policy is applied by default.
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
-	  Indicates if the policy is enabled or disabled.
-	*/
-	IsEnabled *bool `json:"isEnabled"`
+	  Indicates if the policy is enabled or disabled. (Required)
+	*/IsEnabled *bool `json:"isEnabled"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  The name of the policy.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Key value pairs for the relevant properties of a policy. For example, it can hold the lookback period for an Inefficiency exclusion policy.
-	*/
-	Parameters []import4.KVStringPair `json:"parameters,omitempty"`
-
-	PolicyType *PolicyType `json:"policyType,omitempty"`
+	*/Parameters []import4.KVStringPair `json:"parameters,omitempty"`
+	PolicyType   *PolicyType            `json:"policyType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	ToRemove *bool `json:"toRemove,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
+	ToRemove   *bool   `json:"toRemove,omitempty"`
 	/*
 	  Last updated time of the policy in ISO-8601 format.
-	*/
-	UpdatedTime *time.Time `json:"updatedTime,omitempty"`
+	*/UpdatedTime *time.Time `json:"updatedTime,omitempty"`
 }
 
 func (p *XfitPolicyProjection) MarshalJSON() ([]byte, error) {
