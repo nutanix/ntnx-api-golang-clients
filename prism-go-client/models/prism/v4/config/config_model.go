@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -28,37 +28,28 @@ import (
 )
 
 type AssociationDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category that is used across all v4 apis/entities/resources where categories are referenced.<br>
 	The field is in UUID format.<br>
 	A type 4 UUID is generated during category creation.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
+	*/Links       []import1.ApiLink `json:"links,omitempty"`
+	ResourceGroup *ResourceGroup    `json:"resourceGroup,omitempty"`
 	/*
 	  The UUID of the entity or policy associated with the particular category.
-	*/
-	ResourceId *string `json:"resourceId,omitempty"`
-
+	*/ResourceId *string       `json:"resourceId,omitempty"`
 	ResourceType *ResourceType `json:"resourceType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AssociationDetail) MarshalJSON() ([]byte, error) {
@@ -173,27 +164,20 @@ Each associated object contains the total entities belonging to the given entity
 references (for example, for VM it will be VM UUID).
 */
 type AssociationDetailOld struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  Denotes the type of a category.<br>
 	There are three types of categories: SYSTEM, INTERNAL, and USER.<br>
 	This field is immutable.
-	*/
-	Count *int `json:"count,omitempty"`
-
-	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
-
-	ResourceReferences []Reference `json:"resourceReferences,omitempty"`
-
-	ResourceType *ResourceType `json:"resourceType,omitempty"`
+	*/Count            *int           `json:"count,omitempty"`
+	ResourceGroup      *ResourceGroup `json:"resourceGroup,omitempty"`
+	ResourceReferences []Reference    `json:"resourceReferences,omitempty"`
+	ResourceType       *ResourceType  `json:"resourceType,omitempty"`
 }
 
 func (p *AssociationDetailOld) MarshalJSON() ([]byte, error) {
@@ -293,27 +277,20 @@ func NewAssociationDetailOld() *AssociationDetailOld {
 }
 
 type AssociationDetailOldProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  Denotes the type of a category.<br>
 	There are three types of categories: SYSTEM, INTERNAL, and USER.<br>
 	This field is immutable.
-	*/
-	Count *int `json:"count,omitempty"`
-
-	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
-
-	ResourceReferences []Reference `json:"resourceReferences,omitempty"`
-
-	ResourceType *ResourceType `json:"resourceType,omitempty"`
+	*/Count            *int           `json:"count,omitempty"`
+	ResourceGroup      *ResourceGroup `json:"resourceGroup,omitempty"`
+	ResourceReferences []Reference    `json:"resourceReferences,omitempty"`
+	ResourceType       *ResourceType  `json:"resourceType,omitempty"`
 }
 
 func (p *AssociationDetailOldProjection) MarshalJSON() ([]byte, error) {
@@ -413,37 +390,28 @@ func NewAssociationDetailOldProjection() *AssociationDetailOldProjection {
 }
 
 type AssociationDetailProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category that is used across all v4 apis/entities/resources where categories are referenced.<br>
 	The field is in UUID format.<br>
 	A type 4 UUID is generated during category creation.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
+	*/Links       []import1.ApiLink `json:"links,omitempty"`
+	ResourceGroup *ResourceGroup    `json:"resourceGroup,omitempty"`
 	/*
 	  The UUID of the entity or policy associated with the particular category.
-	*/
-	ResourceId *string `json:"resourceId,omitempty"`
-
+	*/ResourceId *string       `json:"resourceId,omitempty"`
 	ResourceType *ResourceType `json:"resourceType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AssociationDetailProjection) MarshalJSON() ([]byte, error) {
@@ -557,25 +525,19 @@ Each associated object contains the total entities belonging to the given entity
 references (for example, for VM it will be VM UUID).
 */
 type AssociationSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category that is used across all v4 apis/entities/resources where categories are referenced.<br>
 	The field is in UUID format.<br>
 	A type 4 UUID is generated during category creation.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  Count of associations of a particular type of entity or policy
-	*/
-	Count *int `json:"count,omitempty"`
-
+	*/Count       *int           `json:"count,omitempty"`
 	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
-
-	ResourceType *ResourceType `json:"resourceType,omitempty"`
+	ResourceType  *ResourceType  `json:"resourceType,omitempty"`
 }
 
 func (p *AssociationSummary) MarshalJSON() ([]byte, error) {
@@ -671,25 +633,19 @@ func NewAssociationSummary() *AssociationSummary {
 }
 
 type AssociationSummaryProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category that is used across all v4 apis/entities/resources where categories are referenced.<br>
 	The field is in UUID format.<br>
 	A type 4 UUID is generated during category creation.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  Count of associations of a particular type of entity or policy
-	*/
-	Count *int `json:"count,omitempty"`
-
+	*/Count       *int           `json:"count,omitempty"`
 	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
-
-	ResourceType *ResourceType `json:"resourceType,omitempty"`
+	ResourceType  *ResourceType  `json:"resourceType,omitempty"`
 }
 
 func (p *AssociationSummaryProjection) MarshalJSON() ([]byte, error) {
@@ -788,22 +744,18 @@ func NewAssociationSummaryProjection() *AssociationSummaryProjection {
 This model would abstract away the common attributes as part of internal and external networks.
 */
 type BaseNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	DefaultGateway *import2.IPAddressOrFQDN `json:"defaultGateway"`
 	/*
 	  List of Node (VM) IP addresses used for Prism Central network setup.
-	*/
-	IpAddresses []import2.IPAddress `json:"ipAddresses,omitempty"`
+	*/IpAddresses []import2.IPAddress `json:"ipAddresses,omitempty"`
 	/*
 	  Range of IPs used for Prism Central network setup.
-	*/
-	IpRanges []import2.IpRange `json:"ipRanges,omitempty"`
-
+	*/IpRanges []import2.IpRange `json:"ipRanges,omitempty"`
+	// (Required)
 	SubnetMask *import2.IPAddressOrFQDN `json:"subnetMask"`
 }
 
@@ -912,17 +864,13 @@ func NewBaseNetwork() *BaseNetwork {
 Bootstrap configuration details for the domain manager (Prism Central).
 */
 type BootstrapConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of cloud-init commands required to bootstrap the domain manager (Prism Central) cluster on a startup.
-	*/
-	CloudInitConfig []import3.CloudInit `json:"cloudInitConfig,omitempty"`
-
-	EnvironmentInfo *EnvironmentInfo `json:"environmentInfo,omitempty"`
+	*/CloudInitConfig []import3.CloudInit `json:"cloudInitConfig,omitempty"`
+	EnvironmentInfo   *EnvironmentInfo    `json:"environmentInfo,omitempty"`
 }
 
 func (p *BootstrapConfig) MarshalJSON() ([]byte, error) {
@@ -1013,19 +961,14 @@ func NewBootstrapConfig() *BootstrapConfig {
 REST response for all response codes in API path /prism/v4.4/config/tasks/{taskExtId}/$actions/cancel Post operation
 */
 type CancelTaskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCancelTaskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCancelTaskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *CancelTaskApiResponse) MarshalJSON() ([]byte, error) {
@@ -1138,10 +1081,8 @@ func (p *CancelTaskApiResponse) SetData(v interface{}) error {
 }
 
 type Category struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  This field gives basic information about resources that are associated with the category.<br>
@@ -1149,8 +1090,7 @@ type Category struct {
 	For more detailed information about the UUIDs of the resources, please look into the field `detailedAssociations`.<br>
 	This field will be ignored, if given in the payload of `updateCategoryById` or `createCategory` APIs.<br>
 	This field will not be present by default in `listCategories` API, unless the parameter $expand=associations is present in the URL.
-	*/
-	Associations []AssociationSummary `json:"associations,omitempty"`
+	*/Associations []AssociationSummary `json:"associations,omitempty"`
 	/*
 	  A string consisting of the description of the category as defined by the user.<br>
 	Description can be optionally provided in the payload of `createCategory` and `updateCategoryById` APIs.<br>
@@ -1158,25 +1098,21 @@ type Category struct {
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  This field gives detailed information about the resources which are associated with the category.<br>
 	The results present under this field contain the UUIDs of the entities and policies of various kinds associated with the category.<br>
 	This field will be ignored, if given in the payload of `updateCategoryById` or `createCategory` APIs.<br>
 	This field will not be present by default in `getCategoryById` API, unless the parameter $expand=detailedAssociations is present in the URL.
-	*/
-	DetailedAssociations []AssociationDetail `json:"detailedAssociations,omitempty"`
+	*/DetailedAssociations []AssociationDetail `json:"detailedAssociations,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  This field indicates whether the category is shared with all projects in the system.<br>
 	If set to true, the category is accessible to all projects.<br>
 	If set to false, the category is not shared with all projects and can only be accessed by specific projects listed in `sharedWithProjects`.<br>
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  The key of a category when it is represented in `key:value` format.
 
@@ -1187,39 +1123,32 @@ type Category struct {
 	* Note: `$` is allowed after the first character
 
 	It is a mandatory field in the payload of `createCategory` and `updateCategoryById` APIs.<br>
-	This field can't be updated through `updateCategoryById` API.
-	*/
-	Key *string `json:"key"`
+	This field can't be updated through `updateCategoryById` API. (Required)
+	*/Key *string `json:"key"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  This field contains the UUID of a user who owns the category.<br>
 	This field will be ignored if given in the payload of `createCategory` API. Hence, when a category is created, the logged-in user automatically becomes the owner of the category.<br>
 	This field can be updated through `updateCategoryById` API, in which case, should be provided, UUID of a valid user is present in the system.<br>
 	Validity of the user UUID can be checked by invoking the API: authn/users/{extId} in the 'Identity and Access Management' or 'IAM' namespace.<br>
 	It is used for enabling RBAC access to self-owned categories.
-	*/
-	OwnerUuid *string `json:"ownerUuid,omitempty"`
+	*/OwnerUuid *string `json:"ownerUuid,omitempty"`
 	/*
 	  The external identifier of the project to which the category belongs.<br>
 	This field is optional in the payload of category apis.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  This field contains a list of projects with which the category is shared.<br>
 	The projects are identified by their external identifiers.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *CategoryType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *CategoryType `json:"type,omitempty"`
 	/*
 	  The value of a category when it is represented in `key:value` format.
 
@@ -1231,9 +1160,8 @@ type Category struct {
 
 	It is a mandatory input field in the payload of `createCategory` and `updateCategoryById` APIs.<br>
 	This field can be updated through `updateCategoryById` API.<br>
-	Updating the value will not change the extId of the category.
-	*/
-	Value *string `json:"value"`
+	Updating the value will not change the extId of the category. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *Category) MarshalJSON() ([]byte, error) {
@@ -1374,17 +1302,12 @@ func NewCategory() *Category {
 }
 
 type CategoryAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfCategoryAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                       `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}        `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}        `json:"$unknownFields,omitempty"`
+	Label                    *string                       `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                       `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfCategoryAggregateResult `json:"result,omitempty"`
 }
 
 func (p *CategoryAggregate) MarshalJSON() ([]byte, error) {
@@ -1502,25 +1425,19 @@ These entities are grouped by entity types (like VM or HOST).<br>
 Each associated object contains the total entities belonging to the given entity type, and category extId.
 */
 type CategoryAssociationSummaryOld struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  Denotes the type of a category.<br>
 	There are three types of categories: SYSTEM, INTERNAL, and USER.<br>
 	This field is immutable.
-	*/
-	Count *int `json:"count,omitempty"`
-
+	*/Count       *int           `json:"count,omitempty"`
 	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
-
-	ResourceType *ResourceType `json:"resourceType,omitempty"`
+	ResourceType  *ResourceType  `json:"resourceType,omitempty"`
 }
 
 func (p *CategoryAssociationSummaryOld) MarshalJSON() ([]byte, error) {
@@ -1616,25 +1533,19 @@ func NewCategoryAssociationSummaryOld() *CategoryAssociationSummaryOld {
 }
 
 type CategoryAssociationSummaryOldProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier for the given category.
-	*/
-	CategoryId *string `json:"categoryId,omitempty"`
+	*/CategoryId *string `json:"categoryId,omitempty"`
 	/*
 	  Denotes the type of a category.<br>
 	There are three types of categories: SYSTEM, INTERNAL, and USER.<br>
 	This field is immutable.
-	*/
-	Count *int `json:"count,omitempty"`
-
+	*/Count       *int           `json:"count,omitempty"`
 	ResourceGroup *ResourceGroup `json:"resourceGroup,omitempty"`
-
-	ResourceType *ResourceType `json:"resourceType,omitempty"`
+	ResourceType  *ResourceType  `json:"resourceType,omitempty"`
 }
 
 func (p *CategoryAssociationSummaryOldProjection) MarshalJSON() ([]byte, error) {
@@ -1730,23 +1641,15 @@ func NewCategoryAssociationSummaryOldProjection() *CategoryAssociationSummaryOld
 }
 
 type CategoryGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []CategoryAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCategoryGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfCategoryGroupGroup `json:"group,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                      `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}       `json:"$unknownFields,omitempty"`
+	Aggregates              []CategoryAggregate          `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfCategoryGroupData      `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                      `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfCategoryGroupGroup     `json:"group,omitempty"`
+	Metadata                *import1.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *CategoryGroup) MarshalJSON() ([]byte, error) {
@@ -1876,31 +1779,25 @@ There are three types of categories: SYSTEM, INTERNAL, and USER.<br>
 This field is immutable.
 */
 type CategoryOld struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Associations []CategoryAssociationSummaryOld `json:"associations,omitempty"`
+	ObjectType_    *string                         `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}          `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}          `json:"$unknownFields,omitempty"`
+	Associations   []CategoryAssociationSummaryOld `json:"associations,omitempty"`
 	/*
 	  This attribute contains the list of all the categories for which this category is the parent.<br>
 	The parentExtId attributes of each child category is set as the extId of this category.<br>
 	Note that this list only contains the Summary view of each child category.
-	*/
-	ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
+	*/ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
 	/*
 	  A string consisting of the description of the category as defined by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The fully qualified name of this category. It is unique for each category.<br>
 	It is a read-only field.
@@ -1908,18 +1805,15 @@ type CategoryOld struct {
 	An example of a fqName would be `Location/Bangalore`, where `Location` is the
 	parent category's name and `Bangalore` is the category name.<br>
 	This field is immutable.<br>
-	*/
-	FqName *string `json:"fqName,omitempty"`
+	*/FqName *string `json:"fqName,omitempty"`
 	/*
 	  This field indicates whether the category is shared with all projects in the system.<br>
 	If set to true, the category is accessible to all projects.<br>
 	If set to false, the category is not shared with all projects and can only be accessed by specific projects listed in `sharedWithProjects`.<br>
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Opaque metadata which can be associated to a category.<br>
 	It is a list of key-value pairs.<br>
@@ -1929,21 +1823,18 @@ type CategoryOld struct {
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Metadata []import2.KVPair `json:"metadata,omitempty"`
+	*/Metadata []import2.KVPair `json:"metadata,omitempty"`
 	/*
 	  The short name of this category. It may not be unique for each category.<br>
 	It is a mandatory field that must be specified inside the post/put request
 	body.<br>
-	This field is immutable.
-	*/
-	Name *string `json:"name"`
+	This field is immutable. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  It is a read-only field inserted into category entity at the time of category creation, and which contains the UUID of
 	the user who created this category. It is used for enabling authorization of a particular kind where the user has no
 	access to view/create/update/delete any categories other than the category created by oneself.
-	*/
-	OwnerUuid *string `json:"ownerUuid,omitempty"`
+	*/OwnerUuid *string `json:"ownerUuid,omitempty"`
 	/*
 	  The parent category of this category (may be null if this category is not part of a hierarchy).<br>
 	Each category can have at most one parent.<br>
@@ -1951,34 +1842,28 @@ type CategoryOld struct {
 	Must be specified inside the post/put request body for child categories (if not specified, the service assumes
 	the category to be a parent category).<br>
 	This field is immutable.
-	*/
-	ParentExtId *string `json:"parentExtId,omitempty"`
+	*/ParentExtId *string `json:"parentExtId,omitempty"`
 	/*
 	  The external identifier of the project to which the category belongs.<br>
 	This field is optional in the payload of category apis.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  This field contains a list of projects with which the category is shared.<br>
 	The projects are identified by their external identifiers.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *CategoryType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *CategoryType `json:"type,omitempty"`
 	/*
 	  The user-specified name is a string that the user can specify; with syntax and semantics controlled by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field. Unlike the name of the categories, which are immutable, the user name can be changed by the user to meet their needs.
-	*/
-	UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
+	*/UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
 }
 
 func (p *CategoryOld) MarshalJSON() ([]byte, error) {
@@ -2129,35 +2014,27 @@ func NewCategoryOld() *CategoryOld {
 }
 
 type CategoryOldProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Associations []CategoryAssociationSummaryOld `json:"associations,omitempty"`
-
+	ObjectType_                             *string                                   `json:"$objectType,omitempty"`
+	Reserved_                               map[string]interface{}                    `json:"$reserved,omitempty"`
+	UnknownFields_                          map[string]interface{}                    `json:"$unknownFields,omitempty"`
+	Associations                            []CategoryAssociationSummaryOld           `json:"associations,omitempty"`
 	CategoryAssociationSummaryOldProjection []CategoryAssociationSummaryOldProjection `json:"categoryAssociationSummaryOldProjection,omitempty"`
-
-	CategorySummaryOldProjection []CategorySummaryOldProjection `json:"categorySummaryOldProjection,omitempty"`
+	CategorySummaryOldProjection            []CategorySummaryOldProjection            `json:"categorySummaryOldProjection,omitempty"`
 	/*
 	  This attribute contains the list of all the categories for which this category is the parent.<br>
 	The parentExtId attributes of each child category is set as the extId of this category.<br>
 	Note that this list only contains the Summary view of each child category.
-	*/
-	ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
+	*/ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
 	/*
 	  A string consisting of the description of the category as defined by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The fully qualified name of this category. It is unique for each category.<br>
 	It is a read-only field.
@@ -2165,18 +2042,15 @@ type CategoryOldProjection struct {
 	An example of a fqName would be `Location/Bangalore`, where `Location` is the
 	parent category's name and `Bangalore` is the category name.<br>
 	This field is immutable.<br>
-	*/
-	FqName *string `json:"fqName,omitempty"`
+	*/FqName *string `json:"fqName,omitempty"`
 	/*
 	  This field indicates whether the category is shared with all projects in the system.<br>
 	If set to true, the category is accessible to all projects.<br>
 	If set to false, the category is not shared with all projects and can only be accessed by specific projects listed in `sharedWithProjects`.<br>
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Opaque metadata which can be associated to a category.<br>
 	It is a list of key-value pairs.<br>
@@ -2186,21 +2060,18 @@ type CategoryOldProjection struct {
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Metadata []import2.KVPair `json:"metadata,omitempty"`
+	*/Metadata []import2.KVPair `json:"metadata,omitempty"`
 	/*
 	  The short name of this category. It may not be unique for each category.<br>
 	It is a mandatory field that must be specified inside the post/put request
 	body.<br>
-	This field is immutable.
-	*/
-	Name *string `json:"name"`
+	This field is immutable. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  It is a read-only field inserted into category entity at the time of category creation, and which contains the UUID of
 	the user who created this category. It is used for enabling authorization of a particular kind where the user has no
 	access to view/create/update/delete any categories other than the category created by oneself.
-	*/
-	OwnerUuid *string `json:"ownerUuid,omitempty"`
+	*/OwnerUuid *string `json:"ownerUuid,omitempty"`
 	/*
 	  The parent category of this category (may be null if this category is not part of a hierarchy).<br>
 	Each category can have at most one parent.<br>
@@ -2208,34 +2079,28 @@ type CategoryOldProjection struct {
 	Must be specified inside the post/put request body for child categories (if not specified, the service assumes
 	the category to be a parent category).<br>
 	This field is immutable.
-	*/
-	ParentExtId *string `json:"parentExtId,omitempty"`
+	*/ParentExtId *string `json:"parentExtId,omitempty"`
 	/*
 	  The external identifier of the project to which the category belongs.<br>
 	This field is optional in the payload of category apis.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  This field contains a list of projects with which the category is shared.<br>
 	The projects are identified by their external identifiers.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *CategoryType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *CategoryType `json:"type,omitempty"`
 	/*
 	  The user-specified name is a string that the user can specify; with syntax and semantics controlled by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field. Unlike the name of the categories, which are immutable, the user name can be changed by the user to meet their needs.
-	*/
-	UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
+	*/UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
 }
 
 func (p *CategoryOldProjection) MarshalJSON() ([]byte, error) {
@@ -2387,14 +2252,10 @@ func NewCategoryOldProjection() *CategoryOldProjection {
 }
 
 type CategoryProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AssociationDetailProjection []AssociationDetailProjection `json:"associationDetailProjection,omitempty"`
-
+	ObjectType_                  *string                        `json:"$objectType,omitempty"`
+	Reserved_                    map[string]interface{}         `json:"$reserved,omitempty"`
+	UnknownFields_               map[string]interface{}         `json:"$unknownFields,omitempty"`
+	AssociationDetailProjection  []AssociationDetailProjection  `json:"associationDetailProjection,omitempty"`
 	AssociationSummaryProjection []AssociationSummaryProjection `json:"associationSummaryProjection,omitempty"`
 	/*
 	  This field gives basic information about resources that are associated with the category.<br>
@@ -2402,8 +2263,7 @@ type CategoryProjection struct {
 	For more detailed information about the UUIDs of the resources, please look into the field `detailedAssociations`.<br>
 	This field will be ignored, if given in the payload of `updateCategoryById` or `createCategory` APIs.<br>
 	This field will not be present by default in `listCategories` API, unless the parameter $expand=associations is present in the URL.
-	*/
-	Associations []AssociationSummary `json:"associations,omitempty"`
+	*/Associations []AssociationSummary `json:"associations,omitempty"`
 	/*
 	  A string consisting of the description of the category as defined by the user.<br>
 	Description can be optionally provided in the payload of `createCategory` and `updateCategoryById` APIs.<br>
@@ -2411,25 +2271,21 @@ type CategoryProjection struct {
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  This field gives detailed information about the resources which are associated with the category.<br>
 	The results present under this field contain the UUIDs of the entities and policies of various kinds associated with the category.<br>
 	This field will be ignored, if given in the payload of `updateCategoryById` or `createCategory` APIs.<br>
 	This field will not be present by default in `getCategoryById` API, unless the parameter $expand=detailedAssociations is present in the URL.
-	*/
-	DetailedAssociations []AssociationDetail `json:"detailedAssociations,omitempty"`
+	*/DetailedAssociations []AssociationDetail `json:"detailedAssociations,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  This field indicates whether the category is shared with all projects in the system.<br>
 	If set to true, the category is accessible to all projects.<br>
 	If set to false, the category is not shared with all projects and can only be accessed by specific projects listed in `sharedWithProjects`.<br>
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  The key of a category when it is represented in `key:value` format.
 
@@ -2440,39 +2296,32 @@ type CategoryProjection struct {
 	* Note: `$` is allowed after the first character
 
 	It is a mandatory field in the payload of `createCategory` and `updateCategoryById` APIs.<br>
-	This field can't be updated through `updateCategoryById` API.
-	*/
-	Key *string `json:"key"`
+	This field can't be updated through `updateCategoryById` API. (Required)
+	*/Key *string `json:"key"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  This field contains the UUID of a user who owns the category.<br>
 	This field will be ignored if given in the payload of `createCategory` API. Hence, when a category is created, the logged-in user automatically becomes the owner of the category.<br>
 	This field can be updated through `updateCategoryById` API, in which case, should be provided, UUID of a valid user is present in the system.<br>
 	Validity of the user UUID can be checked by invoking the API: authn/users/{extId} in the 'Identity and Access Management' or 'IAM' namespace.<br>
 	It is used for enabling RBAC access to self-owned categories.
-	*/
-	OwnerUuid *string `json:"ownerUuid,omitempty"`
+	*/OwnerUuid *string `json:"ownerUuid,omitempty"`
 	/*
 	  The external identifier of the project to which the category belongs.<br>
 	This field is optional in the payload of category apis.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  This field contains a list of projects with which the category is shared.<br>
 	The projects are identified by their external identifiers.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *CategoryType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *CategoryType `json:"type,omitempty"`
 	/*
 	  The value of a category when it is represented in `key:value` format.
 
@@ -2484,9 +2333,8 @@ type CategoryProjection struct {
 
 	It is a mandatory input field in the payload of `createCategory` and `updateCategoryById` APIs.<br>
 	This field can be updated through `updateCategoryById` API.<br>
-	Updating the value will not change the extId of the category.
-	*/
-	Value *string `json:"value"`
+	Updating the value will not change the extId of the category. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *CategoryProjection) MarshalJSON() ([]byte, error) {
@@ -2635,31 +2483,25 @@ func NewCategoryProjection() *CategoryProjection {
 }
 
 type CategorySummaryOld struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Associations []CategoryAssociationSummaryOld `json:"associations,omitempty"`
+	ObjectType_    *string                         `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}          `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}          `json:"$unknownFields,omitempty"`
+	Associations   []CategoryAssociationSummaryOld `json:"associations,omitempty"`
 	/*
 	  This attribute contains the list of all the categories for which this category is the parent.<br>
 	The parentExtId attributes of each child category is set as the extId of this category.<br>
 	Note that this list only contains the Summary view of each child category.
-	*/
-	ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
+	*/ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
 	/*
 	  A string consisting of the description of the category as defined by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The fully qualified name of this category. It is unique for each category.<br>
 	It is a read-only field.
@@ -2667,31 +2509,26 @@ type CategorySummaryOld struct {
 	An example of a fqName would be `Location/Bangalore`, where `Location` is the
 	parent category's name and `Bangalore` is the category name.<br>
 	This field is immutable.<br>
-	*/
-	FqName *string `json:"fqName,omitempty"`
+	*/FqName *string `json:"fqName,omitempty"`
 	/*
 	  This field indicates whether the category is shared with all projects in the system.<br>
 	If set to true, the category is accessible to all projects.<br>
 	If set to false, the category is not shared with all projects and can only be accessed by specific projects listed in `sharedWithProjects`.<br>
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The short name of this category. It may not be unique for each category.<br>
 	It is a mandatory field that must be specified inside the post/put request
 	body.<br>
-	This field is immutable.
-	*/
-	Name *string `json:"name"`
+	This field is immutable. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  It is a read-only field inserted into category entity at the time of category creation, and which contains the UUID of
 	the user who created this category. It is used for enabling authorization of a particular kind where the user has no
 	access to view/create/update/delete any categories other than the category created by oneself.
-	*/
-	OwnerUuid *string `json:"ownerUuid,omitempty"`
+	*/OwnerUuid *string `json:"ownerUuid,omitempty"`
 	/*
 	  The parent category of this category (may be null if this category is not part of a hierarchy).<br>
 	Each category can have at most one parent.<br>
@@ -2699,34 +2536,28 @@ type CategorySummaryOld struct {
 	Must be specified inside the post/put request body for child categories (if not specified, the service assumes
 	the category to be a parent category).<br>
 	This field is immutable.
-	*/
-	ParentExtId *string `json:"parentExtId,omitempty"`
+	*/ParentExtId *string `json:"parentExtId,omitempty"`
 	/*
 	  The external identifier of the project to which the category belongs.<br>
 	This field is optional in the payload of category apis.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  This field contains a list of projects with which the category is shared.<br>
 	The projects are identified by their external identifiers.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *CategoryType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *CategoryType `json:"type,omitempty"`
 	/*
 	  The user-specified name is a string that the user can specify; with syntax and semantics controlled by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field. Unlike the name of the categories, which are immutable, the user name can be changed by the user to meet their needs.
-	*/
-	UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
+	*/UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
 }
 
 func (p *CategorySummaryOld) MarshalJSON() ([]byte, error) {
@@ -2873,35 +2704,27 @@ func NewCategorySummaryOld() *CategorySummaryOld {
 }
 
 type CategorySummaryOldProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Associations []CategoryAssociationSummaryOld `json:"associations,omitempty"`
-
+	ObjectType_                             *string                                   `json:"$objectType,omitempty"`
+	Reserved_                               map[string]interface{}                    `json:"$reserved,omitempty"`
+	UnknownFields_                          map[string]interface{}                    `json:"$unknownFields,omitempty"`
+	Associations                            []CategoryAssociationSummaryOld           `json:"associations,omitempty"`
 	CategoryAssociationSummaryOldProjection []CategoryAssociationSummaryOldProjection `json:"categoryAssociationSummaryOldProjection,omitempty"`
-
-	CategorySummaryOldProjection []CategorySummaryOldProjection `json:"categorySummaryOldProjection,omitempty"`
+	CategorySummaryOldProjection            []CategorySummaryOldProjection            `json:"categorySummaryOldProjection,omitempty"`
 	/*
 	  This attribute contains the list of all the categories for which this category is the parent.<br>
 	The parentExtId attributes of each child category is set as the extId of this category.<br>
 	Note that this list only contains the Summary view of each child category.
-	*/
-	ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
+	*/ChildCategories []CategorySummaryOld `json:"childCategories,omitempty"`
 	/*
 	  A string consisting of the description of the category as defined by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The fully qualified name of this category. It is unique for each category.<br>
 	It is a read-only field.
@@ -2909,31 +2732,26 @@ type CategorySummaryOldProjection struct {
 	An example of a fqName would be `Location/Bangalore`, where `Location` is the
 	parent category's name and `Bangalore` is the category name.<br>
 	This field is immutable.<br>
-	*/
-	FqName *string `json:"fqName,omitempty"`
+	*/FqName *string `json:"fqName,omitempty"`
 	/*
 	  This field indicates whether the category is shared with all projects in the system.<br>
 	If set to true, the category is accessible to all projects.<br>
 	If set to false, the category is not shared with all projects and can only be accessed by specific projects listed in `sharedWithProjects`.<br>
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The short name of this category. It may not be unique for each category.<br>
 	It is a mandatory field that must be specified inside the post/put request
 	body.<br>
-	This field is immutable.
-	*/
-	Name *string `json:"name"`
+	This field is immutable. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  It is a read-only field inserted into category entity at the time of category creation, and which contains the UUID of
 	the user who created this category. It is used for enabling authorization of a particular kind where the user has no
 	access to view/create/update/delete any categories other than the category created by oneself.
-	*/
-	OwnerUuid *string `json:"ownerUuid,omitempty"`
+	*/OwnerUuid *string `json:"ownerUuid,omitempty"`
 	/*
 	  The parent category of this category (may be null if this category is not part of a hierarchy).<br>
 	Each category can have at most one parent.<br>
@@ -2941,34 +2759,28 @@ type CategorySummaryOldProjection struct {
 	Must be specified inside the post/put request body for child categories (if not specified, the service assumes
 	the category to be a parent category).<br>
 	This field is immutable.
-	*/
-	ParentExtId *string `json:"parentExtId,omitempty"`
+	*/ParentExtId *string `json:"parentExtId,omitempty"`
 	/*
 	  The external identifier of the project to which the category belongs.<br>
 	This field is optional in the payload of category apis.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  This field contains a list of projects with which the category is shared.<br>
 	The projects are identified by their external identifiers.<br>
 	If given, it should be a valid UUID of a project present in the system.<br>
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *CategoryType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *CategoryType `json:"type,omitempty"`
 	/*
 	  The user-specified name is a string that the user can specify; with syntax and semantics controlled by the user.
 
 	The server does not validate this value nor does it enforce the uniqueness or any other constraints.<br>
 	It is the responsibility of the user to ensure that any semantic or syntactic constraints are retained when mutating
 	this field. Unlike the name of the categories, which are immutable, the user name can be changed by the user to meet their needs.
-	*/
-	UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
+	*/UserSpecifiedName *string `json:"userSpecifiedName,omitempty"`
 }
 
 func (p *CategorySummaryOldProjection) MarshalJSON() ([]byte, error) {
@@ -3123,15 +2935,11 @@ func NewCategorySummaryOldProjection() *CategorySummaryOldProjection {
 }
 
 type CategoryTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *CategoryTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -3307,19 +3115,14 @@ func (e CategoryType) Ref() *CategoryType {
 REST response for all response codes in API path /prism/v4.4/config/categories Post operation
 */
 type CreateCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *CreateCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -3435,19 +3238,14 @@ func (p *CreateCategoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/domain-managers Post operation
 */
 type CreateDomainManagerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDomainManagerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDomainManagerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *CreateDomainManagerApiResponse) MarshalJSON() ([]byte, error) {
@@ -3563,19 +3361,14 @@ func (p *CreateDomainManagerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/categories/{extId} Delete operation
 */
 type DeleteCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *DeleteCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -3691,19 +3484,14 @@ func (p *DeleteCategoryApiResponse) SetData(v interface{}) error {
 Configuration details for a Dell PowerFlex external storage.
 */
 type DellPowerflexConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Address *import2.IPAddressOrFQDN `json:"address,omitempty"`
-
-	StoragePool *DellPowerflexStoragePool `json:"storagePool,omitempty"`
+	ObjectType_    *string                   `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}    `json:"$unknownFields,omitempty"`
+	Address        *import2.IPAddressOrFQDN  `json:"address,omitempty"`
+	StoragePool    *DellPowerflexStoragePool `json:"storagePool,omitempty"`
 	/*
 	  The systemId for the Dell PowerFlex system.
-	*/
-	SystemId *string `json:"systemId,omitempty"`
+	*/SystemId *string `json:"systemId,omitempty"`
 }
 
 func (p *DellPowerflexConfig) MarshalJSON() ([]byte, error) {
@@ -3798,23 +3586,18 @@ func NewDellPowerflexConfig() *DellPowerflexConfig {
 Details of a Dell PowerFlex storage pool.
 */
 type DellPowerflexStoragePool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the Dell PowerFlex storage pool.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Name of the protection domain for the storage pool.
-	*/
-	ProtectionDomainName *string `json:"protectionDomainName,omitempty"`
+	*/ProtectionDomainName *string `json:"protectionDomainName,omitempty"`
 	/*
 	  Unique identifier for the Dell PowerFlex storage pool.
-	*/
-	StoragePoolId *string `json:"storagePoolId,omitempty"`
+	*/StoragePoolId *string `json:"storagePoolId,omitempty"`
 }
 
 func (p *DellPowerflexStoragePool) MarshalJSON() ([]byte, error) {
@@ -3909,47 +3692,37 @@ func NewDellPowerflexStoragePool() *DellPowerflexStoragePool {
 Domain manager (Prism Central) details.
 */
 type DomainManager struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Config *DomainManagerClusterConfig `json:"config"`
 	/*
 	  The timestamp when the domain manager (Prism Central) was created.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The external identifier of the cluster hosting the domain manager (Prism Central) instance.
-	*/
-	HostingClusterExtId *string `json:"hostingClusterExtId,omitempty"`
+	*/HostingClusterExtId *string `json:"hostingClusterExtId,omitempty"`
 	/*
 	  Boolean value indicating if the domain manager (Prism Central) is registered with the hosting cluster, that is, Prism Element.
-	*/
-	IsRegisteredWithHostingCluster *bool `json:"isRegisteredWithHostingCluster,omitempty"`
+	*/IsRegisteredWithHostingCluster *bool `json:"isRegisteredWithHostingCluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links []import1.ApiLink `json:"links,omitempty"`
+	// (Required)
 	Network *DomainManagerNetwork `json:"network"`
 	/*
 	  Domain manager (Prism Central) nodes external identifier.
-	*/
-	NodeExtIds []string `json:"nodeExtIds,omitempty"`
+	*/NodeExtIds []string `json:"nodeExtIds,omitempty"`
 	/*
 	  This configuration enables Prism Central to be deployed in scale-out mode.
-	*/
-	ShouldEnableHighAvailability *bool `json:"shouldEnableHighAvailability,omitempty"`
+	*/ShouldEnableHighAvailability *bool `json:"shouldEnableHighAvailability,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DomainManager) MarshalJSON() ([]byte, error) {
@@ -4084,31 +3857,22 @@ func NewDomainManager() *DomainManager {
 Domain manager (Prism Central) cluster configuration details.
 */
 type DomainManagerClusterConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BootstrapConfig *BootstrapConfig `json:"bootstrapConfig,omitempty"`
-
-	BuildInfo *import5.BuildInfo `json:"buildInfo,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	BootstrapConfig *BootstrapConfig       `json:"bootstrapConfig,omitempty"`
+	BuildInfo       *import5.BuildInfo     `json:"buildInfo,omitempty"`
 	/*
 	  The credentials consist of a username and password for a particular user like admin. Users can pass the credentials of admin users currently which will be configured in the create domain manager operation.
-	*/
-	Credentials []import2.BasicAuth `json:"credentials,omitempty"`
+	*/Credentials []import2.BasicAuth `json:"credentials,omitempty"`
 	/*
 	  Name of the domain manager (Prism Central).
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name         *string                      `json:"name,omitempty"`
 	ResourceConfig *DomainManagerResourceConfig `json:"resourceConfig,omitempty"`
 	/*
 	  A boolean value indicating whether to enable lockdown mode for a cluster.
-	*/
-	ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
-
-	Size *Size `json:"size,omitempty"`
+	*/ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
+	Size                       *Size `json:"size,omitempty"`
 }
 
 func (p *DomainManagerClusterConfig) MarshalJSON() ([]byte, error) {
@@ -4219,43 +3983,32 @@ func NewDomainManagerClusterConfig() *DomainManagerClusterConfig {
 Domain manager (Prism Central) network configuration details.
 */
 type DomainManagerNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Capability *NetworkCapability `json:"capability,omitempty"`
-
-	ExternalAddress *import2.IPAddress `json:"externalAddress,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	Capability      *NetworkCapability     `json:"capability,omitempty"`
+	ExternalAddress *import2.IPAddress     `json:"externalAddress,omitempty"`
 	/*
 	  This configuration is used to manage Prism Central.
-	*/
-	ExternalNetworks []ExternalNetwork `json:"externalNetworks,omitempty"`
+	*/ExternalNetworks []ExternalNetwork `json:"externalNetworks,omitempty"`
 	/*
 	  Cluster fully qualified domain name. This is part of payload for cluster update operation only.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  List of HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	HttpProxyConfig []import5.HttpProxyConfig `json:"httpProxyConfig,omitempty"`
+	*/HttpProxyConfig []import5.HttpProxyConfig `json:"httpProxyConfig,omitempty"`
 	/*
 	  Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
-	*/
-	HttpProxyWhiteListConfig []import5.HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
+	*/HttpProxyWhiteListConfig []import5.HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
 	/*
 	  This configuration is used to internally manage Prism Central network.
-	*/
-	InternalNetworks []BaseNetwork `json:"internalNetworks,omitempty"`
+	*/InternalNetworks []BaseNetwork `json:"internalNetworks,omitempty"`
 	/*
 	  List of name servers on a cluster. This is a part of payload for both clusters create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NameServers []import2.IPAddressOrFQDN `json:"nameServers,omitempty"`
+	*/NameServers []import2.IPAddressOrFQDN `json:"nameServers,omitempty"`
 	/*
 	  List of NTP servers on a cluster. This is a part of payload for both cluster create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NtpServers []import2.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import2.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *DomainManagerNetwork) MarshalJSON() ([]byte, error) {
@@ -4374,27 +4127,21 @@ func NewDomainManagerNetwork() *DomainManagerNetwork {
 This configuration is used to provide the resource-related details like container external identifiers, number of VCPUs, memory size, data disk size of the domain manager (Prism Central). In the case of a multi-node setup, the sum of resources like number of VCPUs, memory size and data disk size are provided.
 */
 type DomainManagerResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the container that will be used to create the domain manager (Prism Central) cluster.
-	*/
-	ContainerExtIds []string `json:"containerExtIds,omitempty"`
+	*/ContainerExtIds []string `json:"containerExtIds,omitempty"`
 	/*
 	  This property is used for readOnly purposes to display Prism Central data disk size allocation at a cluster level.
-	*/
-	DataDiskSizeBytes *int64 `json:"dataDiskSizeBytes,omitempty"`
+	*/DataDiskSizeBytes *int64 `json:"dataDiskSizeBytes,omitempty"`
 	/*
 	  This property is used for readOnly purposes to display Prism Central RAM allocation at the cluster level.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  This property is used for readOnly purposes to display Prism Central number of VCPUs allocation.
-	*/
-	NumVcpus *int `json:"numVcpus,omitempty"`
+	*/NumVcpus *int `json:"numVcpus,omitempty"`
 }
 
 func (p *DomainManagerResourceConfig) MarshalJSON() ([]byte, error) {
@@ -4493,23 +4240,18 @@ func NewDomainManagerResourceConfig() *DomainManagerResourceConfig {
 Details of the entity.
 */
 type EntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of the entity.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Entity type identified as 'namespace:module[:submodule]:entityType'. For example- vmm:ahv:vm, where vmm is the namespace, ahv is the module, and vm is the entity type.
-	*/
-	Rel *string `json:"rel,omitempty"`
+	*/Rel *string `json:"rel,omitempty"`
 }
 
 func (p *EntityReference) MarshalJSON() ([]byte, error) {
@@ -4607,17 +4349,12 @@ An object denoting the environment information of the PC. It contains the follow
 - instanceObj: Enums denoting the instance type of the cloud PC.<br>
 */
 type EnvironmentInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ProviderType *ProviderType `json:"providerType,omitempty"`
-
-	ProvisioningType *ProvisioningType `json:"provisioningType,omitempty"`
-
-	Type *EnvironmentType `json:"type,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	ProviderType     *ProviderType          `json:"providerType,omitempty"`
+	ProvisioningType *ProvisioningType      `json:"provisioningType,omitempty"`
+	Type             *EnvironmentType       `json:"type,omitempty"`
 }
 
 func (p *EnvironmentInfo) MarshalJSON() ([]byte, error) {
@@ -4794,26 +4531,21 @@ func (e EnvironmentType) Ref() *EnvironmentType {
 This configuration is used to manage Prism Central.
 */
 type ExternalNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	DefaultGateway *import2.IPAddressOrFQDN `json:"defaultGateway"`
 	/*
 	  List of Node (VM) IP addresses used for Prism Central network setup.
-	*/
-	IpAddresses []import2.IPAddress `json:"ipAddresses,omitempty"`
+	*/IpAddresses []import2.IPAddress `json:"ipAddresses,omitempty"`
 	/*
 	  Range of IPs used for Prism Central network setup.
-	*/
-	IpRanges []import2.IpRange `json:"ipRanges,omitempty"`
+	*/IpRanges []import2.IpRange `json:"ipRanges,omitempty"`
 	/*
-	  The network external identifier to which Domain Manager (Prism Central) is to be deployed or is already configured.
-	*/
-	NetworkExtId *string `json:"networkExtId"`
-
+	  The network external identifier to which Domain Manager (Prism Central) is to be deployed or is already configured. (Required)
+	*/NetworkExtId *string `json:"networkExtId"`
+	// (Required)
 	SubnetMask *import2.IPAddressOrFQDN `json:"subnetMask"`
 }
 
@@ -4928,45 +4660,34 @@ func NewExternalNetwork() *ExternalNetwork {
 Configuration for an external storage resource.
 */
 type ExternalStorage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	 */ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
 	/*
 	  Configuration details for the external storage.
-	*/
-	Config *OneOfExternalStorageConfig `json:"config,omitempty"`
+	*/Config *OneOfExternalStorageConfig `json:"config,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Free capacity of the external storage in bytes.
-	*/
-	FreeCapacityBytes *int64 `json:"freeCapacityBytes,omitempty"`
+	*/FreeCapacityBytes *int64 `json:"freeCapacityBytes,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The name of the external storage resource.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name       *string                  `json:"name,omitempty"`
 	ProviderType *ExternalStorageProvider `json:"providerType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Total capacity of the external storage in bytes.
-	*/
-	TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
+	*/TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
 }
 
 func (p *ExternalStorage) MarshalJSON() ([]byte, error) {
@@ -5185,19 +4906,14 @@ func (e ExternalStorageProvider) Ref() *ExternalStorageProvider {
 REST response for all response codes in API path /prism/v4.4/config/categories/{extId} Get operation
 */
 type GetCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *GetCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -5313,19 +5029,14 @@ func (p *GetCategoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/domain-managers/{extId} Get operation
 */
 type GetDomainManagerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDomainManagerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDomainManagerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetDomainManagerApiResponse) MarshalJSON() ([]byte, error) {
@@ -5441,19 +5152,14 @@ func (p *GetDomainManagerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/external-storages/{extId} Get operation
 */
 type GetExternalStorageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetExternalStorageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetExternalStorageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetExternalStorageApiResponse) MarshalJSON() ([]byte, error) {
@@ -5569,19 +5275,14 @@ func (p *GetExternalStorageApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/tasks/{extId} Get operation
 */
 type GetTaskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTaskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTaskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetTaskApiResponse) MarshalJSON() ([]byte, error) {
@@ -5697,19 +5398,14 @@ func (p *GetTaskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/tasks/{taskExtId}/jobs/{extId} Get operation
 */
 type GetTaskJobApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetTaskJobApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetTaskJobApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetTaskJobApiResponse) MarshalJSON() ([]byte, error) {
@@ -5825,19 +5521,14 @@ func (p *GetTaskJobApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/categories Get operation
 */
 type ListCategoriesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCategoriesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCategoriesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *ListCategoriesApiResponse) MarshalJSON() ([]byte, error) {
@@ -5953,19 +5644,14 @@ func (p *ListCategoriesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/domain-managers Get operation
 */
 type ListDomainManagerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDomainManagerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDomainManagerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListDomainManagerApiResponse) MarshalJSON() ([]byte, error) {
@@ -6081,19 +5767,14 @@ func (p *ListDomainManagerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/tasks/{taskExtId}/affected-entities Get operation
 */
 type ListTaskEntitiesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTaskEntitiesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTaskEntitiesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListTaskEntitiesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6209,19 +5890,14 @@ func (p *ListTaskEntitiesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/tasks/{taskExtId}/jobs Get operation
 */
 type ListTaskJobsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTaskJobsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTaskJobsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListTaskJobsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6337,19 +6013,14 @@ func (p *ListTaskJobsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/tasks Get operation
 */
 type ListTasksApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTasksApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTasksApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListTasksApiResponse) MarshalJSON() ([]byte, error) {
@@ -6548,19 +6219,15 @@ func (e NetworkCapability) Ref() *NetworkCapability {
 Reference to the owner of the task.
 */
 type OwnerReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of the task owner.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Username of the task owner.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *OwnerReference) MarshalJSON() ([]byte, error) {
@@ -6830,19 +6497,14 @@ func (e ProvisioningType) Ref() *ProvisioningType {
 Configuration details for a Pure Storage FlashArray external storage.
 */
 type PureStorageFlashArrayConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Address *import2.IPAddressOrFQDN `json:"address,omitempty"`
+	ObjectType_    *string                  `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}   `json:"$unknownFields,omitempty"`
+	Address        *import2.IPAddressOrFQDN `json:"address,omitempty"`
 	/*
 	  Unique identifier for the Pure Storage FlashArray.
-	*/
-	Id *string `json:"id,omitempty"`
-
-	Pod *PureStorageFlashArrayPod `json:"pod,omitempty"`
+	*/Id *string                   `json:"id,omitempty"`
+	Pod  *PureStorageFlashArrayPod `json:"pod,omitempty"`
 }
 
 func (p *PureStorageFlashArrayConfig) MarshalJSON() ([]byte, error) {
@@ -6937,23 +6599,18 @@ func NewPureStorageFlashArrayConfig() *PureStorageFlashArrayConfig {
 Pod configuration for the Pure Storage FlashArray.
 */
 type PureStorageFlashArrayPod struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the Pure Storage FlashArray pod.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Unique identifier for the Pure Storage FlashArray pod.
-	*/
-	PodId *string `json:"podId,omitempty"`
+	*/PodId *string `json:"podId,omitempty"`
 	/*
 	  Realm of the Pure Storage FlashArray pod.
-	*/
-	Realm *string `json:"realm,omitempty"`
+	*/Realm *string `json:"realm,omitempty"`
 }
 
 func (p *PureStorageFlashArrayPod) MarshalJSON() ([]byte, error) {
@@ -7049,15 +6706,12 @@ Contains references for entities given in EntityAssociation.
 This contains the entity ID and a list of links to fetch the associated entities.
 */
 type Reference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the resource which uniquely identifies it.
-	*/
-	ResourceId *string `json:"resourceId,omitempty"`
+	*/ResourceId *string `json:"resourceId,omitempty"`
 }
 
 func (p *Reference) MarshalJSON() ([]byte, error) {
@@ -7226,23 +6880,18 @@ func (e ResourceGroup) Ref() *ResourceGroup {
 Details of the resource associated with the task.
 */
 type ResourceLink struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The URL at which the entity described by the link can be accessed.
-	*/
-	Href *string `json:"href,omitempty"`
+	*/Href *string `json:"href,omitempty"`
 	/*
 	  Name of the resource.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A name that identifies the relationship of the link to the object that is returned by the URL.  The unique value of "self" identifies the URL for the object.
-	*/
-	Rel *string `json:"rel,omitempty"`
+	*/Rel *string `json:"rel,omitempty"`
 }
 
 func (p *ResourceLink) MarshalJSON() ([]byte, error) {
@@ -7545,19 +7194,14 @@ func (e ResourceType) Ref() *ResourceType {
 REST response for all response codes in API path /prism/v4.4/config/categories/{categoryExtId}/$actions/share Post operation
 */
 type ShareCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShareCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShareCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *ShareCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -7670,16 +7314,13 @@ func (p *ShareCategoryApiResponse) SetData(v interface{}) error {
 }
 
 type ShareCategoryRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The project external identifier (ExtId) to which the category should be shared.<br>
-	The project ExtId must be valid and present in the system.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	The project ExtId must be valid and present in the system. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 }
 
 func (p *ShareCategoryRequest) MarshalJSON() ([]byte, error) {
@@ -7860,113 +7501,83 @@ func (e Size) Ref() *Size {
 The task object tracking an asynchronous operation.
 */
 type Task struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the application to which the task belongs.
-	*/
-	AppName *string `json:"appName,omitempty"`
-
+	*/AppName    *string           `json:"appName,omitempty"`
 	BatchSummary *TaskBatchSummary `json:"batchSummary,omitempty"`
 	/*
 	  List of globally unique identifiers for clusters associated with the task or any of its subtasks.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was completed.
-	*/
-	CompletedTime *time.Time `json:"completedTime,omitempty"`
+	*/CompletedTime *time.Time `json:"completedTime,omitempty"`
 	/*
 	  Additional details about the task to help the user take further action after the task is completed.
-	*/
-	CompletionDetails []import2.KVPair `json:"completionDetails,omitempty"`
+	*/CompletionDetails []import2.KVPair `json:"completionDetails,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was created.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Reference to entities associated with the task.
-	*/
-	EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
+	*/EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
 	/*
 	  Error details that explain a task failure. These would only be populated if a task failed.
-	*/
-	ErrorMessages []import4.AppMessage `json:"errorMessages,omitempty"`
+	*/ErrorMessages []import4.AppMessage `json:"errorMessages,omitempty"`
 	/*
 	  A globally unique identifier for a task.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether or not the task is a background task.
-	*/
-	IsBackgroundTask *bool `json:"isBackgroundTask,omitempty"`
+	*/IsBackgroundTask *bool `json:"isBackgroundTask,omitempty"`
 	/*
 	  Indicates whether the task can be canceled.
-	*/
-	IsCancelable *bool `json:"isCancelable,omitempty"`
+	*/IsCancelable *bool `json:"isCancelable,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  Provides an error message in the absence of a well-defined error message for tasks created by legacy APIs.
-	*/
-	LegacyErrorMessage *string `json:"legacyErrorMessage,omitempty"`
+	*/LegacyErrorMessage *string `json:"legacyErrorMessage,omitempty"`
 	/*
 	  Number of entities associated with the task.
-	*/
-	NumberOfEntitiesAffected *int `json:"numberOfEntitiesAffected,omitempty"`
+	*/NumberOfEntitiesAffected *int `json:"numberOfEntitiesAffected,omitempty"`
 	/*
 	  Number of tasks spawned as children of the current task.
-	*/
-	NumberOfSubtasks *int `json:"numberOfSubtasks,omitempty"`
+	*/NumberOfSubtasks *int `json:"numberOfSubtasks,omitempty"`
 	/*
 	  The name of the operation being tracked by the task.
-	*/
-	Operation *string `json:"operation,omitempty"`
+	*/Operation *string `json:"operation,omitempty"`
 	/*
 	  Description of the operation tracked by the task.
-	*/
-	OperationDescription *string `json:"operationDescription,omitempty"`
-
-	OwnedBy *OwnerReference `json:"ownedBy,omitempty"`
-
-	ParentTask *TaskReferenceInternal `json:"parentTask,omitempty"`
+	*/OperationDescription *string                `json:"operationDescription,omitempty"`
+	OwnedBy                *OwnerReference        `json:"ownedBy,omitempty"`
+	ParentTask             *TaskReferenceInternal `json:"parentTask,omitempty"`
 	/*
 	  Task progress expressed as a percentage.
-	*/
-	ProgressPercentage *int `json:"progressPercentage,omitempty"`
+	*/ProgressPercentage *int `json:"progressPercentage,omitempty"`
 	/*
 	  A globally unique identifier of the project to which the task belongs.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Reference to resources associated with the task.
-	*/
-	ResourceLinks []ResourceLink `json:"resourceLinks,omitempty"`
-
-	RootTask *TaskReferenceInternal `json:"rootTask,omitempty"`
+	*/ResourceLinks []ResourceLink         `json:"resourceLinks,omitempty"`
+	RootTask        *TaskReferenceInternal `json:"rootTask,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the task was started.
-	*/
-	StartedTime *time.Time `json:"startedTime,omitempty"`
-
-	Status *TaskStatus `json:"status,omitempty"`
+	*/StartedTime *time.Time  `json:"startedTime,omitempty"`
+	Status        *TaskStatus `json:"status,omitempty"`
 	/*
 	  List of steps completed as part of the task.
-	*/
-	SubSteps []TaskStep `json:"subSteps,omitempty"`
+	*/SubSteps []TaskStep `json:"subSteps,omitempty"`
 	/*
 	  Reference to tasks spawned as children of the current task. The Task Get API operation response would contain a limited number of subtask references. To retrieve the full list of subtasks for a task, use the parent task filter in the Task List API operation.
-	*/
-	SubTasks []TaskReferenceInternal `json:"subTasks,omitempty"`
+	*/SubTasks []TaskReferenceInternal `json:"subTasks,omitempty"`
 	/*
 	  Warning messages to alert the user of issues which did not directly cause the task to fail.. These can be populated for any task.
-	*/
-	Warnings []import4.AppMessage `json:"warnings,omitempty"`
+	*/Warnings []import4.AppMessage `json:"warnings,omitempty"`
 }
 
 func (p *Task) MarshalJSON() ([]byte, error) {
@@ -8161,23 +7772,18 @@ func NewTask() *Task {
 Summary of jobs associated with the task.
 */
 type TaskBatchSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of total jobs associated with the task.
-	*/
-	NumberOfJobs *int `json:"numberOfJobs,omitempty"`
+	*/NumberOfJobs *int `json:"numberOfJobs,omitempty"`
 	/*
 	  Number of failed jobs associated with the task.
-	*/
-	NumberOfJobsFailed *int `json:"numberOfJobsFailed,omitempty"`
+	*/NumberOfJobsFailed *int `json:"numberOfJobsFailed,omitempty"`
 	/*
 	  Number of successful jobs associated with the task.
-	*/
-	NumberOfJobsSuccessful *int `json:"numberOfJobsSuccessful,omitempty"`
+	*/NumberOfJobsSuccessful *int `json:"numberOfJobsSuccessful,omitempty"`
 }
 
 func (p *TaskBatchSummary) MarshalJSON() ([]byte, error) {
@@ -8272,57 +7878,43 @@ func NewTaskBatchSummary() *TaskBatchSummary {
 Job associated with a task.
 */
 type TaskJob struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of globally unique identifiers for clusters associated with the job.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the job was completed.
-	*/
-	CompletedTime *time.Time `json:"completedTime,omitempty"`
+	*/CompletedTime *time.Time `json:"completedTime,omitempty"`
 	/*
 	  Additional job details that help the user take further action after the job is completed.
-	*/
-	CompletionDetails []import2.KVPair `json:"completionDetails,omitempty"`
+	*/CompletionDetails []import2.KVPair `json:"completionDetails,omitempty"`
 	/*
 	  UTC date and time in RFC-3339 format when the job was created.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Entities affected by the job associated with the task.
-	*/
-	EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
+	*/EntitiesAffected []EntityReference `json:"entitiesAffected,omitempty"`
 	/*
 	  Error details that explain a job failure. These details are populated if a task fails.
-	*/
-	ErrorMessages []import4.AppMessage `json:"errorMessages,omitempty"`
+	*/ErrorMessages []import4.AppMessage `json:"errorMessages,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the job associated with the task.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name *string        `json:"name,omitempty"`
 	Status *TaskJobStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Warning messages to alert the user of issues that did not directly cause the job to fail.
-	*/
-	Warnings []import4.AppMessage `json:"warnings,omitempty"`
+	*/Warnings []import4.AppMessage `json:"warnings,omitempty"`
 }
 
 func (p *TaskJob) MarshalJSON() ([]byte, error) {
@@ -8536,15 +8128,12 @@ func (e TaskJobStatus) Ref() *TaskJobStatus {
 A reference to a task tracking an asynchronous operation. The status of the task can be queried by making a GET request to the task URI provided in the metadata section of the API response.
 */
 type TaskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier for a task.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *TaskReference) MarshalJSON() ([]byte, error) {
@@ -8631,23 +8220,18 @@ func NewTaskReference() *TaskReference {
 Reference to the parent task associated with the current task.
 */
 type TaskReferenceInternal struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of the task.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The URL at which the entity described by the link can be accessed.
-	*/
-	Href *string `json:"href,omitempty"`
+	*/Href *string `json:"href,omitempty"`
 	/*
 	  A name that identifies the relationship of the link to the object that is returned by the URL.  The unique value of "self" identifies the URL for the object.
-	*/
-	Rel *string `json:"rel,omitempty"`
+	*/Rel *string `json:"rel,omitempty"`
 }
 
 func (p *TaskReferenceInternal) MarshalJSON() ([]byte, error) {
@@ -8841,15 +8425,12 @@ func (e TaskStatus) Ref() *TaskStatus {
 A single step in the task.
 */
 type TaskStep struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Message describing the completed steps for the task.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *TaskStep) MarshalJSON() ([]byte, error) {
@@ -8936,19 +8517,14 @@ func NewTaskStep() *TaskStep {
 REST response for all response codes in API path /prism/v4.4/config/categories/{categoryExtId}/$actions/unshare Post operation
 */
 type UnshareCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnshareCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnshareCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *UnshareCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -9061,16 +8637,13 @@ func (p *UnshareCategoryApiResponse) SetData(v interface{}) error {
 }
 
 type UnshareCategoryRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The project external identifier (ExtId) from which the category should be unshared.<br>
-	The project ExtId must be valid and present in the system.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	The project ExtId must be valid and present in the system. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 }
 
 func (p *UnshareCategoryRequest) MarshalJSON() ([]byte, error) {
@@ -9164,19 +8737,14 @@ func NewUnshareCategoryRequest() *UnshareCategoryRequest {
 REST response for all response codes in API path /prism/v4.4/config/categories/{extId} Put operation
 */
 type UpdateCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *UpdateCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -9292,19 +8860,14 @@ func (p *UpdateCategoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/config/domain-managers/{extId} Put operation
 */
 type UpdateDomainManagerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateDomainManagerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateDomainManagerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpdateDomainManagerApiResponse) MarshalJSON() ([]byte, error) {

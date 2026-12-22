@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/operations/operations_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -116,59 +116,44 @@ func (e ActionType) Ref() *ActionType {
 A model that represents a Batch resource.
 */
 type Batch struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
 	CompletionStatus *BatchCompletionStatus `json:"completionStatus,omitempty"`
 	/*
 	  The completion time of the batch. The value will be in extended ISO-8601 format. For example, end time of 2022-04-23T01:23:45.678+09:00 would imply that the batch completed its execution at 1:23:45.678  on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
-
+	*/EndTime       *time.Time            `json:"endTime,omitempty"`
 	ExecutionStatus *BatchExecutionStatus `json:"executionStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The total number of elements that failed to be processed in the batch.
-	*/
-	FailedCount *int `json:"failedCount,omitempty"`
+	*/FailedCount *int `json:"failedCount,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  An user friendly name of the batch.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  An unique uuid identifier of the user
-	*/
-	OwnerUuid *string `json:"ownerUuid,omitempty"`
+	*/OwnerUuid *string `json:"ownerUuid,omitempty"`
 	/*
 	  A flag indicating whether the batch procession should halt or continue when an error response is received from the server during the execution of a batch chunk
-	*/
-	ShouldStopOnError *bool `json:"shouldStopOnError,omitempty"`
+	*/ShouldStopOnError *bool `json:"shouldStopOnError,omitempty"`
 	/*
 	  The total number of elements submitted for processing in the batch.
-	*/
-	Size *int `json:"size,omitempty"`
+	*/Size *int `json:"size,omitempty"`
 	/*
 	  The execution start time of the batch. The value will be in extended ISO-8601 format. For example, start time of 2022-04-23T01:23:45.678+09:00 would imply that the batch started execution at 1:23:45.678  on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 	/*
 	  The total number of elements successfully processed in the batch.
-	*/
-	SuccessCount *int `json:"successCount,omitempty"`
+	*/SuccessCount *int `json:"successCount,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Batch) MarshalJSON() ([]byte, error) {
@@ -469,15 +454,11 @@ func (e BatchExecutionStatus) Ref() *BatchExecutionStatus {
 The input specification for performing the batch operation.
 */
 type BatchSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Metadata *BatchSpecMetadata `json:"metadata,omitempty"`
-
-	Payload []BatchSpecPayload `json:"payload,omitempty"`
+	Metadata       *BatchSpecMetadata     `json:"metadata,omitempty"`
+	Payload        []BatchSpecPayload     `json:"payload,omitempty"`
 }
 
 func (p *BatchSpec) MarshalJSON() ([]byte, error) {
@@ -568,29 +549,23 @@ func NewBatchSpec() *BatchSpec {
 The metadata section on the input specification for performing the batch operation.
 */
 type BatchSpecMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Action *ActionType `json:"action"`
 	/*
 	  The chunk size to use during the batching operation. If not specified a minimum value of 1 would be chosen.
-	*/
-	ChunkSize *int `json:"chunkSize,omitempty"`
+	*/ChunkSize *int `json:"chunkSize,omitempty"`
 	/*
-	  An user friendly name of the batch.
-	*/
-	Name *string `json:"name"`
+	  An user friendly name of the batch. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A flag indicating whether the batch procession should halt or continue when an error response is received from the server during the execution of a batch chunk
-	*/
-	ShouldStopOnError *bool `json:"shouldStopOnError,omitempty"`
+	*/ShouldStopOnError *bool `json:"shouldStopOnError,omitempty"`
 	/*
-	  The absolute URI of the API operation on which batching will be performed.
-	*/
-	Uri *string `json:"uri"`
+	  The absolute URI of the API operation on which batching will be performed. (Required)
+	*/Uri *string `json:"uri"`
 }
 
 func (p *BatchSpecMetadata) MarshalJSON() ([]byte, error) {
@@ -709,16 +684,12 @@ func NewBatchSpecMetadata() *BatchSpecMetadata {
 The specification corresponding to the actual payload provided as an input to the batch operation.
 */
 type BatchSpecPayload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The data section of the payload provided to the batch operation.
-	*/
-	Data map[string]interface{} `json:"data,omitempty"`
-
+	*/Data   map[string]interface{}    `json:"data,omitempty"`
 	Metadata *BatchSpecPayloadMetadata `json:"metadata,omitempty"`
 }
 
@@ -810,15 +781,11 @@ func NewBatchSpecPayload() *BatchSpecPayload {
 The metadata section on the input specification for performing the batch operation.
 */
 type BatchSpecPayloadMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Headers []BatchSpecPayloadMetadataHeader `json:"headers,omitempty"`
-
-	Path []BatchSpecPayloadMetadataPath `json:"path,omitempty"`
+	ObjectType_    *string                          `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}           `json:"$unknownFields,omitempty"`
+	Headers        []BatchSpecPayloadMetadataHeader `json:"headers,omitempty"`
+	Path           []BatchSpecPayloadMetadataPath   `json:"path,omitempty"`
 }
 
 func (p *BatchSpecPayloadMetadata) MarshalJSON() ([]byte, error) {
@@ -909,19 +876,15 @@ func NewBatchSpecPayloadMetadata() *BatchSpecPayloadMetadata {
 The metadata section on the input specification for performing the batch operation.
 */
 type BatchSpecPayloadMetadataHeader struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The name of the header parameter.
-	*/
-	Name *string `json:"name"`
+	  The name of the header parameter. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  The value of the header parameter.
-	*/
-	Value *string `json:"value"`
+	  The value of the header parameter. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *BatchSpecPayloadMetadataHeader) MarshalJSON() ([]byte, error) {
@@ -1021,19 +984,15 @@ func NewBatchSpecPayloadMetadataHeader() *BatchSpecPayloadMetadataHeader {
 The metadata section on the input specification for performing the batch operation.
 */
 type BatchSpecPayloadMetadataPath struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The name of the  path parameter.
-	*/
-	Name *string `json:"name"`
+	  The name of the  path parameter. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  The value of the  path parameter.
-	*/
-	Value *string `json:"value"`
+	  The value of the  path parameter. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *BatchSpecPayloadMetadataPath) MarshalJSON() ([]byte, error) {
@@ -1133,19 +1092,14 @@ func NewBatchSpecPayloadMetadataPath() *BatchSpecPayloadMetadataPath {
 REST response for all response codes in API path /prism/v4.4/operations/batches/{extId} Get operation
 */
 type GetBatchApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetBatchApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetBatchApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetBatchApiResponse) MarshalJSON() ([]byte, error) {
@@ -1261,19 +1215,14 @@ func (p *GetBatchApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/operations/batches Get operation
 */
 type ListBatchesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListBatchesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListBatchesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListBatchesApiResponse) MarshalJSON() ([]byte, error) {
@@ -1389,19 +1338,14 @@ func (p *ListBatchesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/operations/$actions/batch Post operation
 */
 type SubmitBatchApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfSubmitBatchApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfSubmitBatchApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *SubmitBatchApiResponse) MarshalJSON() ([]byte, error) {

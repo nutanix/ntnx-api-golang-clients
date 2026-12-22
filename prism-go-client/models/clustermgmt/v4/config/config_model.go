@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -26,15 +26,12 @@ import (
 Currently representing the build information to be used for the cluster creation.
 */
 type BuildInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Software version.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *BuildInfo) MarshalJSON() ([]byte, error) {
@@ -121,17 +118,13 @@ func NewBuildInfo() *BuildInfo {
 Cluster Configuration required for a cluster to function properly.
 */
 type ClusterConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BuildInfo *BuildInfo `json:"buildInfo,omitempty"`
+	BuildInfo      *BuildInfo             `json:"buildInfo,omitempty"`
 	/*
 	  A boolean value indicating whether to enable lockdown mode for a cluster.
-	*/
-	ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
+	*/ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
 }
 
 func (p *ClusterConfig) MarshalJSON() ([]byte, error) {
@@ -222,33 +215,25 @@ func NewClusterConfig() *ClusterConfig {
 Network details of a cluster.
 */
 type ClusterNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ExternalAddress *import1.IPAddress `json:"externalAddress,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	ExternalAddress *import1.IPAddress     `json:"externalAddress,omitempty"`
 	/*
 	  Cluster fully qualified domain name. This is part of payload for cluster update operation only.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  List of HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	HttpProxyConfig []HttpProxyConfig `json:"httpProxyConfig,omitempty"`
+	*/HttpProxyConfig []HttpProxyConfig `json:"httpProxyConfig,omitempty"`
 	/*
 	  Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
-	*/
-	HttpProxyWhiteListConfig []HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
+	*/HttpProxyWhiteListConfig []HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
 	/*
 	  List of name servers on a cluster. This is a part of payload for both clusters create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NameServers []import1.IPAddressOrFQDN `json:"nameServers,omitempty"`
+	*/NameServers []import1.IPAddressOrFQDN `json:"nameServers,omitempty"`
 	/*
 	  List of NTP servers on a cluster. This is a part of payload for both cluster create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import1.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *ClusterNetwork) MarshalJSON() ([]byte, error) {
@@ -355,33 +340,25 @@ func NewClusterNetwork() *ClusterNetwork {
 HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
 */
 type HttpProxyConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddress *import1.IPAddress `json:"ipAddress,omitempty"`
+	IpAddress      *import1.IPAddress     `json:"ipAddress,omitempty"`
 	/*
-	  HTTP Proxy server name configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Name *string `json:"name"`
+	  HTTP Proxy server name configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  HTTP Proxy server password needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  HTTP Proxy server port configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
 	  List of HTTP proxy types.
-	*/
-	ProxyTypes []HttpProxyType `json:"proxyTypes,omitempty"`
+	*/ProxyTypes []HttpProxyType `json:"proxyTypes,omitempty"`
 	/*
 	  HTTP Proxy server username needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *HttpProxyConfig) MarshalJSON() ([]byte, error) {
@@ -578,16 +555,13 @@ func (e HttpProxyType) Ref() *HttpProxyType {
 Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
 */
 type HttpProxyWhiteListConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Target's identifier which is exempted from going through the configured HTTP Proxy.
-	*/
-	Target *string `json:"target"`
-
+	  Target's identifier which is exempted from going through the configured HTTP Proxy. (Required)
+	*/Target *string `json:"target"`
+	// (Required)
 	TargetType *HttpProxyWhiteListTargetType `json:"targetType"`
 }
 

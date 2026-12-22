@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/management/management_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -30,12 +30,10 @@ import (
 Remote cluster specification required for registering an AOS cluster (Prism Element).
 */
 type AOSRemoteClusterSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	RemoteCluster *RemoteClusterSpec `json:"remoteCluster"`
 }
 
@@ -130,21 +128,16 @@ func NewAOSRemoteClusterSpec() *AOSRemoteClusterSpec {
 The base model of S3 object store endpoint where the domain manager is backed up.
 */
 type AWSS3Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The bucket name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	BucketName *string `json:"bucketName"`
-
-	Credentials *AccessKeyCredentials `json:"credentials,omitempty"`
+	  The bucket name of the object store endpoint where the backup data of the domain manager is stored. (Required)
+	*/BucketName *string               `json:"bucketName"`
+	Credentials  *AccessKeyCredentials `json:"credentials,omitempty"`
 	/*
 	  The region name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 }
 
 func (p *AWSS3Config) MarshalJSON() ([]byte, error) {
@@ -249,19 +242,15 @@ func NewAWSS3Config() *AWSS3Config {
 Secret credentials model for the object store containing access key ID and secret access key.
 */
 type AccessKeyCredentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Access key ID of the object store provided for the backup target.
-	*/
-	AccessKeyId *string `json:"accessKeyId"`
+	  Access key ID of the object store provided for the backup target. (Required)
+	*/AccessKeyId *string `json:"accessKeyId"`
 	/*
-	  Secret access key of the object store provided for the backup target.
-	*/
-	SecretAccessKey *string `json:"secretAccessKey"`
+	  Secret access key of the object store provided for the backup target. (Required)
+	*/SecretAccessKey *string `json:"secretAccessKey"`
 }
 
 func (p *AccessKeyCredentials) MarshalJSON() ([]byte, error) {
@@ -361,15 +350,12 @@ func NewAccessKeyCredentials() *AccessKeyCredentials {
 Backup policy for the object store provided.
 */
 type BackupPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  RPO interval in minutes at which the backup is taken.
-	*/
-	RpoInMinutes *int `json:"rpoInMinutes"`
+	  RPO interval in minutes at which the backup is taken. (Required)
+	*/RpoInMinutes *int `json:"rpoInMinutes"`
 }
 
 func (p *BackupPolicy) MarshalJSON() ([]byte, error) {
@@ -463,43 +449,33 @@ func NewBackupPolicy() *BackupPolicy {
 The backup target for the domain manager, which can be either a cluster or an object store.
 */
 type BackupTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Specifies a reason why the backup might have paused. This is empty if the isBackupPaused field is false.
-	*/
-	BackupPauseReason *string `json:"backupPauseReason,omitempty"`
+	*/BackupPauseReason *string `json:"backupPauseReason,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Whether or not the backup is paused on the specified cluster.
-	*/
-	IsBackupPaused *bool `json:"isBackupPaused,omitempty"`
+	*/IsBackupPaused *bool `json:"isBackupPaused,omitempty"`
 	/*
 	  The time when the domain manager last synchronised or copied its configuration data to the backup target. This field refreshes every 30 minutes.
-	*/
-	LastSyncTime *time.Time `json:"lastSyncTime,omitempty"`
+	*/LastSyncTime *time.Time `json:"lastSyncTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 
-	 */
-	LocationItemDiscriminator_ *string `json:"$locationItemDiscriminator,omitempty"`
+	 */LocationItemDiscriminator_ *string `json:"$locationItemDiscriminator,omitempty"`
 	/*
 	  The location of the backup target. For example, a cluster or an object store endpoint such as AWS s3.
-	*/
-	Location *OneOfBackupTargetLocation `json:"location,omitempty"`
+	*/Location *OneOfBackupTargetLocation `json:"location,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BackupTarget) MarshalJSON() ([]byte, error) {
@@ -718,22 +694,18 @@ func (e CloudSubstrateType) Ref() *CloudSubstrateType {
 Model which contains the information about the backup cluster.
 */
 type ClusterLocation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	 */ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
 	/*
 	  Cluster config for the backup target or recovery source. Cluster reference
 	to be provided to recover Domain Manager from a registered cluster and remote
 	cluster spec to be provided to recover Domain Manager from a non-registered
-	cluster. Only Cluster reference to be supported while performing backup.
-	*/
-	Config *OneOfClusterLocationConfig `json:"config"`
+	cluster. Only Cluster reference to be supported while performing backup. (Required)
+	*/Config *OneOfClusterLocationConfig `json:"config"`
 }
 
 func (p *ClusterLocation) MarshalJSON() ([]byte, error) {
@@ -852,19 +824,15 @@ func (p *ClusterLocation) SetConfig(v interface{}) error {
 Cluster reference of the remote cluster to be connected.
 */
 type ClusterReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cluster UUID of a remote cluster.
-	*/
-	ExtId *string `json:"extId"`
+	  Cluster UUID of a remote cluster. (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  Name of the cluster.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *ClusterReference) MarshalJSON() ([]byte, error) {
@@ -962,19 +930,15 @@ func NewClusterReference() *ClusterReference {
 Input specifications to perform the registration with a remote cluster entity.
 */
 type ClusterRegistrationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	RemoteClusterItemDiscriminator_ *string `json:"$remoteClusterItemDiscriminator,omitempty"`
+	 */RemoteClusterItemDiscriminator_ *string `json:"$remoteClusterItemDiscriminator,omitempty"`
 	/*
-	  Description of a remote cluster.
-	*/
-	RemoteCluster *OneOfClusterRegistrationSpecRemoteCluster `json:"remoteCluster"`
+	  Description of a remote cluster. (Required)
+	*/RemoteCluster *OneOfClusterRegistrationSpecRemoteCluster `json:"remoteCluster"`
 }
 
 func (p *ClusterRegistrationSpec) MarshalJSON() ([]byte, error) {
@@ -1176,19 +1140,15 @@ func (e ClusterType) Ref() *ClusterType {
 }
 
 type ClusterUnregistrationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cluster UUID of a remote cluster.
-	*/
-	ExtId *string `json:"extId"`
+	  Cluster UUID of a remote cluster. (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  Name of the cluster.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *ClusterUnregistrationSpec) MarshalJSON() ([]byte, error) {
@@ -1279,30 +1239,24 @@ func NewClusterUnregistrationSpec() *ClusterUnregistrationSpec {
 Connection configuration to be used when making a connection with the object store.
 */
 type ConnectionConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Certificate which will be used while validating the object store identity.
-	*/
-	Certificate *string `json:"certificate,omitempty"`
+	*/Certificate *string `json:"certificate,omitempty"`
 	/*
 	  Indicates whether a custom certificate were configured or not.
-	*/
-	HasCustomCertificate *bool `json:"hasCustomCertificate,omitempty"`
-
+	*/HasCustomCertificate *bool `json:"hasCustomCertificate,omitempty"`
+	// (Required)
 	IpAddressOrHostname *import2.IPAddressOrFQDN `json:"ipAddressOrHostname"`
 	/*
 	  The port of the object store endpoint where backup data of domain manager
 	is stored.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
 	  Skips the verification of the certificate during communication with the object store endpoint.
-	*/
-	ShouldSkipCertificateValidation *bool `json:"shouldSkipCertificateValidation,omitempty"`
+	*/ShouldSkipCertificateValidation *bool `json:"shouldSkipCertificateValidation,omitempty"`
 }
 
 func (p *ConnectionConfig) MarshalJSON() ([]byte, error) {
@@ -1417,12 +1371,10 @@ func NewConnectionConfig() *ConnectionConfig {
 Payload to configure connection endpoint. It contains the details of the remote cluster you are connecting to.
 */
 type ConnectionConfigurationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	RemoteCluster *RemoteCluster `json:"remoteCluster"`
 }
 
@@ -1517,12 +1469,10 @@ func NewConnectionConfigurationSpec() *ConnectionConfigurationSpec {
 Payload to unconfigure connection endpoint. It contains the details of the remote cluster to be disconnected.
 */
 type ConnectionUnconfigurationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	RemoteCluster *ClusterReference `json:"remoteCluster"`
 }
 
@@ -1700,19 +1650,14 @@ func (e ConnectivityStatus) Ref() *ConnectivityStatus {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/backup-targets Post operation
 */
 type CreateBackupTargetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateBackupTargetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateBackupTargetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *CreateBackupTargetApiResponse) MarshalJSON() ([]byte, error) {
@@ -1828,19 +1773,14 @@ func (p *CreateBackupTargetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/restore-sources Post operation
 */
 type CreateRestoreSourceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateRestoreSourceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateRestoreSourceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *CreateRestoreSourceApiResponse) MarshalJSON() ([]byte, error) {
@@ -1956,12 +1896,10 @@ func (p *CreateRestoreSourceApiResponse) SetData(v interface{}) error {
 Credentials to connect to a remote cluster.
 */
 type Credentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Authentication *import2.BasicAuth `json:"authentication"`
 }
 
@@ -2056,19 +1994,14 @@ func NewCredentials() *Credentials {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/backup-targets/{extId} Delete operation
 */
 type DeleteBackupTargetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteBackupTargetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteBackupTargetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *DeleteBackupTargetApiResponse) MarshalJSON() ([]byte, error) {
@@ -2184,19 +2117,14 @@ func (p *DeleteBackupTargetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/restore-sources/{extId} Delete operation
 */
 type DeleteRestoreSourceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRestoreSourceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRestoreSourceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRestoreSourceApiResponse) MarshalJSON() ([]byte, error) {
@@ -2394,14 +2322,12 @@ func (e DomainManagerCloudType) Ref() *DomainManagerCloudType {
 Remote cluster specification required for registering a domain manager (Prism Central).
 */
 type DomainManagerRemoteClusterSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	CloudType *DomainManagerCloudType `json:"cloudType"`
-
+	// (Required)
 	RemoteCluster *RemoteClusterSpec `json:"remoteCluster"`
 }
 
@@ -2581,32 +2507,24 @@ func (e EnablementState) Ref() *EnablementState {
 Metadata model for Flow Controller enablement/disablement workflow.
 */
 type FlowControllerMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CloudSubstrate *CloudSubstrateType `json:"cloudSubstrate,omitempty"`
+	CloudSubstrate *CloudSubstrateType    `json:"cloudSubstrate,omitempty"`
 	/*
 	  Reference to the cluster where flow controller will be deployed.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Indicates whether the Flow Controller should operate in Flex mode or App-centric mode for Flow Network Security policies.
 	Flex mode introduces a streamlined approach using standard 5-tuple network definitions (source, destination, protocol, ports) for more explicit control. App centric mode uses the traditional Secured entity-based approach.
-	*/
-	IsFNSFlexModeEnabled *bool `json:"isFNSFlexModeEnabled,omitempty"`
+	*/IsFNSFlexModeEnabled *bool `json:"isFNSFlexModeEnabled,omitempty"`
 	/*
 	  Indicates whether the Security Analytics feature is enabled for the Flow Controller.
-	*/
-	IsSecurityAnalyticsEnabled *bool `json:"isSecurityAnalyticsEnabled,omitempty"`
-
-	Size *FlowControllerSize `json:"size,omitempty"`
+	*/IsSecurityAnalyticsEnabled *bool               `json:"isSecurityAnalyticsEnabled,omitempty"`
+	Size                         *FlowControllerSize `json:"size,omitempty"`
 	/*
 	  Reference to the subnet where flow controller will be deployed.
-	*/
-	SubnetExtId *string `json:"subnetExtId,omitempty"`
+	*/SubnetExtId *string `json:"subnetExtId,omitempty"`
 }
 
 func (p *FlowControllerMetadata) MarshalJSON() ([]byte, error) {
@@ -2801,13 +2719,10 @@ func (e FlowControllerSize) Ref() *FlowControllerSize {
 Generic key-value pair metadata model for products enablement/disablement workflow.
 */
 type GenericMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Attributes []import2.KVPair `json:"attributes,omitempty"`
+	Attributes     []import2.KVPair       `json:"attributes,omitempty"`
 }
 
 func (p *GenericMetadata) MarshalJSON() ([]byte, error) {
@@ -2894,29 +2809,22 @@ func NewGenericMetadata() *GenericMetadata {
 S3 compliant bucket configuration to be used for backing up domain manager.
 */
 type GenericS3Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The bucket name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	BucketName *string `json:"bucketName"`
-
+	  The bucket name of the object store endpoint where the backup data of the domain manager is stored. (Required)
+	*/BucketName     *string           `json:"bucketName"`
 	ConnectionConfig *ConnectionConfig `json:"connectionConfig,omitempty"`
 	/*
 
-	 */
-	CredentialsItemDiscriminator_ *string `json:"$credentialsItemDiscriminator,omitempty"`
+	 */CredentialsItemDiscriminator_ *string `json:"$credentialsItemDiscriminator,omitempty"`
 	/*
 	  This object is a container for credentials to access the object store.
-	*/
-	Credentials *OneOfGenericS3ConfigCredentials `json:"credentials,omitempty"`
+	*/Credentials *OneOfGenericS3ConfigCredentials `json:"credentials,omitempty"`
 	/*
 	  The region name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 }
 
 func (p *GenericS3Config) MarshalJSON() ([]byte, error) {
@@ -3050,19 +2958,14 @@ func (p *GenericS3Config) SetCredentials(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/backup-targets/{extId} Get operation
 */
 type GetBackupTargetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetBackupTargetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetBackupTargetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetBackupTargetApiResponse) MarshalJSON() ([]byte, error) {
@@ -3178,19 +3081,14 @@ func (p *GetBackupTargetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/products/{extId} Get operation
 */
 type GetProductApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetProductApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetProductApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetProductApiResponse) MarshalJSON() ([]byte, error) {
@@ -3306,19 +3204,14 @@ func (p *GetProductApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/registrations/{extId} Get operation
 */
 type GetRegistrationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRegistrationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRegistrationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetRegistrationApiResponse) MarshalJSON() ([]byte, error) {
@@ -3434,19 +3327,14 @@ func (p *GetRegistrationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/restore-sources/{restoreSourceExtId}/restorable-domain-managers/{restorableDomainManagerExtId}/restore-points/{extId} Get operation
 */
 type GetRestorePointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRestorePointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRestorePointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetRestorePointApiResponse) MarshalJSON() ([]byte, error) {
@@ -3562,19 +3450,14 @@ func (p *GetRestorePointApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/restore-sources/{extId} Get operation
 */
 type GetRestoreSourceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRestoreSourceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRestoreSourceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetRestoreSourceApiResponse) MarshalJSON() ([]byte, error) {
@@ -3690,19 +3573,14 @@ func (p *GetRestoreSourceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/backup-targets Get operation
 */
 type ListBackupTargetsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListBackupTargetsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListBackupTargetsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListBackupTargetsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3818,19 +3696,14 @@ func (p *ListBackupTargetsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/products Get operation
 */
 type ListProductsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListProductsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListProductsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListProductsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3946,19 +3819,14 @@ func (p *ListProductsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/registrations Get operation
 */
 type ListRegistrationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRegistrationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRegistrationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListRegistrationApiResponse) MarshalJSON() ([]byte, error) {
@@ -4074,19 +3942,14 @@ func (p *ListRegistrationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/restore-sources/{restoreSourceExtId}/restorable-domain-managers Get operation
 */
 type ListRestorableDomainManagersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRestorableDomainManagersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRestorableDomainManagersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *ListRestorableDomainManagersApiResponse) MarshalJSON() ([]byte, error) {
@@ -4202,19 +4065,14 @@ func (p *ListRestorableDomainManagersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/restore-sources/{restoreSourceExtId}/restorable-domain-managers/{restorableDomainManagerExtId}/restore-points Get operation
 */
 type ListRestorePointsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRestorePointsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRestorePointsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListRestorePointsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4330,29 +4188,22 @@ func (p *ListRestorePointsApiResponse) SetData(v interface{}) error {
 The base model of Nutanix Objects object store endpoint where the domain manager is backed up.
 */
 type NutanixObjectsConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The bucket name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	BucketName *string `json:"bucketName"`
-
+	  The bucket name of the object store endpoint where the backup data of the domain manager is stored. (Required)
+	*/BucketName     *string           `json:"bucketName"`
 	ConnectionConfig *ConnectionConfig `json:"connectionConfig,omitempty"`
 	/*
 
-	 */
-	CredentialsItemDiscriminator_ *string `json:"$credentialsItemDiscriminator,omitempty"`
+	 */CredentialsItemDiscriminator_ *string `json:"$credentialsItemDiscriminator,omitempty"`
 	/*
 	  This object is a container for credentials to access the object store.
-	*/
-	Credentials *OneOfNutanixObjectsConfigCredentials `json:"credentials,omitempty"`
+	*/Credentials *OneOfNutanixObjectsConfigCredentials `json:"credentials,omitempty"`
 	/*
 	  The region name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 }
 
 func (p *NutanixObjectsConfig) MarshalJSON() ([]byte, error) {
@@ -4486,21 +4337,16 @@ func (p *NutanixObjectsConfig) SetCredentials(v interface{}) error {
 Model which contains the information about the object store endpoint where the backup exists. It contains information like the object store endpoint address, endpoint flavour and last sync timestamp.
 */
 type ObjectStoreLocation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackupPolicy *BackupPolicy `json:"backupPolicy,omitempty"`
+	BackupPolicy   *BackupPolicy          `json:"backupPolicy,omitempty"`
 	/*
 
-	 */
-	ProviderConfigItemDiscriminator_ *string `json:"$providerConfigItemDiscriminator,omitempty"`
+	 */ProviderConfigItemDiscriminator_ *string `json:"$providerConfigItemDiscriminator,omitempty"`
 	/*
-	  Object store provider represents the object store used to store backup and trigger recovery.
-	*/
-	ProviderConfig *OneOfObjectStoreLocationProviderConfig `json:"providerConfig"`
+	  Object store provider represents the object store used to store backup and trigger recovery. (Required)
+	*/ProviderConfig *OneOfObjectStoreLocationProviderConfig `json:"providerConfig"`
 }
 
 func (p *ObjectStoreLocation) MarshalJSON() ([]byte, error) {
@@ -4620,51 +4466,38 @@ func (p *ObjectStoreLocation) SetProviderConfig(v interface{}) error {
 }
 
 type Product struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EnablementState *EnablementState `json:"enablementState"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Timestamp at which the last modification was done on enablement status or metadata.
-	*/
-	LastModifiedTime *time.Time `json:"lastModifiedTime,omitempty"`
+	*/LastModifiedTime *time.Time `json:"lastModifiedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	MetadataItemDiscriminator_ *string `json:"$metadataItemDiscriminator,omitempty"`
+	*/Links                    []import1.ApiLink `json:"links,omitempty"`
+	MetadataItemDiscriminator_ *string           `json:"$metadataItemDiscriminator,omitempty"`
 	/*
 	  Metadata associated with the given entity. This field will be no-op for entities which do not require additional user inputs.
-	*/
-	Metadata *OneOfProductMetadata `json:"metadata,omitempty"`
-
-	Name *ProductName `json:"name,omitempty"`
+	*/Metadata *OneOfProductMetadata `json:"metadata,omitempty"`
+	Name       *ProductName          `json:"name,omitempty"`
 	/*
 	  Timestamp of resize operation performed for a given product.
-	*/
-	ResizeTime *time.Time `json:"resizeTime,omitempty"`
-
+	*/ResizeTime *time.Time    `json:"resizeTime,omitempty"`
 	ResourceSpec *ResourceSpec `json:"resourceSpec,omitempty"`
 	/*
 	  Timestamp at which the enablement was completed.
-	*/
-	ServiceEnablementTime *time.Time `json:"serviceEnablementTime,omitempty"`
+	*/ServiceEnablementTime *time.Time `json:"serviceEnablementTime,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Version of the product (if any).
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *Product) MarshalJSON() ([]byte, error) {
@@ -4926,19 +4759,14 @@ func (e ProductName) Ref() *ProductName {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{extId}/$actions/register Post operation
 */
 type RegisterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRegisterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRegisterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *RegisterApiResponse) MarshalJSON() ([]byte, error) {
@@ -5051,37 +4879,27 @@ func (p *RegisterApiResponse) SetData(v interface{}) error {
 }
 
 type Registration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ConnectivityStatus *ConnectivityStatus `json:"connectivityStatus,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	ConnectivityStatus *ConnectivityStatus    `json:"connectivityStatus,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	MetadataItemDiscriminator_ *string `json:"$metadataItemDiscriminator,omitempty"`
+	*/Links                    []import1.ApiLink `json:"links,omitempty"`
+	MetadataItemDiscriminator_ *string           `json:"$metadataItemDiscriminator,omitempty"`
 	/*
 	  Metadata associated with the given entity. This field will be no-op for entities which do not require additional user inputs.
-	*/
-	Metadata *OneOfRegistrationMetadata `json:"metadata,omitempty"`
-
-	RemoteClusterDetails *RemoteCluster `json:"remoteClusterDetails,omitempty"`
+	*/Metadata           *OneOfRegistrationMetadata `json:"metadata,omitempty"`
+	RemoteClusterDetails *RemoteCluster             `json:"remoteClusterDetails,omitempty"`
 	/*
 	  External ID of the remote cluster. This is the UUID of the remote cluster.
-	*/
-	RemoteClusterExtId *string `json:"remoteClusterExtId,omitempty"`
+	*/RemoteClusterExtId *string `json:"remoteClusterExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Registration) MarshalJSON() ([]byte, error) {
@@ -5217,43 +5035,33 @@ func (p *Registration) SetMetadata(v interface{}) error {
 This includes the attributes of a remote cluster, such as the cluster name, cluster type, and address details. The address details comprise the external address (either a virtual IP or FQDN), the port.
 */
 type RemoteCluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ClusterType *ClusterType `json:"clusterType,omitempty"`
+	ClusterType    *ClusterType           `json:"clusterType,omitempty"`
 	/*
 	  Version of the cluster. This could be a version of AOS cluster, Domain Manager, or WitnessVM.
-	*/
-	ClusterVersion *string `json:"clusterVersion,omitempty"`
+	*/ClusterVersion *string `json:"clusterVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	ExternalAddress *import2.IPAddressOrFQDN `json:"externalAddress"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Cluster name of a remote cluster.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Node IP addresses of a registered cluster.
-	*/
-	NodeIpAddresses []import2.IPAddressOrFQDN `json:"nodeIpAddresses,omitempty"`
+	*/NodeIpAddresses []import2.IPAddressOrFQDN `json:"nodeIpAddresses,omitempty"`
 	/*
 	  Port of the cluster exposed externally. This would be 9440 by default.
-	*/
-	Port *int64 `json:"port,omitempty"`
+	*/Port *int64 `json:"port,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RemoteCluster) MarshalJSON() ([]byte, error) {
@@ -5382,19 +5190,16 @@ func NewRemoteCluster() *RemoteCluster {
 Address configuration of a remote cluster. It requires the address of the remote, that is an IP or domain name along with the basic authentication credentials.
 */
 type RemoteClusterSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Address *import2.IPAddressOrFQDN `json:"address"`
-
+	// (Required)
 	Credentials *Credentials `json:"credentials"`
 	/*
 	  Port of remote cluster to register.
-	*/
-	Port *int64 `json:"port,omitempty"`
+	*/Port *int64 `json:"port,omitempty"`
 }
 
 func (p *RemoteClusterSpec) MarshalJSON() ([]byte, error) {
@@ -5501,19 +5306,15 @@ func NewRemoteClusterSpec() *RemoteClusterSpec {
 Indicates the resource specification used by this application with attributes such as virtual CPUs and memory.
 */
 type ResourceSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates the number of additional virtual CPUs to be added for a given portfolio product.
-	*/
-	CpuCount *int64 `json:"cpuCount,omitempty"`
+	*/CpuCount *int64 `json:"cpuCount,omitempty"`
 	/*
 	  Indicates the memory to be added for a given portfolio product in bytes.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 }
 
 func (p *ResourceSpec) MarshalJSON() ([]byte, error) {
@@ -5604,47 +5405,37 @@ func NewResourceSpec() *ResourceSpec {
 The backup target for the domain manager, which can be either a cluster or an object store.
 */
 type RestorableDomainManager struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Config *import3.DomainManagerClusterConfig `json:"config"`
 	/*
 	  The timestamp when the domain manager (Prism Central) was created.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The external identifier of the cluster hosting the domain manager (Prism Central) instance.
-	*/
-	HostingClusterExtId *string `json:"hostingClusterExtId,omitempty"`
+	*/HostingClusterExtId *string `json:"hostingClusterExtId,omitempty"`
 	/*
 	  Boolean value indicating if the domain manager (Prism Central) is registered with the hosting cluster, that is, Prism Element.
-	*/
-	IsRegisteredWithHostingCluster *bool `json:"isRegisteredWithHostingCluster,omitempty"`
+	*/IsRegisteredWithHostingCluster *bool `json:"isRegisteredWithHostingCluster,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links []import1.ApiLink `json:"links,omitempty"`
+	// (Required)
 	Network *import3.DomainManagerNetwork `json:"network"`
 	/*
 	  Domain manager (Prism Central) nodes external identifier.
-	*/
-	NodeExtIds []string `json:"nodeExtIds,omitempty"`
+	*/NodeExtIds []string `json:"nodeExtIds,omitempty"`
 	/*
 	  This configuration enables Prism Central to be deployed in scale-out mode.
-	*/
-	ShouldEnableHighAvailability *bool `json:"shouldEnableHighAvailability,omitempty"`
+	*/ShouldEnableHighAvailability *bool `json:"shouldEnableHighAvailability,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RestorableDomainManager) MarshalJSON() ([]byte, error) {
@@ -5779,19 +5570,14 @@ func NewRestorableDomainManager() *RestorableDomainManager {
 REST response for all response codes in API path /prism/v4.4/management/restore-sources/{restoreSourceExtId}/restorable-domain-managers/{restorableDomainManagerExtId}/restore-points/{extId}/$actions/restore Post operation
 */
 type RestoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRestoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRestoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *RestoreApiResponse) MarshalJSON() ([]byte, error) {
@@ -5907,29 +5693,22 @@ func (p *RestoreApiResponse) SetData(v interface{}) error {
 The restore point represents the state of the domain manager at a specific time. In the event of a disaster, for example, it can be used to restore the domain manager to this state. Each restore point captures key details such as the time it was created and the domain manager configuration required to restore the system to a previous state.
 */
 type RestorePoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UTC date and time, in ISO 8601 format, at which the restore point was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
-
-	DomainManager *import3.DomainManager `json:"domainManager,omitempty"`
+	*/CreationTime *time.Time             `json:"creationTime,omitempty"`
+	DomainManager  *import3.DomainManager `json:"domainManager,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RestorePoint) MarshalJSON() ([]byte, error) {
@@ -6032,31 +5811,24 @@ func NewRestorePoint() *RestorePoint {
 The backup target for the domain manager, which can be either a cluster or an object store.
 */
 type RestoreSource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 
-	 */
-	LocationItemDiscriminator_ *string `json:"$locationItemDiscriminator,omitempty"`
+	 */LocationItemDiscriminator_ *string `json:"$locationItemDiscriminator,omitempty"`
 	/*
 	  The location of the backup target. For example, a cluster or an object store endpoint such as AWS s3.
-	*/
-	Location *OneOfRestoreSourceLocation `json:"location,omitempty"`
+	*/Location *OneOfRestoreSourceLocation `json:"location,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RestoreSource) MarshalJSON() ([]byte, error) {
@@ -6180,12 +5952,10 @@ func (p *RestoreSource) SetLocation(v interface{}) error {
 Restore specs of a domain manager to be deployed on the cluster during the restore operation.
 */
 type RestoreSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	DomainManager *import3.DomainManager `json:"domainManager"`
 }
 
@@ -6280,15 +6050,12 @@ func NewRestoreSpec() *RestoreSpec {
 Payload to delete root certificate. It contains the external identifier of the remote cluster.
 */
 type RootCertRemoveSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier of the domain manager (Prism Central) resource.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  The external identifier of the domain manager (Prism Central) resource. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 }
 
 func (p *RootCertRemoveSpec) MarshalJSON() ([]byte, error) {
@@ -6382,27 +6149,21 @@ func NewRootCertRemoveSpec() *RootCertRemoveSpec {
 Payload for the add root certificate endpoint. It contains the root certificate of the remote cluster.
 */
 type RootCertificateAddSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  The root certificate of the cluster.
-	*/
-	RootCertificate *string `json:"rootCertificate"`
+	  The root certificate of the cluster. (Required)
+	*/RootCertificate *string `json:"rootCertificate"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RootCertificateAddSpec) MarshalJSON() ([]byte, error) {
@@ -6508,19 +6269,15 @@ func NewRootCertificateAddSpec() *RootCertificateAddSpec {
 The endpoint of the object store s3 where the domain manager is backed up.
 */
 type S3Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The bucket name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	BucketName *string `json:"bucketName"`
+	  The bucket name of the object store endpoint where the backup data of the domain manager is stored. (Required)
+	*/BucketName *string `json:"bucketName"`
 	/*
 	  The region name of the object store endpoint where the backup data of the domain manager is stored.
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 }
 
 func (p *S3Config) MarshalJSON() ([]byte, error) {
@@ -6621,19 +6378,14 @@ func NewS3Config() *S3Config {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{extId}/$actions/scale-up Post operation
 */
 type ScaleUpDomainManagerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfScaleUpDomainManagerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfScaleUpDomainManagerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ScaleUpDomainManagerApiResponse) MarshalJSON() ([]byte, error) {
@@ -6749,12 +6501,10 @@ func (p *ScaleUpDomainManagerApiResponse) SetData(v interface{}) error {
 Input Specifications to perform the scale-up operation.
 */
 type ScaleUpDomainManagerSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Size *Size `json:"size"`
 }
 
@@ -6936,19 +6686,14 @@ func (e Size) Ref() *Size {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{extId}/$actions/unregister Post operation
 */
 type UnregisterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnregisterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnregisterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *UnregisterApiResponse) MarshalJSON() ([]byte, error) {
@@ -7064,19 +6809,14 @@ func (p *UnregisterApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/backup-targets/{extId} Put operation
 */
 type UpdateBackupTargetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateBackupTargetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateBackupTargetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *UpdateBackupTargetApiResponse) MarshalJSON() ([]byte, error) {
@@ -7192,19 +6932,14 @@ func (p *UpdateBackupTargetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /prism/v4.4/management/domain-managers/{domainManagerExtId}/products/{extId} Put operation
 */
 type UpdateProductApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateProductApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateProductApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *UpdateProductApiResponse) MarshalJSON() ([]byte, error) {
@@ -7320,19 +7055,15 @@ func (p *UpdateProductApiResponse) SetData(v interface{}) error {
 Remote cluster specification required for registering a Witness Service.
 */
 type WitnessServiceRemoteClusterSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	WitnessDetailsItemDiscriminator_ *string `json:"$witnessDetailsItemDiscriminator,omitempty"`
+	 */WitnessDetailsItemDiscriminator_ *string `json:"$witnessDetailsItemDiscriminator,omitempty"`
 	/*
-	  Remote cluster specification required for registering a cluster.
-	*/
-	WitnessDetails *OneOfWitnessServiceRemoteClusterSpecWitnessDetails `json:"witnessDetails"`
+	  Remote cluster specification required for registering a cluster. (Required)
+	*/WitnessDetails *OneOfWitnessServiceRemoteClusterSpecWitnessDetails `json:"witnessDetails"`
 }
 
 func (p *WitnessServiceRemoteClusterSpec) MarshalJSON() ([]byte, error) {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/protectpc/protectpc_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -25,19 +25,15 @@ import (
 The error response that we want to return to the user.
 */
 type ApiError struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The error message field where the error response will be put.
-	*/
-	ErrorMessageList []string `json:"errorMessageList,omitempty"`
+	*/ErrorMessageList []string `json:"errorMessageList,omitempty"`
 	/*
 	  The type of error, like INVALID_INPUT, INTERNAL_SERVER_ERROR, etc.
-	*/
-	ErrorType *string `json:"errorType,omitempty"`
+	*/ErrorType *string `json:"errorType,omitempty"`
 }
 
 func (p *ApiError) MarshalJSON() ([]byte, error) {
@@ -128,15 +124,12 @@ func NewApiError() *ApiError {
 The success response that we want to return to the user.
 */
 type ApiSuccess struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The success message field where the success response message will be put.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 }
 
 func (p *ApiSuccess) MarshalJSON() ([]byte, error) {
@@ -225,16 +218,12 @@ provided while making a post request, to add a PE or object store as a
 backup for the PC data.
 */
 type BackupTargets struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of PE cluster uuid.
-	*/
-	ClusterUuidList []string `json:"clusterUuidList,omitempty"`
-
+	*/ClusterUuidList       []string                `json:"clusterUuidList,omitempty"`
 	ObjectStoreEndpointList []PcObjectStoreEndpoint `json:"objectStoreEndpointList,omitempty"`
 }
 
@@ -326,15 +315,11 @@ func NewBackupTargets() *BackupTargets {
 Model to contain information regarding PE's which are already added as replicas. It is a list of PEInfo model.
 */
 type BackupTargetsInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                 *string                   `json:"$objectType,omitempty"`
+	Reserved_                   map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_              map[string]interface{}    `json:"$unknownFields,omitempty"`
 	ObjectStoreEndpointInfoList []ObjectStoreEndpointInfo `json:"objectStoreEndpointInfoList,omitempty"`
-
-	PeInfoList []PEInfo `json:"peInfoList,omitempty"`
+	PeInfoList                  []PEInfo                  `json:"peInfoList,omitempty"`
 }
 
 func (p *BackupTargetsInfo) MarshalJSON() ([]byte, error) {
@@ -426,27 +411,21 @@ Eligible cluster object for PC backup. Containing some basic properties like
 cluster_uuid, cluster_name, remainingStorage, totalStorage
 */
 type EligibleCluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The amount of entities which can be backed up to the PE from PC.
-	*/
-	BackedUpEntitiesCountSupported *int64 `json:"backedUpEntitiesCountSupported,omitempty"`
+	*/BackedUpEntitiesCountSupported *int64 `json:"backedUpEntitiesCountSupported,omitempty"`
 	/*
 	  Name of the eligible PE(cluster).
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Uuid of the eligible PE(cluster).
-	*/
-	ClusterUuid *string `json:"clusterUuid,omitempty"`
+	*/ClusterUuid *string `json:"clusterUuid,omitempty"`
 	/*
 	  Whether the candidate PE was hosting PC.
-	*/
-	IsHostingPe *bool `json:"isHostingPe,omitempty"`
+	*/IsHostingPe *bool `json:"isHostingPe,omitempty"`
 }
 
 func (p *EligibleCluster) MarshalJSON() ([]byte, error) {
@@ -546,13 +525,10 @@ An object containing a list of eligible cluster object. These are the
 eligible cluster for which PC backup is possible.
 */
 type EligibleClusterList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EligibleClusterList []EligibleCluster `json:"eligibleClusterList,omitempty"`
+	ObjectType_         *string                `json:"$objectType,omitempty"`
+	Reserved_           map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_      map[string]interface{} `json:"$unknownFields,omitempty"`
+	EligibleClusterList []EligibleCluster      `json:"eligibleClusterList,omitempty"`
 }
 
 func (p *EligibleClusterList) MarshalJSON() ([]byte, error) {
@@ -639,23 +615,18 @@ func NewEligibleClusterList() *EligibleClusterList {
 Failed recovery stats details i.e timestamp, rpo and failure message.
 */
 type FailedRecoveryPointDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Failure reason because of which backup failed for that particular timestamp.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 	/*
 	  Timestamp at which backup failed for defined object store.
-	*/
-	RecoveryPointTimestamp *int64 `json:"recoveryPointTimestamp,omitempty"`
+	*/RecoveryPointTimestamp *int64 `json:"recoveryPointTimestamp,omitempty"`
 	/*
 	  A RPO value in seconds to be configured.
-	*/
-	RpoSeconds *int `json:"rpoSeconds,omitempty"`
+	*/RpoSeconds *int `json:"rpoSeconds,omitempty"`
 }
 
 func (p *FailedRecoveryPointDetails) MarshalJSON() ([]byte, error) {
@@ -750,17 +721,13 @@ func NewFailedRecoveryPointDetails() *FailedRecoveryPointDetails {
 Contains the total failed recovery counts and stats details list.
 */
 type FailedRecoveryPointsStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_          *string                      `json:"$objectType,omitempty"`
+	Reserved_            map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_       map[string]interface{}       `json:"$unknownFields,omitempty"`
 	FailedRecoveryPoints []FailedRecoveryPointDetails `json:"failedRecoveryPoints,omitempty"`
 	/*
 	  Count of failed recovery points in last 30 days.
-	*/
-	TotalFailedRecoveryPoints *int64 `json:"totalFailedRecoveryPoints,omitempty"`
+	*/TotalFailedRecoveryPoints *int64 `json:"totalFailedRecoveryPoints,omitempty"`
 }
 
 func (p *FailedRecoveryPointsStats) MarshalJSON() ([]byte, error) {
@@ -851,29 +818,22 @@ func NewFailedRecoveryPointsStats() *FailedRecoveryPointsStats {
 Model to contain the information of the replica ObjectStoreEndpoints. It contains information like ObjectStore endpointAddress, endpointFlavour, and lastSyncTimestamp.
 */
 type ObjectStoreEndpointInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A unique id corresponding to the object store.
-	*/
-	EntityId *string `json:"entityId,omitempty"`
+	*/EntityId *string `json:"entityId,omitempty"`
 	/*
 	  Tells whether the backup is paused on the given PE or not.
-	*/
-	IsBackupPaused *bool `json:"isBackupPaused,omitempty"`
+	*/IsBackupPaused *bool `json:"isBackupPaused,omitempty"`
 	/*
 	  The last sync time signifies the time at which the backup was last synced to PE. This time will be updated every 30min.
-	*/
-	LastSyncTimestamp *int64 `json:"lastSyncTimestamp,omitempty"`
-
+	*/LastSyncTimestamp *int64                 `json:"lastSyncTimestamp,omitempty"`
 	ObjectStoreEndpoint *PcObjectStoreEndpoint `json:"objectStoreEndpoint,omitempty"`
 	/*
 	  Tells the reason why the backup might be paused. Will be empty if isBackupPaused field is false.
-	*/
-	PauseBackupMessage *string `json:"pauseBackupMessage,omitempty"`
+	*/PauseBackupMessage *string `json:"pauseBackupMessage,omitempty"`
 }
 
 func (p *ObjectStoreEndpointInfo) MarshalJSON() ([]byte, error) {
@@ -976,31 +936,24 @@ func NewObjectStoreEndpointInfo() *ObjectStoreEndpointInfo {
 Model to contain the information of the replica PE. It contains information like PE clusterUuid, PE name, and lastSyncTimestamp.
 */
 type PEInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Tells whether the backup is paused on the given PE or not.
-	*/
-	IsBackupPaused *bool `json:"isBackupPaused,omitempty"`
+	*/IsBackupPaused *bool `json:"isBackupPaused,omitempty"`
 	/*
 	  The last sync time signifies the time at which the backup was last synced to PE. This time will be updated every 30min.
-	*/
-	LastSyncTimestamp *int64 `json:"lastSyncTimestamp,omitempty"`
+	*/LastSyncTimestamp *int64 `json:"lastSyncTimestamp,omitempty"`
 	/*
 	  Tells the reason why the backup might be paused. Will be empty if isBackupPaused field is false.
-	*/
-	PauseBackupMessage *string `json:"pauseBackupMessage,omitempty"`
+	*/PauseBackupMessage *string `json:"pauseBackupMessage,omitempty"`
 	/*
 	  PE cluster uuid. A unique id corresponding to the cluster.
-	*/
-	PeClusterId *string `json:"peClusterId,omitempty"`
+	*/PeClusterId *string `json:"peClusterId,omitempty"`
 	/*
 	  A human redable name of the PE cluster.
-	*/
-	PeName *string `json:"peName,omitempty"`
+	*/PeName *string `json:"peName,omitempty"`
 }
 
 func (p *PEInfo) MarshalJSON() ([]byte, error) {
@@ -1103,23 +1056,18 @@ func NewPEInfo() *PEInfo {
 This object consists of accessKey, secretAccessKey, certificate for a given entityId.
 */
 type PcEndpointCredentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  AccessKey for the endpoint flavor
-	*/
-	AccessKey *string `json:"accessKey,omitempty"`
+	*/AccessKey *string `json:"accessKey,omitempty"`
 	/*
 	  Certificate which will be used while validating the object store identity
-	*/
-	Certificate *string `json:"certificate,omitempty"`
+	*/Certificate *string `json:"certificate,omitempty"`
 	/*
 	  SecretAccessKey for the endpoint flavor.
-	*/
-	SecretAccessKey *string `json:"secretAccessKey,omitempty"`
+	*/SecretAccessKey *string `json:"secretAccessKey,omitempty"`
 }
 
 func (p *PcEndpointCredentials) MarshalJSON() ([]byte, error) {
@@ -1291,62 +1239,48 @@ The endpoint of the object store where backup data of Prism Central is
 present.
 */
 type PcObjectStoreEndpoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Retention days configured for backup in Object Store.
-	*/
-	BackupRetentionDays *int `json:"backupRetentionDays,omitempty"`
+	*/BackupRetentionDays *int `json:"backupRetentionDays,omitempty"`
 	/*
 	  The bucket name of the object store endpoint where backup data of Prism Central
 	is stored.
-	*/
-	Bucket *string `json:"bucket,omitempty"`
+	*/Bucket *string `json:"bucket,omitempty"`
 	/*
 	  The endpoint address of the object store where backup data of Prism Central
 	is present.
-	*/
-	EndpointAddress *string `json:"endpointAddress,omitempty"`
-
+	*/EndpointAddress   *string                `json:"endpointAddress,omitempty"`
 	EndpointCredentials *PcEndpointCredentials `json:"endpointCredentials,omitempty"`
-
-	EndpointFlavour *PcEndpointFlavour `json:"endpointFlavour,omitempty"`
+	EndpointFlavour     *PcEndpointFlavour     `json:"endpointFlavour,omitempty"`
 	/*
 	  Whether custom certificate provided or not.
-	*/
-	HasCustomCertificate *bool `json:"hasCustomCertificate,omitempty"`
+	*/HasCustomCertificate *bool `json:"hasCustomCertificate,omitempty"`
 	/*
 	  The ip address or domain of the object store endpoint where backup data of Prism Central
 	is stored.
-	*/
-	IpAddressOrDomain *string `json:"ipAddressOrDomain,omitempty"`
+	*/IpAddressOrDomain *string `json:"ipAddressOrDomain,omitempty"`
 	/*
 	  The port of the object store endpoint where backup data of Prism Central
 	is stored.
-	*/
-	Port *string `json:"port,omitempty"`
+	*/Port *string `json:"port,omitempty"`
 	/*
 	  The region name of the object store endpoint where backup data of Prism Central
 	is stored.
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 	/*
 	  A RPO value in seconds to be configured.
-	*/
-	RpoSeconds *int `json:"rpoSeconds,omitempty"`
+	*/RpoSeconds *int `json:"rpoSeconds,omitempty"`
 	/*
 	  Skip the verification of certificate during communication with object
 	store endpoint
-	*/
-	SkipCertificateValidation *bool `json:"skipCertificateValidation,omitempty"`
+	*/SkipCertificateValidation *bool `json:"skipCertificateValidation,omitempty"`
 	/*
 	  Skip the verification of TLS certificates during communication with object
 	store endpoint.
-	*/
-	SkipTLS *bool `json:"skipTLS,omitempty"`
+	*/SkipTLS *bool `json:"skipTLS,omitempty"`
 }
 
 func (p *PcObjectStoreEndpoint) MarshalJSON() ([]byte, error) {
@@ -1488,15 +1422,12 @@ func NewPcObjectStoreEndpoint() *PcObjectStoreEndpoint {
 Model to return the root task uuid created at PC for the recovery flow. As success this uuid will be returned telling that the task has been initiated and now the PE have to wait until the tasks finishes.
 */
 type PcRestoreRootTask struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Task uuid of the root PC restore task.
-	*/
-	TaskUuid *string `json:"taskUuid,omitempty"`
+	*/TaskUuid *string `json:"taskUuid,omitempty"`
 }
 
 func (p *PcRestoreRootTask) MarshalJSON() ([]byte, error) {
@@ -1583,27 +1514,20 @@ func NewPcRestoreRootTask() *PcRestoreRootTask {
 File object containing file path and content.
 */
 type PcvmRestoreFile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EncryptionVersion *string `json:"encryptionVersion,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	EncryptionVersion *string                `json:"encryptionVersion,omitempty"`
 	/*
 	  Contents of the file to be restored.
-	*/
-	FileContent *string `json:"fileContent,omitempty"`
+	*/FileContent *string `json:"fileContent,omitempty"`
 	/*
 	  Path of the file to be restored.
-	*/
-	FilePath *string `json:"filePath,omitempty"`
+	*/FilePath *string `json:"filePath,omitempty"`
 	/*
 	  Whether the file is encrypted.
-	*/
-	IsEncrypted *bool `json:"isEncrypted,omitempty"`
-
-	KeyId *string `json:"keyId,omitempty"`
+	*/IsEncrypted *bool   `json:"isEncrypted,omitempty"`
+	KeyId         *string `json:"keyId,omitempty"`
 }
 
 func (p *PcvmRestoreFile) MarshalJSON() ([]byte, error) {
@@ -1706,13 +1630,10 @@ func NewPcvmRestoreFile() *PcvmRestoreFile {
 List of files to be restored in new PC.
 */
 type PcvmRestoreFiles struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	FileList []PcvmRestoreFile `json:"fileList,omitempty"`
+	FileList       []PcvmRestoreFile      `json:"fileList,omitempty"`
 }
 
 func (p *PcvmRestoreFiles) MarshalJSON() ([]byte, error) {
@@ -1800,24 +1721,19 @@ An object containing Recovery state and overall completion percentage
 of recovery task.
 */
 type RecoveryStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Overall completion percentage of task.
-	*/
-	OverallCompletionPercentage *int `json:"overallCompletionPercentage,omitempty"`
+	*/OverallCompletionPercentage *int `json:"overallCompletionPercentage,omitempty"`
 	/*
 	  Recovery state of recovery task. Possible values could be IDFDataRestore,
 	WaitForProcessesToReconcile.
-	*/
-	RecoveryState *string `json:"recoveryState,omitempty"`
+	*/RecoveryState *string `json:"recoveryState,omitempty"`
 	/*
 	  Recovery state title, the message that appears to the user.
-	*/
-	RecoveryStateTitle *string `json:"recoveryStateTitle,omitempty"`
+	*/RecoveryStateTitle *string `json:"recoveryStateTitle,omitempty"`
 }
 
 func (p *RecoveryStatus) MarshalJSON() ([]byte, error) {
@@ -1914,22 +1830,16 @@ required to make request on the PE3. Recovered PC will try to call all
 of them sequentially if it does not work.
 */
 type ReplicaInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  BackupUuid for the particular backup for which recovery is triggered.
-	*/
-	BackupUuid *string `json:"backupUuid,omitempty"`
-
+	*/BackupUuid        *string                `json:"backupUuid,omitempty"`
 	ObjectStoreEndpoint *PcObjectStoreEndpoint `json:"objectStoreEndpoint,omitempty"`
 	/*
 	  PE cluster uuid. A unique id corresponding to the cluster.
-	*/
-	PeClusterId *string `json:"peClusterId,omitempty"`
-
+	*/PeClusterId   *string  `json:"peClusterId,omitempty"`
 	PeClusterIpList []string `json:"peClusterIpList,omitempty"`
 }
 
@@ -2029,15 +1939,12 @@ func NewReplicaInfo() *ReplicaInfo {
 Object consisting of rpo value to be configured for the given entityId.
 */
 type RpoConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A RPO value in seconds to be configured.
-	*/
-	RpoSeconds *int `json:"rpoSeconds,omitempty"`
+	*/RpoSeconds *int `json:"rpoSeconds,omitempty"`
 }
 
 func (p *RpoConfig) MarshalJSON() ([]byte, error) {

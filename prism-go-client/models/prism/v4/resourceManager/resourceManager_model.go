@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/resourceManager/resourceManager_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -22,17 +22,13 @@ import (
 )
 
 type Details struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates the detailed message associated with the status message
-	*/
-	Message *string `json:"message,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	*/Message *string `json:"message,omitempty"`
+	Status    *Status `json:"status,omitempty"`
 }
 
 func (p *Details) MarshalJSON() ([]byte, error) {
@@ -123,31 +119,23 @@ func NewDetails() *Details {
 Portfolio product such as AIOps or Calm.
 */
 type Product struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Details *Details `json:"details,omitempty"`
+	Details        *Details               `json:"details,omitempty"`
 	/*
 	  Boolean flag representing if the application is enabled.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Application name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 
-	 */
-	ResourceModelItemDiscriminator_ *string `json:"$resourceModelItemDiscriminator,omitempty"`
+	 */ResourceModelItemDiscriminator_ *string `json:"$resourceModelItemDiscriminator,omitempty"`
 	/*
 	  Resource model to add, either resource type or resource spec.
-	*/
-	ResourceModel *OneOfProductResourceModel `json:"resourceModel,omitempty"`
-
-	Type *ProductType `json:"type,omitempty"`
+	*/ResourceModel *OneOfProductResourceModel `json:"resourceModel,omitempty"`
+	Type            *ProductType               `json:"type,omitempty"`
 }
 
 func (p *Product) MarshalJSON() ([]byte, error) {
@@ -350,19 +338,15 @@ func (e ProductType) Ref() *ProductType {
 Indicates the resource specification used by this application with attributes such as virtual CPUs and memory.
 */
 type ResourceSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates the number of virtual CPUs used by the application.
-	*/
-	Cpu *int `json:"cpu,omitempty"`
+	*/Cpu *int `json:"cpu,omitempty"`
 	/*
 	  Indicates the memory allocated for the application.
-	*/
-	Memory *string `json:"memory,omitempty"`
+	*/Memory *string `json:"memory,omitempty"`
 }
 
 func (p *ResourceSpec) MarshalJSON() ([]byte, error) {
@@ -528,13 +512,10 @@ func (e ResourceType) Ref() *ResourceType {
 Indicates the type of resources allocated for this Product.
 */
 type ResourceTypeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ResourceType *ResourceType `json:"resourceType,omitempty"`
+	ResourceType   *ResourceType          `json:"resourceType,omitempty"`
 }
 
 func (p *ResourceTypeSpec) MarshalJSON() ([]byte, error) {
@@ -621,19 +602,15 @@ func NewResourceTypeSpec() *ResourceTypeSpec {
 Service representing a service inside product such as Playbooks in AIOps
 */
 type Service struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Boolean flag representing if the application is enabled.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Application name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *Service) MarshalJSON() ([]byte, error) {

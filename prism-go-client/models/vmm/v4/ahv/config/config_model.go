@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/ahv/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -26,25 +26,19 @@ import (
 If this field is set, the guest will be customized using cloud-init. Either user_data or custom_key_values should be provided. If custom_key_ves are provided then the user data will be generated using these key-value pairs.
 */
 type CloudInit struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	CloudInitScriptItemDiscriminator_ *string `json:"$cloudInitScriptItemDiscriminator,omitempty"`
+	 */CloudInitScriptItemDiscriminator_ *string `json:"$cloudInitScriptItemDiscriminator,omitempty"`
 	/*
 	  The script to use for cloud-init.
-	*/
-	CloudInitScript *OneOfCloudInitCloudInitScript `json:"cloudInitScript,omitempty"`
-
-	DatasourceType *CloudInitDataSourceType `json:"datasourceType,omitempty"`
+	*/CloudInitScript *OneOfCloudInitCloudInitScript `json:"cloudInitScript,omitempty"`
+	DatasourceType    *CloudInitDataSourceType       `json:"datasourceType,omitempty"`
 	/*
 	  The contents of the meta_data configuration for cloud-init. This can be formatted as YAML or JSON. The value must be base64 encoded.
-	*/
-	Metadata *string `json:"metadata,omitempty"`
+	*/Metadata *string `json:"metadata,omitempty"`
 }
 
 func (p *CloudInit) MarshalJSON() ([]byte, error) {
@@ -239,15 +233,12 @@ func (e CloudInitDataSourceType) Ref() *CloudInitDataSourceType {
 A collection of key/value pairs.
 */
 type CustomKeyValues struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of the individual KeyValuePair elements.
-	*/
-	KeyValuePairs []import1.KVPair `json:"keyValuePairs,omitempty"`
+	*/KeyValuePairs []import1.KVPair `json:"keyValuePairs,omitempty"`
 }
 
 func (p *CustomKeyValues) MarshalJSON() ([]byte, error) {
@@ -334,15 +325,12 @@ func NewCustomKeyValues() *CustomKeyValues {
 The contents of the user_data configuration for cloud-init. This can be formatted as YAML, JSON, or could be a shell script. The value must be base64 encoded.
 */
 type Userdata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The value for the cloud-init user_data.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *Userdata) MarshalJSON() ([]byte, error) {

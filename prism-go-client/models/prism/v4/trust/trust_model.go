@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/trust/trust_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -22,17 +22,14 @@ import (
 An Object capturing metadata related to authentication and authorization.
 */
 type AuthMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  An Auth token generated to be compatible with Component Registry.
 	In request it will be auth token of client and likewise in reponse it will
 	be of PC component.
-	*/
-	AuthToken *string `json:"authToken,omitempty"`
+	*/AuthToken *string `json:"authToken,omitempty"`
 }
 
 func (p *AuthMetadata) MarshalJSON() ([]byte, error) {
@@ -116,31 +113,24 @@ func NewAuthMetadata() *AuthMetadata {
 }
 
 type SignedCertDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AuthMetadata *AuthMetadata `json:"authMetadata,omitempty"`
+	AuthMetadata   *AuthMetadata          `json:"authMetadata,omitempty"`
 	/*
 	  PC Component's cert chain in PEM format.
-	*/
-	CaCertChain *string `json:"caCertChain,omitempty"`
+	*/CaCertChain *string `json:"caCertChain,omitempty"`
 	/*
 	  Public key of the client in Certificate Signing Request format encoded in
 	PEM format.
-	*/
-	CertificateSigningRequest *string `json:"certificateSigningRequest,omitempty"`
+	*/CertificateSigningRequest *string `json:"certificateSigningRequest,omitempty"`
 	/*
 	  An error string capturing any errors faced during trust setup,
 	will be empty if operation is successful.
-	*/
-	Error *string `json:"error,omitempty"`
+	*/Error *string `json:"error,omitempty"`
 	/*
 	  Clients Public key signed by PC's intermedicate Certificate in PEM format.
-	*/
-	SignedCertificate *string `json:"signedCertificate,omitempty"`
+	*/SignedCertificate *string `json:"signedCertificate,omitempty"`
 }
 
 func (p *SignedCertDetails) MarshalJSON() ([]byte, error) {
@@ -243,18 +233,14 @@ func NewSignedCertDetails() *SignedCertDetails {
 An Object representing a Trust Setup request.
 */
 type Trust struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AuthMetadata *AuthMetadata `json:"authMetadata,omitempty"`
+	AuthMetadata   *AuthMetadata          `json:"authMetadata,omitempty"`
 	/*
 	  Public key of the client in Certificate Signing Request format encoded in
 	PEM format.
-	*/
-	CertificateSigningRequest *string `json:"certificateSigningRequest,omitempty"`
+	*/CertificateSigningRequest *string `json:"certificateSigningRequest,omitempty"`
 }
 
 func (p *Trust) MarshalJSON() ([]byte, error) {

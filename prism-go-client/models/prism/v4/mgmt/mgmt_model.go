@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/mgmt/mgmt_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Prism APIs
  *
@@ -23,71 +23,52 @@ import (
 )
 
 type EnvironmentInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  This field signifies billing API hostname which serves billing apis.
-	*/
-	BillingApiHost *string `json:"billingApiHost,omitempty"`
+	*/BillingApiHost *string `json:"billingApiHost,omitempty"`
 	/*
 	  This field signifies the billing UI hostname.
-	*/
-	BillingHost *string `json:"billingHost,omitempty"`
+	*/BillingHost *string `json:"billingHost,omitempty"`
 	/*
 	  This signifies region/az info. There can be different billing units for different region.
 	CFS service running in PC and PE (in XI DC) currently pass this info along with metrix and spec
 	to metering and telemetry pipeline.
-	*/
-	CellFqdn *string `json:"cellFqdn,omitempty"`
+	*/CellFqdn *string `json:"cellFqdn,omitempty"`
 	/*
 	  This field signifies tenant region, to be selected by customers on MCM UI.
-	*/
-	CloudRegionName *string `json:"cloudRegionName,omitempty"`
+	*/CloudRegionName *string `json:"cloudRegionName,omitempty"`
 	/*
 	  This field signifies cloud site name for a given company. A company can have multiple povisioned sites.
 	This will be provided by customers on MCM UI.
-	*/
-	CloudSiteName *string `json:"cloudSiteName,omitempty"`
-
+	*/CloudSiteName *string          `json:"cloudSiteName,omitempty"`
 	EnvironmentType *EnvironmentType `json:"environmentType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId      *string       `json:"extId,omitempty"`
 	InstanceType *InstanceType `json:"instanceType,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  This field signifies local availability zone name derived from tenant region.
-	*/
-	LocalAzName *string `json:"localAzName,omitempty"`
+	*/LocalAzName *string `json:"localAzName,omitempty"`
 	/*
 	  This field signifies mynutanix URL.
-	*/
-	MyNutanixUrl *string `json:"myNutanixUrl,omitempty"`
-
+	*/MyNutanixUrl    *string    `json:"myNutanixUrl,omitempty"`
 	OlbVirtualAddress *LbAddress `json:"olbVirtualAddress,omitempty"`
 	/*
 	  This field signifies DNS mapped fully qualified domain name provided by MCM.
-	*/
-	PcExternalUrl *string `json:"pcExternalUrl,omitempty"`
-
-	ProviderType *ProviderType `json:"providerType,omitempty"`
+	*/PcExternalUrl *string       `json:"pcExternalUrl,omitempty"`
+	ProviderType    *ProviderType `json:"providerType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The unique UUID provisioned to the tenant.
-	*/
-	TenantUuid *string `json:"tenantUuid,omitempty"`
-
+	*/TenantUuid      *string    `json:"tenantUuid,omitempty"`
 	XlbVirtualAddress *LbAddress `json:"xlbVirtualAddress,omitempty"`
 }
 
@@ -400,33 +381,23 @@ func (e InstanceType) Ref() *InstanceType {
 }
 
 type LbAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	Fqdn *string `json:"fqdn,omitempty"`
-
-	Ip *string `json:"ip,omitempty"`
-
-	Ipv6 *string `json:"ipv6,omitempty"`
-
-	IsBackup *bool `json:"isBackup,omitempty"`
+	*/ExtId  *string `json:"extId,omitempty"`
+	Fqdn     *string `json:"fqdn,omitempty"`
+	Ip       *string `json:"ip,omitempty"`
+	Ipv6     *string `json:"ipv6,omitempty"`
+	IsBackup *bool   `json:"isBackup,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
-	Port *int `json:"port,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
+	Port    *int              `json:"port,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *LbAddress) MarshalJSON() ([]byte, error) {
