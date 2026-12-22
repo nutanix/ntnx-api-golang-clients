@@ -1,7 +1,7 @@
 /*
  * Generated file models/dataprotection/v4/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Data Protection APIs
  *
@@ -29,35 +29,25 @@ import (
 )
 
 type AhvVmOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BiosSpec *import1.VmRestoreBiosSpecification `json:"biosSpec,omitempty"`
+	ObjectType_    *string                             `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}              `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}              `json:"$unknownFields,omitempty"`
+	BiosSpec       *import1.VmRestoreBiosSpecification `json:"biosSpec,omitempty"`
 	/*
 	  Categories to be associated with the VM on successful restore. If not specified, the VM is provisioned without any categories.
-	*/
-	Categories []import1.CategoryReference `json:"categories,omitempty"`
+	*/Categories []import1.CategoryReference `json:"categories,omitempty"`
 	/*
 	  VM description.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description  *string                                   `json:"description,omitempty"`
 	GuestToolsSpec *import1.VmRestoreGuestToolsSpecification `json:"guestToolsSpec,omitempty"`
 	/*
 	  Name of the VM to override with. If not specified, a name is chosen by the system and returned to the task entities when complete.
-	*/
-	Name *string `json:"name,omitempty"`
-
-	NicSpec *import1.VmRestoreNicConfigSpecification `json:"nicSpec,omitempty"`
-
-	OwnershipInfo *import1.OwnershipInfo `json:"ownershipInfo,omitempty"`
+	*/Name        *string                                  `json:"name,omitempty"`
+	NicSpec       *import1.VmRestoreNicConfigSpecification `json:"nicSpec,omitempty"`
+	OwnershipInfo *import1.OwnershipInfo                   `json:"ownershipInfo,omitempty"`
 	/*
 	  Project to be associated with the VM on successful restore. If not specified, the project from the recovery point will be preserved, falling back to the default project if unavailable
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 }
 
 func (p *AhvVmOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -172,17 +162,14 @@ func NewAhvVmOverrideSpec() *AhvVmOverrideSpec {
 Capability dictionary entry with capability name and boolean value indicating support.
 */
 type Capability struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	CapabilityName *DataProtectionCapabilityName `json:"capabilityName"`
 	/*
-	  Boolean - true if the capability is supported, false otherwise.
-	*/
-	IsSupported *bool `json:"isSupported"`
+	  Boolean - true if the capability is supported, false otherwise. (Required)
+	*/IsSupported *bool `json:"isSupported"`
 }
 
 func (p *Capability) MarshalJSON() ([]byte, error) {
@@ -282,19 +269,14 @@ func NewCapability() *Capability {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points/{extId}/$actions/discover-cluster Post operation
 */
 type ClusterInfoApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfClusterInfoApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfClusterInfoApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ClusterInfoApiResponse) MarshalJSON() ([]byte, error) {
@@ -410,41 +392,32 @@ func (p *ClusterInfoApiResponse) SetData(v interface{}) error {
 In many scenarios, it is necessary to capture the state of an application as a combined snapshot of the internal states of a related set of entities at a specific point in time. A consistency group is a collection of these entities, where their combined snapshot reflects the state of an application at that particular point in time.
 */
 type ConsistencyGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the cluster to which the entities in the consistency group are associated.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
-
+	*/Links []import4.ApiLink `json:"links,omitempty"`
+	// (Required)
 	Members []ConsistencyGroupMember `json:"members"`
 	/*
-	  Name of the consistency group.
-	*/
-	Name *string `json:"name"`
+	  Name of the consistency group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  The external identifier of the user who created this consistency group. This is a read-only field that is inserted into the consistency group entity at the time of the consistency group creation.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  The external identifier of the protection policy that protects the consistency group.
-	*/
-	ProtectionPolicyExtId *string `json:"protectionPolicyExtId,omitempty"`
+	*/ProtectionPolicyExtId *string `json:"protectionPolicyExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ConsistencyGroup) MarshalJSON() ([]byte, error) {
@@ -568,16 +541,13 @@ func NewConsistencyGroup() *ConsistencyGroup {
 External identifier of the members (VM or volume group) of the consistency group object.
 */
 type ConsistencyGroupMember struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the members (VM or volume group) of the consistency group object.
-	*/
-	EntityExtId *string `json:"entityExtId"`
-
+	  External identifier of the members (VM or volume group) of the consistency group object. (Required)
+	*/EntityExtId *string `json:"entityExtId"`
+	// (Required)
 	EntityType *ConsistencyGroupMemberType `json:"entityType"`
 }
 
@@ -757,19 +727,15 @@ func (e ConsistencyGroupMemberType) Ref() *ConsistencyGroupMemberType {
 Specification for the migration action on the consistency group.
 */
 type ConsistencyGroupMigrationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Reference to the cluster in the target availability zone where the entities need to be migrated.
-	*/
-	TargetClusterExtId *string `json:"targetClusterExtId,omitempty"`
+	*/TargetClusterExtId *string `json:"targetClusterExtId,omitempty"`
 	/*
 	  Reference to the target availability zone where the entities need to be migrated.
-	*/
-	TargetPcExtId *string `json:"targetPcExtId,omitempty"`
+	*/TargetPcExtId *string `json:"targetPcExtId,omitempty"`
 }
 
 func (p *ConsistencyGroupMigrationSpec) MarshalJSON() ([]byte, error) {
@@ -857,41 +823,32 @@ func NewConsistencyGroupMigrationSpec() *ConsistencyGroupMigrationSpec {
 }
 
 type ConsistencyGroupProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the cluster to which the entities in the consistency group are associated.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
-
+	*/Links []import4.ApiLink `json:"links,omitempty"`
+	// (Required)
 	Members []ConsistencyGroupMember `json:"members"`
 	/*
-	  Name of the consistency group.
-	*/
-	Name *string `json:"name"`
+	  Name of the consistency group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  The external identifier of the user who created this consistency group. This is a read-only field that is inserted into the consistency group entity at the time of the consistency group creation.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  The external identifier of the protection policy that protects the consistency group.
-	*/
-	ProtectionPolicyExtId *string `json:"protectionPolicyExtId,omitempty"`
+	*/ProtectionPolicyExtId *string `json:"protectionPolicyExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ConsistencyGroupProjection) MarshalJSON() ([]byte, error) {
@@ -1015,19 +972,14 @@ func NewConsistencyGroupProjection() *ConsistencyGroupProjection {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points Post operation
 */
 type CreateRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *CreateRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -1143,19 +1095,15 @@ func (p *CreateRecoveryPointApiResponse) SetData(v interface{}) error {
 Defines a time window using start and end timestamps, which is used to filter recovery points for deletion. The timestamps are in UTC and in ISO 8601 format.
 */
 type CreationTimeRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Start of the time range. Recovery points created after this time are considered.
-	*/
-	FirstCreationTime *time.Time `json:"firstCreationTime,omitempty"`
+	*/FirstCreationTime *time.Time `json:"firstCreationTime,omitempty"`
 	/*
 	  End of the time range. Recovery points created before this time are considered.
-	*/
-	LastCreationTime *time.Time `json:"lastCreationTime,omitempty"`
+	*/LastCreationTime *time.Time `json:"lastCreationTime,omitempty"`
 }
 
 func (p *CreationTimeRange) MarshalJSON() ([]byte, error) {
@@ -1325,31 +1273,24 @@ func (e DataProtectionCapabilityName) Ref() *DataProtectionCapabilityName {
 Describes data protection cluster capabilities.
 */
 type DataProtectionClusterCapability struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A dictionary with a key as a capability name and a value as a boolean, true if supported by the cluster, false if not.  For example, the dictionary will look like { "SUPPORTS_NEAR_SYNC": true }.
-	*/
-	Capabilities []Capability `json:"capabilities,omitempty"`
+	*/Capabilities []Capability `json:"capabilities,omitempty"`
 	/*
 	  Cluster UUID whose capabilities are retrieved.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DataProtectionClusterCapability) MarshalJSON() ([]byte, error) {
@@ -1449,31 +1390,24 @@ func NewDataProtectionClusterCapability() *DataProtectionClusterCapability {
 }
 
 type DataProtectionClusterCapabilityProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A dictionary with a key as a capability name and a value as a boolean, true if supported by the cluster, false if not.  For example, the dictionary will look like { "SUPPORTS_NEAR_SYNC": true }.
-	*/
-	Capabilities []Capability `json:"capabilities,omitempty"`
+	*/Capabilities []Capability `json:"capabilities,omitempty"`
 	/*
 	  Cluster UUID whose capabilities are retrieved.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DataProtectionClusterCapabilityProjection) MarshalJSON() ([]byte, error) {
@@ -1576,19 +1510,15 @@ func NewDataProtectionClusterCapabilityProjection() *DataProtectionClusterCapabi
 Details about the data protection site in Prism Central.
 */
 type DataProtectionSiteReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
-	  External identifier of the domain manager.
-	*/
-	DomainManagerExtId *string `json:"domainManagerExtId"`
+	  External identifier of the domain manager. (Required)
+	*/DomainManagerExtId *string `json:"domainManagerExtId"`
 }
 
 func (p *DataProtectionSiteReference) MarshalJSON() ([]byte, error) {
@@ -1686,19 +1616,14 @@ func NewDataProtectionSiteReference() *DataProtectionSiteReference {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-plan-jobs/{extId} Delete operation
 */
 type DeleteRecoveryPlanJobApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRecoveryPlanJobApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRecoveryPlanJobApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRecoveryPlanJobApiResponse) MarshalJSON() ([]byte, error) {
@@ -1814,19 +1739,14 @@ func (p *DeleteRecoveryPlanJobApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points/{extId} Delete operation
 */
 type DeleteRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -1942,25 +1862,19 @@ func (p *DeleteRecoveryPointApiResponse) SetData(v interface{}) error {
 This contains the external identifier of the source entity and recovered entity information, such as entity name and the recovered entity external identifier.
 */
 type EntityRecoveryResult struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EntityType *import6.EntityType `json:"entityType,omitempty"`
+	EntityType     *import6.EntityType    `json:"entityType,omitempty"`
 	/*
 	  Name of the recovered entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Information about the recovered entity.
-	*/
-	RecoveredEntityExtId *string `json:"recoveredEntityExtId,omitempty"`
+	*/RecoveredEntityExtId *string `json:"recoveredEntityExtId,omitempty"`
 	/*
 	  Source entity reference.
-	*/
-	SourceEntityExtId *string `json:"sourceEntityExtId,omitempty"`
+	*/SourceEntityExtId *string `json:"sourceEntityExtId,omitempty"`
 }
 
 func (p *EntityRecoveryResult) MarshalJSON() ([]byte, error) {
@@ -2059,19 +1973,15 @@ func NewEntityRecoveryResult() *EntityRecoveryResult {
 External reference of an entity.
 */
 type EntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the entity.
-	*/
-	ExtId *string `json:"extId"`
+	  External identifier of the entity. (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  Name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *EntityReference) MarshalJSON() ([]byte, error) {
@@ -2268,35 +2178,26 @@ func (e ErrorGroup) Ref() *ErrorGroup {
 Provides the code, status, severity and summary of the error raised by an API call.
 */
 type ErrorMessage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Error code for API request failure.
-	*/
-	ErrorCode *string `json:"errorCode,omitempty"`
-
-	ErrorGroup *ErrorGroup `json:"errorGroup,omitempty"`
+	*/ErrorCode *string     `json:"errorCode,omitempty"`
+	ErrorGroup  *ErrorGroup `json:"errorGroup,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Summary of the error.
-	*/
-	Message *string `json:"message,omitempty"`
-
-	Severity *Severity `json:"severity,omitempty"`
+	*/Message *string   `json:"message,omitempty"`
+	Severity  *Severity `json:"severity,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ErrorMessage) MarshalJSON() ([]byte, error) {
@@ -2407,15 +2308,12 @@ func NewErrorMessage() *ErrorMessage {
 Protected resource/recovery point restore that overrides the ESXi VM configuration. The specified properties are overridden for the restored VM.
 */
 type EsxiVmOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The name of the restored VM
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *EsxiVmOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -2502,21 +2400,16 @@ func NewEsxiVmOverrideSpec() *EsxiVmOverrideSpec {
 Entity reference model for execution step affected entities.
 */
 type ExecutionStepEntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EntityType *ExecutionStepEntityType `json:"entityType,omitempty"`
+	ObjectType_    *string                  `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}   `json:"$unknownFields,omitempty"`
+	EntityType     *ExecutionStepEntityType `json:"entityType,omitempty"`
 	/*
 	  External identifier of the entity.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *ExecutionStepEntityReference) MarshalJSON() ([]byte, error) {
@@ -2730,19 +2623,15 @@ func (e ExecutionStepEntityType) Ref() *ExecutionStepEntityType {
 Resulted output for an execution of a step.
 */
 type ExecutionStepResult struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
+	 */ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
 	/*
-	  Resulted output for an execution of a step.
-	*/
-	Result *OneOfExecutionStepResultResult `json:"result"`
+	  Resulted output for an execution of a step. (Required)
+	*/Result *OneOfExecutionStepResultResult `json:"result"`
 }
 
 func (p *ExecutionStepResult) MarshalJSON() ([]byte, error) {
@@ -2861,15 +2750,12 @@ func (p *ExecutionStepResult) SetResult(v interface{}) error {
 Specification to set the expiration time of the recovery point.
 */
 type ExpirationTimeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The UTC date and time in ISO-8601 format when the current recovery point expires . If not specified, the recovery point never expires.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime"`
+	  The UTC date and time in ISO-8601 format when the current recovery point expires . If not specified, the recovery point never expires. (Required)
+	*/ExpirationTime *time.Time `json:"expirationTime"`
 }
 
 func (p *ExpirationTimeSpec) MarshalJSON() ([]byte, error) {
@@ -2963,23 +2849,17 @@ func NewExpirationTimeSpec() *ExpirationTimeSpec {
 Failover direction from the source disaster recovery location to the target disaster recovery location.
 */
 type FailoverDirection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	SourceCluster *EntityReference `json:"sourceCluster,omitempty"`
+	SourceCluster  *EntityReference       `json:"sourceCluster,omitempty"`
 	/*
-	  External identifier of the source domain manager.
-	*/
-	SourceDomainManagerExtId *string `json:"sourceDomainManagerExtId"`
-
-	TargetCluster *EntityReference `json:"targetCluster,omitempty"`
+	  External identifier of the source domain manager. (Required)
+	*/SourceDomainManagerExtId *string          `json:"sourceDomainManagerExtId"`
+	TargetCluster              *EntityReference `json:"targetCluster,omitempty"`
 	/*
-	  External identifier of the target domain manager.
-	*/
-	TargetDomainManagerExtId *string `json:"targetDomainManagerExtId"`
+	  External identifier of the target domain manager. (Required)
+	*/TargetDomainManagerExtId *string `json:"targetDomainManagerExtId"`
 }
 
 func (p *FailoverDirection) MarshalJSON() ([]byte, error) {
@@ -3087,21 +2967,16 @@ func NewFailoverDirection() *FailoverDirection {
 Specification for force deleting recovery points across specified clusters within a given time range.
 */
 type ForceDeleteAllRecoveryPointsSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of cluster external IDs where recovery points should be force deleted.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
 	  If set to true, the latest recovery point on each recovery location is skipped from deletion.
-	*/
-	ShouldSkipLatestRecoveryPoint *bool `json:"shouldSkipLatestRecoveryPoint,omitempty"`
-
-	TimeRange *CreationTimeRange `json:"timeRange,omitempty"`
+	*/ShouldSkipLatestRecoveryPoint *bool              `json:"shouldSkipLatestRecoveryPoint,omitempty"`
+	TimeRange                       *CreationTimeRange `json:"timeRange,omitempty"`
 }
 
 func (p *ForceDeleteAllRecoveryPointsSpec) MarshalJSON() ([]byte, error) {
@@ -3199,19 +3074,14 @@ func NewForceDeleteAllRecoveryPointsSpec() *ForceDeleteAllRecoveryPointsSpec {
 REST response for all response codes in API path /dataprotection/v4.4/config/protected-resources/{extId} Get operation
 */
 type GetProtectedResourceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetProtectedResourceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetProtectedResourceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetProtectedResourceApiResponse) MarshalJSON() ([]byte, error) {
@@ -3327,19 +3197,14 @@ func (p *GetProtectedResourceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-plan-jobs/{extId} Get operation
 */
 type GetRecoveryPlanJobApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRecoveryPlanJobApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRecoveryPlanJobApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetRecoveryPlanJobApiResponse) MarshalJSON() ([]byte, error) {
@@ -3455,19 +3320,14 @@ func (p *GetRecoveryPlanJobApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points/{extId} Get operation
 */
 type GetRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -3583,19 +3443,14 @@ func (p *GetRecoveryPointApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-point-stores/{extId} Get operation
 */
 type GetRecoveryPointStoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRecoveryPointStoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRecoveryPointStoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetRecoveryPointStoreApiResponse) MarshalJSON() ([]byte, error) {
@@ -3711,19 +3566,14 @@ func (p *GetRecoveryPointStoreApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points/{recoveryPointExtId}/vm-recovery-points/{extId} Get operation
 */
 type GetVmRecoveryPointApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVmRecoveryPointApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVmRecoveryPointApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetVmRecoveryPointApiResponse) MarshalJSON() ([]byte, error) {
@@ -3839,29 +3689,22 @@ func (p *GetVmRecoveryPointApiResponse) SetData(v interface{}) error {
 Information about the Witness host site.
 */
 type HostReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId  *string   `json:"extId,omitempty"`
 	HostType *HostType `json:"hostType,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the Witness host site.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *HostReference) MarshalJSON() ([]byte, error) {
@@ -4118,19 +3961,14 @@ func (e HypervisorType) Ref() *HypervisorType {
 REST response for all response codes in API path /dataprotection/v4.4/config/cluster-capabilities Get operation
 */
 type ListDPClusterCapabilitiesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDPClusterCapabilitiesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDPClusterCapabilitiesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ListDPClusterCapabilitiesApiResponse) MarshalJSON() ([]byte, error) {
@@ -4246,19 +4084,14 @@ func (p *ListDPClusterCapabilitiesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-plan-jobs/{recoveryPlanJobExtId}/execution-steps Get operation
 */
 type ListRecoveryPlanJobExecutionStepsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRecoveryPlanJobExecutionStepsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRecoveryPlanJobExecutionStepsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *ListRecoveryPlanJobExecutionStepsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4374,19 +4207,14 @@ func (p *ListRecoveryPlanJobExecutionStepsApiResponse) SetData(v interface{}) er
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-plan-jobs/{recoveryPlanJobExtId}/validation-errors Get operation
 */
 type ListRecoveryPlanJobValidationErrorsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRecoveryPlanJobValidationErrorsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRecoveryPlanJobValidationErrorsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                             `json:"metadata,omitempty"`
 }
 
 func (p *ListRecoveryPlanJobValidationErrorsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4502,19 +4330,14 @@ func (p *ListRecoveryPlanJobValidationErrorsApiResponse) SetData(v interface{}) 
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-plan-jobs Get operation
 */
 type ListRecoveryPlanJobsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRecoveryPlanJobsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRecoveryPlanJobsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListRecoveryPlanJobsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4630,19 +4453,14 @@ func (p *ListRecoveryPlanJobsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-point-stores Get operation
 */
 type ListRecoveryPointStoresApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRecoveryPointStoresApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRecoveryPointStoresApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListRecoveryPointStoresApiResponse) MarshalJSON() ([]byte, error) {
@@ -4758,19 +4576,14 @@ func (p *ListRecoveryPointStoresApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points Get operation
 */
 type ListRecoveryPointsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRecoveryPointsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRecoveryPointsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ListRecoveryPointsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4886,15 +4699,12 @@ func (p *ListRecoveryPointsApiResponse) SetData(v interface{}) error {
 Location reference where the specified recovery point is present.
 */
 type LocationReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the cluster where the recovery point is present.
-	*/
-	LocationExtId *string `json:"locationExtId,omitempty"`
+	*/LocationExtId *string `json:"locationExtId,omitempty"`
 }
 
 func (p *LocationReference) MarshalJSON() ([]byte, error) {
@@ -5172,23 +4982,17 @@ func (e OperationType) Ref() *OperationType {
 Summary of the phase in the recovery plan job. This is a generic model to represent the summary in the recovery plan job execution.
 */
 type PhaseSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The completed percentage of this phase in the recovery plan job.
-	*/
-	PercentageComplete *int `json:"percentageComplete,omitempty"`
-
-	PhaseType *RecoveryPlanJobPhaseType `json:"phaseType,omitempty"`
+	*/PercentageComplete *int                      `json:"percentageComplete,omitempty"`
+	PhaseType            *RecoveryPlanJobPhaseType `json:"phaseType,omitempty"`
 	/*
 	  List of stages in the phase.
-	*/
-	Stages []StageSummary `json:"stages,omitempty"`
-
-	Status *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
+	*/Stages []StageSummary                  `json:"stages,omitempty"`
+	Status   *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
 }
 
 func (p *PhaseSummary) MarshalJSON() ([]byte, error) {
@@ -5287,15 +5091,12 @@ func NewPhaseSummary() *PhaseSummary {
 Defines the overall set of behaviors that should be applied after a failover.
 */
 type PostFailoverBehaviourSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Defines whether to pause protection of the recovered workloads after a failover.
-	*/
-	ShouldPauseProtection *bool `json:"shouldPauseProtection,omitempty"`
+	*/ShouldPauseProtection *bool `json:"shouldPauseProtection,omitempty"`
 }
 
 func (p *PostFailoverBehaviourSpec) MarshalJSON() ([]byte, error) {
@@ -5464,45 +5265,33 @@ func (e ProtectedEntityType) Ref() *ProtectedEntityType {
 Once a VM or volume group is associated with some protection policy, the schedules in the protection policy kick in to achieve the specified recovery point objective. A protected resource represents the data protection view of such a VM or volume group. It contains information such as the restorable time ranges on the local Prism Central and the state of replication to the targets specified in all the applied protection policies.
 */
 type ProtectedResource struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Category key-value pairs associated with the protected resource at the time of protection. The category key and value are separated by '/'. For example, a category with key 'dept' and value 'hr' is represented as 'dept/hr'.
-	*/
-	CategoryFqNames []string `json:"categoryFqNames,omitempty"`
+	*/CategoryFqNames []string `json:"categoryFqNames,omitempty"`
 	/*
 	  External identifier of the Consistency group which the protected resource is part of.
-	*/
-	ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
+	*/ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
 	/*
 	  The external identifier of the VM or the volume group associated with the protected resource.
-	*/
-	EntityExtId *string `json:"entityExtId,omitempty"`
-
-	EntityType *ProtectedEntityType `json:"entityType,omitempty"`
+	*/EntityExtId *string              `json:"entityExtId,omitempty"`
+	EntityType    *ProtectedEntityType `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
-
+	*/Links           []import4.ApiLink  `json:"links,omitempty"`
 	ReplicationStates []ReplicationState `json:"replicationStates,omitempty"`
 	/*
 	  The data protection details of the protected resource that are relevant to any of the sites in the local Prism Central, like the time ranges available for recovery.
-	*/
-	SiteProtectionInfo []SiteProtectionInfo `json:"siteProtectionInfo,omitempty"`
-
-	SourceSiteReference *DataProtectionSiteReference `json:"sourceSiteReference,omitempty"`
+	*/SiteProtectionInfo []SiteProtectionInfo         `json:"siteProtectionInfo,omitempty"`
+	SourceSiteReference  *DataProtectionSiteReference `json:"sourceSiteReference,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ProtectedResource) MarshalJSON() ([]byte, error) {
@@ -5625,19 +5414,14 @@ func NewProtectedResource() *ProtectedResource {
 REST response for all response codes in API path /dataprotection/v4.4/config/protected-resources/{extId}/$actions/promote Post operation
 */
 type ProtectedResourcePromoteApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfProtectedResourcePromoteApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfProtectedResourcePromoteApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ProtectedResourcePromoteApiResponse) MarshalJSON() ([]byte, error) {
@@ -5836,19 +5620,14 @@ func (e ProtectedResourceReplicationStatus) Ref() *ProtectedResourceReplicationS
 REST response for all response codes in API path /dataprotection/v4.4/config/protected-resources/{extId}/$actions/restore Post operation
 */
 type ProtectedResourceRestoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfProtectedResourceRestoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfProtectedResourceRestoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ProtectedResourceRestoreApiResponse) MarshalJSON() ([]byte, error) {
@@ -5964,19 +5743,15 @@ func (p *ProtectedResourceRestoreApiResponse) SetData(v interface{}) error {
 Restore action specifications for a minutely scheduled protected resource.
 */
 type ProtectedResourceRestoreSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier of the cluster on which the entity has valid restorable time ranges. The restored entity is created on the same cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  The external identifier of the cluster on which the entity has valid restorable time ranges. The restored entity is created on the same cluster. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
 	  UTC date and time in ISO 8601 format representing the time from when the state of the entity should be restored. This must be a valid time within the restorable time ranges for the protected resource.
-	*/
-	RestoreTime *time.Time `json:"restoreTime,omitempty"`
+	*/RestoreTime *time.Time `json:"restoreTime,omitempty"`
 }
 
 func (p *ProtectedResourceRestoreSpec) MarshalJSON() ([]byte, error) {
@@ -6074,35 +5849,28 @@ func NewProtectedResourceRestoreSpec() *ProtectedResourceRestoreSpec {
 Reference to an object store used by Prism Central to persist disaster recovery configurations such as recovery plan, category, network configuration etc.
 */
 type RecoveryConfigStore struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Bucket *import6.ObjectStoreBucket `json:"bucket"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the recovery config store.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the recovery config store. (Required)
+	*/Name *string `json:"name"`
+	// (Required)
 	OperationMode *RecoveryConfigStoreOperationMode `json:"operationMode"`
 	/*
 	  External identifier of the owner of the recovery config store.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecoveryConfigStore) MarshalJSON() ([]byte, error) {
@@ -6224,32 +5992,25 @@ func NewRecoveryConfigStore() *RecoveryConfigStore {
 An entity stored in recovery config store.
 */
 type RecoveryConfigStoreItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Timestamp when the item was last updated in recovery config store.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the item in recovery config store.
-	*/
-	Name *string `json:"name"`
+	  Name of the item in recovery config store. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *RecoveryConfigStoreItemType `json:"type"`
 }
 
@@ -6528,15 +6289,12 @@ func (e RecoveryConfigStoreOperationMode) Ref() *RecoveryConfigStoreOperationMod
 The restorable time range details used to recover the protected resource.
 */
 type RecoveryInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of restorable time ranges.
-	*/
-	RestorableTimeRanges []RestorableTimeRange `json:"restorableTimeRanges,omitempty"`
+	*/RestorableTimeRanges []RestorableTimeRange `json:"restorableTimeRanges,omitempty"`
 }
 
 func (p *RecoveryInfo) MarshalJSON() ([]byte, error) {
@@ -6710,86 +6468,63 @@ func (e RecoveryPlanActionType) Ref() *RecoveryPlanActionType {
 A recovery plan job specification describing the recovery plan to be executed, failover directions and type of failover.
 */
 type RecoveryPlanJob struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ActionType *RecoveryPlanActionType `json:"actionType,omitempty"`
+	ObjectType_    *string                 `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}  `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}  `json:"$unknownFields,omitempty"`
+	ActionType     *RecoveryPlanActionType `json:"actionType,omitempty"`
 	/*
 	  Recovery plan job completion time in ISO-8601 format.
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
+	*/EndTime *time.Time `json:"endTime,omitempty"`
 	/*
 	  Summary of all the phases involved in the recovery plan job execution:<br> - Pre-processing: Actions carried out prior to the recovery of entities, such as creating a network or synchronizing recovery points as part of a `PLANNED_FAILOVER` operation.<br> - Entity recovery: Steps performed for the recovery of the entities for the recovery plan job.<br> - Post-processing: Actions taken after the recovery of entities, such as creating a Consistency group or auditing the recovery plan job information.
-	*/
-	ExecutionPhases []PhaseSummary `json:"executionPhases,omitempty"`
+	*/ExecutionPhases []PhaseSummary `json:"executionPhases,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager.
-	*/
-	FailoverDirections []FailoverDirection `json:"failoverDirections,omitempty"`
+	*/FailoverDirections []FailoverDirection `json:"failoverDirections,omitempty"`
 	/*
 	  Indicates whether the recovery plan job was initiated by the witness or not.
-	*/
-	IsInitiatedByWitness *bool `json:"isInitiatedByWitness,omitempty"`
+	*/IsInitiatedByWitness *bool `json:"isInitiatedByWitness,omitempty"`
 	/*
 	  Indicates whether to enable Instant Restore. This feature allows a workload, such as a virtual machine (VM), to be quickly restored and powered on directly from an external backup repository on a Nutanix AOS cluster, without waiting for a full data transfer.
-	*/
-	IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
+	*/IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
 	/*
 	  Indicates whether to perform a live migration of virtual machines (VMs) during a `PLANNED_FAILOVER` operation. When not specified or specified as false, the migration is performed for all virtual machines (VMs) in offline mode. When specified as true, the migration is performed for all virtual machines (VMs) in a running state.
-	*/
-	IsLiveMigrateVMs *bool `json:"isLiveMigrateVMs,omitempty"`
+	*/IsLiveMigrateVMs *bool `json:"isLiveMigrateVMs,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the Recovery Plan Job.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Number of virtual machines (VMs) recoverable during the recovery plan job execution.
-	*/
-	NumRecoverableVMs *int `json:"numRecoverableVMs,omitempty"`
+	*/NumRecoverableVMs *int `json:"numRecoverableVMs,omitempty"`
 	/*
 	  Number of volume groups (VGs) recoverable during the recovery plan job execution.
-	*/
-	NumRecoverableVolumeGroups *int `json:"numRecoverableVolumeGroups,omitempty"`
+	*/NumRecoverableVolumeGroups *int `json:"numRecoverableVolumeGroups,omitempty"`
 	/*
 	  External identifier of the owner of the recovery plan job.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Percentage complete for the recovery plan job.
-	*/
-	PercentageComplete *int `json:"percentageComplete,omitempty"`
-
+	*/PercentageComplete  *int                       `json:"percentageComplete,omitempty"`
 	PostFailoverBehaviour *PostFailoverBehaviourSpec `json:"postFailoverBehaviour,omitempty"`
 	/*
 	  The external identifier of the recovery plan.
-	*/
-	RecoveryPlanExtId *string `json:"recoveryPlanExtId,omitempty"`
+	*/RecoveryPlanExtId *string `json:"recoveryPlanExtId,omitempty"`
 	/*
 	  Point in time from which to restore the entities during an `UNPLANNED_FAILOVER` operation. Only ISO-8601 formatted timestamps are supported. For example, `2023-01-02T03:04:05Z`.<br> When specified, virtual machines (VMs) and volume groups are restored from the latest recovery points created on or before the specified timestamp. If not specified, virtual machines (VMs) and volume groups are restored from the latest recovery points created on or before the start of the Recovery plan job.
-	*/
-	RecoveryReferenceTime *time.Time `json:"recoveryReferenceTime,omitempty"`
+	*/RecoveryReferenceTime *time.Time `json:"recoveryReferenceTime,omitempty"`
 	/*
 	  Recovery plan job start time in ISO-8601 format.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
-
-	Status *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
+	*/StartTime *time.Time                      `json:"startTime,omitempty"`
+	Status      *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId       *string  `json:"tenantId,omitempty"`
 	ValidationStatus *Summary `json:"validationStatus,omitempty"`
 }
 
@@ -6954,17 +6689,12 @@ func NewRecoveryPlanJob() *RecoveryPlanJob {
 }
 
 type RecoveryPlanJobAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfRecoveryPlanJobAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                              `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}               `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}               `json:"$unknownFields,omitempty"`
+	Label                    *string                              `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                              `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfRecoveryPlanJobAggregateResult `json:"result,omitempty"`
 }
 
 func (p *RecoveryPlanJobAggregate) MarshalJSON() ([]byte, error) {
@@ -7175,59 +6905,43 @@ func (e RecoveryPlanJobExecutionStatus) Ref() *RecoveryPlanJobExecutionStatus {
 A step executes an action. Each step has its external identifier and the status of the action it is/was performing.
 */
 type RecoveryPlanJobExecutionStep struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of affected entities.
-	*/
-	AffectedEntities []ExecutionStepEntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []ExecutionStepEntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  Time in ISO-8601 format when the current step ended.
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
-
+	*/EndTime    *time.Time          `json:"endTime,omitempty"`
 	ErrorMessage *import3.AppMessage `json:"errorMessage,omitempty"`
 	/*
 	  Result for an execution step.
-	*/
-	ExecutionStepResults []ExecutionStepResult `json:"executionStepResults,omitempty"`
+	*/ExecutionStepResults []ExecutionStepResult `json:"executionStepResults,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
-
-	OperationType *OperationType `json:"operationType,omitempty"`
+	*/Links       []import4.ApiLink `json:"links,omitempty"`
+	OperationType *OperationType    `json:"operationType,omitempty"`
 	/*
 	  The completed percentage for a step in the recovery plan job.
-	*/
-	PercentageComplete *int `json:"percentageComplete,omitempty"`
-
-	Phase *RecoveryPlanJobPhaseType `json:"phase,omitempty"`
+	*/PercentageComplete *int                      `json:"percentageComplete,omitempty"`
+	Phase                *RecoveryPlanJobPhaseType `json:"phase,omitempty"`
 	/*
 	  External identifier of a recovery plan stage.
-	*/
-	StageExtId *string `json:"stageExtId,omitempty"`
+	*/StageExtId *string `json:"stageExtId,omitempty"`
 	/*
 	  Time in ISO-8601 format when the current step started.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
-
-	Status *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
+	*/StartTime *time.Time                      `json:"startTime,omitempty"`
+	Status      *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
 	/*
 	  User readable message for the action being performed for the current step.
-	*/
-	StepDescription *string `json:"stepDescription,omitempty"`
+	*/StepDescription *string `json:"stepDescription,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecoveryPlanJobExecutionStep) MarshalJSON() ([]byte, error) {
@@ -7363,59 +7077,43 @@ func NewRecoveryPlanJobExecutionStep() *RecoveryPlanJobExecutionStep {
 }
 
 type RecoveryPlanJobExecutionStepProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of affected entities.
-	*/
-	AffectedEntities []ExecutionStepEntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []ExecutionStepEntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  Time in ISO-8601 format when the current step ended.
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
-
+	*/EndTime    *time.Time          `json:"endTime,omitempty"`
 	ErrorMessage *import3.AppMessage `json:"errorMessage,omitempty"`
 	/*
 	  Result for an execution step.
-	*/
-	ExecutionStepResults []ExecutionStepResult `json:"executionStepResults,omitempty"`
+	*/ExecutionStepResults []ExecutionStepResult `json:"executionStepResults,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
-
-	OperationType *OperationType `json:"operationType,omitempty"`
+	*/Links       []import4.ApiLink `json:"links,omitempty"`
+	OperationType *OperationType    `json:"operationType,omitempty"`
 	/*
 	  The completed percentage for a step in the recovery plan job.
-	*/
-	PercentageComplete *int `json:"percentageComplete,omitempty"`
-
-	Phase *RecoveryPlanJobPhaseType `json:"phase,omitempty"`
+	*/PercentageComplete *int                      `json:"percentageComplete,omitempty"`
+	Phase                *RecoveryPlanJobPhaseType `json:"phase,omitempty"`
 	/*
 	  External identifier of a recovery plan stage.
-	*/
-	StageExtId *string `json:"stageExtId,omitempty"`
+	*/StageExtId *string `json:"stageExtId,omitempty"`
 	/*
 	  Time in ISO-8601 format when the current step started.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
-
-	Status *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
+	*/StartTime *time.Time                      `json:"startTime,omitempty"`
+	Status      *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
 	/*
 	  User readable message for the action being performed for the current step.
-	*/
-	StepDescription *string `json:"stepDescription,omitempty"`
+	*/StepDescription *string `json:"stepDescription,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecoveryPlanJobExecutionStepProjection) MarshalJSON() ([]byte, error) {
@@ -7551,23 +7249,15 @@ func NewRecoveryPlanJobExecutionStepProjection() *RecoveryPlanJobExecutionStepPr
 }
 
 type RecoveryPlanJobGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []RecoveryPlanJobAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRecoveryPlanJobGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfRecoveryPlanJobGroupGroup `json:"group,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                         `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}          `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}          `json:"$unknownFields,omitempty"`
+	Aggregates              []RecoveryPlanJobAggregate      `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfRecoveryPlanJobGroupData  `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                         `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfRecoveryPlanJobGroupGroup `json:"group,omitempty"`
+	Metadata                *import4.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *RecoveryPlanJobGroup) MarshalJSON() ([]byte, error) {
@@ -7775,86 +7465,63 @@ func (e RecoveryPlanJobPhaseType) Ref() *RecoveryPlanJobPhaseType {
 }
 
 type RecoveryPlanJobProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ActionType *RecoveryPlanActionType `json:"actionType,omitempty"`
+	ObjectType_    *string                 `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}  `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}  `json:"$unknownFields,omitempty"`
+	ActionType     *RecoveryPlanActionType `json:"actionType,omitempty"`
 	/*
 	  Recovery plan job completion time in ISO-8601 format.
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
+	*/EndTime *time.Time `json:"endTime,omitempty"`
 	/*
 	  Summary of all the phases involved in the recovery plan job execution:<br> - Pre-processing: Actions carried out prior to the recovery of entities, such as creating a network or synchronizing recovery points as part of a `PLANNED_FAILOVER` operation.<br> - Entity recovery: Steps performed for the recovery of the entities for the recovery plan job.<br> - Post-processing: Actions taken after the recovery of entities, such as creating a Consistency group or auditing the recovery plan job information.
-	*/
-	ExecutionPhases []PhaseSummary `json:"executionPhases,omitempty"`
+	*/ExecutionPhases []PhaseSummary `json:"executionPhases,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager.
-	*/
-	FailoverDirections []FailoverDirection `json:"failoverDirections,omitempty"`
+	*/FailoverDirections []FailoverDirection `json:"failoverDirections,omitempty"`
 	/*
 	  Indicates whether the recovery plan job was initiated by the witness or not.
-	*/
-	IsInitiatedByWitness *bool `json:"isInitiatedByWitness,omitempty"`
+	*/IsInitiatedByWitness *bool `json:"isInitiatedByWitness,omitempty"`
 	/*
 	  Indicates whether to enable Instant Restore. This feature allows a workload, such as a virtual machine (VM), to be quickly restored and powered on directly from an external backup repository on a Nutanix AOS cluster, without waiting for a full data transfer.
-	*/
-	IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
+	*/IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
 	/*
 	  Indicates whether to perform a live migration of virtual machines (VMs) during a `PLANNED_FAILOVER` operation. When not specified or specified as false, the migration is performed for all virtual machines (VMs) in offline mode. When specified as true, the migration is performed for all virtual machines (VMs) in a running state.
-	*/
-	IsLiveMigrateVMs *bool `json:"isLiveMigrateVMs,omitempty"`
+	*/IsLiveMigrateVMs *bool `json:"isLiveMigrateVMs,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the Recovery Plan Job.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Number of virtual machines (VMs) recoverable during the recovery plan job execution.
-	*/
-	NumRecoverableVMs *int `json:"numRecoverableVMs,omitempty"`
+	*/NumRecoverableVMs *int `json:"numRecoverableVMs,omitempty"`
 	/*
 	  Number of volume groups (VGs) recoverable during the recovery plan job execution.
-	*/
-	NumRecoverableVolumeGroups *int `json:"numRecoverableVolumeGroups,omitempty"`
+	*/NumRecoverableVolumeGroups *int `json:"numRecoverableVolumeGroups,omitempty"`
 	/*
 	  External identifier of the owner of the recovery plan job.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Percentage complete for the recovery plan job.
-	*/
-	PercentageComplete *int `json:"percentageComplete,omitempty"`
-
+	*/PercentageComplete  *int                       `json:"percentageComplete,omitempty"`
 	PostFailoverBehaviour *PostFailoverBehaviourSpec `json:"postFailoverBehaviour,omitempty"`
 	/*
 	  The external identifier of the recovery plan.
-	*/
-	RecoveryPlanExtId *string `json:"recoveryPlanExtId,omitempty"`
+	*/RecoveryPlanExtId *string `json:"recoveryPlanExtId,omitempty"`
 	/*
 	  Point in time from which to restore the entities during an `UNPLANNED_FAILOVER` operation. Only ISO-8601 formatted timestamps are supported. For example, `2023-01-02T03:04:05Z`.<br> When specified, virtual machines (VMs) and volume groups are restored from the latest recovery points created on or before the specified timestamp. If not specified, virtual machines (VMs) and volume groups are restored from the latest recovery points created on or before the start of the Recovery plan job.
-	*/
-	RecoveryReferenceTime *time.Time `json:"recoveryReferenceTime,omitempty"`
+	*/RecoveryReferenceTime *time.Time `json:"recoveryReferenceTime,omitempty"`
 	/*
 	  Recovery plan job start time in ISO-8601 format.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
-
-	Status *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
+	*/StartTime *time.Time                      `json:"startTime,omitempty"`
+	Status      *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId       *string  `json:"tenantId,omitempty"`
 	ValidationStatus *Summary `json:"validationStatus,omitempty"`
 }
 
@@ -8019,15 +7686,11 @@ func NewRecoveryPlanJobProjection() *RecoveryPlanJobProjection {
 }
 
 type RecoveryPlanJobTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *RecoveryPlanJobTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -8118,41 +7781,30 @@ func NewRecoveryPlanJobTimeValuePair() *RecoveryPlanJobTimeValuePair {
 Message used to report recovery plan job errors or warnings.
 */
 type RecoveryPlanValidationError struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of affected entities.
-	*/
-	AffectedEntities []import6.EntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []import6.EntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  Error code for API request failure.
-	*/
-	ErrorCode *string `json:"errorCode,omitempty"`
-
-	ErrorGroup *ErrorGroup `json:"errorGroup,omitempty"`
+	*/ErrorCode *string     `json:"errorCode,omitempty"`
+	ErrorGroup  *ErrorGroup `json:"errorGroup,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Summary of the error.
-	*/
-	Message *string `json:"message,omitempty"`
-
+	*/Message         *string            `json:"message,omitempty"`
 	RootCauseAnalysis *RootCauseAnalysis `json:"rootCauseAnalysis,omitempty"`
-
-	Severity *Severity `json:"severity,omitempty"`
+	Severity          *Severity          `json:"severity,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecoveryPlanValidationError) MarshalJSON() ([]byte, error) {
@@ -8268,41 +7920,30 @@ func NewRecoveryPlanValidationError() *RecoveryPlanValidationError {
 }
 
 type RecoveryPlanValidationErrorProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of affected entities.
-	*/
-	AffectedEntities []import6.EntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []import6.EntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  Error code for API request failure.
-	*/
-	ErrorCode *string `json:"errorCode,omitempty"`
-
-	ErrorGroup *ErrorGroup `json:"errorGroup,omitempty"`
+	*/ErrorCode *string     `json:"errorCode,omitempty"`
+	ErrorGroup  *ErrorGroup `json:"errorGroup,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Summary of the error.
-	*/
-	Message *string `json:"message,omitempty"`
-
+	*/Message         *string            `json:"message,omitempty"`
 	RootCauseAnalysis *RootCauseAnalysis `json:"rootCauseAnalysis,omitempty"`
-
-	Severity *Severity `json:"severity,omitempty"`
+	Severity          *Severity          `json:"severity,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecoveryPlanValidationErrorProjection) MarshalJSON() ([]byte, error) {
@@ -8421,73 +8062,54 @@ func NewRecoveryPlanValidationErrorProjection() *RecoveryPlanValidationErrorProj
 Details about the recovery point along with all the captured VM and volume group recovery points.
 */
 type RecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the recovery point is secure. Approvals are necessary for the manual deletion of secure recovery points.
-	*/
-	IsSecure *bool `json:"isSecure,omitempty"`
+	*/IsSecure *bool `json:"isSecure,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  List of location references where the recovery point is presently located.
-	*/
-	LocationReferences []LocationReference `json:"locationReferences,omitempty"`
+	*/LocationReferences []LocationReference `json:"locationReferences,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A read only field inserted into the recovery point at the time of recovery point creation, indicating the external identifier of the user who created this recovery point.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *import2.RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *import2.RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                           `json:"projectExtId,omitempty"`
+	RecoveryPointType *import2.RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *import2.RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
+	*/TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
 	/*
 	  List of VM recovery point that are a part of the specified top-level recovery point. Note that a recovery point can contain a maximum number of 32 entities. These entities can be a combination of VMs and volume groups.
-	*/
-	VmRecoveryPoints []VmRecoveryPoint `json:"vmRecoveryPoints,omitempty"`
+	*/VmRecoveryPoints []VmRecoveryPoint `json:"vmRecoveryPoints,omitempty"`
 	/*
 	  List of volume group recovery point that are a part of the specified top-level recovery point. Note that a recovery point can contain a maximum number of 32 entities. These entities can be a combination of VMs and volume groups.
-	*/
-	VolumeGroupRecoveryPoints []VolumeGroupRecoveryPoint `json:"volumeGroupRecoveryPoints,omitempty"`
+	*/VolumeGroupRecoveryPoints []VolumeGroupRecoveryPoint `json:"volumeGroupRecoveryPoints,omitempty"`
 }
 
 func (p *RecoveryPoint) MarshalJSON() ([]byte, error) {
@@ -8635,73 +8257,54 @@ func NewRecoveryPoint() *RecoveryPoint {
 }
 
 type RecoveryPointProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the recovery point is secure. Approvals are necessary for the manual deletion of secure recovery points.
-	*/
-	IsSecure *bool `json:"isSecure,omitempty"`
+	*/IsSecure *bool `json:"isSecure,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  List of location references where the recovery point is presently located.
-	*/
-	LocationReferences []LocationReference `json:"locationReferences,omitempty"`
+	*/LocationReferences []LocationReference `json:"locationReferences,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A read only field inserted into the recovery point at the time of recovery point creation, indicating the external identifier of the user who created this recovery point.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *import2.RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *import2.RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                           `json:"projectExtId,omitempty"`
+	RecoveryPointType *import2.RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *import2.RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
+	*/TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
 	/*
 	  List of VM recovery point that are a part of the specified top-level recovery point. Note that a recovery point can contain a maximum number of 32 entities. These entities can be a combination of VMs and volume groups.
-	*/
-	VmRecoveryPoints []VmRecoveryPoint `json:"vmRecoveryPoints,omitempty"`
+	*/VmRecoveryPoints []VmRecoveryPoint `json:"vmRecoveryPoints,omitempty"`
 	/*
 	  List of volume group recovery point that are a part of the specified top-level recovery point. Note that a recovery point can contain a maximum number of 32 entities. These entities can be a combination of VMs and volume groups.
-	*/
-	VolumeGroupRecoveryPoints []VolumeGroupRecoveryPoint `json:"volumeGroupRecoveryPoints,omitempty"`
+	*/VolumeGroupRecoveryPoints []VolumeGroupRecoveryPoint `json:"volumeGroupRecoveryPoints,omitempty"`
 }
 
 func (p *RecoveryPointProjection) MarshalJSON() ([]byte, error) {
@@ -8852,19 +8455,14 @@ func NewRecoveryPointProjection() *RecoveryPointProjection {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points/{extId}/$actions/replicate Post operation
 */
 type RecoveryPointReplicateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRecoveryPointReplicateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRecoveryPointReplicateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *RecoveryPointReplicateApiResponse) MarshalJSON() ([]byte, error) {
@@ -8980,19 +8578,15 @@ func (p *RecoveryPointReplicateApiResponse) SetData(v interface{}) error {
 External identifier of the cluster and the Prism Central where the recovery point should be replicated.
 */
 type RecoveryPointReplicationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  External identifier of the Prism Central (also known as Domain Manager).
-	*/
-	PcExtId *string `json:"pcExtId,omitempty"`
+	*/PcExtId *string `json:"pcExtId,omitempty"`
 }
 
 func (p *RecoveryPointReplicationSpec) MarshalJSON() ([]byte, error) {
@@ -9083,27 +8677,21 @@ func NewRecoveryPointReplicationSpec() *RecoveryPointReplicationSpec {
 Specification for the restore action on the top-level recovery point. For a recovery point that contains multiple VM or volume group recovery points, users can selectively trigger restore for any specific set of VM or volume group recovery points. In case no particular selection is made, all VM and volume group recovery points that are a part of the top-level recovery point are restored.
 */
 type RecoveryPointRestorationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Recovery points are restored at the associated location reference by default. However, there is no particular location reference associated with recovery points located on the cloud. In such a case, the client must specify the external identifier of the cluster on which the entity should be restored.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Indicates whether this is an instant restore task.
-	*/
-	IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
+	*/IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
 	/*
 	  List of specifications to restore a specific VM recovery points that are a part of the top-level recovery point. A specific VM recovery point can be selected for restore by specifying its external identifier along with override specification (if any).
-	*/
-	VmRecoveryPointRestoreOverrides []VmRecoveryPointRestoreOverride `json:"vmRecoveryPointRestoreOverrides,omitempty"`
+	*/VmRecoveryPointRestoreOverrides []VmRecoveryPointRestoreOverride `json:"vmRecoveryPointRestoreOverrides,omitempty"`
 	/*
 	  List of specifications to restore a specific volume group recovery points that are a part of the top-level recovery point. A specific volume group recovery point can be selected for restore by specifying its external identifier along with override specification (if any).
-	*/
-	VolumeGroupRecoveryPointRestoreOverrides []VolumeGroupRecoveryPointRestoreOverride `json:"volumeGroupRecoveryPointRestoreOverrides,omitempty"`
+	*/VolumeGroupRecoveryPointRestoreOverrides []VolumeGroupRecoveryPointRestoreOverride `json:"volumeGroupRecoveryPointRestoreOverrides,omitempty"`
 }
 
 func (p *RecoveryPointRestorationSpec) MarshalJSON() ([]byte, error) {
@@ -9205,19 +8793,14 @@ func NewRecoveryPointRestorationSpec() *RecoveryPointRestorationSpec {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points/{extId}/$actions/restore Post operation
 */
 type RecoveryPointRestoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRecoveryPointRestoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRecoveryPointRestoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *RecoveryPointRestoreApiResponse) MarshalJSON() ([]byte, error) {
@@ -9333,41 +8916,31 @@ func (p *RecoveryPointRestoreApiResponse) SetData(v interface{}) error {
 A recovery point store references object storage used to hold recovery points with Multicloud Snapshot Technology (MST). It can use any S3-compatible backend, including Nutanix Objects and hyperscaler offerings such as Amazon S3 and Microsoft Azure Blob Storage.
 */
 type RecoveryPointStore struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Bucket *import6.ObjectStoreBucket `json:"bucket,omitempty"`
+	ObjectType_    *string                    `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}     `json:"$unknownFields,omitempty"`
+	Bucket         *import6.ObjectStoreBucket `json:"bucket,omitempty"`
 	/*
 	  Total logical storage usage in bytes for the recovery point store.
-	*/
-	CurrentLogicalUsageBytes *int64 `json:"currentLogicalUsageBytes,omitempty"`
+	*/CurrentLogicalUsageBytes *int64 `json:"currentLogicalUsageBytes,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the recovery point store is healthy and accessible.
-	*/
-	IsHealthy *bool `json:"isHealthy,omitempty"`
+	*/IsHealthy *bool `json:"isHealthy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the recovery point store.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  External identifier of the owner of the recovery point store.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RecoveryPointStore) MarshalJSON() ([]byte, error) {
@@ -9482,23 +9055,17 @@ func NewRecoveryPointStore() *RecoveryPointStore {
 Replication-related information about the protected resource.
 */
 type ReplicationState struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the Protection policy associated with the protected resource.
-	*/
-	ProtectionPolicyExtId *string `json:"protectionPolicyExtId,omitempty"`
+	*/ProtectionPolicyExtId *string `json:"protectionPolicyExtId,omitempty"`
 	/*
 	  The recovery point objective of the schedule in seconds.
-	*/
-	RecoveryPointObjectiveSeconds *int64 `json:"recoveryPointObjectiveSeconds,omitempty"`
-
-	ReplicationStatus *ProtectedResourceReplicationStatus `json:"replicationStatus,omitempty"`
-
-	TargetSiteReference *DataProtectionSiteReference `json:"targetSiteReference,omitempty"`
+	*/RecoveryPointObjectiveSeconds *int64                              `json:"recoveryPointObjectiveSeconds,omitempty"`
+	ReplicationStatus               *ProtectedResourceReplicationStatus `json:"replicationStatus,omitempty"`
+	TargetSiteReference             *DataProtectionSiteReference        `json:"targetSiteReference,omitempty"`
 }
 
 func (p *ReplicationState) MarshalJSON() ([]byte, error) {
@@ -9597,19 +9164,15 @@ func NewReplicationState() *ReplicationState {
 The start and end time details, both inclusive, represent the range of time during which the entity is restorable.
 */
 type RestorableTimeRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UTC date and time in ISO 8601 format representing the time when the restorable time range for the entity ends.
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
+	*/EndTime *time.Time `json:"endTime,omitempty"`
 	/*
 	  UTC date and time in ISO 8601 format representing the time when the restorable time range for the entity starts.
-	*/
-	StartTime *time.Time `json:"startTime,omitempty"`
+	*/StartTime *time.Time `json:"startTime,omitempty"`
 }
 
 func (p *RestorableTimeRange) MarshalJSON() ([]byte, error) {
@@ -9700,23 +9263,18 @@ func NewRestorableTimeRange() *RestorableTimeRange {
 Possible causes, resolutions, impact and additional details to troubleshoot the error message.
 */
 type RootCauseAnalysis struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cause of the validation errors or warnings.
-	*/
-	Cause *string `json:"cause,omitempty"`
+	*/Cause *string `json:"cause,omitempty"`
 	/*
 	  List of impacts of the errors or warnings raised.
-	*/
-	Impacts []string `json:"impacts,omitempty"`
+	*/Impacts []string `json:"impacts,omitempty"`
 	/*
 	  Steps to resolve the errors or warnings.
-	*/
-	Resolutions []string `json:"resolutions,omitempty"`
+	*/Resolutions []string `json:"resolutions,omitempty"`
 }
 
 func (p *RootCauseAnalysis) MarshalJSON() ([]byte, error) {
@@ -9890,17 +9448,12 @@ func (e Severity) Ref() *Severity {
 The data protection details for the Protected resource that are relevant to the specified local or remote site, like the time ranges available for recovery on the given site.
 */
 type SiteProtectionInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	LocationReference *DataProtectionSiteReference `json:"locationReference,omitempty"`
-
-	RecoveryInfo *RecoveryInfo `json:"recoveryInfo,omitempty"`
-
-	SynchronousReplicationRole *SynchronousReplicationRole `json:"synchronousReplicationRole,omitempty"`
+	ObjectType_                *string                      `json:"$objectType,omitempty"`
+	Reserved_                  map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_             map[string]interface{}       `json:"$unknownFields,omitempty"`
+	LocationReference          *DataProtectionSiteReference `json:"locationReference,omitempty"`
+	RecoveryInfo               *RecoveryInfo                `json:"recoveryInfo,omitempty"`
+	SynchronousReplicationRole *SynchronousReplicationRole  `json:"synchronousReplicationRole,omitempty"`
 }
 
 func (p *SiteProtectionInfo) MarshalJSON() ([]byte, error) {
@@ -9995,19 +9548,15 @@ func NewSiteProtectionInfo() *SiteProtectionInfo {
 Specification corresponding to the cluster reference information along with the related AZ information.
 */
 type SiteReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID corresponding to the Availability Zone where an entity resides or is synced.
-	*/
-	AvailabilityZoneReference *string `json:"availabilityZoneReference,omitempty"`
+	*/AvailabilityZoneReference *string `json:"availabilityZoneReference,omitempty"`
 	/*
 	  The UUID corresponding to the cluster where an entity resides or is synced.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 }
 
 func (p *SiteReference) MarshalJSON() ([]byte, error) {
@@ -10098,21 +9647,16 @@ func NewSiteReference() *SiteReference {
 Recovery stage summary in the recovery plan job execution.
 */
 type StageSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The completed percentage of this phase in the recovery plan job.
-	*/
-	PercentageComplete *int `json:"percentageComplete,omitempty"`
+	*/PercentageComplete *int `json:"percentageComplete,omitempty"`
 	/*
 	  External identifier of a recovery plan stage.
-	*/
-	StageExtId *string `json:"stageExtId,omitempty"`
-
-	Status *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
+	*/StageExtId *string                         `json:"stageExtId,omitempty"`
+	Status       *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
 }
 
 func (p *StageSummary) MarshalJSON() ([]byte, error) {
@@ -10207,17 +9751,13 @@ func NewStageSummary() *StageSummary {
 Recovery plan job summary. This is a generic model to represent the summary in the recovery plan job execution.
 */
 type Summary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The completed percentage of this phase in the recovery plan job.
-	*/
-	PercentageComplete *int `json:"percentageComplete,omitempty"`
-
-	Status *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
+	*/PercentageComplete *int                            `json:"percentageComplete,omitempty"`
+	Status               *RecoveryPlanJobExecutionStatus `json:"status,omitempty"`
 }
 
 func (p *Summary) MarshalJSON() ([]byte, error) {
@@ -10395,19 +9935,14 @@ func (e SynchronousReplicationRole) Ref() *SynchronousReplicationRole {
 REST response for all response codes in API path /dataprotection/v4.4/config/recovery-points/{extId}/$actions/set-expiration-time Post operation
 */
 type UpdateRecoveryPointExpirationTimeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateRecoveryPointExpirationTimeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateRecoveryPointExpirationTimeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *UpdateRecoveryPointExpirationTimeApiResponse) MarshalJSON() ([]byte, error) {
@@ -10606,77 +10141,56 @@ func (e ValidationType) Ref() *ValidationType {
 A model that represents VM recovery point properties.
 */
 type VmRecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ApplicationConsistentPropertiesItemDiscriminator_ *string `json:"$applicationConsistentPropertiesItemDiscriminator,omitempty"`
+	 */ApplicationConsistentPropertiesItemDiscriminator_ *string `json:"$applicationConsistentPropertiesItemDiscriminator,omitempty"`
 	/*
 	  User-defined application-consistent properties for the recovery point.
-	*/
-	ApplicationConsistentProperties *OneOfVmRecoveryPointApplicationConsistentProperties `json:"applicationConsistentProperties,omitempty"`
+	*/ApplicationConsistentProperties *OneOfVmRecoveryPointApplicationConsistentProperties `json:"applicationConsistentProperties,omitempty"`
 	/*
 	  External identifier of the consistency group that the VM was part of at the time of recovery point creation.
-	*/
-	ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
+	*/ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
-
+	*/CreationTime     *time.Time                  `json:"creationTime,omitempty"`
 	DiskRecoveryPoints []import2.DiskRecoveryPoint `json:"diskRecoveryPoints,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId        *string         `json:"extId,omitempty"`
 	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *import2.RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *import2.RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                           `json:"projectExtId,omitempty"`
+	RecoveryPointType *import2.RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *import2.RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
+	*/TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
 	/*
 	  Category key-value pairs associated with the VM at the time of recovery point creation. The category key and value are separated by '/'. For example, a category with key 'dept' and value 'hr' is displayed as 'dept/hr'.
-	*/
-	VmCategories []string `json:"vmCategories,omitempty"`
+	*/VmCategories []string `json:"vmCategories,omitempty"`
 	/*
 	  VM external identifier which is captured as a part of this recovery point.
-	*/
-	VmExtId *string `json:"vmExtId,omitempty"`
+	*/VmExtId *string `json:"vmExtId,omitempty"`
 }
 
 func (p *VmRecoveryPoint) MarshalJSON() ([]byte, error) {
@@ -10832,25 +10346,19 @@ func NewVmRecoveryPoint() *VmRecoveryPoint {
 }
 
 type VmRecoveryPointRestoreOverride struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If set to true, any VM configuration that cannot be restored or overridden, is dropped or reset to the system defaults and the corresponding warnings are returned. If set to False, the restore operation runs in the normal mode where any failures are raised as errors and the VM is not restored until the issues are fixed. Only applicable for AHV VMs.
-	*/
-	IsStrictMode *bool `json:"isStrictMode,omitempty"`
-
+	*/IsStrictMode                   *bool   `json:"isStrictMode,omitempty"`
 	VmOverrideSpecItemDiscriminator_ *string `json:"$vmOverrideSpecItemDiscriminator,omitempty"`
 	/*
 	  AHV/ESXi specific VM restore override specifications.
-	*/
-	VmOverrideSpec *OneOfVmRecoveryPointRestoreOverrideVmOverrideSpec `json:"vmOverrideSpec,omitempty"`
+	*/VmOverrideSpec *OneOfVmRecoveryPointRestoreOverrideVmOverrideSpec `json:"vmOverrideSpec,omitempty"`
 	/*
 	  External identifier of a VM recovery point, that is a part of the top-level recovery point.
-	*/
-	VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId,omitempty"`
+	*/VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId,omitempty"`
 }
 
 func (p *VmRecoveryPointRestoreOverride) MarshalJSON() ([]byte, error) {
@@ -10973,15 +10481,12 @@ func (p *VmRecoveryPointRestoreOverride) SetVmOverrideSpec(v interface{}) error 
 Protected resource/recovery point restore that overrides the volume group configuration. The specified properties are overridden for the restored volume group.
 */
 type VolumeGroupOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The name of the restored volume group.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *VolumeGroupOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -11068,67 +10573,49 @@ func NewVolumeGroupOverrideSpec() *VolumeGroupOverrideSpec {
 A model that represents volume group recovery point properties.
 */
 type VolumeGroupRecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the consistency group that the volume group was part of at the time of recovery point creation.
-	*/
-	ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
+	*/ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
-
+	*/CreationTime     *time.Time                  `json:"creationTime,omitempty"`
 	DiskRecoveryPoints []import2.DiskRecoveryPoint `json:"diskRecoveryPoints,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *import2.RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *import2.RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                           `json:"projectExtId,omitempty"`
+	RecoveryPointType *import2.RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *import2.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *import2.RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
+	*/TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
 	/*
 	  Category key-value pairs associated with the volume group at the time of recovery point creation. The category key and value are separated by '/'. For example, a category with key 'dept' and value 'hr' is displayed as 'dept/hr'.
-	*/
-	VolumeGroupCategories []string `json:"volumeGroupCategories,omitempty"`
+	*/VolumeGroupCategories []string `json:"volumeGroupCategories,omitempty"`
 	/*
 	  Volume group external identifier which is captured as a part of this recovery point.
-	*/
-	VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
+	*/VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
 }
 
 func (p *VolumeGroupRecoveryPoint) MarshalJSON() ([]byte, error) {
@@ -11272,17 +10759,13 @@ func NewVolumeGroupRecoveryPoint() *VolumeGroupRecoveryPoint {
 }
 
 type VolumeGroupRecoveryPointRestoreOverride struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_             *string                  `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}   `json:"$unknownFields,omitempty"`
 	VolumeGroupOverrideSpec *VolumeGroupOverrideSpec `json:"volumeGroupOverrideSpec,omitempty"`
 	/*
 	  External identifier of a volume group recovery point, that is a part of the top-level recovery point.
-	*/
-	VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId,omitempty"`
+	*/VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId,omitempty"`
 }
 
 func (p *VolumeGroupRecoveryPointRestoreOverride) MarshalJSON() ([]byte, error) {
@@ -11373,27 +10856,20 @@ func NewVolumeGroupRecoveryPointRestoreOverride() *VolumeGroupRecoveryPointResto
 Specification corresponding to the volume group synced state. The primary site reference corresponds to the cluster reference information along with the related AZ information where the entity resides. The secondary site reference corresponds to the cluster site reference information along with the related AZ information where the volume group is synced to.
 */
 type VolumeGroupSyncContext struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
-
-	PrimarySite *SiteReference `json:"primarySite,omitempty"`
-
-	SecondarySite *SiteReference `json:"secondarySite,omitempty"`
+	*/Links       []import4.ApiLink `json:"links,omitempty"`
+	PrimarySite   *SiteReference    `json:"primarySite,omitempty"`
+	SecondarySite *SiteReference    `json:"secondarySite,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VolumeGroupSyncContext) MarshalJSON() ([]byte, error) {
@@ -11496,37 +10972,28 @@ func NewVolumeGroupSyncContext() *VolumeGroupSyncContext {
 A model that represents the details of a Witness site.
 */
 type Witness struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of host references of the Witness.
-	*/
-	HostReferences []HostReference `json:"hostReferences,omitempty"`
+	*/HostReferences []HostReference `json:"hostReferences,omitempty"`
 	/*
 	  List of IP addresses for the Witness site.
-	*/
-	IpAddresses []string `json:"ipAddresses,omitempty"`
+	*/IpAddresses []string `json:"ipAddresses,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the Witness site.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name *string                    `json:"name,omitempty"`
 	Status *WitnessAvailabilityStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Witness) MarshalJSON() ([]byte, error) {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/vmm/v4/ahv/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Data Protection APIs
  *
@@ -25,15 +25,12 @@ import (
 Reference to a category.
 */
 type CategoryReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM category of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *CategoryReference) MarshalJSON() ([]byte, error) {
@@ -120,19 +117,15 @@ func NewCategoryReference() *CategoryReference {
 DNS configuration for the guest NIC, containing fields that can be overridden for a given VM NIC when restoring a VM.
 */
 type GuestDnsConfigSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of DNS IPv4 server addresses to override for the guest NIC. This will completely replace the existing DNS IPv4 server address list for the NIC.
-	*/
-	Ipv4ServerAddressList []string `json:"ipv4ServerAddressList,omitempty"`
+	*/Ipv4ServerAddressList []string `json:"ipv4ServerAddressList,omitempty"`
 	/*
 	  List of DNS suffixes to override for the guest NIC. This will completely replace the existing DNS suffix list for the NIC.
-	*/
-	SuffixList []string `json:"suffixList,omitempty"`
+	*/SuffixList []string `json:"suffixList,omitempty"`
 }
 
 func (p *GuestDnsConfigSpec) MarshalJSON() ([]byte, error) {
@@ -223,17 +216,13 @@ func NewGuestDnsConfigSpec() *GuestDnsConfigSpec {
 List of static IP addresses to override for the guest NIC.
 */
 type GuestStaticIpSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of gateway IPv4 addresses to override for the guest NIC's particular static IP. This will completely replace the existing gateway IPv4 address list for the NIC.
-	*/
-	GatewayIpv4AddressList []import1.IPv4Address `json:"gatewayIpv4AddressList,omitempty"`
-
-	Ipv4Address *import1.IPv4Address `json:"ipv4Address,omitempty"`
+	*/GatewayIpv4AddressList []import1.IPv4Address `json:"gatewayIpv4AddressList,omitempty"`
+	Ipv4Address              *import1.IPv4Address  `json:"ipv4Address,omitempty"`
 }
 
 func (p *GuestStaticIpSpec) MarshalJSON() ([]byte, error) {
@@ -324,15 +313,12 @@ func NewGuestStaticIpSpec() *GuestStaticIpSpec {
 Owner reference.
 */
 type OwnerReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of a VM owner type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *OwnerReference) MarshalJSON() ([]byte, error) {
@@ -419,13 +405,10 @@ func NewOwnerReference() *OwnerReference {
 Ownership information for the VM.
 */
 type OwnershipInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Owner *OwnerReference `json:"owner,omitempty"`
+	Owner          *OwnerReference        `json:"owner,omitempty"`
 }
 
 func (p *OwnershipInfo) MarshalJSON() ([]byte, error) {
@@ -512,15 +495,12 @@ func NewOwnershipInfo() *OwnershipInfo {
 Network identifier for this adapter. Only valid if nic_type is NORMAL_NIC or DIRECT_NIC.
 */
 type SubnetReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of a subnet of type UUID.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *SubnetReference) MarshalJSON() ([]byte, error) {
@@ -607,35 +587,25 @@ func NewSubnetReference() *SubnetReference {
 To override the VM configuration captured in the snapshot (VM Recovery Point). Whatever values are specified in this object, will override the corresponding VM config entry from the snapshot. For example, if a new list of NICs are specified, the existing NIC details are replaced with the provided list. If the list of NICs is set to an empty list explicitly, the VM will be created with no NICs. For the case where the NICs are not set in the override spec at all, the NICs from the captured VM config will be attempted during restore.
 */
 type VmConfigOverrideSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BiosSpec *VmRestoreBiosSpecification `json:"biosSpec,omitempty"`
+	ObjectType_    *string                     `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}      `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}      `json:"$unknownFields,omitempty"`
+	BiosSpec       *VmRestoreBiosSpecification `json:"biosSpec,omitempty"`
 	/*
 	  Categories to be associated with the VM on successful restore. If not specified, the VM is provisioned without any categories.
-	*/
-	Categories []CategoryReference `json:"categories,omitempty"`
+	*/Categories []CategoryReference `json:"categories,omitempty"`
 	/*
 	  VM description.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description  *string                           `json:"description,omitempty"`
 	GuestToolsSpec *VmRestoreGuestToolsSpecification `json:"guestToolsSpec,omitempty"`
 	/*
 	  Name of the VM to override with. If not specified, a name is chosen by the system and returned to the task entities when complete.
-	*/
-	Name *string `json:"name,omitempty"`
-
-	NicSpec *VmRestoreNicConfigSpecification `json:"nicSpec,omitempty"`
-
-	OwnershipInfo *OwnershipInfo `json:"ownershipInfo,omitempty"`
+	*/Name        *string                          `json:"name,omitempty"`
+	NicSpec       *VmRestoreNicConfigSpecification `json:"nicSpec,omitempty"`
+	OwnershipInfo *OwnershipInfo                   `json:"ownershipInfo,omitempty"`
 	/*
 	  Project to be associated with the VM on successful restore. If not specified, the project from the recovery point will be preserved, falling back to the default project if unavailable
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 }
 
 func (p *VmConfigOverrideSpecification) MarshalJSON() ([]byte, error) {
@@ -750,19 +720,15 @@ func NewVmConfigOverrideSpecification() *VmConfigOverrideSpecification {
 BIOS specification for the restored VM.
 */
 type VmRestoreBiosSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	BiosSpecItemDiscriminator_ *string `json:"$biosSpecItemDiscriminator,omitempty"`
+	 */BiosSpecItemDiscriminator_ *string `json:"$biosSpecItemDiscriminator,omitempty"`
 	/*
 	  BIOS specification for the restored VM.
-	*/
-	BiosSpec *OneOfVmRestoreBiosSpecificationBiosSpec `json:"biosSpec,omitempty"`
+	*/BiosSpec *OneOfVmRestoreBiosSpecificationBiosSpec `json:"biosSpec,omitempty"`
 }
 
 func (p *VmRestoreBiosSpecification) MarshalJSON() ([]byte, error) {
@@ -874,15 +840,11 @@ func (p *VmRestoreBiosSpecification) SetBiosSpec(v interface{}) error {
 Guest NIC information object containing fields that can be overridden for a given VM NIC when restoring a VM.
 */
 type VmRestoreGuestNicInfoOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	GuestDnsConfigSpec *GuestDnsConfigSpec `json:"guestDnsConfigSpec,omitempty"`
-
-	GuestStaticIpList []GuestStaticIpSpec `json:"guestStaticIpList,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	GuestDnsConfigSpec *GuestDnsConfigSpec    `json:"guestDnsConfigSpec,omitempty"`
+	GuestStaticIpList  []GuestStaticIpSpec    `json:"guestStaticIpList,omitempty"`
 }
 
 func (p *VmRestoreGuestNicInfoOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -973,15 +935,12 @@ func NewVmRestoreGuestNicInfoOverrideSpec() *VmRestoreGuestNicInfoOverrideSpec {
 Guest tools parameters to override with. Currently, this is only applicable to VMs with NGT installed.
 */
 type VmRestoreGuestToolsSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If set to true, the VM will be restored with clearing all of the in-guest volume group attachments captured in the VM recovery point. Currently, this is only applicable to VMs with NGT installed.
-	*/
-	ShouldClearInGuestVolumeGroupAttachments *bool `json:"shouldClearInGuestVolumeGroupAttachments,omitempty"`
+	*/ShouldClearInGuestVolumeGroupAttachments *bool `json:"shouldClearInGuestVolumeGroupAttachments,omitempty"`
 }
 
 func (p *VmRestoreGuestToolsSpecification) MarshalJSON() ([]byte, error) {
@@ -1071,17 +1030,13 @@ func NewVmRestoreGuestToolsSpecification() *VmRestoreGuestToolsSpecification {
 The IPv4 address configurations containing fields that can be overridden when restoring the VM.
 */
 type VmRestoreIpv4ConfigOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddress *import1.IPv4Address `json:"ipAddress,omitempty"`
+	IpAddress      *import1.IPv4Address   `json:"ipAddress,omitempty"`
 	/*
 	  Secondary IP addresses for the NIC.
-	*/
-	SecondaryIpAddressList []import1.IPv4Address `json:"secondaryIpAddressList,omitempty"`
+	*/SecondaryIpAddressList []import1.IPv4Address `json:"secondaryIpAddressList,omitempty"`
 }
 
 func (p *VmRestoreIpv4ConfigOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -1172,33 +1127,25 @@ func NewVmRestoreIpv4ConfigOverrideSpec() *VmRestoreIpv4ConfigOverrideSpec {
 NIC configuration parameters that can be overridden when restoring the VM.
 */
 type VmRestoreNicConfigOverrideParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	GuestNicInfo *VmRestoreGuestNicInfoOverrideSpec `json:"guestNicInfo,omitempty"`
+	ObjectType_    *string                            `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}             `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}             `json:"$unknownFields,omitempty"`
+	GuestNicInfo   *VmRestoreGuestNicInfoOverrideSpec `json:"guestNicInfo,omitempty"`
 	/*
 
-	 */
-	NicBackingInfoItemDiscriminator_ *string `json:"$nicBackingInfoItemDiscriminator,omitempty"`
+	 */NicBackingInfoItemDiscriminator_ *string `json:"$nicBackingInfoItemDiscriminator,omitempty"`
 	/*
 	  Information about how NIC is associated with a VM.
-	*/
-	NicBackingInfo *OneOfVmRestoreNicConfigOverrideParamsNicBackingInfo `json:"nicBackingInfo,omitempty"`
+	*/NicBackingInfo *OneOfVmRestoreNicConfigOverrideParamsNicBackingInfo `json:"nicBackingInfo,omitempty"`
 	/*
-	  External identifier of the NIC being overridden from the VM Recovery Point. This is not preserved but is only relevant for mapping the NIC being overridden.
-	*/
-	NicExtId *string `json:"nicExtId"`
+	  External identifier of the NIC being overridden from the VM Recovery Point. This is not preserved but is only relevant for mapping the NIC being overridden. (Required)
+	*/NicExtId *string `json:"nicExtId"`
 	/*
 
-	 */
-	NicNetworkInfoItemDiscriminator_ *string `json:"$nicNetworkInfoItemDiscriminator,omitempty"`
+	 */NicNetworkInfoItemDiscriminator_ *string `json:"$nicNetworkInfoItemDiscriminator,omitempty"`
 	/*
 	  Networking information object for a NIC.
-	*/
-	NicNetworkInfo *OneOfVmRestoreNicConfigOverrideParamsNicNetworkInfo `json:"nicNetworkInfo,omitempty"`
+	*/NicNetworkInfo *OneOfVmRestoreNicConfigOverrideParamsNicNetworkInfo `json:"nicNetworkInfo,omitempty"`
 }
 
 func (p *VmRestoreNicConfigOverrideParams) MarshalJSON() ([]byte, error) {
@@ -1333,19 +1280,15 @@ func (p *VmRestoreNicConfigOverrideParams) SetNicNetworkInfo(v interface{}) erro
 NIC configuration input for the restored VM. If not specified, the NICs in the VM Recovery Point will be restored.
 */
 type VmRestoreNicConfigSpecification struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of NIC parameters to override the corresponding NICs captured in the VM Recovery Point. NIC external identifiers are utilized to map the NICs in this list to the NICs from the VM Recovery Point
-	*/
-	NicOverrideList []VmRestoreNicConfigOverrideParams `json:"nicOverrideList,omitempty"`
+	*/NicOverrideList []VmRestoreNicConfigOverrideParams `json:"nicOverrideList,omitempty"`
 	/*
 	  List of NIC UUIDs from the VM Recovery Point to be dropped when restoring the VM.
-	*/
-	NicRemoveList []string `json:"nicRemoveList,omitempty"`
+	*/NicRemoveList []string `json:"nicRemoveList,omitempty"`
 }
 
 func (p *VmRestoreNicConfigSpecification) MarshalJSON() ([]byte, error) {
@@ -1436,15 +1379,12 @@ func NewVmRestoreNicConfigSpecification() *VmRestoreNicConfigSpecification {
 If set to true, the VM will be restored with the BIOS UUID preserved from the VM recovery point. Otherwise, a new BIOS UUID will be generated.
 */
 type VmRestorePreserveBios struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  If set to true, the VM will be restored with the BIOS UUID preserved from the VM recovery point. Otherwise, a new BIOS UUID will be generated.
-	*/
-	ShouldPreserveBiosUuid *bool `json:"shouldPreserveBiosUuid,omitempty"`
+	*/ShouldPreserveBiosUuid *bool `json:"shouldPreserveBiosUuid,omitempty"`
 }
 
 func (p *VmRestorePreserveBios) MarshalJSON() ([]byte, error) {
@@ -1534,15 +1474,11 @@ func NewVmRestorePreserveBios() *VmRestorePreserveBios {
 Network information object for a Virtual Ethernet NIC, contains fields that can be overridden when restoring the VM.
 */
 type VmRestoreVirtualEthernetNicNetworkInfoOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4Config *VmRestoreIpv4ConfigOverrideSpec `json:"ipv4Config,omitempty"`
-
-	Subnet *SubnetReference `json:"subnet,omitempty"`
+	ObjectType_    *string                          `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}           `json:"$unknownFields,omitempty"`
+	Ipv4Config     *VmRestoreIpv4ConfigOverrideSpec `json:"ipv4Config,omitempty"`
+	Subnet         *SubnetReference                 `json:"subnet,omitempty"`
 }
 
 func (p *VmRestoreVirtualEthernetNicNetworkInfoOverrideSpec) MarshalJSON() ([]byte, error) {
@@ -1633,15 +1569,12 @@ func NewVmRestoreVirtualEthernetNicNetworkInfoOverrideSpec() *VmRestoreVirtualEt
 Defines a Virtual Ethernet NIC, contains fields that can be overridden when restoring the VM.
 */
 type VmRestoreVirtualEthernetNicOverrideSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  MAC address of the NIC.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 }
 
 func (p *VmRestoreVirtualEthernetNicOverrideSpec) MarshalJSON() ([]byte, error) {

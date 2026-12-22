@@ -1,7 +1,7 @@
 /*
  * Generated file models/dataprotection/v4/content/content_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Data Protection APIs
  *
@@ -24,19 +24,15 @@ import (
 )
 
 type BaseRecoveryPointSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
+	*/ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
+	*/ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
 }
 
 func (p *BaseRecoveryPointSpec) MarshalJSON() ([]byte, error) {
@@ -127,20 +123,16 @@ func NewBaseRecoveryPointSpec() *BaseRecoveryPointSpec {
 Changed region comprising of offset, length, and type of the region.
 */
 type ChangedRegion struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The length of the region in bytes.
-	*/
-	Length *int64 `json:"length"`
+	  The length of the region in bytes. (Required)
+	*/Length *int64 `json:"length"`
 	/*
-	  The start offset of the region in bytes.
-	*/
-	Offset *int64 `json:"offset"`
-
+	  The start offset of the region in bytes. (Required)
+	*/Offset *int64 `json:"offset"`
+	// (Required)
 	RegionType *RegionType `json:"regionType"`
 }
 
@@ -247,19 +239,14 @@ func NewChangedRegion() *ChangedRegion {
 REST response for all response codes in API path /dataprotection/v4.4/content/recovery-points/{recoveryPointExtId}/vm-recovery-points/{vmRecoveryPointExtId}/disk-recovery-points/{extId}/$actions/compute-changed-regions Post operation
 */
 type ChangedVmRegionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfChangedVmRegionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfChangedVmRegionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ChangedVmRegionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -375,19 +362,14 @@ func (p *ChangedVmRegionsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/content/recovery-points/{recoveryPointExtId}/volume-group-recovery-points/{volumeGroupRecoveryPointExtId}/disk-recovery-points/{extId}/$actions/compute-changed-regions Post operation
 */
 type ChangedVolumeGroupRegionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfChangedVolumeGroupRegionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfChangedVolumeGroupRegionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ChangedVolumeGroupRegionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -582,21 +564,17 @@ func (e ClusterDiscoverOperation) Ref() *ClusterDiscoverOperation {
 Request body containing recovery point specifications for discovering the cluster.
 */
 type ClusterDiscoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Operation *ClusterDiscoverOperation `json:"operation"`
 	/*
 
-	 */
-	SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
+	 */SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
 	/*
-	  Specifications corresponding to the requested operation.
-	*/
-	Spec *OneOfClusterDiscoverSpecSpec `json:"spec"`
+	  Specifications corresponding to the requested operation. (Required)
+	*/Spec *OneOfClusterDiscoverSpecSpec `json:"spec"`
 }
 
 func (p *ClusterDiscoverSpec) MarshalJSON() ([]byte, error) {
@@ -721,27 +699,21 @@ func (p *ClusterDiscoverSpec) SetSpec(v interface{}) error {
 Specifications required to fetch the cluster information for compute change region operation.
 */
 type ComputeChangedRegionsClusterDiscoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DiskRecoveryPointItemDiscriminator_ *string `json:"$diskRecoveryPointItemDiscriminator,omitempty"`
+	 */DiskRecoveryPointItemDiscriminator_ *string `json:"$diskRecoveryPointItemDiscriminator,omitempty"`
 	/*
-	  Disk recovery point for compute changed regions operation.
-	*/
-	DiskRecoveryPoint *OneOfComputeChangedRegionsClusterDiscoverSpecDiskRecoveryPoint `json:"diskRecoveryPoint"`
+	  Disk recovery point for compute changed regions operation. (Required)
+	*/DiskRecoveryPoint *OneOfComputeChangedRegionsClusterDiscoverSpecDiskRecoveryPoint `json:"diskRecoveryPoint"`
 	/*
 
-	 */
-	ReferenceDiskRecoveryPointItemDiscriminator_ *string `json:"$referenceDiskRecoveryPointItemDiscriminator,omitempty"`
+	 */ReferenceDiskRecoveryPointItemDiscriminator_ *string `json:"$referenceDiskRecoveryPointItemDiscriminator,omitempty"`
 	/*
 	  Reference disk recovery point for compute changed regions operation.
-	*/
-	ReferenceDiskRecoveryPoint *OneOfComputeChangedRegionsClusterDiscoverSpecReferenceDiskRecoveryPoint `json:"referenceDiskRecoveryPoint,omitempty"`
+	*/ReferenceDiskRecoveryPoint *OneOfComputeChangedRegionsClusterDiscoverSpecReferenceDiskRecoveryPoint `json:"referenceDiskRecoveryPoint,omitempty"`
 }
 
 func (p *ComputeChangedRegionsClusterDiscoverSpec) MarshalJSON() ([]byte, error) {
@@ -868,19 +840,15 @@ func (p *ComputeChangedRegionsClusterDiscoverSpec) SetReferenceDiskRecoveryPoint
 Specifications containing disk recovery point information used to discover the cluster.
 */
 type DiskRecoveryPointReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
+	*/DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	RecoveryPointExtId *string `json:"recoveryPointExtId,omitempty"`
+	*/RecoveryPointExtId *string `json:"recoveryPointExtId,omitempty"`
 }
 
 func (p *DiskRecoveryPointReference) MarshalJSON() ([]byte, error) {
@@ -968,10 +936,8 @@ func NewDiskRecoveryPointReference() *DiskRecoveryPointReference {
 }
 
 type FileWrapper struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 }
 
@@ -1055,19 +1021,14 @@ func NewFileWrapper() *FileWrapper {
 REST response for all response codes in API path /dataprotection/v4.4/content/recovery-points/{recoveryPointExtId}/vm-recovery-points/{vmRecoveryPointExtId}/vss-metadata Get operation
 */
 type GetVssMetadataApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVssMetadataApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVssMetadataApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetVssMetadataApiResponse) MarshalJSON() ([]byte, error) {
@@ -1183,15 +1144,12 @@ func (p *GetVssMetadataApiResponse) SetData(v interface{}) error {
 Specification of the get VSS metadata operation.
 */
 type GetVssMetadataClusterDiscoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier that can be used to retrieve the VM recovery point using its URL.
-	*/
-	VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId"`
+	  The external identifier that can be used to retrieve the VM recovery point using its URL. (Required)
+	*/VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId"`
 }
 
 func (p *GetVssMetadataClusterDiscoverSpec) MarshalJSON() ([]byte, error) {
@@ -1364,23 +1322,18 @@ func (e RegionType) Ref() *RegionType {
 Pass all required IDs to generate a token and discover the cluster. All parameters are optional. However, if a reference disk recovery point needs to be set, the following three parameters must be specified: recoveryPointExtId, vmRecoveryPointExtId, and extId.
 */
 type VmDiskRecoveryPointClusterDiscoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
+	*/ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
+	*/ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to identify a VM recovery point.
-	*/
-	ReferenceVmRecoveryPointExtId *string `json:"referenceVmRecoveryPointExtId,omitempty"`
+	*/ReferenceVmRecoveryPointExtId *string `json:"referenceVmRecoveryPointExtId,omitempty"`
 }
 
 func (p *VmDiskRecoveryPointClusterDiscoverSpec) MarshalJSON() ([]byte, error) {
@@ -1475,23 +1428,18 @@ func NewVmDiskRecoveryPointClusterDiscoverSpec() *VmDiskRecoveryPointClusterDisc
 Reference to the disk recovery point that is a part of a VM recovery point.
 */
 type VmDiskRecoveryPointReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
+	*/DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	RecoveryPointExtId *string `json:"recoveryPointExtId,omitempty"`
+	*/RecoveryPointExtId *string `json:"recoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to identify a VM recovery point.
-	*/
-	VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId,omitempty"`
+	*/VmRecoveryPointExtId *string `json:"vmRecoveryPointExtId,omitempty"`
 }
 
 func (p *VmDiskRecoveryPointReference) MarshalJSON() ([]byte, error) {
@@ -1586,35 +1534,27 @@ func NewVmDiskRecoveryPointReference() *VmDiskRecoveryPointReference {
 Compute changed region parameters. These parameters allow you to specify a start offset, length, block size, and a reference disk recovery point. All parameters are optional. However, if you need to set a reference disk recovery point, you must specify all three parameters: recovery point ID, VM recovery point ID, and disk recovery point ID.
 */
 type VmRecoveryPointChangedRegionsComputeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  When blockSizeByte is set, all returned ranges start and end at blockSize addresses, and the changed blocks match the block size. Supported values of blockSizeByte are [32768, 65536, 131072, 262144]. Example: if blockSizeByte is set to 32768 (i.e 32KB), all ranges start at multiple of 32KB and end at multiple of 32KB value.
-	*/
-	BlockSizeByte *int64 `json:"blockSizeByte,omitempty"`
+	*/BlockSizeByte *int64 `json:"blockSizeByte,omitempty"`
 	/*
 	  The length to compute the changed region. If the value is not provided, then the difference is performed from the start offset to the end of the disk. Note: the end offset might automatically align to a system-defined block boundary.
-	*/
-	Length *int64 `json:"length,omitempty"`
+	*/Length *int64 `json:"length,omitempty"`
 	/*
 	  The start offset value to compute the changed region. If the value is not provided, then the difference is executed from the offset of 0. Note: the start offset might automatically align to a system-defined block boundary.
-	*/
-	Offset *int64 `json:"offset,omitempty"`
+	*/Offset *int64 `json:"offset,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
+	*/ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
+	*/ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to identify a VM recovery point.
-	*/
-	ReferenceVmRecoveryPointExtId *string `json:"referenceVmRecoveryPointExtId,omitempty"`
+	*/ReferenceVmRecoveryPointExtId *string `json:"referenceVmRecoveryPointExtId,omitempty"`
 }
 
 func (p *VmRecoveryPointChangedRegionsComputeSpec) MarshalJSON() ([]byte, error) {
@@ -1721,23 +1661,18 @@ func NewVmRecoveryPointChangedRegionsComputeSpec() *VmRecoveryPointChangedRegion
 Pass all required IDs to generate a token and discover the cluster. All parameters are optional. However, if a reference disk recovery point needs to be set, the following three parameters must be specified: recoveryPointExtId,volumeGroupRecoveryPointExtId, and extId.
 */
 type VolumeGroupDiskRecoveryPointClusterDiscoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
+	*/ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
+	*/ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the volume group recovery point using its URL (Note: This attribute will be removed in future releases; therefore, use the volume group recovery point external identifier instead).
-	*/
-	ReferenceVolumeGroupRecoveryPointExtId *string `json:"referenceVolumeGroupRecoveryPointExtId,omitempty"`
+	*/ReferenceVolumeGroupRecoveryPointExtId *string `json:"referenceVolumeGroupRecoveryPointExtId,omitempty"`
 }
 
 func (p *VolumeGroupDiskRecoveryPointClusterDiscoverSpec) MarshalJSON() ([]byte, error) {
@@ -1832,23 +1767,18 @@ func NewVolumeGroupDiskRecoveryPointClusterDiscoverSpec() *VolumeGroupDiskRecove
 Specifications containing VM disk recovery point information used to discover the cluster.
 */
 type VolumeGroupDiskRecoveryPointReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
+	*/DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	RecoveryPointExtId *string `json:"recoveryPointExtId,omitempty"`
+	*/RecoveryPointExtId *string `json:"recoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the volume group recovery point using its URL (Note: This attribute will be removed in future releases; therefore, use the volume group recovery point external identifier instead).
-	*/
-	VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId,omitempty"`
+	*/VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId,omitempty"`
 }
 
 func (p *VolumeGroupDiskRecoveryPointReference) MarshalJSON() ([]byte, error) {
@@ -1943,35 +1873,27 @@ func NewVolumeGroupDiskRecoveryPointReference() *VolumeGroupDiskRecoveryPointRef
 Compute changed region parameters. These parameters allow you to specify a start offset, length, block size, and a reference disk recovery point. All parameters are optional. However, if you need to set a reference disk recovery point, you must specify all three parameters: recovery point ID, volume group recovery point ID, and disk recovery point ID.
 */
 type VolumeGroupRecoveryPointChangedRegionsComputeSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  When blockSizeByte is set, all returned ranges start and end at blockSize addresses, and the changed blocks match the block size. Supported values of blockSizeByte are [32768, 65536, 131072, 262144]. Example: if blockSizeByte is set to 32768 (i.e 32KB), all ranges start at multiple of 32KB and end at multiple of 32KB value.
-	*/
-	BlockSizeByte *int64 `json:"blockSizeByte,omitempty"`
+	*/BlockSizeByte *int64 `json:"blockSizeByte,omitempty"`
 	/*
 	  The length to compute the changed region. If the value is not provided, then the difference is performed from the start offset to the end of the disk. Note: the end offset might automatically align to a system-defined block boundary.
-	*/
-	Length *int64 `json:"length,omitempty"`
+	*/Length *int64 `json:"length,omitempty"`
 	/*
 	  The start offset value to compute the changed region. If the value is not provided, then the difference is executed from the offset of 0. Note: the start offset might automatically align to a system-defined block boundary.
-	*/
-	Offset *int64 `json:"offset,omitempty"`
+	*/Offset *int64 `json:"offset,omitempty"`
 	/*
 	  Disk recovery point external identifier.
-	*/
-	ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
+	*/ReferenceDiskRecoveryPointExtId *string `json:"referenceDiskRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the recovery point using its URL.
-	*/
-	ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
+	*/ReferenceRecoveryPointExtId *string `json:"referenceRecoveryPointExtId,omitempty"`
 	/*
 	  The external identifier that can be used to retrieve the volume group recovery point using its URL (Note: This attribute will be removed in future releases; therefore, use the volume group recovery point external identifier instead).
-	*/
-	ReferenceVolumeGroupRecoveryPointExtId *string `json:"referenceVolumeGroupRecoveryPointExtId,omitempty"`
+	*/ReferenceVolumeGroupRecoveryPointExtId *string `json:"referenceVolumeGroupRecoveryPointExtId,omitempty"`
 }
 
 func (p *VolumeGroupRecoveryPointChangedRegionsComputeSpec) MarshalJSON() ([]byte, error) {

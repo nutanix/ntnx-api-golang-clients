@@ -1,7 +1,7 @@
 /*
  * Generated file models/dataprotection/v4/operations/operations_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Data Protection APIs
  *
@@ -29,19 +29,15 @@ import (
 Recovery plan action is a specification describing the recovery plan to be executed, failover directions and type of failover.
 */
 type BaseRecoveryPlanActionSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager.
-	*/
-	FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
+	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager. (Required)
+	*/FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
 	/*
-	  Name of the Recovery Plan Job.
-	*/
-	Name *string `json:"name"`
+	  Name of the Recovery Plan Job. (Required)
+	*/Name *string `json:"name"`
 }
 
 func (p *BaseRecoveryPlanActionSpec) MarshalJSON() ([]byte, error) {
@@ -141,19 +137,14 @@ func NewBaseRecoveryPlanActionSpec() *BaseRecoveryPlanActionSpec {
 REST response for all response codes in API path /dataprotection/v4.4/operations/recovery-plans/{recoveryPlanExtId}/$actions/clean-up-resources Post operation
 */
 type CleanupRecoveryPlanResourcesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCleanupRecoveryPlanResourcesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCleanupRecoveryPlanResourcesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *CleanupRecoveryPlanResourcesApiResponse) MarshalJSON() ([]byte, error) {
@@ -269,19 +260,14 @@ func (p *CleanupRecoveryPlanResourcesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/operations/recovery-plans/{recoveryPlanExtId}/$actions/planned-failover Post operation
 */
 type PlannedFailoverRecoveryPlanApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPlannedFailoverRecoveryPlanApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPlannedFailoverRecoveryPlanApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *PlannedFailoverRecoveryPlanApiResponse) MarshalJSON() ([]byte, error) {
@@ -397,29 +383,22 @@ func (p *PlannedFailoverRecoveryPlanApiResponse) SetData(v interface{}) error {
 The planned failover recovery plan action is used to perform a planned failover on the recovery plan.
 */
 type PlannedFailoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager.
-	*/
-	FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
+	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager. (Required)
+	*/FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
 	/*
-	  Name of the Recovery Plan Job.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the Recovery Plan Job. (Required)
+	*/Name                *string                            `json:"name"`
 	PostFailoverBehaviour *import1.PostFailoverBehaviourSpec `json:"postFailoverBehaviour,omitempty"`
 	/*
 	  Indicates whether to continue the recovery plan action despite validation warnings. For example, if the IP of some virtual machines (VMs) cannot be preserved after recovery, the Recovery Plan action can still be initiated by passing `shouldIgnoreWarnings` as `true`. This value allows the recovery operations to continue despite the validation warnings. Alternatively, the user can choose to resolve the validation warnings and trigger another failover action on recovery plan.
-	*/
-	ShouldIgnoreWarnings *bool `json:"shouldIgnoreWarnings,omitempty"`
+	*/ShouldIgnoreWarnings *bool `json:"shouldIgnoreWarnings,omitempty"`
 	/*
 	  Indicates whether to perform a live migration of virtual machines (VMs) during a `PLANNED_FAILOVER` operation. When not specified or specified as false, the migration is performed for all virtual machines (VMs) in offline mode. When specified as true, the migration is performed for all virtual machines (VMs) in a running state.
-	*/
-	ShouldLiveMigrateVMs *bool `json:"shouldLiveMigrateVMs,omitempty"`
+	*/ShouldLiveMigrateVMs *bool `json:"shouldLiveMigrateVMs,omitempty"`
 }
 
 func (p *PlannedFailoverSpec) MarshalJSON() ([]byte, error) {
@@ -536,19 +515,14 @@ func NewPlannedFailoverSpec() *PlannedFailoverSpec {
 REST response for all response codes in API path /dataprotection/v4.4/operations/recovery-plans/{recoveryPlanExtId}/$actions/resume-protection Post operation
 */
 type ResumeProtectionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfResumeProtectionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfResumeProtectionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ResumeProtectionApiResponse) MarshalJSON() ([]byte, error) {
@@ -664,19 +638,14 @@ func (p *ResumeProtectionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /dataprotection/v4.4/operations/recovery-plans/{recoveryPlanExtId}/$actions/test-failover Post operation
 */
 type TestFailoverRecoveryPlanApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfTestFailoverRecoveryPlanApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfTestFailoverRecoveryPlanApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *TestFailoverRecoveryPlanApiResponse) MarshalJSON() ([]byte, error) {
@@ -792,27 +761,21 @@ func (p *TestFailoverRecoveryPlanApiResponse) SetData(v interface{}) error {
 The test failover recovery plan action is used to perform a test failover on the recovery plan.
 */
 type TestFailoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager.
-	*/
-	FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
+	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager. (Required)
+	*/FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
 	/*
 	  Indicates whether to enable Instant Restore. This feature allows a workload, such as a virtual machine (VM), to be quickly restored and powered on directly from an external backup repository on a Nutanix AOS cluster, without waiting for a full data transfer.
-	*/
-	IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
+	*/IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
 	/*
-	  Name of the Recovery Plan Job.
-	*/
-	Name *string `json:"name"`
+	  Name of the Recovery Plan Job. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Indicates whether to continue the recovery plan action despite validation warnings. For example, if the IP of some virtual machines (VMs) cannot be preserved after recovery, the Recovery Plan action can still be initiated by passing `shouldIgnoreWarnings` as `true`. This value allows the recovery operations to continue despite the validation warnings. Alternatively, the user can choose to resolve the validation warnings and trigger another failover action on recovery plan.
-	*/
-	ShouldIgnoreWarnings *bool `json:"shouldIgnoreWarnings,omitempty"`
+	*/ShouldIgnoreWarnings *bool `json:"shouldIgnoreWarnings,omitempty"`
 }
 
 func (p *TestFailoverSpec) MarshalJSON() ([]byte, error) {
@@ -925,19 +888,14 @@ func NewTestFailoverSpec() *TestFailoverSpec {
 REST response for all response codes in API path /dataprotection/v4.4/operations/recovery-plans/{recoveryPlanExtId}/$actions/unplanned-failover Post operation
 */
 type UnplannedFailoverRecoveryPlanApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnplannedFailoverRecoveryPlanApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnplannedFailoverRecoveryPlanApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *UnplannedFailoverRecoveryPlanApiResponse) MarshalJSON() ([]byte, error) {
@@ -1053,33 +1011,25 @@ func (p *UnplannedFailoverRecoveryPlanApiResponse) SetData(v interface{}) error 
 The unplanned failover recovery plan action is used to perform an unplanned failover on the recovery plan.
 */
 type UnplannedFailoverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager.
-	*/
-	FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
+	  List of failover directions from source disaster recovery location to target disaster recovery location.<br> For example, when failing over virtual machines (VMs) and volume groups from clusters C1, C2 registered to domain manager PC1 on source location to cluster C3 registered to domain manager PC1 on target location, there must be one direction between source location (PC1, C1) to target location (PC1, C3) and another mapping between source location (PC1, C2) and target location (PC1, C3).<br> Domain manager is a required parameter while describing disaster recovery location in failover directions.<br> When creating a Recovery Plan Job across two domain managers, the source clusters are not required.<br> Failover direction contains clusters only when failing over between primary and secondary clusters registered to the same domain manager. (Required)
+	*/FailoverDirections []import1.FailoverDirection `json:"failoverDirections"`
 	/*
 	  Indicates whether this is an instant restore task.
-	*/
-	IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
+	*/IsInstantRestore *bool `json:"isInstantRestore,omitempty"`
 	/*
-	  Name of the Recovery Plan Job.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the Recovery Plan Job. (Required)
+	*/Name                *string                            `json:"name"`
 	PostFailoverBehaviour *import1.PostFailoverBehaviourSpec `json:"postFailoverBehaviour,omitempty"`
 	/*
 	  Point in time from which to restore the entities during an `UNPLANNED_FAILOVER` operation. Only ISO-8601 formatted timestamps are supported. For example, `2023-01-02T03:04:05Z`.<br> When specified, virtual machines (VMs) and volume groups are restored from the latest recovery points created on or before the specified timestamp. If not specified, virtual machines (VMs) and volume groups are restored from the latest recovery points created on or before the start of the Recovery plan job.
-	*/
-	RecoveryReferenceTime *time.Time `json:"recoveryReferenceTime,omitempty"`
+	*/RecoveryReferenceTime *time.Time `json:"recoveryReferenceTime,omitempty"`
 	/*
 	  Indicates whether to continue the recovery plan action despite validation warnings. For example, if the IP of some virtual machines (VMs) cannot be preserved after recovery, the Recovery Plan action can still be initiated by passing `shouldIgnoreWarnings` as `true`. This value allows the recovery operations to continue despite the validation warnings. Alternatively, the user can choose to resolve the validation warnings and trigger another failover action on recovery plan.
-	*/
-	ShouldIgnoreWarnings *bool `json:"shouldIgnoreWarnings,omitempty"`
+	*/ShouldIgnoreWarnings *bool `json:"shouldIgnoreWarnings,omitempty"`
 }
 
 func (p *UnplannedFailoverSpec) MarshalJSON() ([]byte, error) {
@@ -1200,19 +1150,14 @@ func NewUnplannedFailoverSpec() *UnplannedFailoverSpec {
 REST response for all response codes in API path /dataprotection/v4.4/operations/recovery-plans/{recoveryPlanExtId}/$actions/validate Post operation
 */
 type ValidateRecoveryPlanApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfValidateRecoveryPlanApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfValidateRecoveryPlanApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ValidateRecoveryPlanApiResponse) MarshalJSON() ([]byte, error) {

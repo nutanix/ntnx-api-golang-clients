@@ -1,7 +1,7 @@
 /*
  * Generated file models/common/v1/config/config_model.go.
  *
- * Product version: 4.4.2
+ * Product version: 4.4.3
  *
  * Part of the Nutanix Data Protection APIs
  *
@@ -25,27 +25,21 @@ import (
 Reference to the Amazon S3 bucket.
 */
 type AmazonS3Bucket struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AuthCredentialsItemDiscriminator_ *string `json:"$authCredentialsItemDiscriminator,omitempty"`
+	 */AuthCredentialsItemDiscriminator_ *string `json:"$authCredentialsItemDiscriminator,omitempty"`
 	/*
-	  Authentication credentials for accessing the object store.
-	*/
-	AuthCredentials *OneOfAmazonS3BucketAuthCredentials `json:"authCredentials"`
+	  Authentication credentials for accessing the object store. (Required)
+	*/AuthCredentials *OneOfAmazonS3BucketAuthCredentials `json:"authCredentials"`
 	/*
-	  Name of the Amazon S3 bucket.
-	*/
-	BucketName *string `json:"bucketName"`
+	  Name of the Amazon S3 bucket. (Required)
+	*/BucketName *string `json:"bucketName"`
 	/*
-	  AWS region.
-	*/
-	Region *string `json:"region"`
+	  AWS region. (Required)
+	*/Region *string `json:"region"`
 }
 
 func (p *AmazonS3Bucket) MarshalJSON() ([]byte, error) {
@@ -176,27 +170,21 @@ func (p *AmazonS3Bucket) SetAuthCredentials(v interface{}) error {
 Reference to the Microsoft Azure Blob Storage container.
 */
 type AzureBlobStorageContainer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AuthCredentialsItemDiscriminator_ *string `json:"$authCredentialsItemDiscriminator,omitempty"`
+	 */AuthCredentialsItemDiscriminator_ *string `json:"$authCredentialsItemDiscriminator,omitempty"`
 	/*
-	  Authentication credentials for accessing the object store.
-	*/
-	AuthCredentials *OneOfAzureBlobStorageContainerAuthCredentials `json:"authCredentials"`
+	  Authentication credentials for accessing the object store. (Required)
+	*/AuthCredentials *OneOfAzureBlobStorageContainerAuthCredentials `json:"authCredentials"`
 	/*
-	  Name of the Microsoft Azure Blob Storage container.
-	*/
-	ContainerName *string `json:"containerName"`
+	  Name of the Microsoft Azure Blob Storage container. (Required)
+	*/ContainerName *string `json:"containerName"`
 	/*
-	  Name of the Microsoft Azure Blob Storage account.
-	*/
-	StorageAccountName *string `json:"storageAccountName"`
+	  Name of the Microsoft Azure Blob Storage account. (Required)
+	*/StorageAccountName *string `json:"storageAccountName"`
 }
 
 func (p *AzureBlobStorageContainer) MarshalJSON() ([]byte, error) {
@@ -327,15 +315,12 @@ func (p *AzureBlobStorageContainer) SetAuthCredentials(v interface{}) error {
 Azure shared key credentials for storage account authentication.
 */
 type AzureSharedKeyCredentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Azure storage account key for authentication.
-	*/
-	AccountKey *string `json:"accountKey"`
+	  Azure storage account key for authentication. (Required)
+	*/AccountKey *string `json:"accountKey"`
 }
 
 func (p *AzureSharedKeyCredentials) MarshalJSON() ([]byte, error) {
@@ -429,25 +414,19 @@ func NewAzureSharedKeyCredentials() *AzureSharedKeyCredentials {
 Represents another entity that has been referenced by this entity.
 */
 type EntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EntityType *EntityType `json:"entityType,omitempty"`
+	EntityType     *EntityType            `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the entity represented by this reference.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  URI of entity represented by this reference.
-	*/
-	Uris []string `json:"uris,omitempty"`
+	*/Uris []string `json:"uris,omitempty"`
 }
 
 func (p *EntityReference) MarshalJSON() ([]byte, error) {
@@ -729,19 +708,15 @@ func (e EntityType) Ref() *EntityType {
 Many entities in the Nutanix APIs carry flags.  This object captures all the flags associated with that entity through this object.  The field that hosts this type of object must have an attribute called x-bounded-map-keys that tells which flags are actually present for that entity.
 */
 type Flag struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the flag.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Value of the flag.
-	*/
-	Value *bool `json:"value,omitempty"`
+	*/Value *bool `json:"value,omitempty"`
 }
 
 func (p *Flag) MarshalJSON() ([]byte, error) {
@@ -835,15 +810,11 @@ func NewFlag() *Flag {
 An unique address that identifies a device on the internet or a local network in IPv4 or IPv6 format.
 */
 type IPAddress struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4 *IPv4Address `json:"ipv4,omitempty"`
-
-	Ipv6 *IPv6Address `json:"ipv6,omitempty"`
+	Ipv4           *IPv4Address           `json:"ipv4,omitempty"`
+	Ipv6           *IPv6Address           `json:"ipv6,omitempty"`
 }
 
 func (p *IPAddress) MarshalJSON() ([]byte, error) {
@@ -945,19 +916,15 @@ func (i *IPAddress) IsValid() bool {
 An unique address that identifies a device on the internet or a local network in IPv4 format.
 */
 type IPv4Address struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The prefix length of the network to which this host IPv4 address belongs.
-	*/
-	PrefixLength *int `json:"prefixLength,omitempty"`
+	*/PrefixLength *int `json:"prefixLength,omitempty"`
 	/*
-	  The IPv4 address of the host.
-	*/
-	Value *string `json:"value"`
+	  The IPv4 address of the host. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *IPv4Address) MarshalJSON() ([]byte, error) {
@@ -1058,19 +1025,15 @@ func NewIPv4Address() *IPv4Address {
 An unique address that identifies a device on the internet or a local network in IPv6 format.
 */
 type IPv6Address struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The prefix length of the network to which this host IPv6 address belongs.
-	*/
-	PrefixLength *int `json:"prefixLength,omitempty"`
+	*/PrefixLength *int `json:"prefixLength,omitempty"`
 	/*
-	  The IPv6 address of the host.
-	*/
-	Value *string `json:"value"`
+	  The IPv6 address of the host. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *IPv6Address) MarshalJSON() ([]byte, error) {
@@ -1171,23 +1134,18 @@ func NewIPv6Address() *IPv6Address {
 A map describing a set of keys and their corresponding values.
 */
 type KVPair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The key of the key-value pair.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 
-	 */
-	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
+	 */ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
 	/*
 	  The value associated with the key for this key-value pair
-	*/
-	Value *OneOfKVPairValue `json:"value,omitempty"`
+	*/Value *OneOfKVPairValue `json:"value,omitempty"`
 }
 
 func (p *KVPair) MarshalJSON() ([]byte, error) {
@@ -1303,15 +1261,12 @@ func (p *KVPair) SetValue(v interface{}) error {
 A wrapper schema containing a map with string keys and values.
 */
 type MapOfStringWrapper struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A map with string keys and values.
-	*/
-	Map map[string]string `json:"map,omitempty"`
+	*/Map map[string]string `json:"map,omitempty"`
 }
 
 func (p *MapOfStringWrapper) MarshalJSON() ([]byte, error) {
@@ -1395,25 +1350,19 @@ func NewMapOfStringWrapper() *MapOfStringWrapper {
 }
 
 type Message struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A code that uniquely identifies a message.
-	*/
-	Code *string `json:"code,omitempty"`
+	*/Code *string `json:"code,omitempty"`
 	/*
 	  The locale for the message description.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  The description of the message.
-	*/
-	Message *string `json:"message,omitempty"`
-
-	Severity *MessageSeverity `json:"severity,omitempty"`
+	*/Message *string          `json:"message,omitempty"`
+	Severity  *MessageSeverity `json:"severity,omitempty"`
 }
 
 func (p *Message) MarshalJSON() ([]byte, error) {
@@ -1598,27 +1547,21 @@ func (e MessageSeverity) Ref() *MessageSeverity {
 Reference to the Nutanix Objects bucket.
 */
 type NutanixObjectsBucket struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AuthCredentialsItemDiscriminator_ *string `json:"$authCredentialsItemDiscriminator,omitempty"`
+	 */AuthCredentialsItemDiscriminator_ *string `json:"$authCredentialsItemDiscriminator,omitempty"`
 	/*
-	  Authentication credentials for accessing the object store.
-	*/
-	AuthCredentials *OneOfNutanixObjectsBucketAuthCredentials `json:"authCredentials"`
+	  Authentication credentials for accessing the object store. (Required)
+	*/AuthCredentials *OneOfNutanixObjectsBucketAuthCredentials `json:"authCredentials"`
 	/*
-	  Nutanix Objects bucket name.
-	*/
-	BucketName *string `json:"bucketName"`
+	  Nutanix Objects bucket name. (Required)
+	*/BucketName *string `json:"bucketName"`
 	/*
-	  Complete endpoint URL of the Nutanix Objects account including protocol (http/https) and hostname or IP address. Example: https://10.1.2.100
-	*/
-	EndPoint *string `json:"endPoint"`
+	  Complete endpoint URL of the Nutanix Objects account including protocol (http/https) and hostname or IP address. Example: https://10.1.2.100 (Required)
+	*/EndPoint *string `json:"endPoint"`
 }
 
 func (p *NutanixObjectsBucket) MarshalJSON() ([]byte, error) {
@@ -1749,25 +1692,19 @@ func (p *NutanixObjectsBucket) SetAuthCredentials(v interface{}) error {
 Object store bucket.
 */
 type ObjectStoreBucket struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the object store bucket. In case of Azure blob store, this refers to the container name.
-	*/
-	BucketName *string `json:"bucketName,omitempty"`
-
-	Provider *ObjectStoreProvider `json:"provider,omitempty"`
+	*/BucketName *string              `json:"bucketName,omitempty"`
+	Provider     *ObjectStoreProvider `json:"provider,omitempty"`
 	/*
 
-	 */
-	ProviderConfigItemDiscriminator_ *string `json:"$providerConfigItemDiscriminator,omitempty"`
+	 */ProviderConfigItemDiscriminator_ *string `json:"$providerConfigItemDiscriminator,omitempty"`
 	/*
-	  Configuration details specific to the selected object store provider.
-	*/
-	ProviderConfig *OneOfObjectStoreBucketProviderConfig `json:"providerConfig"`
+	  Configuration details specific to the selected object store provider. (Required)
+	*/ProviderConfig *OneOfObjectStoreBucketProviderConfig `json:"providerConfig"`
 }
 
 func (p *ObjectStoreBucket) MarshalJSON() ([]byte, error) {
@@ -1974,22 +1911,103 @@ func (e ObjectStoreProvider) Ref() *ObjectStoreProvider {
 }
 
 /*
+Use the IAM role associated with the underlying EC2 instance for S3 access. Explicit credentials are not required, temporary credentials are obtained automatically from the instance profile.
+*/
+type S3InstanceProfileAuth struct {
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+}
+
+func (p *S3InstanceProfileAuth) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias S3InstanceProfileAuth
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *S3InstanceProfileAuth) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias S3InstanceProfileAuth
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewS3InstanceProfileAuth()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewS3InstanceProfileAuth() *S3InstanceProfileAuth {
+	p := new(S3InstanceProfileAuth)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "common.v1.config.S3InstanceProfileAuth"
+	p.Reserved_ = map[string]interface{}{"$fv": "v1.r0"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+/*
 AWS Signature Version 4 credentials for authentication.
 */
 type SigV4Credentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Access key identifier for authentication.
-	*/
-	AccessKeyId *string `json:"accessKeyId"`
+	  Access key identifier for authentication. (Required)
+	*/AccessKeyId *string `json:"accessKeyId"`
 	/*
-	  Secret access key for authentication.
-	*/
-	SecretAccessKey *string `json:"secretAccessKey"`
+	  Secret access key for authentication. (Required)
+	*/SecretAccessKey *string `json:"secretAccessKey"`
 }
 
 func (p *SigV4Credentials) MarshalJSON() ([]byte, error) {
@@ -2089,15 +2107,12 @@ func NewSigV4Credentials() *SigV4Credentials {
 A model base class whose instances are bound to a specific tenant.  This model adds a tenantId to the base model class that it extends and is automatically set by the server.
 */
 type TenantAwareModel struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *TenantAwareModel) MarshalJSON() ([]byte, error) {
@@ -2181,9 +2196,10 @@ func NewTenantAwareModel() *TenantAwareModel {
 }
 
 type OneOfAmazonS3BucketAuthCredentials struct {
-	Discriminator *string           `json:"-"`
-	ObjectType_   *string           `json:"-"`
-	oneOfType2101 *SigV4Credentials `json:"-"`
+	Discriminator *string                `json:"-"`
+	ObjectType_   *string                `json:"-"`
+	oneOfType2101 *SigV4Credentials      `json:"-"`
+	oneOfType2102 *S3InstanceProfileAuth `json:"-"`
 	// Holds data with unknown oneOf types
 	UnknownValue_ interface{} `json:"-"`
 }
@@ -2213,6 +2229,19 @@ func (p *OneOfAmazonS3BucketAuthCredentials) SetValue(v interface{}) error {
 			p.ObjectType_ = new(string)
 		}
 		*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+	case S3InstanceProfileAuth:
+		if nil == p.oneOfType2102 {
+			p.oneOfType2102 = new(S3InstanceProfileAuth)
+		}
+		*p.oneOfType2102 = v.(S3InstanceProfileAuth)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2102.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2102.ObjectType_
 	default:
 		return errors.New(fmt.Sprintf("%T(%v) is not expected type", v, v))
 	}
@@ -2225,6 +2254,9 @@ func (p *OneOfAmazonS3BucketAuthCredentials) GetValue() interface{} {
 	}
 	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
 		return *p.oneOfType2101
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2102
 	}
 	return nil
 }
@@ -2266,6 +2298,37 @@ func (p *OneOfAmazonS3BucketAuthCredentials) UnmarshalJSON(b []byte) error {
 				}
 			}
 		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2102 := new(S3InstanceProfileAuth)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2102)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2102.ObjectType_ != nil && "common.v1.config.S3InstanceProfileAuth" == *vOneOfType2102.ObjectType_ {
+							if nil == p.oneOfType2102 {
+								p.oneOfType2102 = new(S3InstanceProfileAuth)
+							}
+							*p.oneOfType2102 = *vOneOfType2102
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2102.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
 	}
 
 	// Fallback: try direct unmarshalling (for non-nested structures)
@@ -2284,6 +2347,24 @@ func (p *OneOfAmazonS3BucketAuthCredentials) UnmarshalJSON(b []byte) error {
 				p.ObjectType_ = new(string)
 			}
 			*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2102 := new(S3InstanceProfileAuth)
+	if err := json.Unmarshal(b, vOneOfType2102); err == nil {
+		if vOneOfType2102.ObjectType_ != nil && "common.v1.config.S3InstanceProfileAuth" == *vOneOfType2102.ObjectType_ {
+			if nil == p.oneOfType2102 {
+				p.oneOfType2102 = new(S3InstanceProfileAuth)
+			}
+			*p.oneOfType2102 = *vOneOfType2102
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2102.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2102.ObjectType_
 			return nil
 		}
 	}
@@ -2314,6 +2395,9 @@ func (p *OneOfAmazonS3BucketAuthCredentials) MarshalJSON() ([]byte, error) {
 	}
 	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
 		return json.Marshal(p.oneOfType2101)
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2102)
 	}
 	return nil, errors.New("No value to marshal for OneOfAmazonS3BucketAuthCredentials")
 }
@@ -2457,9 +2541,10 @@ func (p *OneOfAzureBlobStorageContainerAuthCredentials) MarshalJSON() ([]byte, e
 }
 
 type OneOfNutanixObjectsBucketAuthCredentials struct {
-	Discriminator *string           `json:"-"`
-	ObjectType_   *string           `json:"-"`
-	oneOfType2101 *SigV4Credentials `json:"-"`
+	Discriminator *string                `json:"-"`
+	ObjectType_   *string                `json:"-"`
+	oneOfType2101 *SigV4Credentials      `json:"-"`
+	oneOfType2102 *S3InstanceProfileAuth `json:"-"`
 	// Holds data with unknown oneOf types
 	UnknownValue_ interface{} `json:"-"`
 }
@@ -2489,6 +2574,19 @@ func (p *OneOfNutanixObjectsBucketAuthCredentials) SetValue(v interface{}) error
 			p.ObjectType_ = new(string)
 		}
 		*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+	case S3InstanceProfileAuth:
+		if nil == p.oneOfType2102 {
+			p.oneOfType2102 = new(S3InstanceProfileAuth)
+		}
+		*p.oneOfType2102 = v.(S3InstanceProfileAuth)
+		if nil == p.Discriminator {
+			p.Discriminator = new(string)
+		}
+		*p.Discriminator = *p.oneOfType2102.ObjectType_
+		if nil == p.ObjectType_ {
+			p.ObjectType_ = new(string)
+		}
+		*p.ObjectType_ = *p.oneOfType2102.ObjectType_
 	default:
 		return errors.New(fmt.Sprintf("%T(%v) is not expected type", v, v))
 	}
@@ -2501,6 +2599,9 @@ func (p *OneOfNutanixObjectsBucketAuthCredentials) GetValue() interface{} {
 	}
 	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
 		return *p.oneOfType2101
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return *p.oneOfType2102
 	}
 	return nil
 }
@@ -2542,6 +2643,37 @@ func (p *OneOfNutanixObjectsBucketAuthCredentials) UnmarshalJSON(b []byte) error
 				}
 			}
 		}
+		// Check if this field name exists in the map (handles nested structure)
+		if nestedMap, ok := rawMap["ObjectType_"].(map[string]interface{}); ok {
+			// Check for "value" wrapper
+			if valueData, ok := nestedMap["value"]; ok {
+				valueJSON, marshalErr := json.Marshal(valueData)
+				if marshalErr == nil {
+					vOneOfType2102 := new(S3InstanceProfileAuth)
+					var unmarshalErr error
+					// Unmarshal - if vField has oneOf fields, their UnmarshalJSON will handle nested patterns recursively
+					unmarshalErr = json.Unmarshal(valueJSON, vOneOfType2102)
+					if unmarshalErr == nil {
+						// For struct items, verify the ObjectType matches
+						if vOneOfType2102.ObjectType_ != nil && "common.v1.config.S3InstanceProfileAuth" == *vOneOfType2102.ObjectType_ {
+							if nil == p.oneOfType2102 {
+								p.oneOfType2102 = new(S3InstanceProfileAuth)
+							}
+							*p.oneOfType2102 = *vOneOfType2102
+							if nil == p.Discriminator {
+								p.Discriminator = new(string)
+							}
+							*p.Discriminator = *p.oneOfType2102.ObjectType_
+							if nil == p.ObjectType_ {
+								p.ObjectType_ = new(string)
+							}
+							*p.ObjectType_ = *p.oneOfType2102.ObjectType_
+							return nil
+						}
+					}
+				}
+			}
+		}
 	}
 
 	// Fallback: try direct unmarshalling (for non-nested structures)
@@ -2560,6 +2692,24 @@ func (p *OneOfNutanixObjectsBucketAuthCredentials) UnmarshalJSON(b []byte) error
 				p.ObjectType_ = new(string)
 			}
 			*p.ObjectType_ = *p.oneOfType2101.ObjectType_
+			return nil
+		}
+	}
+	vOneOfType2102 := new(S3InstanceProfileAuth)
+	if err := json.Unmarshal(b, vOneOfType2102); err == nil {
+		if vOneOfType2102.ObjectType_ != nil && "common.v1.config.S3InstanceProfileAuth" == *vOneOfType2102.ObjectType_ {
+			if nil == p.oneOfType2102 {
+				p.oneOfType2102 = new(S3InstanceProfileAuth)
+			}
+			*p.oneOfType2102 = *vOneOfType2102
+			if nil == p.Discriminator {
+				p.Discriminator = new(string)
+			}
+			*p.Discriminator = *p.oneOfType2102.ObjectType_
+			if nil == p.ObjectType_ {
+				p.ObjectType_ = new(string)
+			}
+			*p.ObjectType_ = *p.oneOfType2102.ObjectType_
 			return nil
 		}
 	}
@@ -2590,6 +2740,9 @@ func (p *OneOfNutanixObjectsBucketAuthCredentials) MarshalJSON() ([]byte, error)
 	}
 	if p.oneOfType2101 != nil && *p.oneOfType2101.ObjectType_ == *p.Discriminator {
 		return json.Marshal(p.oneOfType2101)
+	}
+	if p.oneOfType2102 != nil && *p.oneOfType2102.ObjectType_ == *p.Discriminator {
+		return json.Marshal(p.oneOfType2102)
 	}
 	return nil, errors.New("No value to marshal for OneOfNutanixObjectsBucketAuthCredentials")
 }
