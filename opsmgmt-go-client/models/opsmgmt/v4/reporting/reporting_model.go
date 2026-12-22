@@ -1,7 +1,7 @@
 /*
  * Generated file models/opsmgmt/v4/reporting/reporting_model.go.
  *
- * Product version: 4.1.2-beta-1
+ * Product version: 4.1.3-beta-1
  *
  * Part of the Nutanix Cloud Management Platform APIs
  *
@@ -26,47 +26,36 @@ import (
 Custom View Parameters used to decide what data needs to be shown in the view.
 */
 type CustomView struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Entity UUIDs used in the view.
-	*/
-	EntityIds []string `json:"entityIds,omitempty"`
+	*/EntityIds []string `json:"entityIds,omitempty"`
 	/*
-	  Entity type for which data needs to be shown in the view.
-	*/
-	EntityType *string `json:"entityType"`
+	  Entity type for which data needs to be shown in the view. (Required)
+	*/EntityType *string `json:"entityType"`
 	/*
 	  List of selected fields for the view.
-	*/
-	Fields []Field `json:"fields,omitempty"`
+	*/Fields []Field `json:"fields,omitempty"`
 	/*
 	  OData criteria that will be used to filter the returned data.
-	*/
-	FilterCriteria *string `json:"filterCriteria,omitempty"`
-
+	*/FilterCriteria *string `json:"filterCriteria,omitempty"`
+	// (Required)
 	Format *ViewFormat `json:"format"`
 	/*
 	  Column on which grouping to be used while getting data for the view.
-	*/
-	GroupByColumn *string `json:"groupByColumn,omitempty"`
+	*/GroupByColumn *string `json:"groupByColumn,omitempty"`
 	/*
 	  Limit on the maximum number of entities to be represented in the view.
-	*/
-	Limit *int64 `json:"limit,omitempty"`
+	*/Limit *int64 `json:"limit,omitempty"`
 	/*
 	  Offset to be used while getting data for the view.
-	*/
-	Offset *int64 `json:"offset,omitempty"`
+	*/Offset *int64 `json:"offset,omitempty"`
 	/*
 	  Entity Property based on which the result data is to be sorted.
-	*/
-	SortColumn *string `json:"sortColumn,omitempty"`
-
-	SortOrder *SortOrder `json:"sortOrder,omitempty"`
+	*/SortColumn *string    `json:"sortColumn,omitempty"`
+	SortOrder    *SortOrder `json:"sortOrder,omitempty"`
 }
 
 func (p *CustomView) MarshalJSON() ([]byte, error) {
@@ -198,21 +187,16 @@ func NewCustomView() *CustomView {
 Description of a field in the view. Eg: CPU Usage in a VM data table.
 */
 type Field struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AggregationOperator *Operator `json:"aggregationOperator,omitempty"`
+	ObjectType_         *string                `json:"$objectType,omitempty"`
+	Reserved_           map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_      map[string]interface{} `json:"$unknownFields,omitempty"`
+	AggregationOperator *Operator              `json:"aggregationOperator,omitempty"`
 	/*
 	  Human-readable label for widget field.
-	*/
-	Label *string `json:"label,omitempty"`
+	*/Label *string `json:"label,omitempty"`
 	/*
-	  Entity attribute/metric to be selected for the widget.
-	*/
-	Name *string `json:"name"`
+	  Entity attribute/metric to be selected for the widget. (Required)
+	*/Name *string `json:"name"`
 }
 
 func (p *Field) MarshalJSON() ([]byte, error) {
@@ -314,15 +298,12 @@ func NewField() *Field {
 The wrapper model for the binary file to be exported.
 */
 type FileWrapper struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The binary of the exported report configuration(s). Default value is report-{currTime}. For eg:- report-Jan23-062758
-	*/
-	File *string `json:"file"`
+	  The binary of the exported report configuration(s). Default value is report-{currTime}. For eg:- report-Jan23-062758 (Required)
+	*/File *string `json:"file"`
 }
 
 func (p *FileWrapper) MarshalJSON() ([]byte, error) {
@@ -416,15 +397,12 @@ func NewFileWrapper() *FileWrapper {
 Contains report configuration(s) UUIDs of those imported or to be exported.
 */
 type ImportExportParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  UUID(s) of the report configuration to export
-	*/
-	ReportConfigIds []string `json:"reportConfigIds"`
+	  UUID(s) of the report configuration to export (Required)
+	*/ReportConfigIds []string `json:"reportConfigIds"`
 }
 
 func (p *ImportExportParams) MarshalJSON() ([]byte, error) {
@@ -518,23 +496,18 @@ func NewImportExportParams() *ImportExportParams {
 Notification policy for sending the email of the generated report.
 */
 type NotificationPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Content of the email body.
-	*/
-	EmailBody *string `json:"emailBody,omitempty"`
+	*/EmailBody *string `json:"emailBody,omitempty"`
 	/*
 	  Subject of the email to be sent for the report.
-	*/
-	EmailSubject *string `json:"emailSubject,omitempty"`
+	*/EmailSubject *string `json:"emailSubject,omitempty"`
 	/*
-	  Email recipients list.
-	*/
-	Recipients []Recipient `json:"recipients"`
+	  Email recipients list. (Required)
+	*/Recipients []Recipient `json:"recipients"`
 }
 
 func (p *NotificationPolicy) MarshalJSON() ([]byte, error) {
@@ -883,13 +856,10 @@ func (e PredefinedType) Ref() *PredefinedType {
 }
 
 type PredefinedView struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	PredefinedView *PredefinedType `json:"predefinedView,omitempty"`
+	PredefinedView *PredefinedType        `json:"predefinedView,omitempty"`
 }
 
 func (p *PredefinedView) MarshalJSON() ([]byte, error) {
@@ -976,19 +946,15 @@ func NewPredefinedView() *PredefinedView {
 Recipient of the report email.
 */
 type Recipient struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Email address of the recipient.
-	*/
-	EmailAddress *string `json:"emailAddress"`
+	  Email address of the recipient. (Required)
+	*/EmailAddress *string `json:"emailAddress"`
 	/*
 	  Name of the recipient.
-	*/
-	RecipientName *string `json:"recipientName,omitempty"`
+	*/RecipientName *string `json:"recipientName,omitempty"`
 }
 
 func (p *Recipient) MarshalJSON() ([]byte, error) {
@@ -1086,31 +1052,24 @@ func NewRecipient() *Recipient {
 Report-level customizations.
 */
 type ReportCustomization struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Global cascadable style for the report.
-	*/
-	CssStyleSheet *string `json:"cssStyleSheet,omitempty"`
+	*/CssStyleSheet *string `json:"cssStyleSheet,omitempty"`
 	/*
 	  Custom footer HTML for the report.
-	*/
-	FooterHtml *string `json:"footerHtml,omitempty"`
+	*/FooterHtml *string `json:"footerHtml,omitempty"`
 	/*
 	  Custom header HTML for the report.
-	*/
-	HeaderHtml *string `json:"headerHtml,omitempty"`
+	*/HeaderHtml *string `json:"headerHtml,omitempty"`
 	/*
 	  Flag to enable/disable table of contents in the report.
-	*/
-	IsTableOfContentsEnabled *bool `json:"isTableOfContentsEnabled,omitempty"`
+	*/IsTableOfContentsEnabled *bool `json:"isTableOfContentsEnabled,omitempty"`
 	/*
 	  Custom logo for the report as selected by the user. The logo extID can be fetched using report artifact list API.
-	*/
-	LogoImageExtId *string `json:"logoImageExtId,omitempty"`
+	*/LogoImageExtId *string `json:"logoImageExtId,omitempty"`
 }
 
 func (p *ReportCustomization) MarshalJSON() ([]byte, error) {
@@ -1374,39 +1333,30 @@ func (e SortOrder) Ref() *SortOrder {
 View creation/modification spec.
 */
 type View struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Heading for the view, used while generating reports.
-	*/
-	Heading *string `json:"heading,omitempty"`
+	*/Heading *string `json:"heading,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the view.
-	*/
-	Name *string `json:"name"`
+	  Name of the view. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 
-	 */
-	TypeItemDiscriminator_ *string `json:"$typeItemDiscriminator,omitempty"`
+	 */TypeItemDiscriminator_ *string `json:"$typeItemDiscriminator,omitempty"`
 	/*
-	  Type for the view, which can take custom values or set of predefined views.
-	*/
-	Type *OneOfViewType_ `json:"type"`
+	  Type for the view, which can take custom values or set of predefined views. (Required)
+	*/Type *OneOfViewType_ `json:"type"`
 }
 
 func (p *View) MarshalJSON() ([]byte, error) {
@@ -1642,45 +1592,34 @@ func (e ViewFormat) Ref() *ViewFormat {
 Generated report instance from given list of views.
 */
 type ViewReport struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The end time of the period for which stats should be reported. The value should be in extended ISO-8601 format. For example, end time of 2022-04-23T013:23:45.678+09:00 would consider all stats till 13:23:45 .678 on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	EndTime *string `json:"endTime,omitempty"`
+	*/EndTime *string `json:"endTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the report generated.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the report generated. (Required)
+	*/Name             *string             `json:"name"`
 	NotificationPolicy *NotificationPolicy `json:"notificationPolicy,omitempty"`
 	/*
 	  List specifying the formats in which the report will be created.
-	*/
-	ReportFormat []ReportFormat `json:"reportFormat,omitempty"`
+	*/ReportFormat []ReportFormat `json:"reportFormat,omitempty"`
 	/*
 	  The start time of the period for which stats should be reported. The value should be in extended ISO-8601 format. For example, start time of 2022-04-23T01:23:45.678+09:00 would consider all stats starting at 1:23:45.678 on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	StartTime *string `json:"startTime,omitempty"`
+	*/StartTime *string `json:"startTime,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
-	  List of views used to generate a report. Number of views must be in the range of 1 to 50.
-	*/
-	Views []View `json:"views"`
+	  List of views used to generate a report. Number of views must be in the range of 1 to 50. (Required)
+	*/Views []View `json:"views"`
 }
 
 func (p *ViewReport) MarshalJSON() ([]byte, error) {

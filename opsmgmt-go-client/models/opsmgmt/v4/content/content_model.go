@@ -1,7 +1,7 @@
 /*
  * Generated file models/opsmgmt/v4/content/content_model.go.
  *
- * Product version: 4.1.2-beta-1
+ * Product version: 4.1.3-beta-1
  *
  * Part of the Nutanix Cloud Management Platform APIs
  *
@@ -181,19 +181,14 @@ func (e ArtifactType) Ref() *ArtifactType {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/content/report-artifacts Post operation
 */
 type CreateReportArtifactApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateReportArtifactApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateReportArtifactApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *CreateReportArtifactApiResponse) MarshalJSON() ([]byte, error) {
@@ -309,19 +304,14 @@ func (p *CreateReportArtifactApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/content/report-artifacts/{reportArtifactExtId}/file Get operation
 */
 type DownloadArtifactileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDownloadArtifactileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDownloadArtifactileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *DownloadArtifactileApiResponse) MarshalJSON() ([]byte, error) {
@@ -437,19 +427,14 @@ func (p *DownloadArtifactileApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/content/reports/{reportExtId}/file Get operation
 */
 type DownloadReportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDownloadReportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDownloadReportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *DownloadReportApiResponse) MarshalJSON() ([]byte, error) {
@@ -565,19 +550,14 @@ func (p *DownloadReportApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/content/report-artifacts Get operation
 */
 type ListReportArtifactsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListReportArtifactsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListReportArtifactsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListReportArtifactsApiResponse) MarshalJSON() ([]byte, error) {
@@ -690,26 +670,21 @@ func (p *ListReportArtifactsApiResponse) SetData(v interface{}) error {
 }
 
 type ReportArtifact struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	FileType *ArtifactFileType `json:"fileType"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *ArtifactType `json:"type"`
 }
 
@@ -822,19 +797,14 @@ func NewReportArtifact() *ReportArtifact {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/content/report-artifacts/{reportArtifactExtId}/$actions/upload Post operation
 */
 type UploadArtifactApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUploadArtifactApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUploadArtifactApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *UploadArtifactApiResponse) MarshalJSON() ([]byte, error) {

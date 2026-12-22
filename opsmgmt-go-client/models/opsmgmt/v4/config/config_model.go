@@ -1,7 +1,7 @@
 /*
  * Generated file models/opsmgmt/v4/config/config_model.go.
  *
- * Product version: 4.1.2-beta-1
+ * Product version: 4.1.3-beta-1
  *
  * Part of the Nutanix Cloud Management Platform APIs
  *
@@ -125,27 +125,21 @@ func (e AggregateFunction) Ref() *AggregateFunction {
 Bounds of the widget in the dashboard.
 */
 type Bounds struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Height of the widget/layout in the dashboard.
-	*/
-	Height *int64 `json:"height"`
+	  Height of the widget/layout in the dashboard. (Required)
+	*/Height *int64 `json:"height"`
 	/*
-	  Width of the widget/layout in the dashboard.
-	*/
-	Width *int64 `json:"width"`
+	  Width of the widget/layout in the dashboard. (Required)
+	*/Width *int64 `json:"width"`
 	/*
-	  X position of the widget/layout in the dashboard.
-	*/
-	X *int64 `json:"x"`
+	  X position of the widget/layout in the dashboard. (Required)
+	*/X *int64 `json:"x"`
 	/*
-	  Y position of the widget/layout in the dashboard.
-	*/
-	Y *int64 `json:"y"`
+	  Y position of the widget/layout in the dashboard. (Required)
+	*/Y *int64 `json:"y"`
 }
 
 func (p *Bounds) MarshalJSON() ([]byte, error) {
@@ -257,19 +251,15 @@ func NewBounds() *Bounds {
 Defines a compound metric calculated from up to two base metrics using a formula.
 */
 type CompoundMetric struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Mathematical formula combining operands (A, and optionally B) using +, -, *, / operators. Numeric constants are also supported. Examples: 'A/B', 'A*100'
-	*/
-	Formula *string `json:"formula,omitempty"`
+	*/Formula *string `json:"formula,omitempty"`
 	/*
 	  List of compound metric operands used in the compound metric formula.
-	*/
-	Operands []CompoundMetricOperand `json:"operands,omitempty"`
+	*/Operands []CompoundMetricOperand `json:"operands,omitempty"`
 }
 
 func (p *CompoundMetric) MarshalJSON() ([]byte, error) {
@@ -360,23 +350,17 @@ func NewCompoundMetric() *CompoundMetric {
 Input metric referenced by a letter (A or B) in the compound metric formula.
 */
 type CompoundMetricOperand struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AggregateFunction *AggregateFunction `json:"aggregateFunction,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	AggregateFunction *AggregateFunction     `json:"aggregateFunction,omitempty"`
 	/*
-	  Human-readable label for widget field.
-	*/
-	Label *string `json:"label"`
+	  Human-readable label for widget field. (Required)
+	*/Label *string `json:"label"`
 	/*
-	  Entity attribute/metric to be selected for the widget.
-	*/
-	Name *string `json:"name"`
-
-	Unit *Unit `json:"unit,omitempty"`
+	  Entity attribute/metric to be selected for the widget. (Required)
+	*/Name *string `json:"name"`
+	Unit   *Unit   `json:"unit,omitempty"`
 }
 
 func (p *CompoundMetricOperand) MarshalJSON() ([]byte, error) {
@@ -484,19 +468,14 @@ func NewCompoundMetricOperand() *CompoundMetricOperand {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/dashboards Post operation
 */
 type CreateDashboardApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDashboardApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDashboardApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *CreateDashboardApiResponse) MarshalJSON() ([]byte, error) {
@@ -612,19 +591,14 @@ func (p *CreateDashboardApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/reports Post operation
 */
 type CreateReportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateReportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateReportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *CreateReportApiResponse) MarshalJSON() ([]byte, error) {
@@ -740,19 +714,14 @@ func (p *CreateReportApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/report-configs Post operation
 */
 type CreateReportConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateReportConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateReportConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *CreateReportConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -865,59 +834,44 @@ func (p *CreateReportConfigApiResponse) SetData(v interface{}) error {
 }
 
 type Dashboard struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Description of the dashboard.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  List of global filters.
-	*/
-	GlobalFilters []GlobalFilter `json:"globalFilters,omitempty"`
+	*/GlobalFilters []GlobalFilter `json:"globalFilters,omitempty"`
 	/*
 	  Indicates if the dashboard is the home dashboard.
-	*/
-	IsHomeDashboard *bool `json:"isHomeDashboard,omitempty"`
+	*/IsHomeDashboard *bool `json:"isHomeDashboard,omitempty"`
 	/*
 	  Indicates if the view is system defined or user defined.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  Timestamp when the dashboard was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
-
-	Layout *Layout `json:"layout,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	Layout            *Layout    `json:"layout,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the dashboard.
-	*/
-	Name *string `json:"name"`
+	  Name of the dashboard. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  Name of the owner of the dashboard.
-	*/
-	OwnerName *string `json:"ownerName,omitempty"`
+	*/OwnerName *string `json:"ownerName,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *DashboardType `json:"type,omitempty"`
+	*/TenantId *string        `json:"tenantId,omitempty"`
+	Type       *DashboardType `json:"type,omitempty"`
 	/*
 	  List of widget relations in the dashboard.
-	*/
-	WidgetRelations []WidgetRelation `json:"widgetRelations,omitempty"`
+	*/WidgetRelations []WidgetRelation `json:"widgetRelations,omitempty"`
 }
 
 func (p *Dashboard) MarshalJSON() ([]byte, error) {
@@ -1062,15 +1016,12 @@ func NewDashboard() *Dashboard {
 Configuration defining geographic layers and locations for dashboard map visualizations.
 */
 type DashboardGeoconfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of geographic layers in the configuration.
-	*/
-	Layers []Layer `json:"layers,omitempty"`
+	*/Layers []Layer `json:"layers,omitempty"`
 }
 
 func (p *DashboardGeoconfiguration) MarshalJSON() ([]byte, error) {
@@ -1157,12 +1108,9 @@ func NewDashboardGeoconfiguration() *DashboardGeoconfiguration {
 Global dashboard settings that apply to all users.
 */
 type DashboardSettings struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_      *string                    `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{}     `json:"$unknownFields,omitempty"`
 	Geoconfiguration *DashboardGeoconfiguration `json:"geoconfiguration,omitempty"`
 }
 
@@ -1337,31 +1285,23 @@ func (e DashboardType) Ref() *DashboardType {
 Filtering, sorting and limit properties for the data to collected.
 */
 type DataCriteria struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Generic key value pair used for custom attributes.
-	*/
-	CustomParameters []import4.KVPair `json:"customParameters,omitempty"`
+	*/CustomParameters []import4.KVPair `json:"customParameters,omitempty"`
 	/*
 	  OData criteria that will be used to filter the returned data.
-	*/
-	FilterCriteria *string `json:"filterCriteria,omitempty"`
+	*/FilterCriteria *string `json:"filterCriteria,omitempty"`
 	/*
 	  Limit on the maximum number of entities to be represented in the widget.
-	*/
-	Limit *int `json:"limit,omitempty"`
+	*/Limit *int `json:"limit,omitempty"`
 	/*
 	  Entity Property based on which the result data is to be sorted.
-	*/
-	SortColumn *string `json:"sortColumn,omitempty"`
-
-	SortKey *SortKey `json:"sortKey,omitempty"`
-
-	SortOrder *SortOrder `json:"sortOrder,omitempty"`
+	*/SortColumn *string    `json:"sortColumn,omitempty"`
+	SortKey      *SortKey   `json:"sortKey,omitempty"`
+	SortOrder    *SortOrder `json:"sortOrder,omitempty"`
 }
 
 func (p *DataCriteria) MarshalJSON() ([]byte, error) {
@@ -1468,19 +1408,14 @@ func NewDataCriteria() *DataCriteria {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/dashboards/{extId} Delete operation
 */
 type DeleteDashboardApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteDashboardApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteDashboardApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *DeleteDashboardApiResponse) MarshalJSON() ([]byte, error) {
@@ -1596,19 +1531,14 @@ func (p *DeleteDashboardApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/reports/{extId} Delete operation
 */
 type DeleteReportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteReportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteReportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *DeleteReportApiResponse) MarshalJSON() ([]byte, error) {
@@ -1724,19 +1654,14 @@ func (p *DeleteReportApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/report-configs/{extId} Delete operation
 */
 type DeleteReportConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteReportConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteReportConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *DeleteReportConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -1852,16 +1777,13 @@ func (p *DeleteReportConfigApiResponse) SetData(v interface{}) error {
 Run Time Parameters, which supply entity type and entityId for which reports need to be generated.
 */
 type EntitySelection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of entity ExtId.
-	*/
-	EntityExtId []string `json:"entityExtId"`
-
+	  List of entity ExtId. (Required)
+	*/EntityExtId []string `json:"entityExtId"`
+	// (Required)
 	EntityType *EntityType `json:"entityType"`
 }
 
@@ -2113,16 +2035,13 @@ func (e EntityType) Ref() *EntityType {
 Geometric data defining location coordinates.
 */
 type Geometry struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Array of coordinates [longitude, latitude].
-	*/
-	Coordinates []float64 `json:"coordinates"`
-
+	  Array of coordinates [longitude, latitude]. (Required)
+	*/Coordinates []float64 `json:"coordinates"`
+	// (Required)
 	Type *GeometryType `json:"type"`
 }
 
@@ -2298,19 +2217,14 @@ func (e GeometryType) Ref() *GeometryType {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/dashboards/{extId} Get operation
 */
 type GetDashboardApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDashboardApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDashboardApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetDashboardApiResponse) MarshalJSON() ([]byte, error) {
@@ -2426,19 +2340,14 @@ func (p *GetDashboardApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/dashboard-settings Get operation
 */
 type GetDashboardSettingsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDashboardSettingsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDashboardSettingsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetDashboardSettingsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2554,19 +2463,14 @@ func (p *GetDashboardSettingsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/user/{userExtId}/global-report-setting Get operation
 */
 type GetGlobalReportSettingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetGlobalReportSettingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetGlobalReportSettingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *GetGlobalReportSettingApiResponse) MarshalJSON() ([]byte, error) {
@@ -2682,19 +2586,14 @@ func (p *GetGlobalReportSettingApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/reports/{extId} Get operation
 */
 type GetReportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetReportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetReportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetReportApiResponse) MarshalJSON() ([]byte, error) {
@@ -2810,19 +2709,14 @@ func (p *GetReportApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/report-configs/{extId} Get operation
 */
 type GetReportConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetReportConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetReportConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetReportConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -3018,33 +2912,24 @@ func (e GlobalFilter) Ref() *GlobalFilter {
 }
 
 type GlobalReportSetting struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the global report setting.
-	*/
-	Name *string `json:"name"`
-
-	NotificationPolicy *NotificationPolicy `json:"notificationPolicy,omitempty"`
-
+	  Name of the global report setting. (Required)
+	*/Name              *string              `json:"name"`
+	NotificationPolicy  *NotificationPolicy  `json:"notificationPolicy,omitempty"`
 	ReportCustomization *ReportCustomization `json:"reportCustomization,omitempty"`
-
-	RetentionConfig *RetentionConfig `json:"retentionConfig,omitempty"`
+	RetentionConfig     *RetentionConfig     `json:"retentionConfig,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *GlobalReportSetting) MarshalJSON() ([]byte, error) {
@@ -3162,19 +3047,15 @@ func NewGlobalReportSetting() *GlobalReportSetting {
 A geographic layer containing labeled locations.
 */
 type Layer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Label identifying the layer type (e.g., Region, Country, City).
-	*/
-	Label *string `json:"label"`
+	  Label identifying the layer type (e.g., Region, Country, City). (Required)
+	*/Label *string `json:"label"`
 	/*
-	  List of geographic locations in this layer.
-	*/
-	Locations []Location `json:"locations"`
+	  List of geographic locations in this layer. (Required)
+	*/Locations []Location `json:"locations"`
 }
 
 func (p *Layer) MarshalJSON() ([]byte, error) {
@@ -3274,24 +3155,19 @@ func NewLayer() *Layer {
 Layout of the widgets in the dashboard. Maximum allowed nesting level is 2
 */
 type Layout struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Bounds of the widget in the dashboard.
-	*/
-	Bounds []Bounds `json:"bounds,omitempty"`
+	*/Bounds []Bounds `json:"bounds,omitempty"`
 	/*
 	  Name of the layout in the dashboard.
-	*/
-	Heading *string `json:"heading,omitempty"`
+	*/Heading *string `json:"heading,omitempty"`
 	/*
 	  List of nodes in the dashboard.
-	*/
-	Nodes []Node `json:"nodes,omitempty"`
-
+	*/Nodes []Node `json:"nodes,omitempty"`
+	// (Required)
 	Type *LayoutType `json:"type"`
 }
 
@@ -3473,19 +3349,14 @@ func (e LayoutType) Ref() *LayoutType {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/dashboards Get operation
 */
 type ListDashboardApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDashboardApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDashboardApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *ListDashboardApiResponse) MarshalJSON() ([]byte, error) {
@@ -3601,19 +3472,14 @@ func (p *ListDashboardApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/report-configs Get operation
 */
 type ListReportConfigsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListReportConfigsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListReportConfigsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListReportConfigsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3729,19 +3595,14 @@ func (p *ListReportConfigsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/reports Get operation
 */
 type ListReportsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListReportsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListReportsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListReportsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3857,33 +3718,26 @@ func (p *ListReportsApiResponse) SetData(v interface{}) error {
 A geographic location with coordinates and metadata.
 */
 type Location struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	ChildrenItemDiscriminator_ *string `json:"$childrenItemDiscriminator,omitempty"`
+	 */ChildrenItemDiscriminator_ *string `json:"$childrenItemDiscriminator,omitempty"`
 	/*
 	  Child layer containing nested locations.
-	*/
-	Children *OneOfLocationChildren `json:"children,omitempty"`
-
+	*/Children *OneOfLocationChildren `json:"children,omitempty"`
+	// (Required)
 	Geometry *Geometry `json:"geometry"`
 	/*
-	  Unique identifier for the location.
-	*/
-	Id *string `json:"id"`
+	  Unique identifier for the location. (Required)
+	*/Id *string `json:"id"`
 	/*
-	  Display label for the location.
-	*/
-	Label *string `json:"label"`
+	  Display label for the location. (Required)
+	*/Label *string `json:"label"`
 	/*
 	  Key-value properties associated with the location.
-	*/
-	Properties []import4.KVPair `json:"properties,omitempty"`
+	*/Properties []import4.KVPair `json:"properties,omitempty"`
 }
 
 func (p *Location) MarshalJSON() ([]byte, error) {
@@ -4022,19 +3876,15 @@ func (p *Location) SetChildren(v interface{}) error {
 Node of the dashboard.
 */
 type Node struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	NodeInfoItemDiscriminator_ *string `json:"$nodeInfoItemDiscriminator,omitempty"`
+	 */NodeInfoItemDiscriminator_ *string `json:"$nodeInfoItemDiscriminator,omitempty"`
 	/*
 	  Information of the node in the dashboard.
-	*/
-	NodeInfo *OneOfNodeNodeInfo `json:"nodeInfo,omitempty"`
+	*/NodeInfo *OneOfNodeNodeInfo `json:"nodeInfo,omitempty"`
 }
 
 func (p *Node) MarshalJSON() ([]byte, error) {
@@ -4146,27 +3996,21 @@ func (p *Node) SetNodeInfo(v interface{}) error {
 Notification policy for sending the email of the generated report.
 */
 type NotificationPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Content of the email body.
-	*/
-	EmailBody *string `json:"emailBody,omitempty"`
+	*/EmailBody *string `json:"emailBody,omitempty"`
 	/*
 	  Subject of the email to be sent for the report.
-	*/
-	EmailSubject *string `json:"emailSubject,omitempty"`
+	*/EmailSubject *string `json:"emailSubject,omitempty"`
 	/*
 	  List specifying the formats in which the report is to be sent.
-	*/
-	RecipientFormats []ReportFormat `json:"recipientFormats,omitempty"`
+	*/RecipientFormats []ReportFormat `json:"recipientFormats,omitempty"`
 	/*
-	  Email recipients list.
-	*/
-	Recipients []Recipient `json:"recipients"`
+	  Email recipients list. (Required)
+	*/Recipients []Recipient `json:"recipients"`
 }
 
 func (p *NotificationPolicy) MarshalJSON() ([]byte, error) {
@@ -4272,19 +4116,14 @@ func NewNotificationPolicy() *NotificationPolicy {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/reports/{extId}/$actions/notify-recipients Post operation
 */
 type NotifyReportApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfNotifyReportApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfNotifyReportApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *NotifyReportApiResponse) MarshalJSON() ([]byte, error) {
@@ -4400,19 +4239,15 @@ func (p *NotifyReportApiResponse) SetData(v interface{}) error {
 Recipient of the report email.
 */
 type Recipient struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Email address of the recipient.
-	*/
-	EmailAddress *string `json:"emailAddress"`
+	  Email address of the recipient. (Required)
+	*/EmailAddress *string `json:"emailAddress"`
 	/*
 	  Name of the recipient.
-	*/
-	RecipientName *string `json:"recipientName,omitempty"`
+	*/RecipientName *string `json:"recipientName,omitempty"`
 }
 
 func (p *Recipient) MarshalJSON() ([]byte, error) {
@@ -4510,17 +4345,14 @@ func NewRecipient() *Recipient {
 Criteria for repeating a widget/section.
 */
 type RepeatCriteria struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EntityType *EntityType `json:"entityType"`
 	/*
 	  Rule based on which the widget/section will be repeated.
-	*/
-	RepetitionRule *string `json:"repetitionRule,omitempty"`
+	*/RepetitionRule *string `json:"repetitionRule,omitempty"`
 }
 
 func (p *RepeatCriteria) MarshalJSON() ([]byte, error) {
@@ -4615,77 +4447,58 @@ func NewRepeatCriteria() *RepeatCriteria {
 }
 
 type Report struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of formats in which report generation was successful.
-	*/
-	AvailableFormats []ReportFormat `json:"availableFormats,omitempty"`
+	*/AvailableFormats []ReportFormat `json:"availableFormats,omitempty"`
 	/*
-	  UUID for the report configuration for which report needs to be generated.
-	*/
-	ConfigExtId *string `json:"configExtId"`
+	  UUID for the report configuration for which report needs to be generated. (Required)
+	*/ConfigExtId *string `json:"configExtId"`
 	/*
 	  Time in ISO 8601 format when the report instance was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  Description of the report. This will be part of generated report.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
-	  UTC date and time in "%Y-%m-%d %H:%M:%S" format for data collection end point. Eg:- 2023-10-23 11:34:45
-	*/
-	EndTime *time.Time `json:"endTime"`
-
+	  UTC date and time in "%Y-%m-%d %H:%M:%S" format for data collection end point. Eg:- 2023-10-23 11:34:45 (Required)
+	*/EndTime       *time.Time       `json:"endTime"`
 	EntitySelection *EntitySelection `json:"entitySelection,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Generated report saved or not
-	*/
-	IsPersistent *bool `json:"isPersistent,omitempty"`
+	*/IsPersistent *bool `json:"isPersistent,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Report instance name
-	*/
-	Name *string `json:"name"`
+	  Report instance name (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List specifying the formats in which report is to be created. This overrides the supportedFormats defined in the report configuration.
-	*/
-	OverrideSupportedFormats []ReportFormat `json:"overrideSupportedFormats,omitempty"`
+	*/OverrideSupportedFormats []ReportFormat `json:"overrideSupportedFormats,omitempty"`
 	/*
 	  Owner UUID for the report instance."
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  List specifying the formats in which the report is to be sent.
-	*/
-	RecipientFormats []ReportFormat `json:"recipientFormats,omitempty"`
+	*/RecipientFormats []ReportFormat `json:"recipientFormats,omitempty"`
 	/*
 	  Recipients in addition to the ones specified on the report configuration.
-	*/
-	Recipients []Recipient `json:"recipients,omitempty"`
+	*/Recipients []Recipient `json:"recipients,omitempty"`
 	/*
-	  UTC date and time in "%Y-%m-%d %H:%M:%S" format for data collection start point. Eg:- 2023-10-23 11:34:45
-	*/
-	StartTime *time.Time `json:"startTime"`
+	  UTC date and time in "%Y-%m-%d %H:%M:%S" format for data collection start point. Eg:- 2023-10-23 11:34:45 (Required)
+	*/StartTime *time.Time `json:"startTime"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Timezone in which report is to be generated. This is the list supported by pytz.all_timezones. For more info, check http://pytz.sourceforge.net
-	*/
-	Timezone *string `json:"timezone,omitempty"`
+	*/Timezone *string `json:"timezone,omitempty"`
 }
 
 func (p *Report) MarshalJSON() ([]byte, error) {
@@ -4846,77 +4659,56 @@ func NewReport() *Report {
 }
 
 type ReportConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Time in ISO 8601 format when the report configuration was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
-
+	*/CreationTime           *time.Time  `json:"creationTime,omitempty"`
 	DefaultSectionEntityType *EntityType `json:"defaultSectionEntityType,omitempty"`
 	/*
 	  Description of the report configuration.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Offset for end time for data collection during report generation.
-	*/
-	EndTimeOffsetSecs *int64 `json:"endTimeOffsetSecs,omitempty"`
+	*/EndTimeOffsetSecs *int64 `json:"endTimeOffsetSecs,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag specifying if the report configuration is imported.
-	*/
-	IsImported *bool `json:"isImported,omitempty"`
+	*/IsImported *bool `json:"isImported,omitempty"`
 	/*
 	  Flag specifying if the report configuration is private.
-	*/
-	IsPrivate *bool `json:"isPrivate,omitempty"`
+	*/IsPrivate *bool `json:"isPrivate,omitempty"`
 	/*
 	  Flag specifying if the report configuration is pre-defined.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the report configuration.
-	*/
-	Name *string `json:"name"`
-
-	NotificationPolicy *NotificationPolicy `json:"notificationPolicy,omitempty"`
-
+	  Name of the report configuration. (Required)
+	*/Name              *string              `json:"name"`
+	NotificationPolicy  *NotificationPolicy  `json:"notificationPolicy,omitempty"`
 	ReportCustomization *ReportCustomization `json:"reportCustomization,omitempty"`
-
-	RetentionConfig *RetentionConfig `json:"retentionConfig,omitempty"`
-
-	Schedule *ReportSchedule `json:"schedule,omitempty"`
+	RetentionConfig     *RetentionConfig     `json:"retentionConfig,omitempty"`
+	Schedule            *ReportSchedule      `json:"schedule,omitempty"`
 	/*
-	  List of sections in the report.
-	*/
-	Sections []Section `json:"sections"`
+	  List of sections in the report. (Required)
+	*/Sections []Section `json:"sections"`
 	/*
 	  Offset for start time for data collection during report generation.
-	*/
-	StartTimeOffsetSecs *int64 `json:"startTimeOffsetSecs,omitempty"`
+	*/StartTimeOffsetSecs *int64 `json:"startTimeOffsetSecs,omitempty"`
 	/*
 	  List specifying the formats in which the report will be created.
-	*/
-	SupportedFormats []ReportFormat `json:"supportedFormats,omitempty"`
+	*/SupportedFormats []ReportFormat `json:"supportedFormats,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The timezone in which the report will be generated. This is the list supported by pytz.all_timezones. For more info, check http://pytz.sourceforge.net
-	*/
-	Timezone *string `json:"timezone,omitempty"`
+	*/Timezone *string `json:"timezone,omitempty"`
 }
 
 func (p *ReportConfig) MarshalJSON() ([]byte, error) {
@@ -5084,27 +4876,21 @@ func NewReportConfig() *ReportConfig {
 Report-level customizations.
 */
 type ReportCustomization struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Global cascadable style for the report.
-	*/
-	CssStyleSheet *string `json:"cssStyleSheet,omitempty"`
+	*/CssStyleSheet *string `json:"cssStyleSheet,omitempty"`
 	/*
 	  Custom footer HTML for the report.
-	*/
-	FooterHtml *string `json:"footerHtml,omitempty"`
+	*/FooterHtml *string `json:"footerHtml,omitempty"`
 	/*
 	  Custom header HTML for the report.
-	*/
-	HeaderHtml *string `json:"headerHtml,omitempty"`
+	*/HeaderHtml *string `json:"headerHtml,omitempty"`
 	/*
 	  Custom logo for the report as selected by the user. The logo extID can be fetched using report artifact list API.
-	*/
-	LogoImageExtId *string `json:"logoImageExtId,omitempty"`
+	*/LogoImageExtId *string `json:"logoImageExtId,omitempty"`
 }
 
 func (p *ReportCustomization) MarshalJSON() ([]byte, error) {
@@ -5279,31 +5065,24 @@ func (e ReportFormat) Ref() *ReportFormat {
 }
 
 type ReportNotificationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  List specifying the formats in which the report is to be sent.
-	*/
-	RecipientFormats []ReportFormat `json:"recipientFormats"`
+	  List specifying the formats in which the report is to be sent. (Required)
+	*/RecipientFormats []ReportFormat `json:"recipientFormats"`
 	/*
-	  Recipients to notify with the report.
-	*/
-	Recipients []Recipient `json:"recipients"`
+	  Recipients to notify with the report. (Required)
+	*/Recipients []Recipient `json:"recipients"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ReportNotificationSpec) MarshalJSON() ([]byte, error) {
@@ -5415,25 +5194,20 @@ func NewReportNotificationSpec() *ReportNotificationSpec {
 Defines the parameters for schdeuling report creation from the report configuration.
 */
 type ReportSchedule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  End time of the schedule. The value should be in extended ISO-8601 format. For example, 2022-04-23T01:23:45.678+09:00 represents 1:23:45.678 on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	EndTime *time.Time `json:"endTime,omitempty"`
+	*/EndTime *time.Time `json:"endTime,omitempty"`
 	/*
-	  Multiple of scheduleInterval. For example, if the scheduleInterval is set to daily and frequency is set to 2, the schedule will run every 2 days.
-	*/
-	Frequency *int `json:"frequency"`
-
+	  Multiple of scheduleInterval. For example, if the scheduleInterval is set to daily and frequency is set to 2, the schedule will run every 2 days. (Required)
+	*/Frequency *int `json:"frequency"`
+	// (Required)
 	ScheduleInterval *ScheduleInterval `json:"scheduleInterval"`
 	/*
-	  Start time of the schedule. The value should be in extended ISO-8601 format. For example, 2022-04-23T01:23:45.678+09:00 represents 1:23:45.678 on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	StartTime *time.Time `json:"startTime"`
+	  Start time of the schedule. The value should be in extended ISO-8601 format. For example, 2022-04-23T01:23:45.678+09:00 represents 1:23:45.678 on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html (Required)
+	*/StartTime *time.Time `json:"startTime"`
 }
 
 func (p *ReportSchedule) MarshalJSON() ([]byte, error) {
@@ -5543,19 +5317,15 @@ func NewReportSchedule() *ReportSchedule {
 Defines how long to retain a report generated from the report configuration. Only one of the retentionPeriodSeconds and retentionCount should be specified.
 */
 type RetentionConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of reports to be retained.
-	*/
-	RetentionCount *int `json:"retentionCount,omitempty"`
+	*/RetentionCount *int `json:"retentionCount,omitempty"`
 	/*
 	  Retention period in seconds for the generated reports.
-	*/
-	RetentionPeriodSeconds *int64 `json:"retentionPeriodSeconds,omitempty"`
+	*/RetentionPeriodSeconds *int64 `json:"retentionPeriodSeconds,omitempty"`
 }
 
 func (p *RetentionConfig) MarshalJSON() ([]byte, error) {
@@ -5646,15 +5416,12 @@ func NewRetentionConfig() *RetentionConfig {
 A row is a list of maximum 3 widgets.
 */
 type Row struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of widgets in a row.
-	*/
-	Widgets []Widget `json:"widgets"`
+	  List of widgets in a row. (Required)
+	*/Widgets []Widget `json:"widgets"`
 }
 
 func (p *Row) MarshalJSON() ([]byte, error) {
@@ -5839,26 +5606,19 @@ func (e ScheduleInterval) Ref() *ScheduleInterval {
 A section is a group of rows consisting of widgets.
 */
 type Section struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Description of the section.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
-	  Name of the section.
-	*/
-	Name *string `json:"name"`
-
+	  Name of the section. (Required)
+	*/Name         *string         `json:"name"`
 	RepeatCriteria *RepeatCriteria `json:"repeatCriteria,omitempty"`
 	/*
-	  List of row in the section.
-	*/
-	Rows []Row `json:"rows"`
-
+	  List of row in the section. (Required)
+	*/Rows     []Row       `json:"rows"`
 	TimeFilter *TimeFilter `json:"timeFilter,omitempty"`
 }
 
@@ -6141,23 +5901,18 @@ func (e SortOrder) Ref() *SortOrder {
 Threshold configuration.
 */
 type Threshold struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Color of the threshold.
-	*/
-	Color *string `json:"color"`
+	  Color of the threshold. (Required)
+	*/Color *string `json:"color"`
 	/*
-	  End range of the threshold.
-	*/
-	EndRange *float64 `json:"endRange"`
+	  End range of the threshold. (Required)
+	*/EndRange *float64 `json:"endRange"`
 	/*
-	  Start range of the threshold.
-	*/
-	StartRange *float64 `json:"startRange"`
+	  Start range of the threshold. (Required)
+	*/StartRange *float64 `json:"startRange"`
 }
 
 func (p *Threshold) MarshalJSON() ([]byte, error) {
@@ -6485,19 +6240,14 @@ func (e Unit) Ref() *Unit {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/dashboards/{extId} Put operation
 */
 type UpdateDashboardApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateDashboardApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateDashboardApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *UpdateDashboardApiResponse) MarshalJSON() ([]byte, error) {
@@ -6613,19 +6363,14 @@ func (p *UpdateDashboardApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/user/{userExtId}/global-report-setting Put operation
 */
 type UpdateGlobalReportSettingsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateGlobalReportSettingsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateGlobalReportSettingsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateGlobalReportSettingsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6741,19 +6486,14 @@ func (p *UpdateGlobalReportSettingsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/report-configs/{extId} Put operation
 */
 type UpdateReportConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateReportConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateReportConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *UpdateReportConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -6869,19 +6609,14 @@ func (p *UpdateReportConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /opsmgmt/v4.1.b1/config/dashboard-settings/$actions/upload-geoconfigurations Post operation
 */
 type UploadDashboardGeoconfigurationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUploadDashboardGeoconfigurationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUploadDashboardGeoconfigurationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                         `json:"metadata,omitempty"`
 }
 
 func (p *UploadDashboardGeoconfigurationApiResponse) MarshalJSON() ([]byte, error) {
@@ -6997,19 +6732,15 @@ func (p *UploadDashboardGeoconfigurationApiResponse) SetData(v interface{}) erro
 Element that displays information in the report.
 */
 type Widget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	WidgetInfoItemDiscriminator_ *string `json:"$widgetInfoItemDiscriminator,omitempty"`
+	 */WidgetInfoItemDiscriminator_ *string `json:"$widgetInfoItemDiscriminator,omitempty"`
 	/*
-	  This describes the details of the widget.
-	*/
-	WidgetInfo *OneOfWidgetWidgetInfo `json:"widgetInfo"`
+	  This describes the details of the widget. (Required)
+	*/WidgetInfo *OneOfWidgetWidgetInfo `json:"widgetInfo"`
 }
 
 func (p *Widget) MarshalJSON() ([]byte, error) {
@@ -7128,43 +6859,32 @@ func (p *Widget) SetWidgetInfo(v interface{}) error {
 Configuration of the widget.
 */
 type WidgetConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DataCriteria *DataCriteria `json:"dataCriteria,omitempty"`
+	DataCriteria   *DataCriteria          `json:"dataCriteria,omitempty"`
 	/*
 	  Description of the widget.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	EntityType *EntityType `json:"entityType,omitempty"`
+	*/Description *string     `json:"description,omitempty"`
+	EntityType    *EntityType `json:"entityType,omitempty"`
 	/*
 	  List of selected entity attributes/metrics for the widget.
-	*/
-	Fields []WidgetField `json:"fields,omitempty"`
+	*/Fields []WidgetField `json:"fields,omitempty"`
 	/*
 	  Heading for a widget.
-	*/
-	Heading *string `json:"heading,omitempty"`
-
+	*/Heading      *string         `json:"heading,omitempty"`
 	RepeatCriteria *RepeatCriteria `json:"repeatCriteria,omitempty"`
-
-	Size *WidgetSize `json:"size"`
-
+	// (Required)
+	Size       *WidgetSize `json:"size"`
 	TimeFilter *TimeFilter `json:"timeFilter,omitempty"`
-
+	// (Required)
 	Type *WidgetType `json:"type"`
 	/*
 	  Widget type specific configurations.
-	*/
-	TypeSpecificConfigs []import4.KVPair `json:"typeSpecificConfigs,omitempty"`
+	*/TypeSpecificConfigs []import4.KVPair `json:"typeSpecificConfigs,omitempty"`
 	/*
 	  Identifier for a predefined widget.
-	*/
-	WidgetId *string `json:"widgetId,omitempty"`
+	*/WidgetId *string `json:"widgetId,omitempty"`
 }
 
 func (p *WidgetConfig) MarshalJSON() ([]byte, error) {
@@ -7300,29 +7020,21 @@ func NewWidgetConfig() *WidgetConfig {
 Selected entity attribute/metric for the widget.
 */
 type WidgetField struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AggregateFunction *AggregateFunction `json:"aggregateFunction,omitempty"`
-
-	CompoundMetric *CompoundMetric `json:"compoundMetric,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	AggregateFunction *AggregateFunction     `json:"aggregateFunction,omitempty"`
+	CompoundMetric    *CompoundMetric        `json:"compoundMetric,omitempty"`
 	/*
-	  Human-readable label for widget field.
-	*/
-	Label *string `json:"label"`
+	  Human-readable label for widget field. (Required)
+	*/Label *string `json:"label"`
 	/*
-	  Entity attribute/metric to be selected for the widget.
-	*/
-	Name *string `json:"name"`
+	  Entity attribute/metric to be selected for the widget. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of thresholds.
-	*/
-	Thresholds []Threshold `json:"thresholds,omitempty"`
-
-	Unit *Unit `json:"unit,omitempty"`
+	*/Thresholds []Threshold `json:"thresholds,omitempty"`
+	Unit         *Unit       `json:"unit,omitempty"`
 }
 
 func (p *WidgetField) MarshalJSON() ([]byte, error) {
@@ -7438,23 +7150,18 @@ func NewWidgetField() *WidgetField {
 Relation of the widget in the dashboard.
 */
 type WidgetRelation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ID of the child widget in the dashboard.
-	*/
-	ChildWidgetId *string `json:"childWidgetId,omitempty"`
+	*/ChildWidgetId *string `json:"childWidgetId,omitempty"`
 	/*
 	  ID of the parent widget in the dashboard.
-	*/
-	ParentWidgetId *string `json:"parentWidgetId,omitempty"`
+	*/ParentWidgetId *string `json:"parentWidgetId,omitempty"`
 	/*
 	  Attribute of the relation b/w two widgets in the dashboard.
-	*/
-	RelationMappings []import4.KVPair `json:"relationMappings,omitempty"`
+	*/RelationMappings []import4.KVPair `json:"relationMappings,omitempty"`
 }
 
 func (p *WidgetRelation) MarshalJSON() ([]byte, error) {
@@ -7632,13 +7339,10 @@ func (e WidgetSize) Ref() *WidgetSize {
 Predefined widget.
 */
 type WidgetTemplate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	WidgetTemplate *WidgetTemplateType `json:"widgetTemplate,omitempty"`
+	WidgetTemplate *WidgetTemplateType    `json:"widgetTemplate,omitempty"`
 }
 
 func (p *WidgetTemplate) MarshalJSON() ([]byte, error) {
