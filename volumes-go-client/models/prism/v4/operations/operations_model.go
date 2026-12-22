@@ -1,7 +1,7 @@
 /*
  * Generated file models/prism/v4/operations/operations_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Volumes APIs
  *
@@ -22,15 +22,11 @@ import (
 The metadata section on the input specification for performing the batch operation.
 */
 type BatchSpecPayloadMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Headers []BatchSpecPayloadMetadataHeader `json:"headers,omitempty"`
-
-	Path []BatchSpecPayloadMetadataPath `json:"path,omitempty"`
+	ObjectType_    *string                          `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}           `json:"$unknownFields,omitempty"`
+	Headers        []BatchSpecPayloadMetadataHeader `json:"headers,omitempty"`
+	Path           []BatchSpecPayloadMetadataPath   `json:"path,omitempty"`
 }
 
 func (p *BatchSpecPayloadMetadata) MarshalJSON() ([]byte, error) {
@@ -121,19 +117,15 @@ func NewBatchSpecPayloadMetadata() *BatchSpecPayloadMetadata {
 The metadata section on the input specification for performing the batch operation.
 */
 type BatchSpecPayloadMetadataHeader struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The name of the header parameter.
-	*/
-	Name *string `json:"name"`
+	  The name of the header parameter. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  The value of the header parameter.
-	*/
-	Value *string `json:"value"`
+	  The value of the header parameter. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *BatchSpecPayloadMetadataHeader) MarshalJSON() ([]byte, error) {
@@ -233,19 +225,15 @@ func NewBatchSpecPayloadMetadataHeader() *BatchSpecPayloadMetadataHeader {
 The metadata section on the input specification for performing the batch operation.
 */
 type BatchSpecPayloadMetadataPath struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The name of the  path parameter.
-	*/
-	Name *string `json:"name"`
+	  The name of the  path parameter. (Required)
+	*/Name *string `json:"name"`
 	/*
-	  The value of the  path parameter.
-	*/
-	Value *string `json:"value"`
+	  The value of the  path parameter. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *BatchSpecPayloadMetadataPath) MarshalJSON() ([]byte, error) {

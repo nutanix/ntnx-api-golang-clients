@@ -1,7 +1,7 @@
 /*
  * Generated file models/volumes/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Volumes APIs
  *
@@ -32,15 +32,12 @@ import (
 The response contains a JWT token, that needs to be set as a header when invoking the Volume Group endpoint with NTNX_IGW_SESSION='JWT-TOKEN'.
 */
 type AccessToken struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  JWT token in string format. This token must be set as a session cookie while making V2 API call for Volume Groups.
-	*/
-	JwtToken *string `json:"jwtToken,omitempty"`
+	*/JwtToken *string `json:"jwtToken,omitempty"`
 }
 
 func (p *AccessToken) MarshalJSON() ([]byte, error) {
@@ -127,19 +124,14 @@ func NewAccessToken() *AccessToken {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/associate-category Post operation
 */
 type AssociateCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssociateCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssociateCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *AssociateCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -255,19 +247,14 @@ func (p *AssociateCategoryApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/attach-iscsi-client Post operation
 */
 type AttachIscsiClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAttachIscsiClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAttachIscsiClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *AttachIscsiClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -383,19 +370,14 @@ func (p *AttachIscsiClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/attach-nvmf-client Post operation
 */
 type AttachNvmfClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAttachNvmfClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAttachNvmfClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *AttachNvmfClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -511,19 +493,14 @@ func (p *AttachNvmfClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/attach-vm Post operation
 */
 type AttachVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAttachVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAttachVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *AttachVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -801,25 +778,19 @@ func (e AuthenticationType) Ref() *AuthenticationType {
 An existing category detail associated with the Volume Group.
 */
 type CategoryDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EntityType *import4.EntityType `json:"entityType,omitempty"`
+	EntityType     *import4.EntityType    `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the entity represented by this reference.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  URI of entity represented by this reference.
-	*/
-	Uris []string `json:"uris,omitempty"`
+	*/Uris []string `json:"uris,omitempty"`
 }
 
 func (p *CategoryDetails) MarshalJSON() ([]byte, error) {
@@ -918,15 +889,12 @@ func NewCategoryDetails() *CategoryDetails {
 The list of categories to be associated/disassociated with the Volume Group. This is a mandatory field.
 */
 type CategoryEntityReferences struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The category to be associated/disassociated with the Volume Group. This is a mandatory field.
-	*/
-	Categories []import4.EntityReference `json:"categories,omitempty"`
+	*/Categories []import4.EntityReference `json:"categories,omitempty"`
 }
 
 func (p *CategoryEntityReferences) MarshalJSON() ([]byte, error) {
@@ -1093,19 +1061,15 @@ func (e ClientAccess) Ref() *ClientAccess {
 }
 
 type Cluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster Uuid.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Name of the Cluster.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 }
 
 func (p *Cluster) MarshalJSON() ([]byte, error) {
@@ -1193,19 +1157,15 @@ func NewCluster() *Cluster {
 }
 
 type ClusterProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster Uuid.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Name of the Cluster.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 }
 
 func (p *ClusterProjection) MarshalJSON() ([]byte, error) {
@@ -1296,15 +1256,12 @@ func NewClusterProjection() *ClusterProjection {
 Allows cluster wide access to Volume Group.
 */
 type ClusterScope struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cluster Uuid.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  Cluster Uuid. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 }
 
 func (p *ClusterScope) MarshalJSON() ([]byte, error) {
@@ -1395,15 +1352,12 @@ func NewClusterScope() *ClusterScope {
 }
 
 type ClusterScopeProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cluster Uuid.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  Cluster Uuid. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 }
 
 func (p *ClusterScopeProjection) MarshalJSON() ([]byte, error) {
@@ -1497,19 +1451,14 @@ func NewClusterScopeProjection() *ClusterScopeProjection {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/disks Post operation
 */
 type CreateVolumeDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVolumeDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVolumeDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CreateVolumeDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -1625,19 +1574,14 @@ func (p *CreateVolumeDiskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups Post operation
 */
 type CreateVolumeGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateVolumeGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateVolumeGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *CreateVolumeGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -1753,19 +1697,14 @@ func (p *CreateVolumeGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/disks/{extId} Delete operation
 */
 type DeleteVolumeDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVolumeDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVolumeDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVolumeDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -1881,19 +1820,14 @@ func (p *DeleteVolumeDiskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId} Delete operation
 */
 type DeleteVolumeGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteVolumeGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteVolumeGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *DeleteVolumeGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -2009,19 +1943,14 @@ func (p *DeleteVolumeGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/detach-iscsi-client Post operation
 */
 type DetachIscsiClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDetachIscsiClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDetachIscsiClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *DetachIscsiClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -2137,19 +2066,14 @@ func (p *DetachIscsiClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/detach-nvmf-client Post operation
 */
 type DetachNvmfClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDetachNvmfClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDetachNvmfClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DetachNvmfClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -2265,19 +2189,14 @@ func (p *DetachNvmfClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/detach-vm Post operation
 */
 type DetachVmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDetachVmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDetachVmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *DetachVmApiResponse) MarshalJSON() ([]byte, error) {
@@ -2393,19 +2312,14 @@ func (p *DetachVmApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/disassociate-category Post operation
 */
 type DisassociateCategoryApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDisassociateCategoryApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDisassociateCategoryApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *DisassociateCategoryApiResponse) MarshalJSON() ([]byte, error) {
@@ -2521,13 +2435,10 @@ func (p *DisassociateCategoryApiResponse) SetData(v interface{}) error {
 Storage optimization features which must be enabled on the Volume Disks. This is an optional field. If omitted, the disks will honor the Volume Group specific storage features setting.
 */
 type DiskStorageFeatures struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	FlashMode *FlashMode `json:"flashMode,omitempty"`
+	FlashMode      *FlashMode             `json:"flashMode,omitempty"`
 }
 
 func (p *DiskStorageFeatures) MarshalJSON() ([]byte, error) {
@@ -2614,23 +2525,18 @@ func NewDiskStorageFeatures() *DiskStorageFeatures {
 Metadata information of the external storage backing this Volume Disk.
 */
 type ExternalStorageInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the external storage array backing this Volume Disk.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the external storage object container backing this Volume Disk.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Name of the external storage volume backing this Volume Disk.
-	*/
-	VolumeName *string `json:"volumeName,omitempty"`
+	*/VolumeName *string `json:"volumeName,omitempty"`
 }
 
 func (p *ExternalStorageInfo) MarshalJSON() ([]byte, error) {
@@ -2722,23 +2628,18 @@ func NewExternalStorageInfo() *ExternalStorageInfo {
 }
 
 type ExternalStorageInfoProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the external storage array backing this Volume Disk.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Name of the external storage object container backing this Volume Disk.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Name of the external storage volume backing this Volume Disk.
-	*/
-	VolumeName *string `json:"volumeName,omitempty"`
+	*/VolumeName *string `json:"volumeName,omitempty"`
 }
 
 func (p *ExternalStorageInfoProjection) MarshalJSON() ([]byte, error) {
@@ -2833,15 +2734,12 @@ func NewExternalStorageInfoProjection() *ExternalStorageInfoProjection {
 Once configured, this field will avoid down migration of data from the hot tier unless the overrides field is specified for the virtual disks.
 */
 type FlashMode struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  This field will indicate whether flash mode is enabled or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 }
 
 func (p *FlashMode) MarshalJSON() ([]byte, error) {
@@ -2931,19 +2829,14 @@ func NewFlashMode() *FlashMode {
 REST response for all response codes in API path /volumes/v4.3/config/iscsi-clients/{extId} Get operation
 */
 type GetIscsiClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetIscsiClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetIscsiClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetIscsiClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -3059,19 +2952,14 @@ func (p *GetIscsiClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/nvmf-clients/{extId} Get operation
 */
 type GetNvmfClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNvmfClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNvmfClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetNvmfClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -3187,19 +3075,14 @@ func (p *GetNvmfClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/disks/{extId} Get operation
 */
 type GetVolumeDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVolumeDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVolumeDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetVolumeDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -3315,19 +3198,14 @@ func (p *GetVolumeDiskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId} Get operation
 */
 type GetVolumeGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVolumeGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVolumeGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetVolumeGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -3443,19 +3321,14 @@ func (p *GetVolumeGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/metadata Get operation
 */
 type GetVolumeGroupMetadataApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVolumeGroupMetadataApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVolumeGroupMetadataApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *GetVolumeGroupMetadataApiResponse) MarshalJSON() ([]byte, error) {
@@ -3654,51 +3527,37 @@ func (e HydrationStatus) Ref() *HydrationStatus {
 A model that represents an iSCSI client that can be associated with a Volume Group as an external attachment.
 */
 type IscsiClient struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AttachedTargets []TargetParam `json:"attachedTargets,omitempty"`
-
-	AttachmentSite *VolumeGroupAttachmentSite `json:"attachmentSite,omitempty"`
+	ObjectType_     *string                    `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{}     `json:"$unknownFields,omitempty"`
+	AttachedTargets []TargetParam              `json:"attachedTargets,omitempty"`
+	AttachmentSite  *VolumeGroupAttachmentSite `json:"attachmentSite,omitempty"`
 	/*
 	  iSCSI initiator client secret in case of CHAP authentication. This field should not be provided if the authentication type is not set to CHAP.
-	*/
-	ClientSecret *string `json:"clientSecret,omitempty"`
+	*/ClientSecret *string `json:"clientSecret,omitempty"`
 	/*
 	  The UUID of the cluster that will host the iSCSI client. This field is read-only.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
-
+	*/ClusterReference     *string             `json:"clusterReference,omitempty"`
 	EnabledAuthentications *AuthenticationType `json:"enabledAuthentications,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  iSCSI initiator name. Exactly one of iscsiInitiatorName and iscsiInitiatorNetworkId must be specified during the attach operation. This field is immutable.
-	*/
-	IscsiInitiatorName *string `json:"iscsiInitiatorName,omitempty"`
-
+	*/IscsiInitiatorName    *string                  `json:"iscsiInitiatorName,omitempty"`
 	IscsiInitiatorNetworkId *import4.IPAddressOrFQDN `json:"iscsiInitiatorNetworkId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Number of virtual targets generated for the iSCSI target. This field is immutable.
-	*/
-	NumVirtualTargets *int `json:"numVirtualTargets,omitempty"`
+	*/NumVirtualTargets *int `json:"numVirtualTargets,omitempty"`
 	/*
 	  The UUID of the project under which this iSCSI client is created.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *IscsiClient) MarshalJSON() ([]byte, error) {
@@ -3829,19 +3688,15 @@ func NewIscsiClient() *IscsiClient {
 A model that represents an iSCSI client that can be associated with a Volume Group as an external attachment. It contains the minimal properties required for the attachment.
 */
 type IscsiClientAttachment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the cluster that will host the iSCSI client. This field is read-only.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  The external identifier of an iSCSI client.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 }
 
 func (p *IscsiClientAttachment) MarshalJSON() ([]byte, error) {
@@ -3929,20 +3784,15 @@ func NewIscsiClientAttachment() *IscsiClientAttachment {
 }
 
 type IscsiClientAttachmentProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the cluster that will host the iSCSI client. This field is read-only.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  The external identifier of an iSCSI client.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId               *string                `json:"extId,omitempty"`
 	IscsiClientProjection *IscsiClientProjection `json:"iscsiClientProjection,omitempty"`
 }
 
@@ -4035,53 +3885,38 @@ func NewIscsiClientAttachmentProjection() *IscsiClientAttachmentProjection {
 }
 
 type IscsiClientProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AttachedTargets []TargetParam `json:"attachedTargets,omitempty"`
-
-	AttachmentSite *VolumeGroupAttachmentSite `json:"attachmentSite,omitempty"`
+	ObjectType_     *string                    `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{}     `json:"$unknownFields,omitempty"`
+	AttachedTargets []TargetParam              `json:"attachedTargets,omitempty"`
+	AttachmentSite  *VolumeGroupAttachmentSite `json:"attachmentSite,omitempty"`
 	/*
 	  iSCSI initiator client secret in case of CHAP authentication. This field should not be provided if the authentication type is not set to CHAP.
-	*/
-	ClientSecret *string `json:"clientSecret,omitempty"`
-
+	*/ClientSecret    *string            `json:"clientSecret,omitempty"`
 	ClusterProjection *ClusterProjection `json:"clusterProjection,omitempty"`
 	/*
 	  The UUID of the cluster that will host the iSCSI client. This field is read-only.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
-
+	*/ClusterReference     *string             `json:"clusterReference,omitempty"`
 	EnabledAuthentications *AuthenticationType `json:"enabledAuthentications,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  iSCSI initiator name. Exactly one of iscsiInitiatorName and iscsiInitiatorNetworkId must be specified during the attach operation. This field is immutable.
-	*/
-	IscsiInitiatorName *string `json:"iscsiInitiatorName,omitempty"`
-
+	*/IscsiInitiatorName    *string                  `json:"iscsiInitiatorName,omitempty"`
 	IscsiInitiatorNetworkId *import4.IPAddressOrFQDN `json:"iscsiInitiatorNetworkId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Number of virtual targets generated for the iSCSI target. This field is immutable.
-	*/
-	NumVirtualTargets *int `json:"numVirtualTargets,omitempty"`
+	*/NumVirtualTargets *int `json:"numVirtualTargets,omitempty"`
 	/*
 	  The UUID of the project under which this iSCSI client is created.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *IscsiClientProjection) MarshalJSON() ([]byte, error) {
@@ -4216,17 +4051,13 @@ func NewIscsiClientProjection() *IscsiClientProjection {
 iSCSI specific settings for the Volume Group. This is an optional field.
 */
 type IscsiFeatures struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EnabledAuthentications *AuthenticationType `json:"enabledAuthentications,omitempty"`
+	ObjectType_            *string                `json:"$objectType,omitempty"`
+	Reserved_              map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_         map[string]interface{} `json:"$unknownFields,omitempty"`
+	EnabledAuthentications *AuthenticationType    `json:"enabledAuthentications,omitempty"`
 	/*
 	  Target secret in case of a CHAP authentication. This field must only be provided in case the authentication type is set to CHAP. This is an optional field and it cannot be retrieved once configured.
-	*/
-	TargetSecret *string `json:"targetSecret,omitempty"`
+	*/TargetSecret *string `json:"targetSecret,omitempty"`
 }
 
 func (p *IscsiFeatures) MarshalJSON() ([]byte, error) {
@@ -4317,19 +4148,14 @@ func NewIscsiFeatures() *IscsiFeatures {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/category-associations Get operation
 */
 type ListCategoryAssociationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCategoryAssociationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCategoryAssociationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ListCategoryAssociationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4445,19 +4271,14 @@ func (p *ListCategoryAssociationsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/external-iscsi-attachments Get operation
 */
 type ListExternalIscsiAttachmentsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListExternalIscsiAttachmentsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListExternalIscsiAttachmentsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *ListExternalIscsiAttachmentsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4573,19 +4394,14 @@ func (p *ListExternalIscsiAttachmentsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/iscsi-clients Get operation
 */
 type ListIscsiClientsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListIscsiClientsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListIscsiClientsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListIscsiClientsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4701,19 +4517,14 @@ func (p *ListIscsiClientsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/nvmf-clients Get operation
 */
 type ListNvmfClientsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNvmfClientsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNvmfClientsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListNvmfClientsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4829,19 +4640,14 @@ func (p *ListNvmfClientsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/vm-attachments Get operation
 */
 type ListVmAttachmentsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVmAttachmentsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVmAttachmentsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListVmAttachmentsApiResponse) MarshalJSON() ([]byte, error) {
@@ -4957,19 +4763,14 @@ func (p *ListVmAttachmentsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/disks Get operation
 */
 type ListVolumeDisksApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVolumeDisksApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVolumeDisksApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListVolumeDisksApiResponse) MarshalJSON() ([]byte, error) {
@@ -5085,19 +4886,14 @@ func (p *ListVolumeDisksApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups Get operation
 */
 type ListVolumeGroupsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVolumeGroupsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVolumeGroupsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListVolumeGroupsApiResponse) MarshalJSON() ([]byte, error) {
@@ -5213,39 +5009,30 @@ func (p *ListVolumeGroupsApiResponse) SetData(v interface{}) error {
 A model representing a NVMe-TCP client that can be associated with a Volume Group as an external attachment.
 */
 type NvmfClient struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of all subsystems connected to a NVMe-TCP client.
-	*/
-	AttachedTargets []string `json:"attachedTargets,omitempty"`
+	*/AttachedTargets []string `json:"attachedTargets,omitempty"`
 	/*
 	  The UUID of the cluster that hosts the NVMe-TCP client.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  NVMe-TCP client qualified name.
-	*/
-	NvmfInitiatorName *string `json:"nvmfInitiatorName,omitempty"`
+	*/NvmfInitiatorName *string `json:"nvmfInitiatorName,omitempty"`
 	/*
 	  The UUID of the project under which this NVMe-TCP client is created.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NvmfClient) MarshalJSON() ([]byte, error) {
@@ -5356,27 +5143,21 @@ func NewNvmfClient() *NvmfClient {
 A model representing an NVMe-TCP client that can be associated with a Volume Group as an external attachment. It contains the minimal properties required for the attachment.
 */
 type NvmfClientAttachment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the cluster that hosts the NVMe-TCP client.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NvmfClientAttachment) MarshalJSON() ([]byte, error) {
@@ -5472,29 +5253,22 @@ func NewNvmfClientAttachment() *NvmfClientAttachment {
 }
 
 type NvmfClientAttachmentProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the cluster that hosts the NVMe-TCP client.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
+	*/Links              []import3.ApiLink     `json:"links,omitempty"`
 	NvmfClientProjection *NvmfClientProjection `json:"nvmfClientProjection,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NvmfClientAttachmentProjection) MarshalJSON() ([]byte, error) {
@@ -5594,41 +5368,31 @@ func NewNvmfClientAttachmentProjection() *NvmfClientAttachmentProjection {
 }
 
 type NvmfClientProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of all subsystems connected to a NVMe-TCP client.
-	*/
-	AttachedTargets []string `json:"attachedTargets,omitempty"`
-
+	*/AttachedTargets []string           `json:"attachedTargets,omitempty"`
 	ClusterProjection *ClusterProjection `json:"clusterProjection,omitempty"`
 	/*
 	  The UUID of the cluster that hosts the NVMe-TCP client.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  NVMe-TCP client qualified name.
-	*/
-	NvmfInitiatorName *string `json:"nvmfInitiatorName,omitempty"`
+	*/NvmfInitiatorName *string `json:"nvmfInitiatorName,omitempty"`
 	/*
 	  The UUID of the project under which this NVMe-TCP client is created.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NvmfClientProjection) MarshalJSON() ([]byte, error) {
@@ -5826,15 +5590,12 @@ func (e Protocol) Ref() *Protocol {
 Specify the Volume Group recovery point ID to which the Volume Group would be reverted.
 */
 type RevertSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier of the Volume Group recovery point. This is a mandatory field.
-	*/
-	VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId"`
+	  The external identifier of the volume group recovery point. (Required)
+	*/VolumeGroupRecoveryPointExtId *string `json:"volumeGroupRecoveryPointExtId"`
 }
 
 func (p *RevertSpec) MarshalJSON() ([]byte, error) {
@@ -5928,19 +5689,14 @@ func NewRevertSpec() *RevertSpec {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId}/$actions/revert Post operation
 */
 type RevertVolumeGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRevertVolumeGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRevertVolumeGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *RevertVolumeGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -6135,13 +5891,10 @@ func (e SharingStatus) Ref() *SharingStatus {
 Storage optimization features which must be enabled on the Volume Group. This is an optional field.
 */
 type StorageFeatures struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	FlashMode *FlashMode `json:"flashMode,omitempty"`
+	FlashMode      *FlashMode             `json:"flashMode,omitempty"`
 }
 
 func (p *StorageFeatures) MarshalJSON() ([]byte, error) {
@@ -6228,19 +5981,15 @@ func NewStorageFeatures() *StorageFeatures {
 List of iSCSI target parameters that will be visible and accessible to the iSCSI client.
 */
 type TargetParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the iSCSI target that the iSCSI client is connected to. This is a read-only field.
-	*/
-	IscsiTargetName *string `json:"iscsiTargetName,omitempty"`
+	*/IscsiTargetName *string `json:"iscsiTargetName,omitempty"`
 	/*
 	  Number of virtual targets generated for the iSCSI target. This field is immutable.
-	*/
-	NumVirtualTargets *int `json:"numVirtualTargets,omitempty"`
+	*/NumVirtualTargets *int `json:"numVirtualTargets,omitempty"`
 }
 
 func (p *TargetParam) MarshalJSON() ([]byte, error) {
@@ -6331,19 +6080,14 @@ func NewTargetParam() *TargetParam {
 REST response for all response codes in API path /volumes/v4.3/config/iscsi-clients/{extId} Put operation
 */
 type UpdateIscsiClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateIscsiClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateIscsiClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *UpdateIscsiClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -6459,19 +6203,14 @@ func (p *UpdateIscsiClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{volumeGroupExtId}/disks/{extId} Put operation
 */
 type UpdateVolumeDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVolumeDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVolumeDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVolumeDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -6587,19 +6326,14 @@ func (p *UpdateVolumeDiskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/config/volume-groups/{extId} Put operation
 */
 type UpdateVolumeGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateVolumeGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateVolumeGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *UpdateVolumeGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -6802,17 +6536,13 @@ func (e UsageType) Ref() *UsageType {
 Volume Group attachment. It contains iSCSI, NVMe-TCP or direct attachment of a Volume Group.
 */
 type VGAttachment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AttachmentItemDiscriminator_ *string `json:"$attachmentItemDiscriminator,omitempty"`
-
-	Attachment *OneOfVGAttachmentAttachment `json:"attachment,omitempty"`
+	 */AttachmentItemDiscriminator_ *string                      `json:"$attachmentItemDiscriminator,omitempty"`
+	Attachment                      *OneOfVGAttachmentAttachment `json:"attachment,omitempty"`
 }
 
 func (p *VGAttachment) MarshalJSON() ([]byte, error) {
@@ -6924,19 +6654,15 @@ func (p *VGAttachment) SetAttachment(v interface{}) error {
 A model that represents a VM reference that can be associated with a Volume Group as an AHV hypervisor attachment.
 */
 type VmAttachment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier of the VM.
-	*/
-	ExtId *string `json:"extId"`
+	  The external identifier of the VM. (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  The index on the SCSI bus to attach the VM to the Volume Group. This is an optional field.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 }
 
 func (p *VmAttachment) MarshalJSON() ([]byte, error) {
@@ -7031,19 +6757,15 @@ func NewVmAttachment() *VmAttachment {
 }
 
 type VmAttachmentProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The external identifier of the VM.
-	*/
-	ExtId *string `json:"extId"`
+	  The external identifier of the VM. (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  The index on the SCSI bus to attach the VM to the Volume Group. This is an optional field.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 }
 
 func (p *VmAttachmentProjection) MarshalJSON() ([]byte, error) {
@@ -7141,43 +6863,32 @@ func NewVmAttachmentProjection() *VmAttachmentProjection {
 A model that represents a Volume Disk associated with a Volume Group, supported by a backing file on DSF.
 */
 type VolumeDisk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Volume Disk description. This is an optional field.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description           *string                  `json:"description,omitempty"`
 	DiskDataSourceReference *import4.EntityReference `json:"diskDataSourceReference,omitempty"`
 	/*
 	  Size of the disk in bytes. This field is mandatory during Volume Group creation if a new disk is created on the storage container.
-	*/
-	DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
-
+	*/DiskSizeBytes     *int64               `json:"diskSizeBytes,omitempty"`
 	DiskStorageFeatures *DiskStorageFeatures `json:"diskStorageFeatures,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Index of the disk in a Volume Group. This field is optional and immutable.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Storage container on which the disk must be created. This is a read-only field.
-	*/
-	StorageContainerId *string `json:"storageContainerId,omitempty"`
+	*/StorageContainerId *string `json:"storageContainerId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VolumeDisk) MarshalJSON() ([]byte, error) {
@@ -7293,45 +7004,33 @@ func NewVolumeDisk() *VolumeDisk {
 }
 
 type VolumeDiskProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Volume Disk description. This is an optional field.
-	*/
-	Description *string `json:"description,omitempty"`
-
+	*/Description           *string                  `json:"description,omitempty"`
 	DiskDataSourceReference *import4.EntityReference `json:"diskDataSourceReference,omitempty"`
 	/*
 	  Size of the disk in bytes. This field is mandatory during Volume Group creation if a new disk is created on the storage container.
-	*/
-	DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
-
+	*/DiskSizeBytes     *int64               `json:"diskSizeBytes,omitempty"`
 	DiskStorageFeatures *DiskStorageFeatures `json:"diskStorageFeatures,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId                       *string                        `json:"extId,omitempty"`
 	ExternalStorageInfoProjection *ExternalStorageInfoProjection `json:"externalStorageInfoProjection,omitempty"`
 	/*
 	  Index of the disk in a Volume Group. This field is optional and immutable.
-	*/
-	Index *int `json:"index,omitempty"`
+	*/Index *int `json:"index,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Storage container on which the disk must be created. This is a read-only field.
-	*/
-	StorageContainerId *string `json:"storageContainerId,omitempty"`
+	*/StorageContainerId *string `json:"storageContainerId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VolumeDiskProjection) MarshalJSON() ([]byte, error) {
@@ -7454,83 +7153,59 @@ func NewVolumeDiskProjection() *VolumeDiskProjection {
 A model that represents a Volume Group resource.
 */
 type VolumeGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AttachmentType *AttachmentType `json:"attachmentType,omitempty"`
+	AttachmentType *AttachmentType        `json:"attachmentType,omitempty"`
 	/*
 	  List of attachments for a Volume Group.
-	*/
-	Attachments []VGAttachment `json:"attachments,omitempty"`
+	*/Attachments []VGAttachment `json:"attachments,omitempty"`
 	/*
 	  The UUID of the cluster that will host the Volume Group. This is a mandatory field for creating a Volume Group on Prism Central.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  Service/user who created this Volume Group. This is an optional field.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Volume Group description. This is an optional field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A list of Volume Disks to be attached to the Volume Group.
-	*/
-	Disks []VolumeDisk `json:"disks,omitempty"`
-
+	*/Disks                []VolumeDisk        `json:"disks,omitempty"`
 	EnabledAuthentications *AuthenticationType `json:"enabledAuthentications,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId         *string          `json:"extId,omitempty"`
 	HydrationStatus *HydrationStatus `json:"hydrationStatus,omitempty"`
 	/*
 	  Indicates whether the Volume Group is meant to be hidden or not. This is an optional field. If omitted, the VG will not be hidden.
-	*/
-	IsHidden *bool `json:"isHidden,omitempty"`
-
+	*/IsHidden    *bool          `json:"isHidden,omitempty"`
 	IscsiFeatures *IscsiFeatures `json:"iscsiFeatures,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Volume Group name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The UUID of the project under which this volume group is created.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	Protocol *Protocol `json:"protocol,omitempty"`
-
-	SharingStatus *SharingStatus `json:"sharingStatus,omitempty"`
+	*/ProjectExtId *string        `json:"projectExtId,omitempty"`
+	Protocol       *Protocol      `json:"protocol,omitempty"`
+	SharingStatus  *SharingStatus `json:"sharingStatus,omitempty"`
 	/*
 	  Indicates whether to enable Volume Group load balancing for VM attachments. This cannot be enabled if there are iSCSI client attachments already associated with the Volume Group, and vice-versa. This is an optional field.
-	*/
-	ShouldLoadBalanceVmAttachments *bool `json:"shouldLoadBalanceVmAttachments,omitempty"`
-
-	StorageFeatures *StorageFeatures `json:"storageFeatures,omitempty"`
+	*/ShouldLoadBalanceVmAttachments *bool            `json:"shouldLoadBalanceVmAttachments,omitempty"`
+	StorageFeatures                  *StorageFeatures `json:"storageFeatures,omitempty"`
 	/*
 	  Name of the external client target that will be visible and accessible to the client. This is an optional field.
-	*/
-	TargetName *string `json:"targetName,omitempty"`
+	*/TargetName *string `json:"targetName,omitempty"`
 	/*
 	  The specifications contain the target prefix for external clients as the value. This is an optional field.
-	*/
-	TargetPrefix *string `json:"targetPrefix,omitempty"`
+	*/TargetPrefix *string `json:"targetPrefix,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	UsageType *UsageType `json:"usageType,omitempty"`
+	*/TenantId *string    `json:"tenantId,omitempty"`
+	UsageType  *UsageType `json:"usageType,omitempty"`
 }
 
 func (p *VolumeGroup) MarshalJSON() ([]byte, error) {
@@ -7703,17 +7378,12 @@ func NewVolumeGroup() *VolumeGroup {
 }
 
 type VolumeGroupAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfVolumeGroupAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                          `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}           `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}           `json:"$unknownFields,omitempty"`
+	Label                    *string                          `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                          `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfVolumeGroupAggregateResult `json:"result,omitempty"`
 }
 
 func (p *VolumeGroupAggregate) MarshalJSON() ([]byte, error) {
@@ -7908,15 +7578,11 @@ func (e VolumeGroupAttachmentSite) Ref() *VolumeGroupAttachmentSite {
 Delegates access to Volume Group so that the VG may be directly accessed from PE.
 */
 type VolumeGroupDelegateAccessSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ClientAccess *ClientAccess `json:"clientAccess,omitempty"`
-
-	Cluster *ClusterScope `json:"cluster,omitempty"`
+	ClientAccess   *ClientAccess          `json:"clientAccess,omitempty"`
+	Cluster        *ClusterScope          `json:"cluster,omitempty"`
 }
 
 func (p *VolumeGroupDelegateAccessSpec) MarshalJSON() ([]byte, error) {
@@ -8004,23 +7670,15 @@ func NewVolumeGroupDelegateAccessSpec() *VolumeGroupDelegateAccessSpec {
 }
 
 type VolumeGroupGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []VolumeGroupAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfVolumeGroupGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfVolumeGroupGroupGroup `json:"group,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                      `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}       `json:"$unknownFields,omitempty"`
+	Aggregates              []VolumeGroupAggregate       `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfVolumeGroupGroupData   `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                      `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfVolumeGroupGroupGroup  `json:"group,omitempty"`
+	Metadata                *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *VolumeGroupGroup) MarshalJSON() ([]byte, error) {
@@ -8145,19 +7803,15 @@ func (p *VolumeGroupGroup) SetData(v interface{}) error {
 }
 
 type VolumeGroupMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of categories attached to a Volume Group. This is read-only. Use the associate/disassociate-category APIs to update this list.
-	*/
-	CategoryIds []string `json:"categoryIds,omitempty"`
+	*/CategoryIds []string `json:"categoryIds,omitempty"`
 	/*
 	  Owner reference information of a Volume Group. This is read-only and is automatically populated using the authentication context provided during the VG creation.
-	*/
-	OwnerReference *string `json:"ownerReference,omitempty"`
+	*/OwnerReference *string `json:"ownerReference,omitempty"`
 }
 
 func (p *VolumeGroupMetadata) MarshalJSON() ([]byte, error) {
@@ -8245,19 +7899,15 @@ func NewVolumeGroupMetadata() *VolumeGroupMetadata {
 }
 
 type VolumeGroupMetadataProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of categories attached to a Volume Group. This is read-only. Use the associate/disassociate-category APIs to update this list.
-	*/
-	CategoryIds []string `json:"categoryIds,omitempty"`
+	*/CategoryIds []string `json:"categoryIds,omitempty"`
 	/*
 	  Owner reference information of a Volume Group. This is read-only and is automatically populated using the authentication context provided during the VG creation.
-	*/
-	OwnerReference *string `json:"ownerReference,omitempty"`
+	*/OwnerReference *string `json:"ownerReference,omitempty"`
 }
 
 func (p *VolumeGroupMetadataProjection) MarshalJSON() ([]byte, error) {
@@ -8345,89 +7995,62 @@ func NewVolumeGroupMetadataProjection() *VolumeGroupMetadataProjection {
 }
 
 type VolumeGroupProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AttachmentType *AttachmentType `json:"attachmentType,omitempty"`
+	AttachmentType *AttachmentType        `json:"attachmentType,omitempty"`
 	/*
 	  List of attachments for a Volume Group.
-	*/
-	Attachments []VGAttachment `json:"attachments,omitempty"`
-
+	*/Attachments     []VGAttachment     `json:"attachments,omitempty"`
 	ClusterProjection *ClusterProjection `json:"clusterProjection,omitempty"`
 	/*
 	  The UUID of the cluster that will host the Volume Group. This is a mandatory field for creating a Volume Group on Prism Central.
-	*/
-	ClusterReference *string `json:"clusterReference,omitempty"`
+	*/ClusterReference *string `json:"clusterReference,omitempty"`
 	/*
 	  Service/user who created this Volume Group. This is an optional field.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Volume Group description. This is an optional field.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A list of Volume Disks to be attached to the Volume Group.
-	*/
-	Disks []VolumeDisk `json:"disks,omitempty"`
-
+	*/Disks                []VolumeDisk        `json:"disks,omitempty"`
 	EnabledAuthentications *AuthenticationType `json:"enabledAuthentications,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId         *string          `json:"extId,omitempty"`
 	HydrationStatus *HydrationStatus `json:"hydrationStatus,omitempty"`
 	/*
 	  Indicates whether the Volume Group is meant to be hidden or not. This is an optional field. If omitted, the VG will not be hidden.
-	*/
-	IsHidden *bool `json:"isHidden,omitempty"`
-
+	*/IsHidden    *bool          `json:"isHidden,omitempty"`
 	IscsiFeatures *IscsiFeatures `json:"iscsiFeatures,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Volume Group name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The UUID of the project under which this volume group is created.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	Protocol *Protocol `json:"protocol,omitempty"`
-
-	SharingStatus *SharingStatus `json:"sharingStatus,omitempty"`
+	*/ProjectExtId *string        `json:"projectExtId,omitempty"`
+	Protocol       *Protocol      `json:"protocol,omitempty"`
+	SharingStatus  *SharingStatus `json:"sharingStatus,omitempty"`
 	/*
 	  Indicates whether to enable Volume Group load balancing for VM attachments. This cannot be enabled if there are iSCSI client attachments already associated with the Volume Group, and vice-versa. This is an optional field.
-	*/
-	ShouldLoadBalanceVmAttachments *bool `json:"shouldLoadBalanceVmAttachments,omitempty"`
-
-	StorageFeatures *StorageFeatures `json:"storageFeatures,omitempty"`
+	*/ShouldLoadBalanceVmAttachments *bool            `json:"shouldLoadBalanceVmAttachments,omitempty"`
+	StorageFeatures                  *StorageFeatures `json:"storageFeatures,omitempty"`
 	/*
 	  Name of the external client target that will be visible and accessible to the client. This is an optional field.
-	*/
-	TargetName *string `json:"targetName,omitempty"`
+	*/TargetName *string `json:"targetName,omitempty"`
 	/*
 	  The specifications contain the target prefix for external clients as the value. This is an optional field.
-	*/
-	TargetPrefix *string `json:"targetPrefix,omitempty"`
+	*/TargetPrefix *string `json:"targetPrefix,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	UsageType *UsageType `json:"usageType,omitempty"`
-
-	VolumeGroupMetadataProjection *VolumeGroupMetadataProjection `json:"volumeGroupMetadataProjection,omitempty"`
-
-	VolumeGroupStatsProjection *import5.VolumeGroupStatsProjection `json:"volumeGroupStatsProjection,omitempty"`
+	*/TenantId                    *string                             `json:"tenantId,omitempty"`
+	UsageType                     *UsageType                          `json:"usageType,omitempty"`
+	VolumeGroupMetadataProjection *VolumeGroupMetadataProjection      `json:"volumeGroupMetadataProjection,omitempty"`
+	VolumeGroupStatsProjection    *import5.VolumeGroupStatsProjection `json:"volumeGroupStatsProjection,omitempty"`
 }
 
 func (p *VolumeGroupProjection) MarshalJSON() ([]byte, error) {
@@ -8615,69 +8238,50 @@ func NewVolumeGroupProjection() *VolumeGroupProjection {
 A model that represents volume group recovery point properties.
 */
 type VolumeGroupRecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the consistency group that the volume group was part of at the time of recovery point creation.
-	*/
-	ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
+	*/ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
-
+	*/CreationTime     *time.Time                  `json:"creationTime,omitempty"`
 	DiskRecoveryPoints []import6.DiskRecoveryPoint `json:"diskRecoveryPoints,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *import6.RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *import6.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *import6.RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                           `json:"projectExtId,omitempty"`
+	RecoveryPointType *import6.RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *import6.DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *import6.RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
-
-	VolumeGroup *VolumeGroup `json:"volumeGroup,omitempty"`
+	*/TotalExclusiveUsageBytes *int64       `json:"totalExclusiveUsageBytes,omitempty"`
+	VolumeGroup                *VolumeGroup `json:"volumeGroup,omitempty"`
 	/*
 	  Category key-value pairs associated with the volume group at the time of recovery point creation. The category key and value are separated by '/'. For example, a category with key 'dept' and value 'hr' is displayed as 'dept/hr'.
-	*/
-	VolumeGroupCategories []string `json:"volumeGroupCategories,omitempty"`
+	*/VolumeGroupCategories []string `json:"volumeGroupCategories,omitempty"`
 	/*
 	  Volume group external identifier which is captured as a part of this recovery point.
-	*/
-	VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
+	*/VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
 }
 
 func (p *VolumeGroupRecoveryPoint) MarshalJSON() ([]byte, error) {
@@ -8825,17 +8429,12 @@ func NewVolumeGroupRecoveryPoint() *VolumeGroupRecoveryPoint {
 }
 
 type VolumeGroupRecoveryPointAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfVolumeGroupRecoveryPointAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                                       `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}                        `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}                        `json:"$unknownFields,omitempty"`
+	Label                    *string                                       `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                                       `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfVolumeGroupRecoveryPointAggregateResult `json:"result,omitempty"`
 }
 
 func (p *VolumeGroupRecoveryPointAggregate) MarshalJSON() ([]byte, error) {
@@ -8948,23 +8547,15 @@ func (p *VolumeGroupRecoveryPointAggregate) SetResult(v interface{}) error {
 }
 
 type VolumeGroupRecoveryPointGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []VolumeGroupRecoveryPointAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfVolumeGroupRecoveryPointGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfVolumeGroupRecoveryPointGroupGroup `json:"group,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                                  `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}                   `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}                   `json:"$unknownFields,omitempty"`
+	Aggregates              []VolumeGroupRecoveryPointAggregate      `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfVolumeGroupRecoveryPointGroupData  `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                                  `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfVolumeGroupRecoveryPointGroupGroup `json:"group,omitempty"`
+	Metadata                *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *VolumeGroupRecoveryPointGroup) MarshalJSON() ([]byte, error) {
@@ -9089,15 +8680,11 @@ func (p *VolumeGroupRecoveryPointGroup) SetData(v interface{}) error {
 }
 
 type VolumeGroupRecoveryPointTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *VolumeGroupRecoveryPointTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -9185,15 +8772,11 @@ func NewVolumeGroupRecoveryPointTimeValuePair() *VolumeGroupRecoveryPointTimeVal
 }
 
 type VolumeGroupTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *VolumeGroupTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -9415,16 +8998,13 @@ func (e VolumesOperation) Ref() *VolumesOperation {
 The request specification for the Volume group operation within the batch.
 */
 type VolumesPayload struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	EntityItemDiscriminator_ *string `json:"$entityItemDiscriminator,omitempty"`
-
+	 */EntityItemDiscriminator_ *string `json:"$entityItemDiscriminator,omitempty"`
+	// (Required)
 	Entity *OneOfVolumesPayloadEntity `json:"entity"`
 }
 

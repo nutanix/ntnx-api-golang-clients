@@ -1,7 +1,7 @@
 /*
  * Generated file models/volumes/v4/stats/stats_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Volumes APIs
  *
@@ -27,19 +27,14 @@ import (
 REST response for all response codes in API path /volumes/v4.3/stats/volume-groups/{volumeGroupExtId}/disks/{extId} Get operation
 */
 type GetVolumeDiskStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVolumeDiskStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVolumeDiskStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetVolumeDiskStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -155,19 +150,14 @@ func (p *GetVolumeDiskStatsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /volumes/v4.3/stats/volume-groups/{extId} Get operation
 */
 type GetVolumeGroupStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVolumeGroupStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVolumeGroupStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetVolumeGroupStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -280,19 +270,15 @@ func (p *GetVolumeGroupStatsApiResponse) SetData(v interface{}) error {
 }
 
 type TimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Timestamp is returned in Epoch format.
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 	/*
 	  Value of the stat at the corresponding timestamp value represented in Int64 format.
-	*/
-	Value *int64 `json:"value,omitempty"`
+	*/Value *int64 `json:"value,omitempty"`
 }
 
 func (p *TimeValuePair) MarshalJSON() ([]byte, error) {
@@ -383,67 +369,51 @@ func NewTimeValuePair() *TimeValuePair {
 A model that stores the Volume disk stats.
 */
 type VolumeDiskStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Controller average I/O latency measured in microseconds.
-	*/
-	ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
+	*/ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average read I/O latency measured in microseconds.
-	*/
-	ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
+	*/ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average write I/O latency measured in microseconds.
-	*/
-	ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
+	*/ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
 	/*
 	  Controller I/O bandwidth measured in Kbps.
-	*/
-	ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
+	*/ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
 	/*
 	  Controller I/O rate measured in iops.
-	*/
-	ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
+	*/ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
 	/*
 	  Controller read I/O measured in iops.
-	*/
-	ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
+	*/ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
 	/*
 	  Controller write I/O measured in iops.
-	*/
-	ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
+	*/ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
 	/*
 	  Controller read I/O bandwidth measured in Kbps.
-	*/
-	ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
+	*/ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
 	/*
 	  Controller user bytes.
-	*/
-	ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
 	/*
 	  Controller write I/O bandwidth measured in Kbps.
-	*/
-	ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
+	*/ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Uuid of the Volume Disk.
-	*/
-	VolumeDiskExtId *string `json:"volumeDiskExtId,omitempty"`
+	*/VolumeDiskExtId *string `json:"volumeDiskExtId,omitempty"`
 }
 
 func (p *VolumeDiskStats) MarshalJSON() ([]byte, error) {
@@ -579,67 +549,51 @@ func NewVolumeDiskStats() *VolumeDiskStats {
 }
 
 type VolumeDiskStatsProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Controller average I/O latency measured in microseconds.
-	*/
-	ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
+	*/ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average read I/O latency measured in microseconds.
-	*/
-	ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
+	*/ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average write I/O latency measured in microseconds.
-	*/
-	ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
+	*/ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
 	/*
 	  Controller I/O bandwidth measured in Kbps.
-	*/
-	ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
+	*/ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
 	/*
 	  Controller I/O rate measured in iops.
-	*/
-	ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
+	*/ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
 	/*
 	  Controller read I/O measured in iops.
-	*/
-	ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
+	*/ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
 	/*
 	  Controller write I/O measured in iops.
-	*/
-	ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
+	*/ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
 	/*
 	  Controller read I/O bandwidth measured in Kbps.
-	*/
-	ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
+	*/ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
 	/*
 	  Controller user bytes.
-	*/
-	ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
 	/*
 	  Controller write I/O bandwidth measured in Kbps.
-	*/
-	ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
+	*/ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Uuid of the Volume Disk.
-	*/
-	VolumeDiskExtId *string `json:"volumeDiskExtId,omitempty"`
+	*/VolumeDiskExtId *string `json:"volumeDiskExtId,omitempty"`
 }
 
 func (p *VolumeDiskStatsProjection) MarshalJSON() ([]byte, error) {
@@ -778,75 +732,57 @@ func NewVolumeDiskStatsProjection() *VolumeDiskStatsProjection {
 A model that stores the Volume group stats.
 */
 type VolumeGroupStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The capacity of the Volume Group in bytes.
-	*/
-	CapacityBytes []TimeValuePair `json:"capacityBytes,omitempty"`
+	*/CapacityBytes []TimeValuePair `json:"capacityBytes,omitempty"`
 	/*
 	  Controller average I/O latency measured in microseconds.
-	*/
-	ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
+	*/ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average read I/O latency measured in microseconds.
-	*/
-	ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
+	*/ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average write I/O latency measured in microseconds.
-	*/
-	ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
+	*/ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
 	/*
 	  Controller I/O bandwidth measured in Kbps.
-	*/
-	ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
+	*/ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
 	/*
 	  Controller I/O rate measured in iops.
-	*/
-	ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
+	*/ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
 	/*
 	  Controller read I/O measured in iops.
-	*/
-	ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
+	*/ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
 	/*
 	  Controller write I/O measured in iops.
-	*/
-	ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
+	*/ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
 	/*
 	  Controller read I/O bandwidth measured in Kbps.
-	*/
-	ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
+	*/ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
 	/*
 	  Controller user bytes.
-	*/
-	ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
 	/*
 	  Controller write I/O bandwidth measured in Kbps.
-	*/
-	ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
+	*/ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Number of bytes that are left to hydrate the Volume Group.
-	*/
-	HydrationRemainingBytes []TimeValuePair `json:"hydrationRemainingBytes,omitempty"`
+	*/HydrationRemainingBytes []TimeValuePair `json:"hydrationRemainingBytes,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Uuid of the Volume Group.
-	*/
-	VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
+	*/VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
 }
 
 func (p *VolumeGroupStats) MarshalJSON() ([]byte, error) {
@@ -990,75 +926,57 @@ func NewVolumeGroupStats() *VolumeGroupStats {
 }
 
 type VolumeGroupStatsProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The capacity of the Volume Group in bytes.
-	*/
-	CapacityBytes []TimeValuePair `json:"capacityBytes,omitempty"`
+	*/CapacityBytes []TimeValuePair `json:"capacityBytes,omitempty"`
 	/*
 	  Controller average I/O latency measured in microseconds.
-	*/
-	ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
+	*/ControllerAvgIOLatencyUsecs []TimeValuePair `json:"controllerAvgIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average read I/O latency measured in microseconds.
-	*/
-	ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
+	*/ControllerAvgReadIOLatencyUsecs []TimeValuePair `json:"controllerAvgReadIOLatencyUsecs,omitempty"`
 	/*
 	  Controller average write I/O latency measured in microseconds.
-	*/
-	ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
+	*/ControllerAvgWriteIOLatencyUsecs []TimeValuePair `json:"controllerAvgWriteIOLatencyUsecs,omitempty"`
 	/*
 	  Controller I/O bandwidth measured in Kbps.
-	*/
-	ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
+	*/ControllerIOBandwidthKBps []TimeValuePair `json:"controllerIOBandwidthKBps,omitempty"`
 	/*
 	  Controller I/O rate measured in iops.
-	*/
-	ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
+	*/ControllerNumIOPS []TimeValuePair `json:"controllerNumIOPS,omitempty"`
 	/*
 	  Controller read I/O measured in iops.
-	*/
-	ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
+	*/ControllerNumReadIOPS []TimeValuePair `json:"controllerNumReadIOPS,omitempty"`
 	/*
 	  Controller write I/O measured in iops.
-	*/
-	ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
+	*/ControllerNumWriteIOPS []TimeValuePair `json:"controllerNumWriteIOPS,omitempty"`
 	/*
 	  Controller read I/O bandwidth measured in Kbps.
-	*/
-	ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
+	*/ControllerReadIOBandwidthKBps []TimeValuePair `json:"controllerReadIOBandwidthKBps,omitempty"`
 	/*
 	  Controller user bytes.
-	*/
-	ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
+	*/ControllerUserBytes []TimeValuePair `json:"controllerUserBytes,omitempty"`
 	/*
 	  Controller write I/O bandwidth measured in Kbps.
-	*/
-	ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
+	*/ControllerWriteIOBandwidthKBps []TimeValuePair `json:"controllerWriteIOBandwidthKBps,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Number of bytes that are left to hydrate the Volume Group.
-	*/
-	HydrationRemainingBytes []TimeValuePair `json:"hydrationRemainingBytes,omitempty"`
+	*/HydrationRemainingBytes []TimeValuePair `json:"hydrationRemainingBytes,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Uuid of the Volume Group.
-	*/
-	VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
+	*/VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
 }
 
 func (p *VolumeGroupStatsProjection) MarshalJSON() ([]byte, error) {

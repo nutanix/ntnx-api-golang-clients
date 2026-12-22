@@ -1,7 +1,7 @@
 /*
  * Generated file models/dataprotection/v4/common/common_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Volumes APIs
  *
@@ -27,53 +27,39 @@ import (
 A model that represents common properties of a recovery point resource.
 */
 type BaseRecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                   `json:"projectExtId,omitempty"`
+	RecoveryPointType *RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
+	*/TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
 }
 
 func (p *BaseRecoveryPoint) MarshalJSON() ([]byte, error) {
@@ -204,67 +190,49 @@ func NewBaseRecoveryPoint() *BaseRecoveryPoint {
 A model that represents common properties of a volume group recovery point resource.
 */
 type BaseVolumeGroupRecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External identifier of the consistency group that the volume group was part of at the time of recovery point creation.
-	*/
-	ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
+	*/ConsistencyGroupExtId *string `json:"consistencyGroupExtId,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the recovery point is created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
-
+	*/CreationTime     *time.Time          `json:"creationTime,omitempty"`
 	DiskRecoveryPoints []DiskRecoveryPoint `json:"diskRecoveryPoints,omitempty"`
 	/*
 	  The UTC date and time in ISO-8601 format when the current recovery point expires and will be removed.
-	*/
-	ExpirationTime *time.Time `json:"expirationTime,omitempty"`
+	*/ExpirationTime *time.Time `json:"expirationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Location agnostic identifier of the recovery point.
-	*/
-	LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
+	*/LocationAgnosticId *string `json:"locationAgnosticId,omitempty"`
 	/*
 	  The name of the recovery point.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier for the project associated with the resource. This field is required in create requests for authorization and must match the project identifier of all associated entities.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
-	RecoveryPointType *RecoveryPointType `json:"recoveryPointType,omitempty"`
-
-	SourceLocation *DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
-
-	Status *RecoveryPointStatus `json:"status,omitempty"`
+	*/ProjectExtId    *string                   `json:"projectExtId,omitempty"`
+	RecoveryPointType *RecoveryPointType        `json:"recoveryPointType,omitempty"`
+	SourceLocation    *DisasterRecoveryLocation `json:"sourceLocation,omitempty"`
+	Status            *RecoveryPointStatus      `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Indicates the total exclusive usage of the recovery point, which is the total space that could be reclaimed after deleting the recovery point.
-	*/
-	TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
+	*/TotalExclusiveUsageBytes *int64 `json:"totalExclusiveUsageBytes,omitempty"`
 	/*
 	  Category key-value pairs associated with the volume group at the time of recovery point creation. The category key and value are separated by '/'. For example, a category with key 'dept' and value 'hr' is displayed as 'dept/hr'.
-	*/
-	VolumeGroupCategories []string `json:"volumeGroupCategories,omitempty"`
+	*/VolumeGroupCategories []string `json:"volumeGroupCategories,omitempty"`
 	/*
 	  Volume group external identifier which is captured as a part of this recovery point.
-	*/
-	VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
+	*/VolumeGroupExtId *string `json:"volumeGroupExtId,omitempty"`
 }
 
 func (p *BaseVolumeGroupRecoveryPoint) MarshalJSON() ([]byte, error) {
@@ -411,19 +379,15 @@ func NewBaseVolumeGroupRecoveryPoint() *BaseVolumeGroupRecoveryPoint {
 disasterRecoveryLocationDesc
 */
 type DisasterRecoveryLocation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the cluster(s) associated with the recovery point at source Prism Central.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds"`
+	  External identifier of the cluster(s) associated with the recovery point at source Prism Central. (Required)
+	*/ClusterExtIds []string `json:"clusterExtIds"`
 	/*
-	  External identifier of the Prism Central (also known as the Domain Manager) where the recovery point was first created.
-	*/
-	DomainManagerExtId *string `json:"domainManagerExtId"`
+	  External identifier of the Prism Central (also known as the Domain Manager) where the recovery point was first created. (Required)
+	*/DomainManagerExtId *string `json:"domainManagerExtId"`
 }
 
 func (p *DisasterRecoveryLocation) MarshalJSON() ([]byte, error) {
@@ -523,19 +487,15 @@ func NewDisasterRecoveryLocation() *DisasterRecoveryLocation {
 A model that represents the disk recovery point properties.
 */
 type DiskRecoveryPoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk external identifier captured as a part of the recovery point.
-	*/
-	DiskExtId *string `json:"diskExtId,omitempty"`
+	*/DiskExtId *string `json:"diskExtId,omitempty"`
 	/*
 	  Disk recovery point identifier.
-	*/
-	DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
+	*/DiskRecoveryPointExtId *string `json:"diskRecoveryPointExtId,omitempty"`
 }
 
 func (p *DiskRecoveryPoint) MarshalJSON() ([]byte, error) {
