@@ -1,7 +1,7 @@
 /*
  * Generated file models/security/v4/config/config_model.go.
  *
- * Product version: 4.2.1
+ * Product version: 4.2.2
  *
  * Part of the Nutanix Security APIs
  *
@@ -32,23 +32,17 @@ import (
 Contains advanced configurations for a cluster, such as Core Dump Configs, Consent Banner etc.
 */
 type AdvancedConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Contains the consent banner text for a cluster. If empty, the default DOD banner text will be used.
-	*/
-	ConsentBannerText *string `json:"consentBannerText,omitempty"`
+	*/ConsentBannerText *string `json:"consentBannerText,omitempty"`
 	/*
 	  Indicates whether the consent banner is enabled on a cluster.
-	*/
-	IsConsentBannerEnabled *bool `json:"isConsentBannerEnabled,omitempty"`
-
+	*/IsConsentBannerEnabled *bool          `json:"isConsentBannerEnabled,omitempty"`
 	KernelSpaceCoreDumpLevel *CoreDumpLevel `json:"kernelSpaceCoreDumpLevel,omitempty"`
-
-	UserSpaceCoreDumpLevel *CoreDumpLevel `json:"userSpaceCoreDumpLevel,omitempty"`
+	UserSpaceCoreDumpLevel   *CoreDumpLevel `json:"userSpaceCoreDumpLevel,omitempty"`
 }
 
 func (p *AdvancedConfig) MarshalJSON() ([]byte, error) {
@@ -150,39 +144,30 @@ func NewAdvancedConfig() *AdvancedConfig {
 Access information for the Azure Key Vault.
 */
 type AzureAccessInformation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Client identifier for the Azure Key Vault.
-	*/
-	ClientId *string `json:"clientId"`
+	  Client identifier for the Azure Key Vault. (Required)
+	*/ClientId *string `json:"clientId"`
 	/*
-	  Client secret for the Azure Key Vault.
-	*/
-	ClientSecret *string `json:"clientSecret"`
+	  Client secret for the Azure Key Vault. (Required)
+	*/ClientSecret *string `json:"clientSecret"`
 	/*
-	  When the client secret is going to expire.
-	*/
-	CredentialExpiryDate *time.Time `json:"credentialExpiryDate"`
+	  When the client secret is going to expire. (Required)
+	*/CredentialExpiryDate *time.Time `json:"credentialExpiryDate"`
 	/*
-	  Endpoint URL for the Azure Key Vault.
-	*/
-	EndpointUrl *string `json:"endpointUrl"`
+	  Endpoint URL for the Azure Key Vault. (Required)
+	*/EndpointUrl *string `json:"endpointUrl"`
 	/*
-	  Master key identifier for the Azure Key Vault.
-	*/
-	KeyId *string `json:"keyId"`
+	  Master key identifier for the Azure Key Vault. (Required)
+	*/KeyId *string `json:"keyId"`
 	/*
-	  Tetant identifier for the Azure Key Vault.
-	*/
-	TenantId *string `json:"tenantId"`
+	  Tetant identifier for the Azure Key Vault. (Required)
+	*/TenantId *string `json:"tenantId"`
 	/*
 	  Truncated client secret for the Azure Key Vault.
-	*/
-	TruncatedClientSecret *string `json:"truncatedClientSecret,omitempty"`
+	*/TruncatedClientSecret *string `json:"truncatedClientSecret,omitempty"`
 }
 
 func (p *AzureAccessInformation) MarshalJSON() ([]byte, error) {
@@ -351,12 +336,10 @@ func NewAzureAccessInformation() *AzureAccessInformation {
 }
 
 type BasicAuthCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *import1.BasicAuth `json:"credential"`
 }
 
@@ -448,17 +431,14 @@ func NewBasicAuthCredential() *BasicAuthCredential {
 }
 
 type BmcCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *import1.BasicAuth `json:"credential"`
 	/*
 	  Pre-defined type of credential.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 }
 
 func (p *BmcCredential) MarshalJSON() ([]byte, error) {
@@ -639,19 +619,14 @@ func (e CoreDumpLevel) Ref() *CoreDumpLevel {
 REST response for all response codes in API path /security/v4.2/config/credentials Post operation
 */
 type CreateCredentialApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCredentialApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCredentialApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *CreateCredentialApiResponse) MarshalJSON() ([]byte, error) {
@@ -767,19 +742,14 @@ func (p *CreateCredentialApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/key-management-servers Post operation
 */
 type CreateKeyManagementServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateKeyManagementServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateKeyManagementServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *CreateKeyManagementServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -892,37 +862,28 @@ func (p *CreateKeyManagementServerApiResponse) SetData(v interface{}) error {
 }
 
 type Credential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CredentialDetailsItemDiscriminator_ *string `json:"$credentialDetailsItemDiscriminator,omitempty"`
+	ObjectType_                         *string                `json:"$objectType,omitempty"`
+	Reserved_                           map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_                      map[string]interface{} `json:"$unknownFields,omitempty"`
+	CredentialDetailsItemDiscriminator_ *string                `json:"$credentialDetailsItemDiscriminator,omitempty"`
 	/*
-	  Details of the credential authentication parameters.
-	*/
-	CredentialDetails *OneOfCredentialCredentialDetails `json:"credentialDetails"`
+	  Details of the credential authentication parameters. (Required)
+	*/CredentialDetails *OneOfCredentialCredentialDetails `json:"credentialDetails"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates if the credential is valid.
-	*/
-	IsValid *bool `json:"isValid,omitempty"`
+	*/IsValid *bool `json:"isValid,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the credential.
-	*/
-	Name *string `json:"name"`
+	  Name of the credential. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Credential) MarshalJSON() ([]byte, error) {
@@ -1063,19 +1024,14 @@ func (p *Credential) SetCredentialDetails(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/credentials/{extId} Delete operation
 */
 type DeleteCredentialApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteCredentialApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteCredentialApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *DeleteCredentialApiResponse) MarshalJSON() ([]byte, error) {
@@ -1191,19 +1147,14 @@ func (p *DeleteCredentialApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/key-management-servers/{extId} Delete operation
 */
 type DeleteKeyManagementServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteKeyManagementServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteKeyManagementServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *DeleteKeyManagementServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -1316,17 +1267,14 @@ func (p *DeleteKeyManagementServerApiResponse) SetData(v interface{}) error {
 }
 
 type EndpointInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	IpAddress *import1.IPAddressOrFQDN `json:"ipAddress"`
 	/*
-	  Port on which the External Key Manager server runs.
-	*/
-	Port *int `json:"port"`
+	  Port on which the External Key Manager server runs. (Required)
+	*/Port *int `json:"port"`
 }
 
 func (p *EndpointInfo) MarshalJSON() ([]byte, error) {
@@ -1426,23 +1374,18 @@ func NewEndpointInfo() *EndpointInfo {
 Ssh access config of a particular clusters.
 */
 type ExternalSshAccessConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates if Ssh is currently enabled on the cluster.
-	*/
-	IsSshEnabled *bool `json:"isSshEnabled,omitempty"`
+	*/IsSshEnabled *bool `json:"isSshEnabled,omitempty"`
 	/*
 	  Time when the Ssh will be disabled if Ssh is already enabled.
-	*/
-	SshExpiryTime *time.Time `json:"sshExpiryTime,omitempty"`
+	*/SshExpiryTime *time.Time `json:"sshExpiryTime,omitempty"`
 	/*
 	  Timestamp when Ssh was last enabled.
-	*/
-	SshLastEnabledTime *time.Time `json:"sshLastEnabledTime,omitempty"`
+	*/SshLastEnabledTime *time.Time `json:"sshLastEnabledTime,omitempty"`
 }
 
 func (p *ExternalSshAccessConfig) MarshalJSON() ([]byte, error) {
@@ -1534,23 +1477,18 @@ func NewExternalSshAccessConfig() *ExternalSshAccessConfig {
 }
 
 type ExternalSshAccessConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates if Ssh is currently enabled on the cluster.
-	*/
-	IsSshEnabled *bool `json:"isSshEnabled,omitempty"`
+	*/IsSshEnabled *bool `json:"isSshEnabled,omitempty"`
 	/*
 	  Time when the Ssh will be disabled if Ssh is already enabled.
-	*/
-	SshExpiryTime *time.Time `json:"sshExpiryTime,omitempty"`
+	*/SshExpiryTime *time.Time `json:"sshExpiryTime,omitempty"`
 	/*
 	  Timestamp when Ssh was last enabled.
-	*/
-	SshLastEnabledTime *time.Time `json:"sshLastEnabledTime,omitempty"`
+	*/SshLastEnabledTime *time.Time `json:"sshLastEnabledTime,omitempty"`
 }
 
 func (p *ExternalSshAccessConfigProjection) MarshalJSON() ([]byte, error) {
@@ -1645,20 +1583,15 @@ func NewExternalSshAccessConfigProjection() *ExternalSshAccessConfigProjection {
 Failure detail for the security profile update operation for a specific system type.
 */
 type FailureDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Error message indicating the reason for the failure of the security profile update on the node.
-	*/
-	ErrorMsg *string `json:"errorMsg,omitempty"`
+	*/ErrorMsg *string `json:"errorMsg,omitempty"`
 	/*
 	  IP address of the node where the security profile update failed. Maps to SVM IP for AOS/PC and Host IP for AHV.
-	*/
-	NodeIp *string `json:"nodeIp,omitempty"`
-
+	*/NodeIp     *string               `json:"nodeIp,omitempty"`
 	SoftwareType *import5.SoftwareType `json:"softwareType,omitempty"`
 }
 
@@ -1754,19 +1687,14 @@ func NewFailureDetail() *FailureDetail {
 REST response for all response codes in API path /security/v4.2/config/security-profiles/{securityProfileExtId}/advanced-config Get operation
 */
 type GetAdvancedConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetAdvancedConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetAdvancedConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetAdvancedConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -1882,19 +1810,14 @@ func (p *GetAdvancedConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/credentials/{extId} Get operation
 */
 type GetCredentialApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCredentialApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCredentialApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetCredentialApiResponse) MarshalJSON() ([]byte, error) {
@@ -2010,19 +1933,14 @@ func (p *GetCredentialApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/key-management-servers/{extId} Get operation
 */
 type GetKeyManagementServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetKeyManagementServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetKeyManagementServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *GetKeyManagementServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -2138,19 +2056,14 @@ func (p *GetKeyManagementServerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/security-configs-visibility-setting Get operation
 */
 type GetSecurityConfigsVisibilitySettingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSecurityConfigsVisibilitySettingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSecurityConfigsVisibilitySettingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                             `json:"metadata,omitempty"`
 }
 
 func (p *GetSecurityConfigsVisibilitySettingApiResponse) MarshalJSON() ([]byte, error) {
@@ -2266,19 +2179,14 @@ func (p *GetSecurityConfigsVisibilitySettingApiResponse) SetData(v interface{}) 
 REST response for all response codes in API path /security/v4.2/config/security-profiles/{extId} Get operation
 */
 type GetSecurityProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSecurityProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSecurityProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetSecurityProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -2470,23 +2378,19 @@ func (e IntersightConnectionType) Ref() *IntersightConnectionType {
 }
 
 type IntersightCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *KeyBasedAuth `json:"credential"`
-
+	// (Required)
 	DeploymentType *IntersightConnectionType `json:"deploymentType"`
 	/*
 	  Pre-defined type of credential.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 	/*
-	  Intersight connection url
-	*/
-	Url *string `json:"url"`
+	  Intersight connection url (Required)
+	*/Url *string `json:"url"`
 }
 
 func (p *IntersightCredential) MarshalJSON() ([]byte, error) {
@@ -2596,19 +2500,15 @@ func NewIntersightCredential() *IntersightCredential {
 Secret fields of a Key based Authencation credential.
 */
 type KeyBasedAuth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Intersight connection API key.
-	*/
-	ApiKey *string `json:"apiKey"`
+	  Intersight connection API key. (Required)
+	*/ApiKey *string `json:"apiKey"`
 	/*
-	  Secret key of the Intersight connection.
-	*/
-	SecretKey *string `json:"secretKey"`
+	  Secret key of the Intersight connection. (Required)
+	*/SecretKey *string `json:"secretKey"`
 }
 
 func (p *KeyBasedAuth) MarshalJSON() ([]byte, error) {
@@ -2705,12 +2605,10 @@ func NewKeyBasedAuth() *KeyBasedAuth {
 }
 
 type KeyBasedAuthCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *KeyBasedAuth `json:"credential"`
 }
 
@@ -2805,39 +2703,30 @@ func NewKeyBasedAuthCredential() *KeyBasedAuthCredential {
 Key Management Server.
 */
 type KeyManagementServer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	AccessInformationItemDiscriminator_ *string `json:"$accessInformationItemDiscriminator,omitempty"`
+	 */AccessInformationItemDiscriminator_ *string `json:"$accessInformationItemDiscriminator,omitempty"`
 	/*
 	  KMS access information.
-	*/
-	AccessInformation *OneOfKeyManagementServerAccessInformation `json:"accessInformation,omitempty"`
+	*/AccessInformation *OneOfKeyManagementServerAccessInformation `json:"accessInformation,omitempty"`
 	/*
 	  Timestamp of KMS Creation.
-	*/
-	CreationTimestamp *time.Time `json:"creationTimestamp,omitempty"`
+	*/CreationTimestamp *time.Time `json:"creationTimestamp,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the key management server (KMS).
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *KeyManagementServer) MarshalJSON() ([]byte, error) {
@@ -3020,31 +2909,24 @@ func (p *KeyManagementServer) SetAccessInformation(v interface{}) error {
 Access info for KMIP based External Key Manager.
 */
 type KmipAccessInformation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the Certificate Authority.
-	*/
-	CaName *string `json:"caName"`
+	  Name of the Certificate Authority. (Required)
+	*/CaName *string `json:"caName"`
 	/*
-	  CA PEM file.
-	*/
-	CaPem *string `json:"caPem"`
+	  CA PEM file. (Required)
+	*/CaPem *string `json:"caPem"`
 	/*
-	  Cert PEM File.
-	*/
-	CertPem *string `json:"certPem"`
+	  Cert PEM File. (Required)
+	*/CertPem *string `json:"certPem"`
 	/*
-	  List of endpoints of the External Key Manager server.
-	*/
-	Endpoints []EndpointInfo `json:"endpoints"`
+	  List of endpoints of the External Key Manager server. (Required)
+	*/Endpoints []EndpointInfo `json:"endpoints"`
 	/*
-	  Private Key used by the External Key Manager.
-	*/
-	PrivateKey *string `json:"privateKey"`
+	  Private Key used by the External Key Manager. (Required)
+	*/PrivateKey *string `json:"privateKey"`
 }
 
 func (p *KmipAccessInformation) MarshalJSON() ([]byte, error) {
@@ -3162,19 +3044,14 @@ func NewKmipAccessInformation() *KmipAccessInformation {
 REST response for all response codes in API path /security/v4.2/config/credentials Get operation
 */
 type ListCredentialsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCredentialsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCredentialsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListCredentialsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3290,19 +3167,14 @@ func (p *ListCredentialsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/key-management-servers Get operation
 */
 type ListKeyManagementServersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListKeyManagementServersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListKeyManagementServersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ListKeyManagementServersApiResponse) MarshalJSON() ([]byte, error) {
@@ -3418,19 +3290,14 @@ func (p *ListKeyManagementServersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/security-profiles Get operation
 */
 type ListSecurityProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSecurityProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSecurityProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListSecurityProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -3546,35 +3413,27 @@ func (p *ListSecurityProfilesApiResponse) SetData(v interface{}) error {
 Contains the configuration for PC UI visibility status of all security configurations settings.
 */
 type SecurityConfigVisibilitySetting struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Represents the visibility of cluster lockdown state.
-	*/
-	IsClusterLockdownVisible *bool `json:"isClusterLockdownVisible,omitempty"`
+	*/IsClusterLockdownVisible *bool `json:"isClusterLockdownVisible,omitempty"`
 	/*
 	  Represents the visibility of banner state.
-	*/
-	IsConsentBannerVisible *bool `json:"isConsentBannerVisible,omitempty"`
+	*/IsConsentBannerVisible *bool `json:"isConsentBannerVisible,omitempty"`
 	/*
 	  Represents the visibility of log forwarding state.
-	*/
-	IsLogForwardingVisible *bool `json:"isLogForwardingVisible,omitempty"`
+	*/IsLogForwardingVisible *bool `json:"isLogForwardingVisible,omitempty"`
 	/*
 	  Represents the visibility of network segmentation state.
-	*/
-	IsNetworkSegmentationVisible *bool `json:"isNetworkSegmentationVisible,omitempty"`
+	*/IsNetworkSegmentationVisible *bool `json:"isNetworkSegmentationVisible,omitempty"`
 	/*
 	  Represents the visibility of host secure boot state.
-	*/
-	IsSecureBootVisible *bool `json:"isSecureBootVisible,omitempty"`
+	*/IsSecureBootVisible *bool `json:"isSecureBootVisible,omitempty"`
 	/*
 	  Represents the visibility of security profile state.
-	*/
-	IsSecurityProfileVisible *bool `json:"isSecurityProfileVisible,omitempty"`
+	*/IsSecurityProfileVisible *bool `json:"isSecurityProfileVisible,omitempty"`
 }
 
 func (p *SecurityConfigVisibilitySetting) MarshalJSON() ([]byte, error) {
@@ -3681,32 +3540,25 @@ func NewSecurityConfigVisibilitySetting() *SecurityConfigVisibilitySetting {
 Security Profiles configure security settings on AOS and AHV. Based on the selected profile, corresponding security configurations are applied to the cluster. Available profiles are Standard, Elevated, and Strict.
 */
 type SecurityProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Contains node level failure details for the security profile update operation.
-	*/
-	FailureDetails []FailureDetail `json:"failureDetails,omitempty"`
+	*/FailureDetails []FailureDetail `json:"failureDetails,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *SecurityProfileType `json:"type"`
 }
 
@@ -3818,34 +3670,26 @@ func NewSecurityProfile() *SecurityProfile {
 }
 
 type SecurityProfileProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
+	*/ClusterExtId    *string                    `json:"clusterExtId,omitempty"`
 	ClusterProjection *import6.ClusterProjection `json:"clusterProjection,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Contains node level failure details for the security profile update operation.
-	*/
-	FailureDetails []FailureDetail `json:"failureDetails,omitempty"`
+	*/FailureDetails []FailureDetail `json:"failureDetails,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import4.ApiLink `json:"links,omitempty"`
+	*/Links []import4.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *SecurityProfileType `json:"type"`
 }
 
@@ -4055,19 +3899,14 @@ func (e SecurityProfileType) Ref() *SecurityProfileType {
 REST response for all response codes in API path /security/v4.2/config/security-profiles/{securityProfileExtId}/advanced-config Put operation
 */
 type UpdateAdvancedConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateAdvancedConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateAdvancedConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *UpdateAdvancedConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -4183,19 +4022,14 @@ func (p *UpdateAdvancedConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/credentials/{extId} Put operation
 */
 type UpdateCredentialApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateCredentialApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateCredentialApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateCredentialApiResponse) MarshalJSON() ([]byte, error) {
@@ -4311,19 +4145,14 @@ func (p *UpdateCredentialApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/key-management-servers/{extId} Put operation
 */
 type UpdateKeyManagementServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateKeyManagementServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateKeyManagementServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *UpdateKeyManagementServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -4439,19 +4268,14 @@ func (p *UpdateKeyManagementServerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/config/security-configs-visibility-setting Put operation
 */
 type UpdateSecurityConfigsVisibilitySettingApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSecurityConfigsVisibilitySettingApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSecurityConfigsVisibilitySettingApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata                                `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSecurityConfigsVisibilitySettingApiResponse) MarshalJSON() ([]byte, error) {
@@ -4567,19 +4391,14 @@ func (p *UpdateSecurityConfigsVisibilitySettingApiResponse) SetData(v interface{
 REST response for all response codes in API path /security/v4.2/config/security-profiles/{extId} Put operation
 */
 type UpdateSecurityProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSecurityProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import4.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSecurityProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import4.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSecurityProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -4692,19 +4511,16 @@ func (p *UpdateSecurityProfileApiResponse) SetData(v interface{}) error {
 }
 
 type VcenterCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Address *import1.IPAddressOrFQDN `json:"address"`
-
+	// (Required)
 	Credential *import1.BasicAuth `json:"credential"`
 	/*
 	  Pre-defined type of credential.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 }
 
 func (p *VcenterCredential) MarshalJSON() ([]byte, error) {

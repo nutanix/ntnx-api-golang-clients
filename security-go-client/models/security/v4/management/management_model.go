@@ -1,7 +1,7 @@
 /*
  * Generated file models/security/v4/management/management_model.go.
  *
- * Product version: 4.2.1
+ * Product version: 4.2.2
  *
  * Part of the Nutanix Security APIs
  *
@@ -30,51 +30,39 @@ import (
 Specification of the configured approval policy.
 */
 type ApprovalPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of approver sets.
-	*/
-	ApproverGroups []ApproverGroup `json:"approverGroups"`
+	  List of approver sets. (Required)
+	*/ApproverGroups []ApproverGroup `json:"approverGroups"`
 	/*
 	  Description of the approval policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Current update status of the approval request update.
-	*/
-	IsUpdatePending *bool `json:"isUpdatePending,omitempty"`
+	*/IsUpdatePending *bool `json:"isUpdatePending,omitempty"`
 	/*
 	  The timestamp of the last update of the approval policy.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  The user who last updated the approval policy.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the approval policy.
-	*/
-	Name *string `json:"name"`
+	  Name of the approval policy. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of secured policies.
-	*/
-	SecuredPolicies []SecuredPolicy `json:"securedPolicies,omitempty"`
+	*/SecuredPolicies []SecuredPolicy `json:"securedPolicies,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ApprovalPolicy) MarshalJSON() ([]byte, error) {
@@ -203,51 +191,39 @@ func NewApprovalPolicy() *ApprovalPolicy {
 }
 
 type ApprovalPolicyProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of approver sets.
-	*/
-	ApproverGroups []ApproverGroup `json:"approverGroups"`
+	  List of approver sets. (Required)
+	*/ApproverGroups []ApproverGroup `json:"approverGroups"`
 	/*
 	  Description of the approval policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Current update status of the approval request update.
-	*/
-	IsUpdatePending *bool `json:"isUpdatePending,omitempty"`
+	*/IsUpdatePending *bool `json:"isUpdatePending,omitempty"`
 	/*
 	  The timestamp of the last update of the approval policy.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  The user who last updated the approval policy.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the approval policy.
-	*/
-	Name *string `json:"name"`
+	  Name of the approval policy. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of secured policies.
-	*/
-	SecuredPolicies []SecuredPolicy `json:"securedPolicies,omitempty"`
+	*/SecuredPolicies []SecuredPolicy `json:"securedPolicies,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ApprovalPolicyProjection) MarshalJSON() ([]byte, error) {
@@ -379,23 +355,18 @@ func NewApprovalPolicyProjection() *ApprovalPolicyProjection {
 Contains confuguration of an approver set.
 */
 type ApproverGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of approvers.
-	*/
-	Approvers []import2.User `json:"approvers"`
+	  List of approvers. (Required)
+	*/Approvers []import2.User `json:"approvers"`
 	/*
-	  Number of hours until approval request expires.
-	*/
-	ExpiryHours *int `json:"expiryHours"`
+	  Number of hours until approval request expires. (Required)
+	*/ExpiryHours *int `json:"expiryHours"`
 	/*
-	  Name of the approver set.
-	*/
-	Name *string `json:"name"`
+	  Name of the approver set. (Required)
+	*/Name *string `json:"name"`
 }
 
 func (p *ApproverGroup) MarshalJSON() ([]byte, error) {
@@ -501,19 +472,14 @@ func NewApproverGroup() *ApproverGroup {
 REST response for all response codes in API path /security/v4.2/management/approval-policies/{extId}/$actions/associate-policies Post operation
 */
 type AssociatePoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssociatePoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssociatePoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *AssociatePoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -629,15 +595,12 @@ func (p *AssociatePoliciesApiResponse) SetData(v interface{}) error {
 Specifications required to associate secured policies with an approval policy.
 */
 type AssociatePoliciesSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Specification of the configured approval policy.
-	*/
-	SecuredPolicies []SecuredPolicy `json:"securedPolicies"`
+	  Specification of the configured approval policy. (Required)
+	*/SecuredPolicies []SecuredPolicy `json:"securedPolicies"`
 }
 
 func (p *AssociatePoliciesSpec) MarshalJSON() ([]byte, error) {
@@ -731,19 +694,14 @@ func NewAssociatePoliciesSpec() *AssociatePoliciesSpec {
 REST response for all response codes in API path /security/v4.2/management/approval-policies Post operation
 */
 type CreateApprovalPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateApprovalPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateApprovalPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *CreateApprovalPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -938,19 +896,14 @@ func (e EventType) Ref() *EventType {
 REST response for all response codes in API path /security/v4.2/management/approval-policies/{extId} Get operation
 */
 type GetApprovalPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetApprovalPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetApprovalPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetApprovalPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -1066,19 +1019,14 @@ func (p *GetApprovalPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/management/approval-policies Get operation
 */
 type ListApprovalPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListApprovalPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListApprovalPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListApprovalPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -1348,16 +1296,13 @@ func (e SecuredEntityType) Ref() *SecuredEntityType {
 Contains all the required information for secured protection policy.
 */
 type SecuredPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the policy associated with an approval policy.
-	*/
-	PolicyExtId *string `json:"policyExtId"`
-
+	  External identifier of the policy associated with an approval policy. (Required)
+	*/PolicyExtId *string `json:"policyExtId"`
+	// (Required)
 	PolicyType *PolicyType `json:"policyType"`
 }
 
@@ -1458,39 +1403,31 @@ func NewSecuredPolicy() *SecuredPolicy {
 Specifications required to trigger a security validation job.
 */
 type SecurityValidationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EventType *EventType `json:"eventType"`
 	/*
 	  Qualified entity type. For example dataprotection:config:recovery-point
-	*/
-	FullyQualifiedSecuredEntityName *string `json:"fullyQualifiedSecuredEntityName,omitempty"`
+	*/FullyQualifiedSecuredEntityName *string `json:"fullyQualifiedSecuredEntityName,omitempty"`
 	/*
-	  IAM UUID of the requester.
-	*/
-	RequesterExtId *string `json:"requesterExtId"`
+	  IAM UUID of the requester. (Required)
+	*/RequesterExtId *string `json:"requesterExtId"`
 	/*
-	  UUID of the secured entity.
-	*/
-	SecuredEntityExtId *string `json:"securedEntityExtId"`
+	  UUID of the secured entity. (Required)
+	*/SecuredEntityExtId *string `json:"securedEntityExtId"`
 	/*
 	  Location of the secured entity.
-	*/
-	SecuredEntityLocation *string `json:"securedEntityLocation,omitempty"`
+	*/SecuredEntityLocation *string `json:"securedEntityLocation,omitempty"`
 	/*
-	  Name of the secured entity.
-	*/
-	SecuredEntityName *string `json:"securedEntityName"`
-
+	  Name of the secured entity. (Required)
+	*/SecuredEntityName *string `json:"securedEntityName"`
+	// (Required)
 	SecuredEntityType *SecuredEntityType `json:"securedEntityType"`
 	/*
 	  UUID of secured policy
-	*/
-	SecuredPolicyExtId *string `json:"securedPolicyExtId,omitempty"`
+	*/SecuredPolicyExtId *string `json:"securedPolicyExtId,omitempty"`
 }
 
 func (p *SecurityValidationSpec) MarshalJSON() ([]byte, error) {
@@ -1620,19 +1557,14 @@ func NewSecurityValidationSpec() *SecurityValidationSpec {
 REST response for all response codes in API path /security/v4.2/management/approval-policies/{extId} Put operation
 */
 type UpdateApprovalPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateApprovalPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateApprovalPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *UpdateApprovalPolicyApiResponse) MarshalJSON() ([]byte, error) {

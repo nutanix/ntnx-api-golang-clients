@@ -1,7 +1,7 @@
 /*
  * Generated file models/security/v4/common/common_model.go.
  *
- * Product version: 4.2.1
+ * Product version: 4.2.2
  *
  * Part of the Nutanix Security APIs
  *
@@ -22,19 +22,15 @@ import (
 )
 
 type Cluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Human readable name of the cluster.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 }
 
 func (p *Cluster) MarshalJSON() ([]byte, error) {
@@ -122,19 +118,15 @@ func NewCluster() *Cluster {
 }
 
 type ClusterProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Human readable name of the cluster.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 }
 
 func (p *ClusterProjection) MarshalJSON() ([]byte, error) {

@@ -1,7 +1,7 @@
 /*
  * Generated file models/common/v1/config/config_model.go.
  *
- * Product version: 4.2.1
+ * Product version: 4.2.2
  *
  * Part of the Nutanix Security APIs
  *
@@ -25,19 +25,15 @@ import (
 An authentication scheme that requires the client to present a username and password. The server will service the request only if it can validate the user-ID and password for the protection space of the Request-URI.
 */
 type BasicAuth struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password required for the basic auth scheme.
-	*/
-	Password *string `json:"password"`
+	  Password required for the basic auth scheme. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  Username required for the basic auth scheme. As per [RFC 2617](https://datatracker.ietf.org/doc/html/rfc2617) usernames might be case sensitive.
-	*/
-	Username *string `json:"username"`
+	  Username required for the basic auth scheme. As per [RFC 2617](https://datatracker.ietf.org/doc/html/rfc2617) usernames might be case sensitive. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *BasicAuth) MarshalJSON() ([]byte, error) {
@@ -137,15 +133,12 @@ func NewBasicAuth() *BasicAuth {
 A fully qualified domain name that specifies its exact location in the tree hierarchy of the Domain Name System.
 */
 type FQDN struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The fully qualified domain name of the host.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *FQDN) MarshalJSON() ([]byte, error) {
@@ -232,19 +225,15 @@ func NewFQDN() *FQDN {
 Many entities in the Nutanix APIs carry flags.  This object captures all the flags associated with that entity through this object.  The field that hosts this type of object must have an attribute called x-bounded-map-keys that tells which flags are actually present for that entity.
 */
 type Flag struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the flag.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Value of the flag.
-	*/
-	Value *bool `json:"value,omitempty"`
+	*/Value *bool `json:"value,omitempty"`
 }
 
 func (p *Flag) MarshalJSON() ([]byte, error) {
@@ -338,17 +327,12 @@ func NewFlag() *Flag {
 An unique address that identifies a device on the internet or a local network in IPv4/IPv6 format or a Fully Qualified Domain Name.
 */
 type IPAddressOrFQDN struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Fqdn *FQDN `json:"fqdn,omitempty"`
-
-	Ipv4 *IPv4Address `json:"ipv4,omitempty"`
-
-	Ipv6 *IPv6Address `json:"ipv6,omitempty"`
+	Fqdn           *FQDN                  `json:"fqdn,omitempty"`
+	Ipv4           *IPv4Address           `json:"ipv4,omitempty"`
+	Ipv6           *IPv6Address           `json:"ipv6,omitempty"`
 }
 
 func (p *IPAddressOrFQDN) MarshalJSON() ([]byte, error) {
@@ -457,19 +441,15 @@ func (i *IPAddressOrFQDN) IsValid() bool {
 An unique address that identifies a device on the internet or a local network in IPv4 format.
 */
 type IPv4Address struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The prefix length of the network to which this host IPv4 address belongs.
-	*/
-	PrefixLength *int `json:"prefixLength,omitempty"`
+	*/PrefixLength *int `json:"prefixLength,omitempty"`
 	/*
-	  The IPv4 address of the host.
-	*/
-	Value *string `json:"value"`
+	  The IPv4 address of the host. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *IPv4Address) MarshalJSON() ([]byte, error) {
@@ -570,19 +550,15 @@ func NewIPv4Address() *IPv4Address {
 An unique address that identifies a device on the internet or a local network in IPv6 format.
 */
 type IPv6Address struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The prefix length of the network to which this host IPv6 address belongs.
-	*/
-	PrefixLength *int `json:"prefixLength,omitempty"`
+	*/PrefixLength *int `json:"prefixLength,omitempty"`
 	/*
-	  The IPv6 address of the host.
-	*/
-	Value *string `json:"value"`
+	  The IPv6 address of the host. (Required)
+	*/Value *string `json:"value"`
 }
 
 func (p *IPv6Address) MarshalJSON() ([]byte, error) {
@@ -683,23 +659,18 @@ func NewIPv6Address() *IPv6Address {
 A map describing a set of keys and their corresponding values.
 */
 type KVPair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The key of the key-value pair.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 
-	 */
-	ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
+	 */ValueItemDiscriminator_ *string `json:"$valueItemDiscriminator,omitempty"`
 	/*
 	  The value associated with the key for this key-value pair
-	*/
-	Value *OneOfKVPairValue `json:"value,omitempty"`
+	*/Value *OneOfKVPairValue `json:"value,omitempty"`
 }
 
 func (p *KVPair) MarshalJSON() ([]byte, error) {
@@ -815,15 +786,12 @@ func (p *KVPair) SetValue(v interface{}) error {
 A wrapper schema containing a map with string keys and values.
 */
 type MapOfStringWrapper struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A map with string keys and values.
-	*/
-	Map map[string]string `json:"map,omitempty"`
+	*/Map map[string]string `json:"map,omitempty"`
 }
 
 func (p *MapOfStringWrapper) MarshalJSON() ([]byte, error) {
@@ -907,25 +875,19 @@ func NewMapOfStringWrapper() *MapOfStringWrapper {
 }
 
 type Message struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A code that uniquely identifies a message.
-	*/
-	Code *string `json:"code,omitempty"`
+	*/Code *string `json:"code,omitempty"`
 	/*
 	  The locale for the message description.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  The description of the message.
-	*/
-	Message *string `json:"message,omitempty"`
-
-	Severity *MessageSeverity `json:"severity,omitempty"`
+	*/Message *string          `json:"message,omitempty"`
+	Severity  *MessageSeverity `json:"severity,omitempty"`
 }
 
 func (p *Message) MarshalJSON() ([]byte, error) {
@@ -1110,15 +1072,12 @@ func (e MessageSeverity) Ref() *MessageSeverity {
 A model base class whose instances are bound to a specific tenant.  This model adds a tenantId to the base model class that it extends and is automatically set by the server.
 */
 type TenantAwareModel struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *TenantAwareModel) MarshalJSON() ([]byte, error) {

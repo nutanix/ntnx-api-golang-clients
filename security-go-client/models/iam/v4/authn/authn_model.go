@@ -1,7 +1,7 @@
 /*
  * Generated file models/iam/v4/authn/authn_model.go.
  *
- * Product version: 4.2.1
+ * Product version: 4.2.2
  *
  * Part of the Nutanix Security APIs
  *
@@ -28,63 +28,50 @@ import (
 Information of bucket access key.
 */
 type BucketsAccessKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the bucket access key.
-	*/
-	AccessKeyName *string `json:"accessKeyName"`
+	  Access key identifier.
+	*/AccessKeyId *string `json:"accessKeyId,omitempty"`
+	/*
+	  Name of the bucket access key. (Required)
+	*/AccessKeyName *string `json:"accessKeyName"`
 	/*
 	  External client to whom this key is allocated.
-	*/
-	AssignedTo *string `json:"assignedTo,omitempty"`
+	*/AssignedTo *string `json:"assignedTo,omitempty"`
 	/*
 	  Service account user who created the buckets access key.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time for the bucket access key.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time    `json:"createdTime,omitempty"`
+	CreationType  *CreationType `json:"creationType,omitempty"`
 	/*
 	  The expiry time of the buckets access Key.
-	*/
-	ExpiryTime *time.Time `json:"expiryTime,omitempty"`
+	*/ExpiryTime *time.Time `json:"expiryTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Entity that updated the buckets access key.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  Creation time for the bucket access key.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  This represents secret access key, which will be returned only during access key creation.
-	*/
-	SecretAccessKey *string `json:"secretAccessKey,omitempty"`
-
-	Status *BucketsAccessKeyStatusType `json:"status,omitempty"`
+	*/SecretAccessKey *string                     `json:"secretAccessKey,omitempty"`
+	Status            *BucketsAccessKeyStatusType `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  User identifier who owns the bucket access key.
-	*/
-	UserId *string `json:"userId,omitempty"`
+	*/UserId *string `json:"userId,omitempty"`
 }
 
 func (p *BucketsAccessKey) MarshalJSON() ([]byte, error) {
@@ -146,6 +133,9 @@ func (p *BucketsAccessKey) UnmarshalJSON(b []byte) error {
 	if known.UnknownFields_ != nil {
 		p.UnknownFields_ = known.UnknownFields_
 	}
+	if known.AccessKeyId != nil {
+		p.AccessKeyId = known.AccessKeyId
+	}
 	if known.AccessKeyName != nil {
 		p.AccessKeyName = known.AccessKeyName
 	}
@@ -193,6 +183,7 @@ func (p *BucketsAccessKey) UnmarshalJSON(b []byte) error {
 	delete(allFields, "$objectType")
 	delete(allFields, "$reserved")
 	delete(allFields, "$unknownFields")
+	delete(allFields, "accessKeyId")
 	delete(allFields, "accessKeyName")
 	delete(allFields, "assignedTo")
 	delete(allFields, "createdBy")
@@ -393,108 +384,338 @@ func (e CreationType) Ref() *CreationType {
 }
 
 /*
+Type of the login provider configured.
+*/
+type IdpType int
+
+const (
+	IDPTYPE_UNKNOWN         IdpType = 0
+	IDPTYPE_REDACTED        IdpType = 1
+	IDPTYPE_LOCAL           IdpType = 2
+	IDPTYPE_SAML            IdpType = 3
+	IDPTYPE_LDAP            IdpType = 4
+	IDPTYPE_CERT            IdpType = 5
+	IDPTYPE_SERVICE_ACCOUNT IdpType = 6
+)
+
+// Returns the name of the enum given an ordinal number
+//
+// Deprecated: Please use GetName instead of name
+func (e *IdpType) name(index int) string {
+	names := [...]string{
+		"$UNKNOWN",
+		"$REDACTED",
+		"local",
+		"saml",
+		"ldap",
+		"cert",
+		"service_account",
+	}
+	if index < 0 || index >= len(names) {
+		return "$UNKNOWN"
+	}
+	return names[index]
+}
+
+// Returns the name of the enum
+func (e IdpType) GetName() string {
+	index := int(e)
+	names := [...]string{
+		"$UNKNOWN",
+		"$REDACTED",
+		"local",
+		"saml",
+		"ldap",
+		"cert",
+		"service_account",
+	}
+	if index < 0 || index >= len(names) {
+		return "$UNKNOWN"
+	}
+	return names[index]
+}
+
+// Returns the enum type given a string value
+func (e *IdpType) index(name string) IdpType {
+	names := [...]string{
+		"$UNKNOWN",
+		"$REDACTED",
+		"local",
+		"saml",
+		"ldap",
+		"cert",
+		"service_account",
+	}
+	for idx := range names {
+		if names[idx] == name {
+			return IdpType(idx)
+		}
+	}
+	return IDPTYPE_UNKNOWN
+}
+
+func (e *IdpType) UnmarshalJSON(b []byte) error {
+	var enumStr string
+	if err := json.Unmarshal(b, &enumStr); err != nil {
+		return errors.New(fmt.Sprintf("Unable to unmarshal for IdpType:%s", err))
+	}
+	*e = e.index(enumStr)
+	return nil
+}
+
+func (e *IdpType) MarshalJSON() ([]byte, error) {
+	b := bytes.NewBufferString(`"`)
+	b.WriteString(e.name(int(*e)))
+	b.WriteString(`"`)
+	return b.Bytes(), nil
+}
+
+func (e IdpType) Ref() *IdpType {
+	return &e
+}
+
+/*
+Description of the login provider configured.
+*/
+type LoginProvider struct {
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
+	/*
+	  Creation time of the login provider.
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
+	/*
+	  A globally unique identifier of an instance that is suitable for external consumption.
+	*/ExtId *string `json:"extId,omitempty"`
+	/*
+	  Flag for filtering the connectors for the UI to display.
+	*/IsBrowserLoginSupported *bool `json:"isBrowserLoginSupported,omitempty"`
+	/*
+	  Flag indicating whether the login provider is shared with all projects or not.
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	/*
+	  Last update time of the login provider.
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	/*
+	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
+	*/Links []import1.ApiLink `json:"links,omitempty"`
+	/*
+	  Name of the login provider configured.
+	*/Name *string `json:"name,omitempty"`
+	/*
+	  Project reference for the login provider.
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
+	/*
+	  List of projects with which the login provider is shared.
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	/*
+	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
+	*/TenantId *string  `json:"tenantId,omitempty"`
+	Type       *IdpType `json:"type,omitempty"`
+}
+
+func (p *LoginProvider) MarshalJSON() ([]byte, error) {
+	// Create Alias to avoid infinite recursion
+	type Alias LoginProvider
+
+	// Step 1: Marshal the known fields
+	known, err := json.Marshal(Alias(*p))
+	if err != nil {
+		return nil, err
+	}
+
+	// Step 2: Convert known to map for merging
+	var knownMap map[string]interface{}
+	if err := json.Unmarshal(known, &knownMap); err != nil {
+		return nil, err
+	}
+	delete(knownMap, "$unknownFields")
+
+	// Step 3: Merge unknown fields
+	for k, v := range p.UnknownFields_ {
+		knownMap[k] = v
+	}
+
+	// Step 4: Marshal final merged map
+	return json.Marshal(knownMap)
+}
+
+func (p *LoginProvider) UnmarshalJSON(b []byte) error {
+	// Step 1: Unmarshal into a generic map to capture all fields
+	var allFields map[string]interface{}
+	if err := json.Unmarshal(b, &allFields); err != nil {
+		return err
+	}
+
+	// Step 2: Unmarshal into a temporary struct with known fields
+	type Alias LoginProvider
+	known := &Alias{}
+	if err := json.Unmarshal(b, known); err != nil {
+		return err
+	}
+
+	// Step 3: Assign known fields
+	*p = *NewLoginProvider()
+
+	if known.ObjectType_ != nil {
+		p.ObjectType_ = known.ObjectType_
+	}
+	if known.Reserved_ != nil {
+		p.Reserved_ = known.Reserved_
+	}
+	if known.UnknownFields_ != nil {
+		p.UnknownFields_ = known.UnknownFields_
+	}
+	if known.CreatedTime != nil {
+		p.CreatedTime = known.CreatedTime
+	}
+	if known.ExtId != nil {
+		p.ExtId = known.ExtId
+	}
+	if known.IsBrowserLoginSupported != nil {
+		p.IsBrowserLoginSupported = known.IsBrowserLoginSupported
+	}
+	if known.IsSharedWithAllProjects != nil {
+		p.IsSharedWithAllProjects = known.IsSharedWithAllProjects
+	}
+	if known.LastUpdatedTime != nil {
+		p.LastUpdatedTime = known.LastUpdatedTime
+	}
+	if known.Links != nil {
+		p.Links = known.Links
+	}
+	if known.Name != nil {
+		p.Name = known.Name
+	}
+	if known.ProjectExtId != nil {
+		p.ProjectExtId = known.ProjectExtId
+	}
+	if known.SharedWithProjects != nil {
+		p.SharedWithProjects = known.SharedWithProjects
+	}
+	if known.TenantId != nil {
+		p.TenantId = known.TenantId
+	}
+	if known.Type != nil {
+		p.Type = known.Type
+	}
+
+	// Step 4: Remove known JSON fields from allFields map
+	delete(allFields, "$objectType")
+	delete(allFields, "$reserved")
+	delete(allFields, "$unknownFields")
+	delete(allFields, "createdTime")
+	delete(allFields, "extId")
+	delete(allFields, "isBrowserLoginSupported")
+	delete(allFields, "isSharedWithAllProjects")
+	delete(allFields, "lastUpdatedTime")
+	delete(allFields, "links")
+	delete(allFields, "name")
+	delete(allFields, "projectExtId")
+	delete(allFields, "sharedWithProjects")
+	delete(allFields, "tenantId")
+	delete(allFields, "type")
+
+	// Step 5: Assign remaining fields to UnknownFields_
+	for key, value := range allFields {
+		p.UnknownFields_[key] = value
+	}
+
+	return nil
+}
+
+func NewLoginProvider() *LoginProvider {
+	p := new(LoginProvider)
+	p.ObjectType_ = new(string)
+	*p.ObjectType_ = "iam.v4.authn.LoginProvider"
+	p.Reserved_ = map[string]interface{}{"$fv": "v4.r1.b3"}
+	p.UnknownFields_ = map[string]interface{}{}
+
+	return p
+}
+
+/*
 Information of the user.
 */
 type User struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates additional attributes of the user.
-	*/
-	AdditionalAttributes []import2.KVPair `json:"additionalAttributes,omitempty"`
+	*/AdditionalAttributes []import2.KVPair `json:"additionalAttributes,omitempty"`
 	/*
 	  Bucket access keys for the user.
-	*/
-	BucketsAccessKeys []BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
+	*/BucketsAccessKeys []BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
 	/*
 	  User or Service who created the user.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the user.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time    `json:"createdTime,omitempty"`
+	CreationType  *CreationType `json:"creationType,omitempty"`
+	/*
+	  Default Landing Page for User
+	*/DefaultLandingPagePath *string `json:"defaultLandingPagePath,omitempty"`
 	/*
 	  Description of the user.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Display name of the user. For LDAP and SAML users, this is set from AD config.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Email ID of the user.
-	*/
-	EmailId *string `json:"emailId,omitempty"`
+	*/EmailId *string `json:"emailId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  First name of the user.
-	*/
-	FirstName *string `json:"firstName,omitempty"`
+	*/FirstName *string `json:"firstName,omitempty"`
+	/*
+	  Flag indicating whether the user has object keys or not.
+	*/HasObjectKeys *bool `json:"hasObjectKeys,omitempty"`
 	/*
 	  Identifier of the IDP for the user.
-	*/
-	IdpId *string `json:"idpId,omitempty"`
+	*/IdpId *string `json:"idpId,omitempty"`
 	/*
 	  Flag to force the user to reset password.
-	*/
-	IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
+	*/IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
 	/*
 	  The last successful login time for the user.
-	*/
-	LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
+	*/LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
 	/*
 	  Last name of the user.
-	*/
-	LastName *string `json:"lastName,omitempty"`
+	*/LastName *string `json:"lastName,omitempty"`
 	/*
 	  Last updated by this user ID.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  The last updated time for the user.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Default locale of the user.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  Middle name of the user.
-	*/
-	MiddleInitial *string `json:"middleInitial,omitempty"`
+	*/MiddleInitial *string `json:"middleInitial,omitempty"`
 	/*
 	  Password of the user.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Default region of the user.
-	*/
-	Region *string `json:"region,omitempty"`
-
-	Status *UserStatusType `json:"status,omitempty"`
+	*/Region *string         `json:"region,omitempty"`
+	Status   *UserStatusType `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	UserType *UserType `json:"userType,omitempty"`
+	*/TenantId *string   `json:"tenantId,omitempty"`
+	UserType   *UserType `json:"userType,omitempty"`
 	/*
 	  Identifier of the user.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *User) MarshalJSON() ([]byte, error) {
@@ -564,6 +785,9 @@ func (p *User) UnmarshalJSON(b []byte) error {
 	if known.CreationType != nil {
 		p.CreationType = known.CreationType
 	}
+	if known.DefaultLandingPagePath != nil {
+		p.DefaultLandingPagePath = known.DefaultLandingPagePath
+	}
 	if known.Description != nil {
 		p.Description = known.Description
 	}
@@ -578,6 +802,9 @@ func (p *User) UnmarshalJSON(b []byte) error {
 	}
 	if known.FirstName != nil {
 		p.FirstName = known.FirstName
+	}
+	if known.HasObjectKeys != nil {
+		p.HasObjectKeys = known.HasObjectKeys
 	}
 	if known.IdpId != nil {
 		p.IdpId = known.IdpId
@@ -634,11 +861,13 @@ func (p *User) UnmarshalJSON(b []byte) error {
 	delete(allFields, "createdBy")
 	delete(allFields, "createdTime")
 	delete(allFields, "creationType")
+	delete(allFields, "defaultLandingPagePath")
 	delete(allFields, "description")
 	delete(allFields, "displayName")
 	delete(allFields, "emailId")
 	delete(allFields, "extId")
 	delete(allFields, "firstName")
+	delete(allFields, "hasObjectKeys")
 	delete(allFields, "idpId")
 	delete(allFields, "isForceResetPasswordEnabled")
 	delete(allFields, "lastLoginTime")
@@ -765,6 +994,7 @@ const (
 	USERTYPE_LDAP            UserType = 4
 	USERTYPE_EXTERNAL        UserType = 5
 	USERTYPE_SERVICE_ACCOUNT UserType = 6
+	USERTYPE_PROPAGATED      UserType = 7
 )
 
 // Returns the name of the enum given an ordinal number
@@ -779,6 +1009,7 @@ func (e *UserType) name(index int) string {
 		"LDAP",
 		"EXTERNAL",
 		"SERVICE_ACCOUNT",
+		"PROPAGATED",
 	}
 	if index < 0 || index >= len(names) {
 		return "$UNKNOWN"
@@ -797,6 +1028,7 @@ func (e UserType) GetName() string {
 		"LDAP",
 		"EXTERNAL",
 		"SERVICE_ACCOUNT",
+		"PROPAGATED",
 	}
 	if index < 0 || index >= len(names) {
 		return "$UNKNOWN"
@@ -814,6 +1046,7 @@ func (e *UserType) index(name string) UserType {
 		"LDAP",
 		"EXTERNAL",
 		"SERVICE_ACCOUNT",
+		"PROPAGATED",
 	}
 	for idx := range names {
 		if names[idx] == name {

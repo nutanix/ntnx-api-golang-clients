@@ -1,7 +1,7 @@
 /*
  * Generated file models/security/v4/report/report_model.go.
  *
- * Product version: 4.2.1
+ * Product version: 4.2.2
  *
  * Part of the Nutanix Security APIs
  *
@@ -30,19 +30,15 @@ import (
 Object that has the security summary for a single cluster.
 */
 type IssueSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The number of current issues of similar type.
-	*/
-	CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
+	*/CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
 	/*
 	  Historical data containing how many issues were present and when
-	*/
-	Trends []TrendValue `json:"trends,omitempty"`
+	*/Trends []TrendValue `json:"trends,omitempty"`
 }
 
 func (p *IssueSummary) MarshalJSON() ([]byte, error) {
@@ -133,19 +129,14 @@ func NewIssueSummary() *IssueSummary {
 REST response for all response codes in API path /security/v4.2/report/security-summaries Get operation
 */
 type ListSecuritySummariesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSecuritySummariesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSecuritySummariesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListSecuritySummariesApiResponse) MarshalJSON() ([]byte, error) {
@@ -261,19 +252,14 @@ func (p *ListSecuritySummariesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/report/stig-summaries Get operation
 */
 type ListStigSummariesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListStigSummariesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListStigSummariesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ListStigSummariesApiResponse) MarshalJSON() ([]byte, error) {
@@ -389,19 +375,14 @@ func (p *ListStigSummariesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/report/stigs Get operation
 */
 type ListStigsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListStigsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListStigsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListStigsApiResponse) MarshalJSON() ([]byte, error) {
@@ -517,19 +498,14 @@ func (p *ListStigsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/report/vulnerabilities Get operation
 */
 type ListVulnerabilitiesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVulnerabilitiesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVulnerabilitiesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListVulnerabilitiesApiResponse) MarshalJSON() ([]byte, error) {
@@ -645,19 +621,14 @@ func (p *ListVulnerabilitiesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /security/v4.2/report/security-summaries/$actions/refresh Post operation
 */
 type RefreshSecuritySummariesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRefreshSecuritySummariesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRefreshSecuritySummariesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *RefreshSecuritySummariesApiResponse) MarshalJSON() ([]byte, error) {
@@ -773,35 +744,27 @@ func (p *RefreshSecuritySummariesApiResponse) SetData(v interface{}) error {
 Contains the status of all the security configurations settings for a cluster.
 */
 type SecurityConfigSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The number of current issues of similar type.
-	*/
-	CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
+	*/CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
 	/*
 	  Indicates whether the cluster lockdown mode is enabled on a cluster.
-	*/
-	IsClusterLockdownEnabled *bool `json:"isClusterLockdownEnabled,omitempty"`
+	*/IsClusterLockdownEnabled *bool `json:"isClusterLockdownEnabled,omitempty"`
 	/*
 	  Indicates whether the Nutanix defence knowledge consent banner is enabled.
-	*/
-	IsConsentBannerEnabled *bool `json:"isConsentBannerEnabled,omitempty"`
+	*/IsConsentBannerEnabled *bool `json:"isConsentBannerEnabled,omitempty"`
 	/*
 	  Indicates whether the log forwarding is enabled on a cluster.
-	*/
-	IsLogForwardingEnabled *bool `json:"isLogForwardingEnabled,omitempty"`
+	*/IsLogForwardingEnabled *bool `json:"isLogForwardingEnabled,omitempty"`
 	/*
 	  Indicates whether the host secure start is enabled on a cluster.
-	*/
-	IsSecureBootEnabled *bool `json:"isSecureBootEnabled,omitempty"`
+	*/IsSecureBootEnabled *bool `json:"isSecureBootEnabled,omitempty"`
 	/*
 	  Historical data containing how many issues were present and when
-	*/
-	Trends []TrendValue `json:"trends,omitempty"`
+	*/Trends []TrendValue `json:"trends,omitempty"`
 }
 
 func (p *SecurityConfigSummary) MarshalJSON() ([]byte, error) {
@@ -908,40 +871,28 @@ func NewSecurityConfigSummary() *SecurityConfigSummary {
 Summary of security related issues on each cluster.
 */
 type SecuritySummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The date the dashboard information was last refreshed.
-	*/
-	LastRefreshTime *time.Time `json:"lastRefreshTime,omitempty"`
+	*/LastRefreshTime *time.Time `json:"lastRefreshTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	PasswordSummary *IssueSummary `json:"passwordSummary,omitempty"`
-
+	*/Links               []import2.ApiLink      `json:"links,omitempty"`
+	PasswordSummary       *IssueSummary          `json:"passwordSummary,omitempty"`
 	SecurityConfigSummary *SecurityConfigSummary `json:"securityConfigSummary,omitempty"`
-
-	StigSummary *StigSecuritySummary `json:"stigSummary,omitempty"`
+	StigSummary           *StigSecuritySummary   `json:"stigSummary,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	TrendType *import4.Timescale `json:"trendType,omitempty"`
-
+	*/TenantId             *string               `json:"tenantId,omitempty"`
+	TrendType              *import4.Timescale    `json:"trendType,omitempty"`
 	VulnerabilitiesSummary *VulnerabilitySummary `json:"vulnerabilitiesSummary,omitempty"`
 }
 
@@ -1062,42 +1013,29 @@ func NewSecuritySummary() *SecuritySummary {
 }
 
 type SecuritySummaryProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
+	*/ClusterExtId    *string                    `json:"clusterExtId,omitempty"`
 	ClusterProjection *import4.ClusterProjection `json:"clusterProjection,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The date the dashboard information was last refreshed.
-	*/
-	LastRefreshTime *time.Time `json:"lastRefreshTime,omitempty"`
+	*/LastRefreshTime *time.Time `json:"lastRefreshTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
-	PasswordSummary *IssueSummary `json:"passwordSummary,omitempty"`
-
+	*/Links               []import2.ApiLink      `json:"links,omitempty"`
+	PasswordSummary       *IssueSummary          `json:"passwordSummary,omitempty"`
 	SecurityConfigSummary *SecurityConfigSummary `json:"securityConfigSummary,omitempty"`
-
-	StigSummary *StigSecuritySummary `json:"stigSummary,omitempty"`
+	StigSummary           *StigSecuritySummary   `json:"stigSummary,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	TrendType *import4.Timescale `json:"trendType,omitempty"`
-
+	*/TenantId             *string               `json:"tenantId,omitempty"`
+	TrendType              *import4.Timescale    `json:"trendType,omitempty"`
 	VulnerabilitiesSummary *VulnerabilitySummary `json:"vulnerabilitiesSummary,omitempty"`
 }
 
@@ -1395,59 +1333,44 @@ func (e SoftwareType) Ref() *SoftwareType {
 Contains information of a specific STIG.
 */
 type Stig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of clusters that failed the STIG control.
-	*/
-	AffectedClusters []string `json:"affectedClusters,omitempty"`
+	*/AffectedClusters []string `json:"affectedClusters,omitempty"`
 	/*
 	  Benchmark ID of the STIG rules.
-	*/
-	BenchmarkId *string `json:"benchmarkId,omitempty"`
+	*/BenchmarkId *string `json:"benchmarkId,omitempty"`
 	/*
 	  The comments to explain why a STIG rule applies or does not apply to the cluster.
-	*/
-	Comments *string `json:"comments,omitempty"`
+	*/Comments *string `json:"comments,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The command/steps to fix the STIG rule failure.
-	*/
-	FixText *string `json:"fixText,omitempty"`
+	*/FixText *string `json:"fixText,omitempty"`
 	/*
 	  Additional identifiers used to describe this control.
-	*/
-	Identifiers []string `json:"identifiers,omitempty"`
+	*/Identifiers []string `json:"identifiers,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Rule ID of the STIG control.
-	*/
-	RuleId *string `json:"ruleId,omitempty"`
-
-	Severity *Severity `json:"severity,omitempty"`
-
-	Status *StigStatus `json:"status,omitempty"`
+	*/RuleId *string     `json:"ruleId,omitempty"`
+	Severity *Severity   `json:"severity,omitempty"`
+	Status   *StigStatus `json:"status,omitempty"`
 	/*
 	  STIG ID of the control.
-	*/
-	StigVersion *string `json:"stigVersion,omitempty"`
+	*/StigVersion *string `json:"stigVersion,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Title of the STIG control.
-	*/
-	Title *string `json:"title,omitempty"`
+	*/Title *string `json:"title,omitempty"`
 }
 
 func (p *Stig) MarshalJSON() ([]byte, error) {
@@ -1579,59 +1502,44 @@ func NewStig() *Stig {
 }
 
 type StigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of clusters that failed the STIG control.
-	*/
-	AffectedClusters []string `json:"affectedClusters,omitempty"`
+	*/AffectedClusters []string `json:"affectedClusters,omitempty"`
 	/*
 	  Benchmark ID of the STIG rules.
-	*/
-	BenchmarkId *string `json:"benchmarkId,omitempty"`
+	*/BenchmarkId *string `json:"benchmarkId,omitempty"`
 	/*
 	  The comments to explain why a STIG rule applies or does not apply to the cluster.
-	*/
-	Comments *string `json:"comments,omitempty"`
+	*/Comments *string `json:"comments,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The command/steps to fix the STIG rule failure.
-	*/
-	FixText *string `json:"fixText,omitempty"`
+	*/FixText *string `json:"fixText,omitempty"`
 	/*
 	  Additional identifiers used to describe this control.
-	*/
-	Identifiers []string `json:"identifiers,omitempty"`
+	*/Identifiers []string `json:"identifiers,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Rule ID of the STIG control.
-	*/
-	RuleId *string `json:"ruleId,omitempty"`
-
-	Severity *Severity `json:"severity,omitempty"`
-
-	Status *StigStatus `json:"status,omitempty"`
+	*/RuleId *string     `json:"ruleId,omitempty"`
+	Severity *Severity   `json:"severity,omitempty"`
+	Status   *StigStatus `json:"status,omitempty"`
 	/*
 	  STIG ID of the control.
-	*/
-	StigVersion *string `json:"stigVersion,omitempty"`
+	*/StigVersion *string `json:"stigVersion,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Title of the STIG control.
-	*/
-	Title *string `json:"title,omitempty"`
+	*/Title *string `json:"title,omitempty"`
 }
 
 func (p *StigProjection) MarshalJSON() ([]byte, error) {
@@ -1766,31 +1674,24 @@ func NewStigProjection() *StigProjection {
 Cluster STIG summary.
 */
 type StigSecuritySummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The number of current issues of similar type.
-	*/
-	CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
+	*/CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
 	/*
 	  Count of resources with failed STIG tests.
-	*/
-	FailedCount *int `json:"failedCount,omitempty"`
+	*/FailedCount *int `json:"failedCount,omitempty"`
 	/*
 	  Count of resources with STIG test not applicable.
-	*/
-	NotApplicableCount *int `json:"notApplicableCount,omitempty"`
+	*/NotApplicableCount *int `json:"notApplicableCount,omitempty"`
 	/*
 	  Count of total resources in the cluster.
-	*/
-	PassedCount *int `json:"passedCount,omitempty"`
+	*/PassedCount *int `json:"passedCount,omitempty"`
 	/*
 	  Historical data containing how many issues were present and when
-	*/
-	Trends []TrendValue `json:"trends,omitempty"`
+	*/Trends []TrendValue `json:"trends,omitempty"`
 }
 
 func (p *StigSecuritySummary) MarshalJSON() ([]byte, error) {
@@ -1976,39 +1877,30 @@ func (e StigStatus) Ref() *StigStatus {
 Cluster STIG summary.
 */
 type StigSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Count of resources with failed STIG tests.
-	*/
-	FailedCount *int `json:"failedCount,omitempty"`
+	*/FailedCount *int `json:"failedCount,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Count of resources with STIG test not applicable.
-	*/
-	NotApplicableCount *int `json:"notApplicableCount,omitempty"`
+	*/NotApplicableCount *int `json:"notApplicableCount,omitempty"`
 	/*
 	  Count of total resources in the cluster.
-	*/
-	PassedCount *int `json:"passedCount,omitempty"`
+	*/PassedCount *int `json:"passedCount,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *StigSummary) MarshalJSON() ([]byte, error) {
@@ -2116,41 +2008,31 @@ func NewStigSummary() *StigSummary {
 }
 
 type StigSummaryProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
+	*/ClusterExtId    *string                    `json:"clusterExtId,omitempty"`
 	ClusterProjection *import4.ClusterProjection `json:"clusterProjection,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Count of resources with failed STIG tests.
-	*/
-	FailedCount *int `json:"failedCount,omitempty"`
+	*/FailedCount *int `json:"failedCount,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Count of resources with STIG test not applicable.
-	*/
-	NotApplicableCount *int `json:"notApplicableCount,omitempty"`
+	*/NotApplicableCount *int `json:"notApplicableCount,omitempty"`
 	/*
 	  Count of total resources in the cluster.
-	*/
-	PassedCount *int `json:"passedCount,omitempty"`
+	*/PassedCount *int `json:"passedCount,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *StigSummaryProjection) MarshalJSON() ([]byte, error) {
@@ -2265,19 +2147,15 @@ func NewStigSummaryProjection() *StigSummaryProjection {
 Historical data containing how many issues were present and when
 */
 type TrendValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The number of previous issues at that date
-	*/
-	Count *int `json:"count,omitempty"`
+	*/Count *int `json:"count,omitempty"`
 	/*
 	  Date value for trends
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 }
 
 func (p *TrendValue) MarshalJSON() ([]byte, error) {
@@ -2368,49 +2246,37 @@ func NewTrendValue() *TrendValue {
 Contains all relevant information for a vulnerability
 */
 type Vulnerability struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The CESA id
-	*/
-	CesaId *string `json:"cesaId,omitempty"`
+	*/CesaId *string `json:"cesaId,omitempty"`
 	/*
 	  The CVE IDs associated with this CESA
-	*/
-	CveIds []string `json:"cveIds,omitempty"`
+	*/CveIds []string `json:"cveIds,omitempty"`
 	/*
 	  The short description of the vulnerability
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The AOS versions where the vulnerability was fixed
-	*/
-	FixVersions []string `json:"fixVersions,omitempty"`
+	*/FixVersions []string `json:"fixVersions,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Date of creation of NXVD data used to calculate vulnerabilities
-	*/
-	NxvdCreatedTime *time.Time `json:"nxvdCreatedTime,omitempty"`
+	*/NxvdCreatedTime *time.Time `json:"nxvdCreatedTime,omitempty"`
 	/*
 	  Version of NXVD data used to calculate vulnerabilities
-	*/
-	NxvdVersion *string `json:"nxvdVersion,omitempty"`
-
-	Severity *Severity `json:"severity,omitempty"`
+	*/NxvdVersion *string   `json:"nxvdVersion,omitempty"`
+	Severity      *Severity `json:"severity,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Vulnerability) MarshalJSON() ([]byte, error) {
@@ -2533,21 +2399,16 @@ func NewVulnerability() *Vulnerability {
 Details of vulnerabilities observed for a software version on a cluster.
 */
 type VulnerabilityDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The CVE IDs associated with this CESA
-	*/
-	CveIds []string `json:"cveIds,omitempty"`
+	*/CveIds []string `json:"cveIds,omitempty"`
 	/*
 	  Software version installed on the cluster.
-	*/
-	InstalledVersion *string `json:"installedVersion,omitempty"`
-
-	SoftwareType *SoftwareType `json:"softwareType,omitempty"`
+	*/InstalledVersion *string       `json:"installedVersion,omitempty"`
+	SoftwareType       *SoftwareType `json:"softwareType,omitempty"`
 }
 
 func (p *VulnerabilityDetail) MarshalJSON() ([]byte, error) {
@@ -2639,49 +2500,37 @@ func NewVulnerabilityDetail() *VulnerabilityDetail {
 }
 
 type VulnerabilityProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The CESA id
-	*/
-	CesaId *string `json:"cesaId,omitempty"`
+	*/CesaId *string `json:"cesaId,omitempty"`
 	/*
 	  The CVE IDs associated with this CESA
-	*/
-	CveIds []string `json:"cveIds,omitempty"`
+	*/CveIds []string `json:"cveIds,omitempty"`
 	/*
 	  The short description of the vulnerability
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The AOS versions where the vulnerability was fixed
-	*/
-	FixVersions []string `json:"fixVersions,omitempty"`
+	*/FixVersions []string `json:"fixVersions,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Date of creation of NXVD data used to calculate vulnerabilities
-	*/
-	NxvdCreatedTime *time.Time `json:"nxvdCreatedTime,omitempty"`
+	*/NxvdCreatedTime *time.Time `json:"nxvdCreatedTime,omitempty"`
 	/*
 	  Version of NXVD data used to calculate vulnerabilities
-	*/
-	NxvdVersion *string `json:"nxvdVersion,omitempty"`
-
-	Severity *Severity `json:"severity,omitempty"`
+	*/NxvdVersion *string   `json:"nxvdVersion,omitempty"`
+	Severity      *Severity `json:"severity,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VulnerabilityProjection) MarshalJSON() ([]byte, error) {
@@ -2804,23 +2653,18 @@ func NewVulnerabilityProjection() *VulnerabilityProjection {
 Summary of vulnerability observed on a cluster.
 */
 type VulnerabilitySummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The number of current issues of similar type.
-	*/
-	CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
+	*/CurrentIssueCount *int `json:"currentIssueCount,omitempty"`
 	/*
 	  Historical data containing how many issues were present and when
-	*/
-	Trends []TrendValue `json:"trends,omitempty"`
+	*/Trends []TrendValue `json:"trends,omitempty"`
 	/*
 	  List of software vulnerabilities observed on a cluster.
-	*/
-	VulnerabilityDetails []VulnerabilityDetail `json:"vulnerabilityDetails,omitempty"`
+	*/VulnerabilityDetails []VulnerabilityDetail `json:"vulnerabilityDetails,omitempty"`
 }
 
 func (p *VulnerabilitySummary) MarshalJSON() ([]byte, error) {
