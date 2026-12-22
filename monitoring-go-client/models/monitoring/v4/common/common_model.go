@@ -1,7 +1,7 @@
 /*
  * Generated file models/monitoring/v4/common/common_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Monitoring APIs
  *
@@ -26,23 +26,18 @@ import (
 The source entity associated with the alert, event, or audit.
 */
 type AlertEntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the entity.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The type of entity. For example, VM, node, or cluster.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 }
 
 func (p *AlertEntityReference) MarshalJSON() ([]byte, error) {
@@ -137,15 +132,12 @@ func NewAlertEntityReference() *AlertEntityReference {
 Denotes a value of type boolean.
 */
 type BoolValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Denotes a value of type boolean.
-	*/
-	BoolValue *bool `json:"boolValue"`
+	  Denotes a value of type boolean. (Required)
+	*/BoolValue *bool `json:"boolValue"`
 }
 
 func (p *BoolValue) MarshalJSON() ([]byte, error) {
@@ -239,19 +231,15 @@ func NewBoolValue() *BoolValue {
 Possible causes, resolutions and additional details to troubleshoot this alert.
 */
 type CauseAndResolution struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Possible cause for the generated alert or event.
-	*/
-	Cause *string `json:"cause,omitempty"`
+	*/Cause *string `json:"cause,omitempty"`
 	/*
 	  Possible resolution for the generated alert or event.
-	*/
-	Resolution *string `json:"resolution,omitempty"`
+	*/Resolution *string `json:"resolution,omitempty"`
 }
 
 func (p *CauseAndResolution) MarshalJSON() ([]byte, error) {
@@ -595,15 +583,12 @@ func (e DataType) Ref() *DataType {
 Denotes a value of type double.
 */
 type DoubleValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Denotes a value of type double.
-	*/
-	DoubleValue *float64 `json:"doubleValue"`
+	  Denotes a value of type double. (Required)
+	*/DoubleValue *float64 `json:"doubleValue"`
 }
 
 func (p *DoubleValue) MarshalJSON() ([]byte, error) {
@@ -697,23 +682,18 @@ func NewDoubleValue() *DoubleValue {
 The source entity associated with the alert, event, or audit.
 */
 type EntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the entity.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The type of entity. For example, VM, node, or cluster.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 }
 
 func (p *EntityReference) MarshalJSON() ([]byte, error) {
@@ -808,15 +788,12 @@ func NewEntityReference() *EntityReference {
 Denotes a value of type float.
 */
 type FloatValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Denotes a value of type float.
-	*/
-	FloatValue *float32 `json:"floatValue"`
+	  Denotes a value of type float. (Required)
+	*/FloatValue *float32 `json:"floatValue"`
 }
 
 func (p *FloatValue) MarshalJSON() ([]byte, error) {
@@ -1013,79 +990,60 @@ func (e ImpactType) Ref() *ImpactType {
 Instances of different entities impacted by the alert, event or audit.
 */
 type ImpactedEntities struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of action rule instances impacted by the alert, event or audit.
-	*/
-	ActionRules []string `json:"actionRules,omitempty"`
+	*/ActionRules []string `json:"actionRules,omitempty"`
 	/*
 	  List of cluster instances impacted by the alert, event or audit.
-	*/
-	Clusters []string `json:"clusters,omitempty"`
+	*/Clusters []string `json:"clusters,omitempty"`
 	/*
 	  List of container instances impacted by the alert, event or audit.
-	*/
-	Containers []string `json:"containers,omitempty"`
+	*/Containers []string `json:"containers,omitempty"`
 	/*
 	  List of disk instances impacted by the alert, event or audit.
-	*/
-	Disks []string `json:"disks,omitempty"`
+	*/Disks []string `json:"disks,omitempty"`
 	/*
 	  List of Microsoft SQL Server database instances impacted by the alert, event or audit.
-	*/
-	MicrosoftSqlserverDatabases []string `json:"microsoftSqlserverDatabases,omitempty"`
+	*/MicrosoftSqlserverDatabases []string `json:"microsoftSqlserverDatabases,omitempty"`
 	/*
 	  List of Microsoft SQL Server instances impacted by the alert, event or audit.
-	*/
-	MicrosoftSqlserverInstances []string `json:"microsoftSqlserverInstances,omitempty"`
+	*/MicrosoftSqlserverInstances []string `json:"microsoftSqlserverInstances,omitempty"`
 	/*
 	  List of Microsoft SQL Server query instances impacted by the alert, event or audit.
-	*/
-	MicrosoftSqlserverQueries []string `json:"microsoftSqlserverQueries,omitempty"`
+	*/MicrosoftSqlserverQueries []string `json:"microsoftSqlserverQueries,omitempty"`
 	/*
 	  List of node instances impacted by the alert, event or audit.
-	*/
-	Nodes []string `json:"nodes,omitempty"`
+	*/Nodes []string `json:"nodes,omitempty"`
 	/*
 	  List of protection rule instances impacted by the alert, event or audit.
-	*/
-	ProtectionRules []string `json:"protectionRules,omitempty"`
+	*/ProtectionRules []string `json:"protectionRules,omitempty"`
 	/*
 	  List of recovery plan instances impacted by the alert, event or audit.
-	*/
-	RecoveryPlans []string `json:"recoveryPlans,omitempty"`
+	*/RecoveryPlans []string `json:"recoveryPlans,omitempty"`
 	/*
 	  List of storage pool instances impacted by the alert, event or audit.
-	*/
-	StoragePools []string `json:"storagePools,omitempty"`
+	*/StoragePools []string `json:"storagePools,omitempty"`
 	/*
 	  List of vCenter cluster instances impacted by the alert, event or audit.
-	*/
-	VcenterClusters []string `json:"vcenterClusters,omitempty"`
+	*/VcenterClusters []string `json:"vcenterClusters,omitempty"`
 	/*
 	  List of vCenter container instances impacted by the alert, event or audit.
-	*/
-	VcenterContainers []string `json:"vcenterContainers,omitempty"`
+	*/VcenterContainers []string `json:"vcenterContainers,omitempty"`
 	/*
 	  List of vCenter node instances impacted by the alert, event or audit.
-	*/
-	VcenterNodes []string `json:"vcenterNodes,omitempty"`
+	*/VcenterNodes []string `json:"vcenterNodes,omitempty"`
 	/*
 	  List of vCenter VM instances impacted by the alert, event or audit.
-	*/
-	VcenterVms []string `json:"vcenterVms,omitempty"`
+	*/VcenterVms []string `json:"vcenterVms,omitempty"`
 	/*
 	  List of VM instances impacted by the alert, event or audit.
-	*/
-	Vms []string `json:"vms,omitempty"`
+	*/Vms []string `json:"vms,omitempty"`
 	/*
 	  List of volume group instances impacted by the alert, event or audit.
-	*/
-	VolumeGroups []string `json:"volumeGroups,omitempty"`
+	*/VolumeGroups []string `json:"volumeGroups,omitempty"`
 }
 
 func (p *ImpactedEntities) MarshalJSON() ([]byte, error) {
@@ -1236,15 +1194,12 @@ func NewImpactedEntities() *ImpactedEntities {
 Denotes a value of type integer.
 */
 type IntValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Denotes a value of type integer.
-	*/
-	IntValue *int64 `json:"intValue"`
+	  Denotes a value of type integer. (Required)
+	*/IntValue *int64 `json:"intValue"`
 }
 
 func (p *IntValue) MarshalJSON() ([]byte, error) {
@@ -1335,53 +1290,38 @@ func NewIntValue() *IntValue {
 }
 
 type MetricDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ComparisonOperator *ComparisonOperator `json:"comparisonOperator,omitempty"`
-
-	ConditionType *ConditionType `json:"conditionType,omitempty"`
-
-	DataType *DataType `json:"dataType,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	ComparisonOperator *ComparisonOperator    `json:"comparisonOperator,omitempty"`
+	ConditionType      *ConditionType         `json:"conditionType,omitempty"`
+	DataType           *DataType              `json:"dataType,omitempty"`
 	/*
 	  Broad category under which this metric falls. For example, disk, CPU, or memory.
-	*/
-	MetricCategory *string `json:"metricCategory,omitempty"`
+	*/MetricCategory *string `json:"metricCategory,omitempty"`
 	/*
 	  Readable name of the metric in English.
-	*/
-	MetricDisplayName *string `json:"metricDisplayName,omitempty"`
+	*/MetricDisplayName *string `json:"metricDisplayName,omitempty"`
 	/*
 	  The metric key. Allowed values of the metrics list can be found at https://portal.nutanix.com/page/documents/details?targetId=Prism-Central-Guide-vpc_2022_9:mul-alerts-user-created-metrics-r.html.
-	*/
-	MetricName *string `json:"metricName,omitempty"`
-
+	*/MetricName                  *string `json:"metricName,omitempty"`
 	MetricValueItemDiscriminator_ *string `json:"$metricValueItemDiscriminator,omitempty"`
 	/*
 	  The raw value of the metric when the condition threshold was exceeded.
-	*/
-	MetricValue *OneOfMetricDetailMetricValue `json:"metricValue,omitempty"`
-
-	ThresholdValueItemDiscriminator_ *string `json:"$thresholdValueItemDiscriminator,omitempty"`
+	*/MetricValue                    *OneOfMetricDetailMetricValue `json:"metricValue,omitempty"`
+	ThresholdValueItemDiscriminator_ *string                       `json:"$thresholdValueItemDiscriminator,omitempty"`
 	/*
 	  The threshold value that was used for the condition evaluation.
-	*/
-	ThresholdValue *OneOfMetricDetailThresholdValue `json:"thresholdValue,omitempty"`
+	*/ThresholdValue *OneOfMetricDetailThresholdValue `json:"thresholdValue,omitempty"`
 	/*
 	  The time in ISO 8601 format when the event was triggered.
-	*/
-	TriggerTime *time.Time `json:"triggerTime,omitempty"`
+	*/TriggerTime *time.Time `json:"triggerTime,omitempty"`
 	/*
 	  How long the metric breached the given condition before raising an event.
-	*/
-	TriggerWaitTimeSeconds *int64 `json:"triggerWaitTimeSeconds,omitempty"`
+	*/TriggerWaitTimeSeconds *int64 `json:"triggerWaitTimeSeconds,omitempty"`
 	/*
 	  Unit of the metric. For example, percentage, ms or usecs.
-	*/
-	Unit *string `json:"unit,omitempty"`
+	*/Unit *string `json:"unit,omitempty"`
 }
 
 func (p *MetricDetail) MarshalJSON() ([]byte, error) {
@@ -1789,21 +1729,16 @@ func (e OperationType) Ref() *OperationType {
 }
 
 type Parameter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name or key of additional parameter for an instance.
-	*/
-	ParamName *string `json:"paramName,omitempty"`
-
+	*/ParamName                  *string `json:"paramName,omitempty"`
 	ParamValueItemDiscriminator_ *string `json:"$paramValueItemDiscriminator,omitempty"`
 	/*
 	  Value of additional parameter for an instance.
-	*/
-	ParamValue *OneOfParameterParamValue `json:"paramValue,omitempty"`
+	*/ParamValue *OneOfParameterParamValue `json:"paramValue,omitempty"`
 }
 
 func (p *Parameter) MarshalJSON() ([]byte, error) {
@@ -2002,15 +1937,12 @@ func (e Severity) Ref() *Severity {
 Denotes a value of type string.
 */
 type StringValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Denotes a value of type string.
-	*/
-	StringValue *string `json:"stringValue"`
+	  Denotes a value of type string. (Required)
+	*/StringValue *string `json:"stringValue"`
 }
 
 func (p *StringValue) MarshalJSON() ([]byte, error) {

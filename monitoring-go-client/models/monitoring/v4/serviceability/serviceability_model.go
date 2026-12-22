@@ -1,7 +1,7 @@
 /*
  * Generated file models/monitoring/v4/serviceability/serviceability_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Monitoring APIs
  *
@@ -108,163 +108,120 @@ func (e ActionType) Ref() *ActionType {
 }
 
 type Alert struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the user who acknowledged this alert.
-	*/
-	AcknowledgedByUsername *string `json:"acknowledgedByUsername,omitempty"`
+	*/AcknowledgedByUsername *string `json:"acknowledgedByUsername,omitempty"`
 	/*
 	  The time in ISO 8601 format when the alert was acknowledged.
-	*/
-	AcknowledgedTime *time.Time `json:"acknowledgedTime,omitempty"`
+	*/AcknowledgedTime *time.Time `json:"acknowledgedTime,omitempty"`
 	/*
 	  List of all the entities that are affected by the alert.
-	*/
-	AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  A preconfigured or dynamically generated unique value for each alert type. For example, A1128  for storage pool space exceeded alerts.
-	*/
-	AlertType *string `json:"alertType,omitempty"`
+	*/AlertType *string `json:"alertType,omitempty"`
 	/*
 	  Various categories into which this alert type can be classified. For example, hardware, storage, or license.
-	*/
-	Classifications []string `json:"classifications,omitempty"`
+	*/Classifications []string `json:"classifications,omitempty"`
 	/*
 	  Name of the cluster associated with the entity.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Cluster UUID associated with the source entity of the alert.
-	*/
-	ClusterUUID *string `json:"clusterUUID,omitempty"`
+	*/ClusterUUID *string `json:"clusterUUID,omitempty"`
 	/*
 	  Time in ISO 8601 format when the alert was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The impact this alert or event will have on the system. For example, availability, performance, or capacity.
-	*/
-	ImpactTypes []import1.ImpactType `json:"impactTypes,omitempty"`
-
+	*/ImpactTypes    []import1.ImpactType      `json:"impactTypes,omitempty"`
 	ImpactedEntities *import1.ImpactedEntities `json:"impactedEntities,omitempty"`
 	/*
 	  Indicates whether the alert is acknowledged or not.
-	*/
-	IsAcknowledged *bool `json:"isAcknowledged,omitempty"`
+	*/IsAcknowledged *bool `json:"isAcknowledged,omitempty"`
 	/*
 	  Indicates whether the alert is auto-resolved or not.
-	*/
-	IsAutoResolved *bool `json:"isAutoResolved,omitempty"`
+	*/IsAutoResolved *bool `json:"isAutoResolved,omitempty"`
 	/*
 	  Indicates whether the alert is resolved or not.
-	*/
-	IsResolved *bool `json:"isResolved,omitempty"`
+	*/IsResolved *bool `json:"isResolved,omitempty"`
 	/*
 	  Indicates whether the policy associated with the alert is runnable or not.
-	*/
-	IsRunnable *bool `json:"isRunnable,omitempty"`
+	*/IsRunnable *bool `json:"isRunnable,omitempty"`
 	/*
 	  Indicates whether the entity is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag to indicate if the alert was generated from a User-Defined Alert policy.
-	*/
-	IsUserDefined *bool `json:"isUserDefined,omitempty"`
+	*/IsUserDefined *bool `json:"isUserDefined,omitempty"`
 	/*
 	  List of knowledge base article links.
-	*/
-	KbArticles []string `json:"kbArticles,omitempty"`
+	*/KbArticles []string `json:"kbArticles,omitempty"`
 	/*
 	  The time in ISO 8601 format when the alert last occurred.
-	*/
-	LastOccurredTime *time.Time `json:"lastOccurredTime,omitempty"`
+	*/LastOccurredTime *time.Time `json:"lastOccurredTime,omitempty"`
 	/*
 	  Time in ISO 8601 format when the alert was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Additional message associated with the alert.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 	/*
 	  Details of the metric for a metric-based event.
-	*/
-	MetricDetails []import1.MetricDetail `json:"metricDetails,omitempty"`
+	*/MetricDetails []import1.MetricDetail `json:"metricDetails,omitempty"`
 	/*
 	  Name of the alert.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Cluster UUID associated with the cluster where the alert was first raised.
-	*/
-	OriginatingClusterUUID *string `json:"originatingClusterUUID,omitempty"`
+	*/OriginatingClusterUUID *string `json:"originatingClusterUUID,omitempty"`
 	/*
 	  Additional parameters associated with the alert. These parameters can be used to indicate custom key-value pairs for a given alert instance. For example, a service down in Prism Central alert can have the service name as a parameter.
-	*/
-	Parameters []import1.Parameter `json:"parameters,omitempty"`
-
+	*/Parameters      []import1.Parameter `json:"parameters,omitempty"`
 	PrimaryImpactType *import1.ImpactType `json:"primaryImpactType,omitempty"`
-
-	ProjectDetails *import3.Project `json:"projectDetails,omitempty"`
+	ProjectDetails    *import3.Project    `json:"projectDetails,omitempty"`
 	/*
 	  UUID of the project associated with the entity.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Name of the user who resolved this alert.
-	*/
-	ResolvedByUsername *string `json:"resolvedByUsername,omitempty"`
+	*/ResolvedByUsername *string `json:"resolvedByUsername,omitempty"`
 	/*
 	  The time in ISO 8601 format when the alert was resolved.
-	*/
-	ResolvedTime *time.Time `json:"resolvedTime,omitempty"`
+	*/ResolvedTime *time.Time `json:"resolvedTime,omitempty"`
 	/*
 	  Possible causes, resolutions and additional details to troubleshoot this alert.
-	*/
-	RootCauseAnalysis []RootCauseAnalysis `json:"rootCauseAnalysis,omitempty"`
+	*/RootCauseAnalysis []RootCauseAnalysis `json:"rootCauseAnalysis,omitempty"`
 	/*
 	  The service that raised the alert.
-	*/
-	ServiceName *string `json:"serviceName,omitempty"`
-
-	Severity *import1.Severity `json:"severity,omitempty"`
+	*/ServiceName *string           `json:"serviceName,omitempty"`
+	Severity      *import1.Severity `json:"severity,omitempty"`
 	/*
 	  Contains information on the severity change history for alerts. If an alert was de-duplicated without change in severity, then no trail will be present.
-	*/
-	SeverityTrails []SeverityTrail `json:"severityTrails,omitempty"`
+	*/SeverityTrails []SeverityTrail `json:"severityTrails,omitempty"`
 	/*
 	  List of projects with which the entity is shared.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  Details of the projects with which the entity is shared.
-	*/
-	SharedWithProjectsDetails []import3.Project `json:"sharedWithProjectsDetails,omitempty"`
-
-	SourceEntity *import1.AlertEntityReference `json:"sourceEntity,omitempty"`
-
-	Status *AlertStatus `json:"status,omitempty"`
+	*/SharedWithProjectsDetails []import3.Project             `json:"sharedWithProjectsDetails,omitempty"`
+	SourceEntity                *import1.AlertEntityReference `json:"sourceEntity,omitempty"`
+	Status                      *AlertStatus                  `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Title of the alert.
-	*/
-	Title *string `json:"title,omitempty"`
+	*/Title *string `json:"title,omitempty"`
 }
 
 func (p *Alert) MarshalJSON() ([]byte, error) {
@@ -522,12 +479,10 @@ func NewAlert() *Alert {
 An alert can be resolved or acknowledged using the following parameters.
 */
 type AlertActionSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ActionType *ActionType `json:"actionType"`
 }
 
@@ -619,17 +574,12 @@ func NewAlertActionSpec() *AlertActionSpec {
 }
 
 type AlertAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfAlertAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                    `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}     `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}     `json:"$unknownFields,omitempty"`
+	Label                    *string                    `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                    `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfAlertAggregateResult `json:"result,omitempty"`
 }
 
 func (p *AlertAggregate) MarshalJSON() ([]byte, error) {
@@ -745,19 +695,13 @@ func (p *AlertAggregate) SetResult(v interface{}) error {
 Alert specific properties associated with the policy.
 */
 type AlertConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AutoResolve *AutoResolveState `json:"autoResolve,omitempty"`
-
-	CriticalSeverity *SeverityConfig `json:"criticalSeverity,omitempty"`
-
-	InfoSeverity *SeverityConfig `json:"infoSeverity,omitempty"`
-
-	WarningSeverity *SeverityConfig `json:"warningSeverity,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	AutoResolve      *AutoResolveState      `json:"autoResolve,omitempty"`
+	CriticalSeverity *SeverityConfig        `json:"criticalSeverity,omitempty"`
+	InfoSeverity     *SeverityConfig        `json:"infoSeverity,omitempty"`
+	WarningSeverity  *SeverityConfig        `json:"warningSeverity,omitempty"`
 }
 
 func (p *AlertConfig) MarshalJSON() ([]byte, error) {
@@ -853,62 +797,46 @@ func NewAlertConfig() *AlertConfig {
 }
 
 type AlertEmailConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Time in HH:mm format when the alert email digest is sent daily.
-	*/
-	AlertEmailDigestSendTime *string `json:"alertEmailDigestSendTime,omitempty"`
+	*/AlertEmailDigestSendTime *string `json:"alertEmailDigestSendTime,omitempty"`
 	/*
 	  Timezone for the time at which the alert email digest is sent daily.
-	*/
-	AlertEmailDigestSendTimezone *string `json:"alertEmailDigestSendTimezone,omitempty"`
+	*/AlertEmailDigestSendTimezone *string `json:"alertEmailDigestSendTimezone,omitempty"`
 	/*
 	  The default Nutanix email ID to which alert emails are sent.
-	*/
-	DefaultNutanixEmail *string `json:"defaultNutanixEmail,omitempty"`
+	*/DefaultNutanixEmail *string `json:"defaultNutanixEmail,omitempty"`
 	/*
 	  Rules for email configuration.
-	*/
-	EmailConfigRules []EmailConfigurationRule `json:"emailConfigRules,omitempty"`
+	*/EmailConfigRules []EmailConfigurationRule `json:"emailConfigRules,omitempty"`
 	/*
 	  List of email contacts.
-	*/
-	EmailContactList []string `json:"emailContactList,omitempty"`
-
-	EmailTemplate *EmailTemplate `json:"emailTemplate,omitempty"`
+	*/EmailContactList []string       `json:"emailContactList,omitempty"`
+	EmailTemplate      *EmailTemplate `json:"emailTemplate,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether alert emails are enabled or not on default Nutanix email ID.
-	*/
-	HasDefaultNutanixEmail *bool `json:"hasDefaultNutanixEmail,omitempty"`
+	*/HasDefaultNutanixEmail *bool `json:"hasDefaultNutanixEmail,omitempty"`
 	/*
 	  Indicates whether alert email digest is enabled or not.
-	*/
-	IsEmailDigestEnabled *bool `json:"isEmailDigestEnabled,omitempty"`
+	*/IsEmailDigestEnabled *bool `json:"isEmailDigestEnabled,omitempty"`
 	/*
 	  Send alert email digest only if there are one or more alerts.
-	*/
-	IsEmptyAlertEmailDigestSkipped *bool `json:"isEmptyAlertEmailDigestSkipped,omitempty"`
+	*/IsEmptyAlertEmailDigestSkipped *bool `json:"isEmptyAlertEmailDigestSkipped,omitempty"`
 	/*
 	  Indicates whether alert emails are enabled or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId    *string              `json:"tenantId,omitempty"`
 	TunnelDetails *RemoteTunnelDetails `json:"tunnelDetails,omitempty"`
 }
 
@@ -1054,23 +982,15 @@ func NewAlertEmailConfiguration() *AlertEmailConfiguration {
 }
 
 type AlertGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []AlertAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAlertGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfAlertGroupGroup `json:"group,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                      `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}       `json:"$unknownFields,omitempty"`
+	Aggregates              []AlertAggregate             `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfAlertGroupData         `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                      `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfAlertGroupGroup        `json:"group,omitempty"`
+	Metadata                *import2.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *AlertGroup) MarshalJSON() ([]byte, error) {
@@ -1198,31 +1118,24 @@ func (p *AlertGroup) SetData(v interface{}) error {
 Parameters of the SDA that are configurable by a user.
 */
 type AlertPolicyConfigurableParameter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Equivalent name for the parameter used to display it on Prism UI.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
-	  Unique identifier name for the parameter.
-	*/
-	Name *string `json:"name"`
+	  Unique identifier name for the parameter. (Required)
+	*/Name *string `json:"name"`
 	/*
 
-	 */
-	ParamValueItemDiscriminator_ *string `json:"$paramValueItemDiscriminator,omitempty"`
+	 */ParamValueItemDiscriminator_ *string `json:"$paramValueItemDiscriminator,omitempty"`
 	/*
-	  Captures the parameter value. Currently, it supports 4 data type, that is, string, integer, float, and boolean.
-	*/
-	ParamValue *OneOfAlertPolicyConfigurableParameterParamValue `json:"paramValue"`
+	  Captures the parameter value. Currently, it supports 4 data type, that is, string, integer, float, and boolean. (Required)
+	*/ParamValue *OneOfAlertPolicyConfigurableParameterParamValue `json:"paramValue"`
 	/*
 	  Unit for the parameter. For example, sec, %, MB, GB, and so on.
-	*/
-	Unit *string `json:"unit,omitempty"`
+	*/Unit *string `json:"unit,omitempty"`
 }
 
 func (p *AlertPolicyConfigurableParameter) MarshalJSON() ([]byte, error) {
@@ -1352,165 +1265,121 @@ func (p *AlertPolicyConfigurableParameter) SetParamValue(v interface{}) error {
 }
 
 type AlertProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the user who acknowledged this alert.
-	*/
-	AcknowledgedByUsername *string `json:"acknowledgedByUsername,omitempty"`
+	*/AcknowledgedByUsername *string `json:"acknowledgedByUsername,omitempty"`
 	/*
 	  The time in ISO 8601 format when the alert was acknowledged.
-	*/
-	AcknowledgedTime *time.Time `json:"acknowledgedTime,omitempty"`
+	*/AcknowledgedTime *time.Time `json:"acknowledgedTime,omitempty"`
 	/*
 	  List of all the entities that are affected by the alert.
-	*/
-	AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  A preconfigured or dynamically generated unique value for each alert type. For example, A1128  for storage pool space exceeded alerts.
-	*/
-	AlertType *string `json:"alertType,omitempty"`
+	*/AlertType *string `json:"alertType,omitempty"`
 	/*
 	  Various categories into which this alert type can be classified. For example, hardware, storage, or license.
-	*/
-	Classifications []string `json:"classifications,omitempty"`
+	*/Classifications []string `json:"classifications,omitempty"`
 	/*
 	  Name of the cluster associated with the entity.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Cluster UUID associated with the source entity of the alert.
-	*/
-	ClusterUUID *string `json:"clusterUUID,omitempty"`
+	*/ClusterUUID *string `json:"clusterUUID,omitempty"`
 	/*
 	  Time in ISO 8601 format when the alert was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The impact this alert or event will have on the system. For example, availability, performance, or capacity.
-	*/
-	ImpactTypes []import1.ImpactType `json:"impactTypes,omitempty"`
-
+	*/ImpactTypes    []import1.ImpactType      `json:"impactTypes,omitempty"`
 	ImpactedEntities *import1.ImpactedEntities `json:"impactedEntities,omitempty"`
 	/*
 	  Indicates whether the alert is acknowledged or not.
-	*/
-	IsAcknowledged *bool `json:"isAcknowledged,omitempty"`
+	*/IsAcknowledged *bool `json:"isAcknowledged,omitempty"`
 	/*
 	  Indicates whether the alert is auto-resolved or not.
-	*/
-	IsAutoResolved *bool `json:"isAutoResolved,omitempty"`
+	*/IsAutoResolved *bool `json:"isAutoResolved,omitempty"`
 	/*
 	  Indicates whether the alert is resolved or not.
-	*/
-	IsResolved *bool `json:"isResolved,omitempty"`
+	*/IsResolved *bool `json:"isResolved,omitempty"`
 	/*
 	  Indicates whether the policy associated with the alert is runnable or not.
-	*/
-	IsRunnable *bool `json:"isRunnable,omitempty"`
+	*/IsRunnable *bool `json:"isRunnable,omitempty"`
 	/*
 	  Indicates whether the entity is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag to indicate if the alert was generated from a User-Defined Alert policy.
-	*/
-	IsUserDefined *bool `json:"isUserDefined,omitempty"`
+	*/IsUserDefined *bool `json:"isUserDefined,omitempty"`
 	/*
 	  List of knowledge base article links.
-	*/
-	KbArticles []string `json:"kbArticles,omitempty"`
+	*/KbArticles []string `json:"kbArticles,omitempty"`
 	/*
 	  The time in ISO 8601 format when the alert last occurred.
-	*/
-	LastOccurredTime *time.Time `json:"lastOccurredTime,omitempty"`
+	*/LastOccurredTime *time.Time `json:"lastOccurredTime,omitempty"`
 	/*
 	  Time in ISO 8601 format when the alert was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Additional message associated with the alert.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 	/*
 	  Details of the metric for a metric-based event.
-	*/
-	MetricDetails []import1.MetricDetail `json:"metricDetails,omitempty"`
+	*/MetricDetails []import1.MetricDetail `json:"metricDetails,omitempty"`
 	/*
 	  Name of the alert.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Cluster UUID associated with the cluster where the alert was first raised.
-	*/
-	OriginatingClusterUUID *string `json:"originatingClusterUUID,omitempty"`
+	*/OriginatingClusterUUID *string `json:"originatingClusterUUID,omitempty"`
 	/*
 	  Additional parameters associated with the alert. These parameters can be used to indicate custom key-value pairs for a given alert instance. For example, a service down in Prism Central alert can have the service name as a parameter.
-	*/
-	Parameters []import1.Parameter `json:"parameters,omitempty"`
-
+	*/Parameters      []import1.Parameter `json:"parameters,omitempty"`
 	PrimaryImpactType *import1.ImpactType `json:"primaryImpactType,omitempty"`
-
-	ProjectDetails *import3.Project `json:"projectDetails,omitempty"`
+	ProjectDetails    *import3.Project    `json:"projectDetails,omitempty"`
 	/*
 	  UUID of the project associated with the entity.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
-
+	*/ProjectExtId    *string                     `json:"projectExtId,omitempty"`
 	ProjectProjection []import3.ProjectProjection `json:"projectProjection,omitempty"`
 	/*
 	  Name of the user who resolved this alert.
-	*/
-	ResolvedByUsername *string `json:"resolvedByUsername,omitempty"`
+	*/ResolvedByUsername *string `json:"resolvedByUsername,omitempty"`
 	/*
 	  The time in ISO 8601 format when the alert was resolved.
-	*/
-	ResolvedTime *time.Time `json:"resolvedTime,omitempty"`
+	*/ResolvedTime *time.Time `json:"resolvedTime,omitempty"`
 	/*
 	  Possible causes, resolutions and additional details to troubleshoot this alert.
-	*/
-	RootCauseAnalysis []RootCauseAnalysis `json:"rootCauseAnalysis,omitempty"`
+	*/RootCauseAnalysis []RootCauseAnalysis `json:"rootCauseAnalysis,omitempty"`
 	/*
 	  The service that raised the alert.
-	*/
-	ServiceName *string `json:"serviceName,omitempty"`
-
-	Severity *import1.Severity `json:"severity,omitempty"`
+	*/ServiceName *string           `json:"serviceName,omitempty"`
+	Severity      *import1.Severity `json:"severity,omitempty"`
 	/*
 	  Contains information on the severity change history for alerts. If an alert was de-duplicated without change in severity, then no trail will be present.
-	*/
-	SeverityTrails []SeverityTrail `json:"severityTrails,omitempty"`
+	*/SeverityTrails []SeverityTrail `json:"severityTrails,omitempty"`
 	/*
 	  List of projects with which the entity is shared.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  Details of the projects with which the entity is shared.
-	*/
-	SharedWithProjectsDetails []import3.Project `json:"sharedWithProjectsDetails,omitempty"`
-
-	SourceEntity *import1.AlertEntityReference `json:"sourceEntity,omitempty"`
-
-	Status *AlertStatus `json:"status,omitempty"`
+	*/SharedWithProjectsDetails []import3.Project             `json:"sharedWithProjectsDetails,omitempty"`
+	SourceEntity                *import1.AlertEntityReference `json:"sourceEntity,omitempty"`
+	Status                      *AlertStatus                  `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Title of the alert.
-	*/
-	Title *string `json:"title,omitempty"`
+	*/Title *string `json:"title,omitempty"`
 }
 
 func (p *AlertProjection) MarshalJSON() ([]byte, error) {
@@ -1856,15 +1725,11 @@ func (e AlertStatus) Ref() *AlertStatus {
 }
 
 type AlertTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *AlertTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -1955,19 +1820,15 @@ func NewAlertTimeValuePair() *AlertTimeValuePair {
 Arguments specifying details of the archive to be collected.
 */
 type ArchiveOpts struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Custom name of the archive folder.
-	*/
-	ArchiveName *string `json:"archiveName,omitempty"`
+	*/ArchiveName *string `json:"archiveName,omitempty"`
 	/*
 
-	 */
-	UploadParamsItemDiscriminator_ *string `json:"$uploadParamsItemDiscriminator,omitempty"`
+	 */UploadParamsItemDiscriminator_ *string `json:"$uploadParamsItemDiscriminator,omitempty"`
 	/*
 	  This parameter specifies the target/destination location of collected archive. User must specify one of the below target/destination.
 	- LocalUploadParams: Use this option to store archive on local disk.
@@ -1975,9 +1836,8 @@ type ArchiveOpts struct {
 	- NtnxServerUploadParams: Use this option to upload archive to Nutanix server.
 	- CustomServerUploadParams: Use this option to upload archive to custom FTP/SFTP server.
 	- StorageContainerUploadParams: Use this option to upload archive to a storage container.
-	  Localhost storage container uploads are not supported on PC.
-	*/
-	UploadParams *OneOfArchiveOptsUploadParams `json:"uploadParams"`
+	  Localhost storage container uploads are not supported on PC. (Required)
+	*/UploadParams *OneOfArchiveOptsUploadParams `json:"uploadParams"`
 }
 
 func (p *ArchiveOpts) MarshalJSON() ([]byte, error) {
@@ -2100,70 +1960,50 @@ func (p *ArchiveOpts) SetUploadParams(v interface{}) error {
 }
 
 type Audit struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of all the entities that are affected by the event or audit.
-	*/
-	AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  The unique name for a given audit type. For example, VMCloneAudit or VMDeleteAudit.
-	*/
-	AuditType *string `json:"auditType,omitempty"`
-
+	*/AuditType      *string                  `json:"auditType,omitempty"`
 	ClusterReference *import1.EntityReference `json:"clusterReference,omitempty"`
 	/*
 	  The time in ISO 8601 format when the audit was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId          *string                   `json:"extId,omitempty"`
 	ImpactedEntities *import1.ImpactedEntities `json:"impactedEntities,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Additional message associated with the audit.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 	/*
 	  The audit operation end time in ISO 8601 format.
-	*/
-	OperationEndTime *time.Time `json:"operationEndTime,omitempty"`
+	*/OperationEndTime *time.Time `json:"operationEndTime,omitempty"`
 	/*
 	  The audit operation start time in ISO 8601 format.
-	*/
-	OperationStartTime *time.Time `json:"operationStartTime,omitempty"`
-
-	OperationType *import1.OperationType `json:"operationType,omitempty"`
+	*/OperationStartTime *time.Time             `json:"operationStartTime,omitempty"`
+	OperationType        *import1.OperationType `json:"operationType,omitempty"`
 	/*
 	  Additional parameters associated with the audit. These parameters can be used to indicate custom key-value pairs for a given audit instance. For example, a service down audit in Prism Central can have the service name as a parameter.
-	*/
-	Parameters []import1.Parameter `json:"parameters,omitempty"`
+	*/Parameters []import1.Parameter `json:"parameters,omitempty"`
 	/*
 	  The service which raised the event or audit. For internal Nutanix services, this value is set to "Nutanix".
-	*/
-	ServiceName *string `json:"serviceName,omitempty"`
-
-	SourceEntity *AuditEntityReference `json:"sourceEntity,omitempty"`
-
-	Status *Status `json:"status,omitempty"`
+	*/ServiceName *string               `json:"serviceName,omitempty"`
+	SourceEntity  *AuditEntityReference `json:"sourceEntity,omitempty"`
+	Status        *Status               `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Title of the audit.
-	*/
-	Title *string `json:"title,omitempty"`
-
+	*/Title       *string        `json:"title,omitempty"`
 	UserReference *UserReference `json:"userReference,omitempty"`
 }
 
@@ -2319,23 +2159,18 @@ func NewAudit() *Audit {
 The source entity associated with the alert, event, or audit.
 */
 type AuditEntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the entity.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The type of entity. For example, VM, node, or cluster.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 }
 
 func (p *AuditEntityReference) MarshalJSON() ([]byte, error) {
@@ -2513,19 +2348,15 @@ func (e AutoResolveState) Ref() *AutoResolveState {
 Captures values of the parameter when it's of type boolean.
 */
 type BooleanConfigurableParamValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Captures the current value of the parameter.
-	*/
-	CurrentBoolValue *bool `json:"currentBoolValue"`
+	  Captures the current value of the parameter. (Required)
+	*/CurrentBoolValue *bool `json:"currentBoolValue"`
 	/*
 	  Captures the default value of the parameter.
-	*/
-	DefaultBoolValue *bool `json:"defaultBoolValue,omitempty"`
+	*/DefaultBoolValue *bool `json:"defaultBoolValue,omitempty"`
 }
 
 func (p *BooleanConfigurableParamValue) MarshalJSON() ([]byte, error) {
@@ -2623,45 +2454,34 @@ func NewBooleanConfigurableParamValue() *BooleanConfigurableParamValue {
 SDA policy parameters that may differ across clusters since each cluster can run on different NCC versions. Each cluster will have an individual entry.
 */
 type ClusterConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AlertConfig *AlertConfig `json:"alertConfig,omitempty"`
+	AlertConfig    *AlertConfig           `json:"alertConfig,omitempty"`
 	/*
 	  Parameters of the SDA that are configurable by a user.
-	*/
-	ConfigurableParameters []AlertPolicyConfigurableParameter `json:"configurableParameters,omitempty"`
+	*/ConfigurableParameters []AlertPolicyConfigurableParameter `json:"configurableParameters,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the SDA policy is enabled or not on the cluster.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Name of the user who made the latest update to this policy. Its value will be Nutanix if the last update is due to an upgrade event.
-	*/
-	LastModifiedByUser *string `json:"lastModifiedByUser,omitempty"`
+	*/LastModifiedByUser *string `json:"lastModifiedByUser,omitempty"`
 	/*
 	  Time in ISO 8601 format when the SDA policy was last modified. It gets automatically updated by the Nutanix service from the user context during an update event.
-	*/
-	LastModifiedTime *time.Time `json:"lastModifiedTime,omitempty"`
+	*/LastModifiedTime *time.Time `json:"lastModifiedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Interval in seconds for periodically executing the SDA policy. This will not be set for policies with the type NOT_SCHEDULED & EVENT_DRIVEN.
-	*/
-	ScheduleIntervalSeconds *int `json:"scheduleIntervalSeconds,omitempty"`
+	*/ScheduleIntervalSeconds *int `json:"scheduleIntervalSeconds,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClusterConfig) MarshalJSON() ([]byte, error) {
@@ -2777,45 +2597,34 @@ func NewClusterConfig() *ClusterConfig {
 }
 
 type ClusterConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AlertConfig *AlertConfig `json:"alertConfig,omitempty"`
+	AlertConfig    *AlertConfig           `json:"alertConfig,omitempty"`
 	/*
 	  Parameters of the SDA that are configurable by a user.
-	*/
-	ConfigurableParameters []AlertPolicyConfigurableParameter `json:"configurableParameters,omitempty"`
+	*/ConfigurableParameters []AlertPolicyConfigurableParameter `json:"configurableParameters,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the SDA policy is enabled or not on the cluster.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Name of the user who made the latest update to this policy. Its value will be Nutanix if the last update is due to an upgrade event.
-	*/
-	LastModifiedByUser *string `json:"lastModifiedByUser,omitempty"`
+	*/LastModifiedByUser *string `json:"lastModifiedByUser,omitempty"`
 	/*
 	  Time in ISO 8601 format when the SDA policy was last modified. It gets automatically updated by the Nutanix service from the user context during an update event.
-	*/
-	LastModifiedTime *time.Time `json:"lastModifiedTime,omitempty"`
+	*/LastModifiedTime *time.Time `json:"lastModifiedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Interval in seconds for periodically executing the SDA policy. This will not be set for policies with the type NOT_SCHEDULED & EVENT_DRIVEN.
-	*/
-	ScheduleIntervalSeconds *int `json:"scheduleIntervalSeconds,omitempty"`
+	*/ScheduleIntervalSeconds *int `json:"scheduleIntervalSeconds,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClusterConfigProjection) MarshalJSON() ([]byte, error) {
@@ -3013,19 +2822,14 @@ func (e ClusterType) Ref() *ClusterType {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/clusters/{extId}/$actions/collect-logs Post operation
 */
 type CollectLogsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCollectLogsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCollectLogsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *CollectLogsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3141,27 +2945,20 @@ func (p *CollectLogsApiResponse) SetData(v interface{}) error {
 Status of the remote tunnel or service that is running on top of the remote tunnel. For example, pulse or alert email.
 */
 type CommunicationStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Last changed time.
-	*/
-	LastChangedTime *time.Time `json:"lastChangedTime,omitempty"`
+	*/LastChangedTime *time.Time `json:"lastChangedTime,omitempty"`
 	/*
 	  Last checked time.
-	*/
-	LastCheckedTime *time.Time `json:"lastCheckedTime,omitempty"`
+	*/LastCheckedTime *time.Time `json:"lastCheckedTime,omitempty"`
 	/*
 	  Last successful transmission time.
-	*/
-	LastSuccessfulTransmissionTime *time.Time `json:"lastSuccessfulTransmissionTime,omitempty"`
-
-	Message *ParameterizedMessage `json:"message,omitempty"`
-
-	Status *ConnectionStatus `json:"status,omitempty"`
+	*/LastSuccessfulTransmissionTime *time.Time            `json:"lastSuccessfulTransmissionTime,omitempty"`
+	Message                          *ParameterizedMessage `json:"message,omitempty"`
+	Status                           *ConnectionStatus     `json:"status,omitempty"`
 }
 
 func (p *CommunicationStatus) MarshalJSON() ([]byte, error) {
@@ -3264,25 +3061,20 @@ func NewCommunicationStatus() *CommunicationStatus {
 Conditions to be met to trigger the alert. Conditions are expressed in FIQL.
 */
 type Condition struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The metric key. Allowed values of the metrics list can be found at https://portal.nutanix.com/page/documents/details?targetId=Prism-Central-Guide-vpc_2022_9:mul-alerts-user-created-metrics-r.html.
-	*/
-	MetricName *string `json:"metricName"`
-
+	  The metric key. Allowed values of the metrics list can be found at https://portal.nutanix.com/page/documents/details?targetId=Prism-Central-Guide-vpc_2022_9:mul-alerts-user-created-metrics-r.html. (Required)
+	*/MetricName *string `json:"metricName"`
+	// (Required)
 	Operator *import1.ComparisonOperator `json:"operator"`
 	/*
 
-	 */
-	ThresholdValueItemDiscriminator_ *string `json:"$thresholdValueItemDiscriminator,omitempty"`
+	 */ThresholdValueItemDiscriminator_ *string `json:"$thresholdValueItemDiscriminator,omitempty"`
 	/*
-	  The threshold value that was used for the condition evaluation.
-	*/
-	ThresholdValue *OneOfConditionThresholdValue `json:"thresholdValue"`
+	  The threshold value that was used for the condition evaluation. (Required)
+	*/ThresholdValue *OneOfConditionThresholdValue `json:"thresholdValue"`
 }
 
 func (p *Condition) MarshalJSON() ([]byte, error) {
@@ -3413,27 +3205,21 @@ func (p *Condition) SetThresholdValue(v interface{}) error {
 Valid values for the parameter.
 */
 type ConfigurableParamValueRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	MaximumValueItemDiscriminator_ *string `json:"$maximumValueItemDiscriminator,omitempty"`
+	 */MaximumValueItemDiscriminator_ *string `json:"$maximumValueItemDiscriminator,omitempty"`
 	/*
-	  Captures the maximum value the parameter can have.
-	*/
-	MaximumValue *OneOfConfigurableParamValueRangeMaximumValue `json:"maximumValue"`
+	  Captures the maximum value the parameter can have. (Required)
+	*/MaximumValue *OneOfConfigurableParamValueRangeMaximumValue `json:"maximumValue"`
 	/*
 
-	 */
-	MinimumValueItemDiscriminator_ *string `json:"$minimumValueItemDiscriminator,omitempty"`
+	 */MinimumValueItemDiscriminator_ *string `json:"$minimumValueItemDiscriminator,omitempty"`
 	/*
-	  Captures the minimum value the parameter can have.
-	*/
-	MinimumValue *OneOfConfigurableParamValueRangeMinimumValue `json:"minimumValue"`
+	  Captures the minimum value the parameter can have. (Required)
+	*/MinimumValue *OneOfConfigurableParamValueRangeMinimumValue `json:"minimumValue"`
 }
 
 func (p *ConfigurableParamValueRange) MarshalJSON() ([]byte, error) {
@@ -3562,15 +3348,12 @@ func (p *ConfigurableParamValueRange) SetMaximumValue(v interface{}) error {
 Details of the policy conflicting with a given User-Defined Alert policy.
 */
 type ConflictingPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Unique UUID associated with the User-Defined Alert policy, that conflicts with the given policy.
-	*/
-	ExtId *string `json:"extId"`
+	  Unique UUID associated with the User-Defined Alert policy, that conflicts with the given policy. (Required)
+	*/ExtId *string `json:"extId"`
 }
 
 func (p *ConflictingPolicy) MarshalJSON() ([]byte, error) {
@@ -3751,19 +3534,14 @@ func (e ConnectionStatus) Ref() *ConnectionStatus {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/user-defined-policies Post operation
 */
 type CreateUdaPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateUdaPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateUdaPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *CreateUdaPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -3879,23 +3657,18 @@ func (p *CreateUdaPolicyApiResponse) SetData(v interface{}) error {
 Credentials for the destination where the collected archive will be uploaded. Mandatory for SFTP and FTP protocol.
 */
 type Credential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Path to the key file that will be used for authentication of the archive destination.
-	*/
-	KeyFilePath *string `json:"keyFilePath,omitempty"`
+	*/KeyFilePath *string `json:"keyFilePath,omitempty"`
 	/*
 	  Password to access the archive destination.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
-	  Username to access the archive destination. If it is not provided, the username that was used to call the API will be used.
-	*/
-	UserName *string `json:"userName"`
+	  Username to access the archive destination. If it is not provided, the username that was used to call the API will be used. (Required)
+	*/UserName *string `json:"userName"`
 }
 
 func (p *Credential) MarshalJSON() ([]byte, error) {
@@ -3997,24 +3770,20 @@ func NewCredential() *Credential {
 The parameters for uploading the archive if the destination is a custom server.
 */
 type CustomServerUploadParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Credential *Credential `json:"credential"`
 	/*
 	  Path where the archive will be stored on the custom server. The path should pre-exist. If not specified, the bundle will get stored in the location as set in $HOME.
-	*/
-	Path *string `json:"path,omitempty"`
+	*/Path *string `json:"path,omitempty"`
 	/*
 	  Port of the target. Mandatory for SFTP and FTP protocol.
-	*/
-	Port *int `json:"port,omitempty"`
-
+	*/Port *int `json:"port,omitempty"`
+	// (Required)
 	Protocol *ServerUploadProtocol `json:"protocol"`
-
+	// (Required)
 	ServerAddress *import6.IPAddressOrFQDN `json:"serverAddress"`
 }
 
@@ -4129,19 +3898,14 @@ func NewCustomServerUploadParams() *CustomServerUploadParams {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/user-defined-policies/{extId} Delete operation
 */
 type DeleteUdaPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteUdaPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteUdaPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *DeleteUdaPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -4257,35 +4021,26 @@ func (p *DeleteUdaPolicyApiResponse) SetData(v interface{}) error {
 Status of the remote tunnel that is used to send alert emails.
 */
 type EmailConfigurationRule struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster UUIDs to which this rule applies.
-	*/
-	ClusterUuids []string `json:"clusterUuids,omitempty"`
+	*/ClusterUuids []string `json:"clusterUuids,omitempty"`
 	/*
 	  Indicates whether to include a global email contact list.
-	*/
-	HasGlobalEmailContactList *bool `json:"hasGlobalEmailContactList,omitempty"`
-
-	ImpactTypes []import1.ImpactType `json:"impactTypes,omitempty"`
+	*/HasGlobalEmailContactList *bool                `json:"hasGlobalEmailContactList,omitempty"`
+	ImpactTypes                 []import1.ImpactType `json:"impactTypes,omitempty"`
 	/*
 	  Indicates whether the configuration rule is enabled or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  List of phrases to match the alert.
-	*/
-	MatchPhrases []string `json:"matchPhrases,omitempty"`
+	*/MatchPhrases []string `json:"matchPhrases,omitempty"`
 	/*
 	  List of recipients who will receive emails.
-	*/
-	Recipients []string `json:"recipients,omitempty"`
-
-	Severities []import1.Severity `json:"severities,omitempty"`
+	*/Recipients []string           `json:"recipients,omitempty"`
+	Severities   []import1.Severity `json:"severities,omitempty"`
 }
 
 func (p *EmailConfigurationRule) MarshalJSON() ([]byte, error) {
@@ -4401,19 +4156,15 @@ func NewEmailConfigurationRule() *EmailConfigurationRule {
 Email template.
 */
 type EmailTemplate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Suffix for the email body.
-	*/
-	BodySuffix *string `json:"bodySuffix,omitempty"`
+	*/BodySuffix *string `json:"bodySuffix,omitempty"`
 	/*
 	  Prefix for the email subject.
-	*/
-	SubjectPrefix *string `json:"subjectPrefix,omitempty"`
+	*/SubjectPrefix *string `json:"subjectPrefix,omitempty"`
 }
 
 func (p *EmailTemplate) MarshalJSON() ([]byte, error) {
@@ -4504,15 +4255,12 @@ func NewEmailTemplate() *EmailTemplate {
 Entity UUID on which the User-Defined Alert policy should be set up.
 */
 type EntityFilter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Entity UUID on which the User-Defined Alert policy should be set up.
-	*/
-	ExtId *string `json:"extId"`
+	  Entity UUID on which the User-Defined Alert policy should be set up. (Required)
+	*/ExtId *string `json:"extId"`
 }
 
 func (p *EntityFilter) MarshalJSON() ([]byte, error) {
@@ -4794,77 +4542,57 @@ func (e EntityType) Ref() *EntityType {
 }
 
 type Event struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of all the entities that are affected by the event or audit.
-	*/
-	AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
+	*/AffectedEntities []import1.EntityReference `json:"affectedEntities,omitempty"`
 	/*
 	  Various categories into which this event type can be classified. For example, hardware, storage, or license.
-	*/
-	Classifications []string `json:"classifications,omitempty"`
+	*/Classifications []string `json:"classifications,omitempty"`
 	/*
 	  Name of the cluster associated with the entity.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Cluster UUID associated with the cluster where the event was first raised.
-	*/
-	ClusterUUID *string `json:"clusterUUID,omitempty"`
+	*/ClusterUUID *string `json:"clusterUUID,omitempty"`
 	/*
 	  The time in ISO 8601 format when the event was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  A preconfigured or dynamically generated unique value for each event type.
-	*/
-	EventType *string `json:"eventType,omitempty"`
+	*/EventType *string `json:"eventType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId          *string                   `json:"extId,omitempty"`
 	ImpactedEntities *import1.ImpactedEntities `json:"impactedEntities,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Additional message associated with the event.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 	/*
 	  Details of the metric for a metric-based event.
-	*/
-	MetricDetails []import1.MetricDetail `json:"metricDetails,omitempty"`
-
-	OperationType *import1.OperationType `json:"operationType,omitempty"`
+	*/MetricDetails []import1.MetricDetail `json:"metricDetails,omitempty"`
+	OperationType   *import1.OperationType `json:"operationType,omitempty"`
 	/*
 	  Additional parameters associated with the event. These parameters can be used to indicate custom key-value pairs for a given event instance. For example, a service down event in Prism Central can have the service name as a parameter.
-	*/
-	Parameters []import1.Parameter `json:"parameters,omitempty"`
+	*/Parameters []import1.Parameter `json:"parameters,omitempty"`
 	/*
 	  The service which raised the event or audit. For internal Nutanix services, this value is set to "Nutanix".
-	*/
-	ServiceName *string `json:"serviceName,omitempty"`
+	*/ServiceName *string `json:"serviceName,omitempty"`
 	/*
 	  Cluster UUID associated with the source entity of the event.
-	*/
-	SourceClusterUUID *string `json:"sourceClusterUUID,omitempty"`
-
-	SourceEntity *EventEntityReference `json:"sourceEntity,omitempty"`
+	*/SourceClusterUUID *string               `json:"sourceClusterUUID,omitempty"`
+	SourceEntity        *EventEntityReference `json:"sourceEntity,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Title of the event.
-	*/
-	Title *string `json:"title,omitempty"`
+	*/Title *string `json:"title,omitempty"`
 }
 
 func (p *Event) MarshalJSON() ([]byte, error) {
@@ -5019,23 +4747,18 @@ func NewEvent() *Event {
 The source entity associated with the alert, event, or audit.
 */
 type EventEntityReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the entity.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The type of entity. For example, VM, node, or cluster.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 }
 
 func (p *EventEntityReference) MarshalJSON() ([]byte, error) {
@@ -5130,19 +4853,14 @@ func NewEventEntityReference() *EventEntityReference {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/user-defined-policies/$actions/find-conflicts Post operation
 */
 type FindConflictingUdaPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfFindConflictingUdaPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfFindConflictingUdaPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *FindConflictingUdaPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -5258,23 +4976,18 @@ func (p *FindConflictingUdaPoliciesApiResponse) SetData(v interface{}) error {
 Captures values of the parameter when it's of type float.
 */
 type FloatConfigurableParamValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Captures the current value of the parameter.
-	*/
-	CurrentFloatValue *float32 `json:"currentFloatValue"`
+	  Captures the current value of the parameter. (Required)
+	*/CurrentFloatValue *float32 `json:"currentFloatValue"`
 	/*
 	  Captures the default value of the parameter.
-	*/
-	DefaultFloatValue *float32 `json:"defaultFloatValue,omitempty"`
+	*/DefaultFloatValue *float32 `json:"defaultFloatValue,omitempty"`
 	/*
 	  Valid values for the parameter.
-	*/
-	ValidValueRanges []ConfigurableParamValueRange `json:"validValueRanges,omitempty"`
+	*/ValidValueRanges []ConfigurableParamValueRange `json:"validValueRanges,omitempty"`
 }
 
 func (p *FloatConfigurableParamValue) MarshalJSON() ([]byte, error) {
@@ -5376,19 +5089,14 @@ func NewFloatConfigurableParamValue() *FloatConfigurableParamValue {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/{extId} Get operation
 */
 type GetAlertApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetAlertApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetAlertApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetAlertApiResponse) MarshalJSON() ([]byte, error) {
@@ -5504,19 +5212,14 @@ func (p *GetAlertApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/email-config Get operation
 */
 type GetAlertEmailConfigurationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetAlertEmailConfigurationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetAlertEmailConfigurationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *GetAlertEmailConfigurationApiResponse) MarshalJSON() ([]byte, error) {
@@ -5632,19 +5335,14 @@ func (p *GetAlertEmailConfigurationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/audits/{extId} Get operation
 */
 type GetAuditApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetAuditApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetAuditApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetAuditApiResponse) MarshalJSON() ([]byte, error) {
@@ -5760,19 +5458,14 @@ func (p *GetAuditApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/system-defined-policies/{systemDefinedPolicyExtId}/cluster-configs/{extId} Get operation
 */
 type GetClusterConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetClusterConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetClusterConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetClusterConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -5888,19 +5581,14 @@ func (p *GetClusterConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/events/{extId} Get operation
 */
 type GetEventApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetEventApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetEventApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *GetEventApiResponse) MarshalJSON() ([]byte, error) {
@@ -6016,19 +5704,14 @@ func (p *GetEventApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/system-defined-policies/{extId} Get operation
 */
 type GetSdaPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSdaPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSdaPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetSdaPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -6144,19 +5827,14 @@ func (p *GetSdaPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/user-defined-policies/{extId} Get operation
 */
 type GetUdaPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetUdaPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetUdaPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetUdaPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -6351,16 +6029,13 @@ func (e GroupEntityType) Ref() *GroupEntityType {
 Group of entities on which the User-Defined Alert policy should be set up.
 */
 type GroupFilter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Entity UUID of the group entity type on which the User-Defined Alert policy should be set up.
-	*/
-	ExtId *string `json:"extId"`
-
+	  Entity UUID of the group entity type on which the User-Defined Alert policy should be set up. (Required)
+	*/ExtId *string `json:"extId"`
+	// (Required)
 	Type *GroupEntityType `json:"type"`
 }
 
@@ -6461,33 +6136,25 @@ func NewGroupFilter() *GroupFilter {
 HTTP proxy used to establish the remote tunnel.
 */
 type HttpProxy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AddressValue *import6.IPAddressOrFQDN `json:"addressValue,omitempty"`
+	ObjectType_    *string                  `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}   `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}   `json:"$unknownFields,omitempty"`
+	AddressValue   *import6.IPAddressOrFQDN `json:"addressValue,omitempty"`
 	/*
 	  Proxy name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Password for proxy authentication.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Port on which proxy is binding.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
 	  Proxy types to send applicable traffic.
-	*/
-	ProxyTypes []ProxyType `json:"proxyTypes,omitempty"`
+	*/ProxyTypes []ProxyType `json:"proxyTypes,omitempty"`
 	/*
 	  User name for proxy authentication.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *HttpProxy) MarshalJSON() ([]byte, error) {
@@ -6594,23 +6261,18 @@ func NewHttpProxy() *HttpProxy {
 Captures values of the parameter when it’s an integer type.
 */
 type IntConfigurableParamValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Captures the current value of the parameter.
-	*/
-	CurrentIntValue *int64 `json:"currentIntValue"`
+	  Captures the current value of the parameter. (Required)
+	*/CurrentIntValue *int64 `json:"currentIntValue"`
 	/*
 	  Captures the default value of the parameter.
-	*/
-	DefaultIntValue *int64 `json:"defaultIntValue,omitempty"`
+	*/DefaultIntValue *int64 `json:"defaultIntValue,omitempty"`
 	/*
 	  Valid values for the parameter.
-	*/
-	ValidValueRanges []ConfigurableParamValueRange `json:"validValueRanges,omitempty"`
+	*/ValidValueRanges []ConfigurableParamValueRange `json:"validValueRanges,omitempty"`
 }
 
 func (p *IntConfigurableParamValue) MarshalJSON() ([]byte, error) {
@@ -6712,19 +6374,14 @@ func NewIntConfigurableParamValue() *IntConfigurableParamValue {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts Get operation
 */
 type ListAlertsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListAlertsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListAlertsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListAlertsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6840,19 +6497,14 @@ func (p *ListAlertsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/audits Get operation
 */
 type ListAuditsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListAuditsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListAuditsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListAuditsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6968,19 +6620,14 @@ func (p *ListAuditsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/system-defined-policies/{systemDefinedPolicyExtId}/cluster-configs Get operation
 */
 type ListClusterConfigsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListClusterConfigsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListClusterConfigsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ListClusterConfigsApiResponse) MarshalJSON() ([]byte, error) {
@@ -7096,19 +6743,14 @@ func (p *ListClusterConfigsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/events Get operation
 */
 type ListEventsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListEventsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListEventsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *ListEventsApiResponse) MarshalJSON() ([]byte, error) {
@@ -7224,19 +6866,14 @@ func (p *ListEventsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/system-defined-policies Get operation
 */
 type ListSdaPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSdaPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSdaPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListSdaPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -7352,19 +6989,14 @@ func (p *ListSdaPoliciesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/clusters/{clusterExtId}/tags Get operation
 */
 type ListTagsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListTagsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListTagsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *ListTagsApiResponse) MarshalJSON() ([]byte, error) {
@@ -7480,19 +7112,14 @@ func (p *ListTagsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/user-defined-policies Get operation
 */
 type ListUdaPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListUdaPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListUdaPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListUdaPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -7608,15 +7235,12 @@ func (p *ListUdaPoliciesApiResponse) SetData(v interface{}) error {
 The parameters for uploading the archive if the destination is a local server.
 */
 type LocalUploadParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Path where the archive will be stored. The path should pre-exist. Note the Janitor service will not clean up the data from these custom paths. It only monitors the default path.
-	*/
-	Path *string `json:"path,omitempty"`
+	*/Path *string `json:"path,omitempty"`
 }
 
 func (p *LocalUploadParams) MarshalJSON() ([]byte, error) {
@@ -7706,17 +7330,14 @@ func NewLocalUploadParams() *LocalUploadParams {
 Input parameters for collecting logs.
 */
 type LogCollectionSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	ArchiveOpts *ArchiveOpts `json:"archiveOpts"`
 	/*
 	  Description to be attached with the associated log collection task.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The time marking the end of a log collection window.
 	It should be in the following format:
@@ -7727,31 +7348,25 @@ type LogCollectionSpec struct {
 	  April 12th, 1985 in UTC.
 	- 1996-12-19T16:39:57-08:00 represents 39 minutes and 57 seconds after the 16th hour
 	  of December 19th, 1996 with an offset of -08:00 from UTC (Pacific Standard Time).
-	  Note that this is equivalent to 1996-12-20T00:39:57Z in UTC.
-	*/
-	EndTime *time.Time `json:"endTime"`
+	  Note that this is equivalent to 1996-12-20T00:39:57Z in UTC. (Required)
+	*/EndTime *time.Time `json:"endTime"`
 	/*
 	  Exclude items associated with the tag IDs. The tag ID can be fetched from the GET tags operation.
-	*/
-	ExcludeTags []string `json:"excludeTags,omitempty"`
+	*/ExcludeTags []string `json:"excludeTags,omitempty"`
 	/*
 	  Collect items associated with the tag IDs. The tag ID can be fetched from the GET tags operation.
 	If no tags are specified, all items will be collected by default, which will take a longer time.
 	It is recommended that at least one tag is selected.
-	*/
-	IncludeTags []string `json:"includeTags,omitempty"`
+	*/IncludeTags []string `json:"includeTags,omitempty"`
 	/*
 	  List of node IP addresses from where the logs will be collected.
-	*/
-	NodeIpList []import6.IPv4Address `json:"nodeIpList,omitempty"`
+	*/NodeIpList []import6.IPv4Address `json:"nodeIpList,omitempty"`
 	/*
 	  Indicates whether to mask sensitive data in the collected logs or not.
-	*/
-	ShouldAnonymize *bool `json:"shouldAnonymize,omitempty"`
+	*/ShouldAnonymize *bool `json:"shouldAnonymize,omitempty"`
 	/*
 	  Indicates whether to collect logs from a node where services are down or not. This feature is not supported on PC.
-	*/
-	ShouldCollectFromDisabledNode *bool `json:"shouldCollectFromDisabledNode,omitempty"`
+	*/ShouldCollectFromDisabledNode *bool `json:"shouldCollectFromDisabledNode,omitempty"`
 	/*
 	  The time marking the start of a log collection window.
 	It should be in the following format:
@@ -7762,11 +7377,9 @@ type LogCollectionSpec struct {
 	  April 12th, 1985 in UTC.
 	- 1996-12-19T16:39:57-08:00 represents 39 minutes and 57 seconds after the 16th hour
 	  of December 19th, 1996 with an offset of -08:00 from UTC (Pacific Standard Time).
-	  Note that this is equivalent to 1996-12-20T00:39:57Z in UTC.
-	*/
-	StartTime *time.Time `json:"startTime"`
-
-	TagOpts *TagOpts `json:"tagOpts,omitempty"`
+	  Note that this is equivalent to 1996-12-20T00:39:57Z in UTC. (Required)
+	*/StartTime *time.Time `json:"startTime"`
+	TagOpts     *TagOpts   `json:"tagOpts,omitempty"`
 }
 
 func (p *LogCollectionSpec) MarshalJSON() ([]byte, error) {
@@ -7907,19 +7520,14 @@ func NewLogCollectionSpec() *LogCollectionSpec {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/{extId}/$actions/manage-alert Post operation
 */
 type ManageAlertApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfManageAlertApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfManageAlertApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ManageAlertApiResponse) MarshalJSON() ([]byte, error) {
@@ -8035,15 +7643,12 @@ func (p *ManageAlertApiResponse) SetData(v interface{}) error {
 Additional arguments that are applicable only for MSP tag.
 */
 type MspOpts struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of MSP cluster UUID from where logs would be collected. For NCC version 5.3.0, this field accepts only one clusterExtId.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 }
 
 func (p *MspOpts) MarshalJSON() ([]byte, error) {
@@ -8213,23 +7818,18 @@ func (e NdbGlobCategory) Ref() *NdbGlobCategory {
 Additional arguments that are applicable only for NDB tag.
 */
 type NdbOpts struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of MSP cluster UUID from where logs would be collected.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 	/*
 	  List of predefined NDB glob categories specifying subgroups of NDB logs to collect.
-	*/
-	GlobCategories []NdbGlobCategory `json:"globCategories,omitempty"`
+	*/GlobCategories []NdbGlobCategory `json:"globCategories,omitempty"`
 	/*
 	  List of glob patterns for collecting subgroups of NDB logs. Each pattern collects logs from one or more services in the SMSP cluster whose names match the provided pattern.
-	*/
-	GlobPatterns []string `json:"globPatterns,omitempty"`
+	*/GlobPatterns []string `json:"globPatterns,omitempty"`
 }
 
 func (p *NdbOpts) MarshalJSON() ([]byte, error) {
@@ -8324,17 +7924,13 @@ func NewNdbOpts() *NdbOpts {
 The parameters for uploading the archive if the destination is a Nutanix server.
 */
 type NtnxServerUploadParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Nutanix support case number under which the archive will be stored.
-	*/
-	CaseNumber *int64 `json:"caseNumber"`
-
-	Protocol *ServerUploadProtocol `json:"protocol,omitempty"`
+	  Nutanix support case number under which the archive will be stored. (Required)
+	*/CaseNumber *int64                `json:"caseNumber"`
+	Protocol     *ServerUploadProtocol `json:"protocol,omitempty"`
 }
 
 func (p *NtnxServerUploadParams) MarshalJSON() ([]byte, error) {
@@ -8432,19 +8028,15 @@ func NewNtnxServerUploadParams() *NtnxServerUploadParams {
 To store any custom message and attributes.
 */
 type ParameterizedMessage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Attributes.
-	*/
-	Attributes []import6.KVStringPair `json:"attributes,omitempty"`
+	*/Attributes []import6.KVStringPair `json:"attributes,omitempty"`
 	/*
 	  Message.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 }
 
 func (p *ParameterizedMessage) MarshalJSON() ([]byte, error) {
@@ -8777,19 +8369,15 @@ func (e ProxyType) Ref() *ProxyType {
 An alert policy that is related to the entities of the current policy.
 */
 type RelatedPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  UUID of the entity the User-Defined Alert policy is associated with.
-	*/
-	EntityUuid *string `json:"entityUuid"`
+	  UUID of the entity the User-Defined Alert policy is associated with. (Required)
+	*/EntityUuid *string `json:"entityUuid"`
 	/*
-	  Policy IDs associated with the specified entity.
-	*/
-	PolicyIds []string `json:"policyIds"`
+	  Policy IDs associated with the specified entity. (Required)
+	*/PolicyIds []string `json:"policyIds"`
 }
 
 func (p *RelatedPolicy) MarshalJSON() ([]byte, error) {
@@ -8889,19 +8477,13 @@ func NewRelatedPolicy() *RelatedPolicy {
 Remote tunnel details associated with the email configuration.
 */
 type RemoteTunnelDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ConnectionStatus *CommunicationStatus `json:"connectionStatus,omitempty"`
-
-	HttpProxy *HttpProxy `json:"httpProxy,omitempty"`
-
-	ServiceCenter *ServiceCenter `json:"serviceCenter,omitempty"`
-
-	TransportStatus *CommunicationStatus `json:"transportStatus,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	ConnectionStatus *CommunicationStatus   `json:"connectionStatus,omitempty"`
+	HttpProxy        *HttpProxy             `json:"httpProxy,omitempty"`
+	ServiceCenter    *ServiceCenter         `json:"serviceCenter,omitempty"`
+	TransportStatus  *CommunicationStatus   `json:"transportStatus,omitempty"`
 }
 
 func (p *RemoteTunnelDetails) MarshalJSON() ([]byte, error) {
@@ -8997,23 +8579,18 @@ func NewRemoteTunnelDetails() *RemoteTunnelDetails {
 }
 
 type RootCauseAnalysis struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Possible causes of this alert.
-	*/
-	Cause *string `json:"cause,omitempty"`
+	*/Cause *string `json:"cause,omitempty"`
 	/*
 	  Additional details to troubleshoot this alert.
-	*/
-	Detail *string `json:"detail,omitempty"`
+	*/Detail *string `json:"detail,omitempty"`
 	/*
 	  Possible resolutions to troubleshoot this alert.
-	*/
-	Resolution *string `json:"resolution,omitempty"`
+	*/Resolution *string `json:"resolution,omitempty"`
 }
 
 func (p *RootCauseAnalysis) MarshalJSON() ([]byte, error) {
@@ -9105,23 +8682,18 @@ func NewRootCauseAnalysis() *RootCauseAnalysis {
 }
 
 type RootCauseAnalysisProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Possible causes of this alert.
-	*/
-	Cause *string `json:"cause,omitempty"`
+	*/Cause *string `json:"cause,omitempty"`
 	/*
 	  Additional details to troubleshoot this alert.
-	*/
-	Detail *string `json:"detail,omitempty"`
+	*/Detail *string `json:"detail,omitempty"`
 	/*
 	  Possible resolutions to troubleshoot this alert.
-	*/
-	Resolution *string `json:"resolution,omitempty"`
+	*/Resolution *string `json:"resolution,omitempty"`
 }
 
 func (p *RootCauseAnalysisProjection) MarshalJSON() ([]byte, error) {
@@ -9216,19 +8788,14 @@ func NewRootCauseAnalysisProjection() *RootCauseAnalysisProjection {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/clusters/{clusterExtId}/$actions/run-system-defined-checks Post operation
 */
 type RunSystemDefinedChecksApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRunSystemDefinedChecksApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRunSystemDefinedChecksApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *RunSystemDefinedChecksApiResponse) MarshalJSON() ([]byte, error) {
@@ -9344,35 +8911,27 @@ func (p *RunSystemDefinedChecksApiResponse) SetData(v interface{}) error {
 Required parameters for running the System-Defined Checks.
 */
 type RunSystemDefinedChecksSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A list of additional email addresses for sending the run summary. Either this should be set or shouldSendReportToConfiguredRecipients should be true. If both are set then email would be sent to all the recipients. Note: SMTP server must be configured on the cluster for sending emails.
-	*/
-	AdditionalRecipients []string `json:"additionalRecipients,omitempty"`
+	*/AdditionalRecipients []string `json:"additionalRecipients,omitempty"`
 	/*
 	  List of node IP addresses where the Check will run. This field will be ignored if the check scope is a cluster.
-	*/
-	NodeIps []import6.IPv4Address `json:"nodeIps,omitempty"`
+	*/NodeIps []import6.IPv4Address `json:"nodeIps,omitempty"`
 	/*
 	  List of Check IDs to be executed. This field cannot be set simultaneously with shouldRunAllChecks; only one of them should be specified.
-	*/
-	SdaExtIds []string `json:"sdaExtIds,omitempty"`
+	*/SdaExtIds []string `json:"sdaExtIds,omitempty"`
 	/*
 	  Indicates whether to mask sensitive data in the check run summary.
-	*/
-	ShouldAnonymize *bool `json:"shouldAnonymize,omitempty"`
+	*/ShouldAnonymize *bool `json:"shouldAnonymize,omitempty"`
 	/*
 	  Indicates whether all System-Defined Checks applicable to the specified cluster should be executed. This field is mutually exclusive with the sdaExtIds parameter, meaning that only one of these should be set at a time. Please use this field with caution, as it is resource-intensive.
-	*/
-	ShouldRunAllChecks *bool `json:"shouldRunAllChecks,omitempty"`
+	*/ShouldRunAllChecks *bool `json:"shouldRunAllChecks,omitempty"`
 	/*
 	  Determines if the run summary should be sent to the email address set in the alert email configuration. Either this should be true or additionalRecipients should be provided. If both are set then email would be sent to all the recipients. Note: SMTP server must be configured on the cluster for sending emails.
-	*/
-	ShouldSendReportToConfiguredRecipients *bool `json:"shouldSendReportToConfiguredRecipients,omitempty"`
+	*/ShouldSendReportToConfiguredRecipients *bool `json:"shouldSendReportToConfiguredRecipients,omitempty"`
 }
 
 func (p *RunSystemDefinedChecksSpec) MarshalJSON() ([]byte, error) {
@@ -9806,27 +9365,21 @@ func (e ServerUploadProtocol) Ref() *ServerUploadProtocol {
 Service center to which remote tunnel is connected at Nutanix's end.
 */
 type ServiceCenter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  IP address of the service center.
-	*/
-	IpAddress *string `json:"ipAddress,omitempty"`
+	*/IpAddress *string `json:"ipAddress,omitempty"`
 	/*
 	  Name of service center.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Port number.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
 	  Username.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *ServiceCenter) MarshalJSON() ([]byte, error) {
@@ -9925,17 +9478,13 @@ func NewServiceCenter() *ServiceCenter {
 Captures details of each of the severity types and their associated configurable parameters if applicable.
 */
 type SeverityConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	State *PropertyState `json:"state,omitempty"`
+	State          *PropertyState         `json:"state,omitempty"`
 	/*
 	  Captures alert-related thresholds that correspond to a particular severity.
-	*/
-	ThresholdParameters []AlertPolicyConfigurableParameter `json:"thresholdParameters,omitempty"`
+	*/ThresholdParameters []AlertPolicyConfigurableParameter `json:"thresholdParameters,omitempty"`
 }
 
 func (p *SeverityConfig) MarshalJSON() ([]byte, error) {
@@ -10026,17 +9575,13 @@ func NewSeverityConfig() *SeverityConfig {
 Contains information on the severity change history for alerts. If an alert was de-duplicated without change in severity, then no trail will be present.
 */
 type SeverityTrail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Severity *import1.Severity `json:"severity,omitempty"`
+	Severity       *import1.Severity      `json:"severity,omitempty"`
 	/*
 	  The time in ISO 8601 format when the severity of the alert was changed.
-	*/
-	SeverityChangeTime *time.Time `json:"severityChangeTime,omitempty"`
+	*/SeverityChangeTime *time.Time `json:"severityChangeTime,omitempty"`
 }
 
 func (p *SeverityTrail) MarshalJSON() ([]byte, error) {
@@ -10211,23 +9756,18 @@ The parameters for uploading the archive if the destination is a storage contain
 The local host storage container uploads are not supported on PC.
 */
 type StorageContainerUploadParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Credential *Credential `json:"credential"`
-
-	IpAddress *import6.IPv4Address `json:"ipAddress,omitempty"`
+	// (Required)
+	Credential *Credential          `json:"credential"`
+	IpAddress  *import6.IPv4Address `json:"ipAddress,omitempty"`
 	/*
-	  Path of storage container where the archive will be uploaded.
-	*/
-	Path *string `json:"path"`
+	  Path of storage container where the archive will be uploaded. (Required)
+	*/Path *string `json:"path"`
 	/*
 	  Port of the target. Mandatory for SFTP and FTP protocol.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 }
 
 func (p *StorageContainerUploadParams) MarshalJSON() ([]byte, error) {
@@ -10338,19 +9878,15 @@ func NewStorageContainerUploadParams() *StorageContainerUploadParams {
 Captures values of the parameter when it's of type string.
 */
 type StringConfigurableParamValue struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Captures the current value of the parameter.
-	*/
-	CurrentStrValue *string `json:"currentStrValue"`
+	  Captures the current value of the parameter. (Required)
+	*/CurrentStrValue *string `json:"currentStrValue"`
 	/*
 	  Captures the default value of the parameter.
-	*/
-	DefaultStrValue *string `json:"defaultStrValue,omitempty"`
+	*/DefaultStrValue *string `json:"defaultStrValue,omitempty"`
 }
 
 func (p *StringConfigurableParamValue) MarshalJSON() ([]byte, error) {
@@ -10448,71 +9984,52 @@ func NewStringConfigurableParamValue() *StringConfigurableParamValue {
 Attributes of System-Defined Alert Policy across all clusters.
 */
 type SystemDefinedPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Various categories into which this alert type can be classified. For example, hardware, storage, or license.
-	*/
-	Classifications []string `json:"classifications,omitempty"`
+	*/Classifications []string `json:"classifications,omitempty"`
 	/*
 	  SDA policy parameters that may differ across clusters since each cluster can run on different NCC versions. Each cluster will have an individual entry.
-	*/
-	ClusterConfigs []ClusterConfig `json:"clusterConfigs,omitempty"`
+	*/ClusterConfigs []ClusterConfig `json:"clusterConfigs,omitempty"`
 	/*
 	  System-defined alert policy description.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	EntityType *EntityType `json:"entityType,omitempty"`
+	*/Description *string     `json:"description,omitempty"`
+	EntityType    *EntityType `json:"entityType,omitempty"`
 	/*
 	  Unique ID of the System-Defined Alert Policy.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Impact types to which this rule applies.
-	*/
-	ImpactTypes []import1.ImpactType `json:"impactTypes,omitempty"`
+	*/ImpactTypes []import1.ImpactType `json:"impactTypes,omitempty"`
 	/*
 	  List of knowledge base article links.
-	*/
-	KbArticles []string `json:"kbArticles,omitempty"`
+	*/KbArticles []string `json:"kbArticles,omitempty"`
 	/*
 	  A HATEOAS style link for the response. Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the System-Defined Alert Policy.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Unique alert ID associated with the policy.
-	*/
-	PolicyId *string `json:"policyId,omitempty"`
+	*/PolicyId *string `json:"policyId,omitempty"`
 	/*
 	  Publisher of the policy. For example, NCC for all health check policies.
-	*/
-	Publisher *string `json:"publisher,omitempty"`
-
-	Scope *Scope `json:"scope,omitempty"`
-
-	SubType *SdaSubType `json:"subType,omitempty"`
+	*/Publisher *string     `json:"publisher,omitempty"`
+	Scope       *Scope      `json:"scope,omitempty"`
+	SubType     *SdaSubType `json:"subType,omitempty"`
 	/*
 	  Indicates the cluster type against which this policy can be executed.
-	*/
-	TargetClusters []ClusterType `json:"targetClusters,omitempty"`
+	*/TargetClusters []ClusterType `json:"targetClusters,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Title of a System-Defined Alert Policy.
-	*/
-	Title *string `json:"title,omitempty"`
-
-	Type *SdaType `json:"type,omitempty"`
+	*/Title *string  `json:"title,omitempty"`
+	Type    *SdaType `json:"type,omitempty"`
 }
 
 func (p *SystemDefinedPolicy) MarshalJSON() ([]byte, error) {
@@ -10666,31 +10183,24 @@ func NewSystemDefinedPolicy() *SystemDefinedPolicy {
 Logbay tag.
 */
 type Tag struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Logbay tag description.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Logbay tag name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Tag) MarshalJSON() ([]byte, error) {
@@ -10793,15 +10303,11 @@ func NewTag() *Tag {
 This parameter allows the user to pass additional arguments that are specific to a particular tag.
 */
 type TagOpts struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	MspOpts *MspOpts `json:"mspOpts,omitempty"`
-
-	NdbOpts *NdbOpts `json:"ndbOpts,omitempty"`
+	MspOpts        *MspOpts               `json:"mspOpts,omitempty"`
+	NdbOpts        *NdbOpts               `json:"ndbOpts,omitempty"`
 }
 
 func (p *TagOpts) MarshalJSON() ([]byte, error) {
@@ -10889,16 +10395,14 @@ func NewTagOpts() *TagOpts {
 }
 
 type TriggerCondition struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Condition *Condition `json:"condition"`
-
+	// (Required)
 	ConditionType *import1.ConditionType `json:"conditionType"`
-
+	// (Required)
 	SeverityLevel *PolicySeverityLevel `json:"severityLevel"`
 }
 
@@ -11005,19 +10509,14 @@ func NewTriggerCondition() *TriggerCondition {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/email-config Put operation
 */
 type UpdateAlertEmailConfigurationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateAlertEmailConfigurationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateAlertEmailConfigurationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *UpdateAlertEmailConfigurationApiResponse) MarshalJSON() ([]byte, error) {
@@ -11133,19 +10632,14 @@ func (p *UpdateAlertEmailConfigurationApiResponse) SetData(v interface{}) error 
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/system-defined-policies/{systemDefinedPolicyExtId}/cluster-configs/{extId} Put operation
 */
 type UpdateClusterConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateClusterConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateClusterConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpdateClusterConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -11261,19 +10755,14 @@ func (p *UpdateClusterConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /monitoring/v4.3/serviceability/alerts/user-defined-policies/{extId} Put operation
 */
 type UpdateUdaPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateUdaPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateUdaPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *UpdateUdaPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -11386,85 +10875,64 @@ func (p *UpdateUdaPolicyApiResponse) SetData(v interface{}) error {
 }
 
 type UserDefinedPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Username of the user who created the policy.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Description of the policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
-	  Entity type associated with the User-Defined Alert policy. Allowed values are VM, node and cluster.
-	*/
-	EntityType *string `json:"entityType"`
+	  Entity type associated with the User-Defined Alert policy. Allowed values are VM, node and cluster. (Required)
+	*/EntityType *string `json:"entityType"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId                   *string `json:"extId,omitempty"`
 	FiltersItemDiscriminator_ *string `json:"$filtersItemDiscriminator,omitempty"`
 	/*
 	  Filter criteria for narrowing down the entities on which User-Defined Alert policies can be set up.
-	*/
-	Filters *OneOfUserDefinedPolicyFilters `json:"filters,omitempty"`
+	*/Filters *OneOfUserDefinedPolicyFilters `json:"filters,omitempty"`
 	/*
 	  Impact types for the associated resulting alert.
-	*/
-	ImpactTypes []import1.ImpactType `json:"impactTypes,omitempty"`
+	*/ImpactTypes []import1.ImpactType `json:"impactTypes,omitempty"`
 	/*
 	  Indicates whether the auto-resolve feature is enabled for this policy.
-	*/
-	IsAutoResolved *bool `json:"isAutoResolved,omitempty"`
+	*/IsAutoResolved *bool `json:"isAutoResolved,omitempty"`
 	/*
 	  Enable/Disable flag for the policy.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Error when conflicting alert policies are found.
-	*/
-	IsExpectedToErrorOnConflict *bool `json:"isExpectedToErrorOnConflict,omitempty"`
+	*/IsExpectedToErrorOnConflict *bool `json:"isExpectedToErrorOnConflict,omitempty"`
 	/*
 	  Last updated time of the policy in ISO 8601 format. This value will be used as the CAS value during updates.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  List of IDs of the alert policies that should be overridden.
-	*/
-	PoliciesToOverride []string `json:"policiesToOverride,omitempty"`
+	*/PoliciesToOverride []string `json:"policiesToOverride,omitempty"`
 	/*
 	  Unique alert ID associated with the policy.
-	*/
-	PolicyId *string `json:"policyId,omitempty"`
+	*/PolicyId *string `json:"policyId,omitempty"`
 	/*
 	  List of alert policies that are related to the entities of the current policy.
-	*/
-	RelatedPolicies []RelatedPolicy `json:"relatedPolicies,omitempty"`
+	*/RelatedPolicies []RelatedPolicy `json:"relatedPolicies,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
-	  Title of the policy.
-	*/
-	Title *string `json:"title"`
+	  Title of the policy. (Required)
+	*/Title *string `json:"title"`
 	/*
-	  Trigger conditions for the policy. If there are multiple trigger conditions, all of them will be considered during the operation.
-	*/
-	TriggerConditions []TriggerCondition `json:"triggerConditions"`
+	  Trigger conditions for the policy. If there are multiple trigger conditions, all of them will be considered during the operation. (Required)
+	*/TriggerConditions []TriggerCondition `json:"triggerConditions"`
 	/*
 	  Waiting duration in seconds before triggering the alert, when the specified condition is met. It is set to 600s by default.
-	*/
-	TriggerWaitPeriod *int64 `json:"triggerWaitPeriod,omitempty"`
+	*/TriggerWaitPeriod *int64 `json:"triggerWaitPeriod,omitempty"`
 }
 
 func (p *UserDefinedPolicy) MarshalJSON() ([]byte, error) {
@@ -11662,23 +11130,18 @@ func (p *UserDefinedPolicy) SetFilters(v interface{}) error {
 Reference to the user who initiated the operation being audited.
 */
 type UserReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Unique UUID of the user who initiated the operation.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The IP address from where the operation was triggered.
-	*/
-	IpAddress *string `json:"ipAddress,omitempty"`
+	*/IpAddress *string `json:"ipAddress,omitempty"`
 	/*
 	  The name of the user who initiated the operation.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *UserReference) MarshalJSON() ([]byte, error) {

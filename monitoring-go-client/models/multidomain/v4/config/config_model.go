@@ -1,7 +1,7 @@
 /*
  * Generated file models/multidomain/v4/config/config_model.go.
  *
- * Product version: 4.3.2
+ * Product version: 4.3.3
  *
  * Part of the Nutanix Monitoring APIs
  *
@@ -26,61 +26,46 @@ import (
 A logical grouping construct
 */
 type Project struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The ID of the user who created the project
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The timestamp when the project was created
-	*/
-	CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
+	*/CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
 	/*
 	  Description of the project
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
-	  ID of the project
-	*/
-	Id *string `json:"id"`
+	  ID of the project (Required)
+	*/Id *string `json:"id"`
 	/*
 	  Indicates if the project is the default project
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
 	  Indicates if the project is system defined
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The timestamp when the project was last modified
-	*/
-	ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
+	*/ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
 	/*
-	  Name of the project
-	*/
-	Name *string `json:"name"`
-
-	State *ProjectState `json:"state,omitempty"`
+	  Name of the project (Required)
+	*/Name *string       `json:"name"`
+	State  *ProjectState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The ID of the user who last updated the project
-	*/
-	UpdatedBy *string `json:"updatedBy,omitempty"`
+	*/UpdatedBy *string `json:"updatedBy,omitempty"`
 }
 
 func (p *Project) MarshalJSON() ([]byte, error) {
@@ -221,61 +206,46 @@ func NewProject() *Project {
 }
 
 type ProjectProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The ID of the user who created the project
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The timestamp when the project was created
-	*/
-	CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
+	*/CreatedTimestamp *int64 `json:"createdTimestamp,omitempty"`
 	/*
 	  Description of the project
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
-	  ID of the project
-	*/
-	Id *string `json:"id"`
+	  ID of the project (Required)
+	*/Id *string `json:"id"`
 	/*
 	  Indicates if the project is the default project
-	*/
-	IsDefault *bool `json:"isDefault,omitempty"`
+	*/IsDefault *bool `json:"isDefault,omitempty"`
 	/*
 	  Indicates if the project is system defined
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The timestamp when the project was last modified
-	*/
-	ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
+	*/ModifiedTimestamp *int64 `json:"modifiedTimestamp,omitempty"`
 	/*
-	  Name of the project
-	*/
-	Name *string `json:"name"`
-
-	State *ProjectState `json:"state,omitempty"`
+	  Name of the project (Required)
+	*/Name *string       `json:"name"`
+	State  *ProjectState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The ID of the user who last updated the project
-	*/
-	UpdatedBy *string `json:"updatedBy,omitempty"`
+	*/UpdatedBy *string `json:"updatedBy,omitempty"`
 }
 
 func (p *ProjectProjection) MarshalJSON() ([]byte, error) {
