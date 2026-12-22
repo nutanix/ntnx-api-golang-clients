@@ -1,7 +1,7 @@
 /*
  * Generated file models/networking/v4/aws/config/config_model.go.
  *
- * Product version: 4.4.1
+ * Product version: 4.4.2
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -26,49 +26,38 @@ import (
 NC2A Subnet in the given VPC.
 */
 type AwsSubnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Annotation string for cloud resources.
-	*/
-	Annotation *string `json:"annotation,omitempty"`
+	*/Annotation *string `json:"annotation,omitempty"`
 	/*
-	  Availability Zone in which resource is situated.
-	*/
-	AvailabilityZone *string `json:"availabilityZone"`
+	  Availability Zone in which resource is situated. (Required)
+	*/AvailabilityZone *string `json:"availabilityZone"`
 	/*
-	  Cloud subnet mask.
-	*/
-	Cidr *string `json:"cidr"`
-
+	  Cloud subnet mask. (Required)
+	*/Cidr *string `json:"cidr"`
+	// (Required)
 	CloudType *CloudType `json:"cloudType"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
-	  Cloud subnet gateway IP.
-	*/
-	GatewayIp *string `json:"gatewayIp"`
+	  Cloud subnet gateway IP. (Required)
+	*/GatewayIp *string `json:"gatewayIp"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Cloud subnet Id.
-	*/
-	SubnetId *string `json:"subnetId"`
+	  Cloud subnet Id. (Required)
+	*/SubnetId *string `json:"subnetId"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
-	  AWS VPC ID where cluster is deployed.
-	*/
-	VpcId *string `json:"vpcId"`
+	  AWS VPC ID where cluster is deployed. (Required)
+	*/VpcId *string `json:"vpcId"`
 }
 
 func (p *AwsSubnet) MarshalJSON() ([]byte, error) {

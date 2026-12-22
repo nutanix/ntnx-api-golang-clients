@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/operations/operations_model.go.
  *
- * Product version: 4.4.1
+ * Product version: 4.4.2
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -29,19 +29,14 @@ import (
 REST response for all response codes in API path /clustermgmt/v4.4/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/enter-host-maintenance Post operation
 */
 type EnterHostMaintenanceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfEnterHostMaintenanceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfEnterHostMaintenanceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *EnterHostMaintenanceApiResponse) MarshalJSON() ([]byte, error) {
@@ -157,25 +152,19 @@ func (p *EnterHostMaintenanceApiResponse) SetData(v interface{}) error {
 Property of the host to be put into maintenance mode.
 */
 type EnterHostMaintenanceSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A boolean value to indicate if the current workflow must initiate rollback workflow in case of failure.
-	*/
-	ShouldRollbackOnFailure *bool `json:"shouldRollbackOnFailure,omitempty"`
+	*/ShouldRollbackOnFailure *bool `json:"shouldRollbackOnFailure,omitempty"`
 	/*
 	  A boolean value to indicate if all non-migratable uvms must be shutdown.
-	*/
-	ShouldShutdownNonMigratableUvms *bool `json:"shouldShutdownNonMigratableUvms,omitempty"`
+	*/ShouldShutdownNonMigratableUvms *bool `json:"shouldShutdownNonMigratableUvms,omitempty"`
 	/*
 	  Timeout for the workflow in seconds.
-	*/
-	TimeoutSeconds *int64 `json:"timeoutSeconds,omitempty"`
-
-	VcenterInfo *import4.VcenterInfo `json:"vcenterInfo,omitempty"`
+	*/TimeoutSeconds *int64               `json:"timeoutSeconds,omitempty"`
+	VcenterInfo      *import4.VcenterInfo `json:"vcenterInfo,omitempty"`
 }
 
 func (p *EnterHostMaintenanceSpec) MarshalJSON() ([]byte, error) {
@@ -279,19 +268,14 @@ func NewEnterHostMaintenanceSpec() *EnterHostMaintenanceSpec {
 REST response for all response codes in API path /clustermgmt/v4.4/operations/clusters/{clusterExtId}/hosts/{extId}/$actions/exit-host-maintenance Post operation
 */
 type ExitHostMaintenanceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfExitHostMaintenanceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfExitHostMaintenanceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ExitHostMaintenanceApiResponse) MarshalJSON() ([]byte, error) {
@@ -407,17 +391,13 @@ func (p *ExitHostMaintenanceApiResponse) SetData(v interface{}) error {
 Common properties for host maintenance mode entry/exit.
 */
 type HostMaintenanceCommonSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Timeout for the workflow in seconds.
-	*/
-	TimeoutSeconds *int64 `json:"timeoutSeconds,omitempty"`
-
-	VcenterInfo *import4.VcenterInfo `json:"vcenterInfo,omitempty"`
+	*/TimeoutSeconds *int64               `json:"timeoutSeconds,omitempty"`
+	VcenterInfo      *import4.VcenterInfo `json:"vcenterInfo,omitempty"`
 }
 
 func (p *HostMaintenanceCommonSpec) MarshalJSON() ([]byte, error) {
@@ -587,23 +567,17 @@ func (e RebootType) Ref() *RebootType {
 The payload to perform a rolling reboot operation.
 */
 type RollingRebootParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of Node UUIDs which are to be rebooted. This includes either Controller VM UUIDs or Host UUIDs.
-	*/
-	NodeExtIdList []string `json:"nodeExtIdList,omitempty"`
+	*/NodeExtIdList []string `json:"nodeExtIdList,omitempty"`
 	/*
 	  The description of the reboot operation to be performed.
-	*/
-	RebootDescription *string `json:"rebootDescription,omitempty"`
-
-	RebootType *RebootType `json:"rebootType,omitempty"`
-
-	TargetRebootDomain *TargetRebootDomain `json:"targetRebootDomain,omitempty"`
+	*/RebootDescription *string             `json:"rebootDescription,omitempty"`
+	RebootType          *RebootType         `json:"rebootType,omitempty"`
+	TargetRebootDomain  *TargetRebootDomain `json:"targetRebootDomain,omitempty"`
 }
 
 func (p *RollingRebootParams) MarshalJSON() ([]byte, error) {
@@ -702,17 +676,13 @@ func NewRollingRebootParams() *RollingRebootParams {
 The Fault Domain in which reboot is to be performed. Possible values are NODE, RACK, BLOCK.
 */
 type TargetRebootDomain struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DomainType *import4.DomainType `json:"domainType,omitempty"`
+	DomainType     *import4.DomainType    `json:"domainType,omitempty"`
 	/*
 	  The maximum number of concurrent reboots of the specified domain which can be tolerated at a time.
-	*/
-	MaxConcurrentDomainRebootsTolerated *int `json:"maxConcurrentDomainRebootsTolerated,omitempty"`
+	*/MaxConcurrentDomainRebootsTolerated *int `json:"maxConcurrentDomainRebootsTolerated,omitempty"`
 }
 
 func (p *TargetRebootDomain) MarshalJSON() ([]byte, error) {

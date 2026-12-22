@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/ahv/config/config_model.go.
  *
- * Product version: 4.4.1
+ * Product version: 4.4.2
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -27,19 +27,14 @@ import (
 REST response for all response codes in API path /clustermgmt/v4.4/ahv/config/physical-gpu-profiles Get operation
 */
 type ListAhvPhysicalGpuProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListAhvPhysicalGpuProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListAhvPhysicalGpuProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *ListAhvPhysicalGpuProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -155,19 +150,14 @@ func (p *ListAhvPhysicalGpuProfilesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/ahv/config/virtual-gpu-profiles Get operation
 */
 type ListAhvVirtualGpuProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListAhvVirtualGpuProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListAhvVirtualGpuProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ListAhvVirtualGpuProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -283,19 +273,14 @@ func (p *ListAhvVirtualGpuProfilesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/ahv/config/pcie-devices Get operation
 */
 type ListPcieDevicesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListPcieDevicesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListPcieDevicesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ListPcieDevicesApiResponse) MarshalJSON() ([]byte, error) {
@@ -411,49 +396,36 @@ func (p *ListPcieDevicesApiResponse) SetData(v interface{}) error {
 PCI Device entity description
 */
 type PcieDevice struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
-	Configuration *PcieDeviceConfiguration `json:"configuration,omitempty"`
+	*/ClusterExtId *string                  `json:"clusterExtId,omitempty"`
+	Configuration  *PcieDeviceConfiguration `json:"configuration,omitempty"`
 	/*
 	  Human readable device description
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  UUID of the host connected to the device
-	*/
-	HostExtId *string `json:"hostExtId,omitempty"`
+	*/HostExtId *string `json:"hostExtId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Maximum number of partitions supported by the device. Only populated when the device is in HOST_PARTITIONED state
-	*/
-	MaxPartitions *int64 `json:"maxPartitions,omitempty"`
+	*/MaxPartitions *int64 `json:"maxPartitions,omitempty"`
 	/*
 	  UUID of the VM attached to that device when state is UVM_ASSIGNED or UVM_RESERVED
-	*/
-	OwnerVmExtId *string `json:"ownerVmExtId,omitempty"`
-
-	State *PcieDeviceState `json:"state,omitempty"`
+	*/OwnerVmExtId *string          `json:"ownerVmExtId,omitempty"`
+	State          *PcieDeviceState `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *PcieDeviceType `json:"type,omitempty"`
+	*/TenantId *string         `json:"tenantId,omitempty"`
+	Type       *PcieDeviceType `json:"type,omitempty"`
 }
 
 func (p *PcieDevice) MarshalJSON() ([]byte, error) {
@@ -580,39 +552,30 @@ func NewPcieDevice() *PcieDevice {
 PCIe device configuration
 */
 type PcieDeviceConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Class code
-	*/
-	ClassId *int64 `json:"classId,omitempty"`
+	*/ClassId *int64 `json:"classId,omitempty"`
 	/*
 	  Device ID
-	*/
-	DeviceId *int64 `json:"deviceId,omitempty"`
+	*/DeviceId *int64 `json:"deviceId,omitempty"`
 	/*
 	  Programming interface ID
-	*/
-	ProgIFace *int64 `json:"progIFace,omitempty"`
+	*/ProgIFace *int64 `json:"progIFace,omitempty"`
 	/*
 	  Subsystem class ID
-	*/
-	SubClassId *int64 `json:"subClassId,omitempty"`
+	*/SubClassId *int64 `json:"subClassId,omitempty"`
 	/*
 	  Subsystem (device) ID
-	*/
-	SubSystemId *int64 `json:"subSystemId,omitempty"`
+	*/SubSystemId *int64 `json:"subSystemId,omitempty"`
 	/*
 	  Subsystem vendor ID
-	*/
-	SubSystemVendorId *int64 `json:"subSystemVendorId,omitempty"`
+	*/SubSystemVendorId *int64 `json:"subSystemVendorId,omitempty"`
 	/*
 	  Vendor ID
-	*/
-	VendorId *int64 `json:"vendorId,omitempty"`
+	*/VendorId *int64 `json:"vendorId,omitempty"`
 }
 
 func (p *PcieDeviceConfiguration) MarshalJSON() ([]byte, error) {
@@ -969,29 +932,22 @@ func (e PcieDeviceType) Ref() *PcieDeviceType {
 A physical GPU profile representing GPU hardware that can be attached to virtual machines in passthrough mode. These profiles are automatically discovered from installed GPU hardware across registered clusters.
 */
 type PhysicalGpuProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A list of clusters where the profile is available.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
-
-	Configuration *PhysicalGpuProfileConfiguration `json:"configuration,omitempty"`
+	*/ClusterExtIds []string                         `json:"clusterExtIds,omitempty"`
+	Configuration   *PhysicalGpuProfileConfiguration `json:"configuration,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *PhysicalGpuProfile) MarshalJSON() ([]byte, error) {
@@ -1094,15 +1050,12 @@ func NewPhysicalGpuProfile() *PhysicalGpuProfile {
 Configuration details for a physical GPU profile, including the GPU hardware model identifier.
 */
 type PhysicalGpuProfileConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The identifier for the GPU profile. For virtual GPU profiles, this indicates the profile type and resource allocation. For physical GPU profiles, this is the GPU hardware model.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *PhysicalGpuProfileConfiguration) MarshalJSON() ([]byte, error) {
@@ -1189,29 +1142,22 @@ func NewPhysicalGpuProfileConfiguration() *PhysicalGpuProfileConfiguration {
 A virtual GPU profile that defines resource allocation for virtual GPUs. Profiles specify GPU resources such as frame buffer, display heads, and resolution available to virtual machines across registered clusters.
 */
 type VirtualGpuProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A list of clusters where the profile is available.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
-
-	Configuration *VirtualGpuProfileConfiguration `json:"configuration,omitempty"`
+	*/ClusterExtIds []string                        `json:"clusterExtIds,omitempty"`
+	Configuration   *VirtualGpuProfileConfiguration `json:"configuration,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VirtualGpuProfile) MarshalJSON() ([]byte, error) {
@@ -1314,39 +1260,30 @@ func NewVirtualGpuProfile() *VirtualGpuProfile {
 Configuration details for a virtual GPU profile, including frame buffer allocation, display capabilities, resolution limits, and licensing requirements.
 */
 type VirtualGpuProfileConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The amount of GPU frame buffer memory allocated to the virtual GPU, measured in bytes. Larger frame buffer sizes support higher resolutions and more complex workloads.
-	*/
-	FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
+	*/FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
 	/*
 	  A list of software license types required or compatible with this virtual GPU profile. The license type determines which features and capabilities are available.
-	*/
-	Licenses []string `json:"licenses,omitempty"`
+	*/Licenses []string `json:"licenses,omitempty"`
 	/*
 	  The maximum number of virtual GPU instances of this profile that can be created per physical GPU.
-	*/
-	MaxInstances *int64 `json:"maxInstances,omitempty"`
+	*/MaxInstances *int64 `json:"maxInstances,omitempty"`
 	/*
 	  The maximum number of virtual GPU instances of this profile that can be assigned to a single virtual machine.
-	*/
-	MaxInstancesPerVm *int64 `json:"maxInstancesPerVm,omitempty"`
+	*/MaxInstancesPerVm *int64 `json:"maxInstancesPerVm,omitempty"`
 	/*
 	  The maximum display resolution supported by the profile, formatted as 'width x height' (e.g., '4096x2160').
-	*/
-	MaxResolution *string `json:"maxResolution,omitempty"`
+	*/MaxResolution *string `json:"maxResolution,omitempty"`
 	/*
 	  The identifier for the GPU profile. For virtual GPU profiles, this indicates the profile type and resource allocation. For physical GPU profiles, this is the GPU hardware model.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The number of virtual display heads (monitors) supported by this profile. Each display head can drive an independent display output.
-	*/
-	NumberOfVirtualDisplayHeads *int64 `json:"numberOfVirtualDisplayHeads,omitempty"`
+	*/NumberOfVirtualDisplayHeads *int64 `json:"numberOfVirtualDisplayHeads,omitempty"`
 }
 
 func (p *VirtualGpuProfileConfiguration) MarshalJSON() ([]byte, error) {

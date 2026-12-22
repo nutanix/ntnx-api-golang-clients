@@ -1,7 +1,7 @@
 /*
  * Generated file models/clustermgmt/v4/config/config_model.go.
  *
- * Product version: 4.4.1
+ * Product version: 4.4.2
  *
  * Part of the Nutanix Cluster Management APIs
  *
@@ -112,19 +112,14 @@ func (e AcropolisConnectionState) Ref() *AcropolisConnectionState {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId}/$actions/add-disk Post operation
 */
 type AddDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAddDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAddDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *AddDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -240,19 +235,14 @@ func (p *AddDiskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/add-transports Post operation
 */
 type AddSnmpTransportsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAddSnmpTransportsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAddSnmpTransportsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *AddSnmpTransportsApiResponse) MarshalJSON() ([]byte, error) {
@@ -447,19 +437,14 @@ func (e AddressType) Ref() *AddressType {
 REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId}/$actions/apply Post operation
 */
 type ApplyClusterProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfApplyClusterProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfApplyClusterProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ApplyClusterProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -575,19 +560,14 @@ func (p *ApplyClusterProfileApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/associate-categories Post operation
 */
 type AssociateCategoriesToClusterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfAssociateCategoriesToClusterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfAssociateCategoriesToClusterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *AssociateCategoriesToClusterApiResponse) MarshalJSON() ([]byte, error) {
@@ -703,19 +683,15 @@ func (p *AssociateCategoriesToClusterApiResponse) SetData(v interface{}) error {
 Attribute item information.
 */
 type AttributeItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Tolerance message attribute key.
-	*/
-	Attribute *string `json:"attribute,omitempty"`
+	*/Attribute *string `json:"attribute,omitempty"`
 	/*
 	  Tolerance message attribute value.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *AttributeItem) MarshalJSON() ([]byte, error) {
@@ -806,19 +782,15 @@ func NewAttributeItem() *AttributeItem {
 Authorized public key's required for cluster users like admin,nutanix etc.
 */
 type AuthorizedPublicKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Authorized public key's required for cluster users like admin,nutanix etc.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Authorized public key's required for cluster users like admin,nutanix etc.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *AuthorizedPublicKey) MarshalJSON() ([]byte, error) {
@@ -909,23 +881,17 @@ func NewAuthorizedPublicKey() *AuthorizedPublicKey {
 Params associated to the backplane network segmentation. This is part of payload for cluster create operation only.
 */
 type BackplaneNetworkParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Flag to indicate if the backplane segmentation needs to be enabled or not.
-	*/
-	IsSegmentationEnabled *bool `json:"isSegmentationEnabled,omitempty"`
-
-	Netmask *import4.IPv4Address `json:"netmask,omitempty"`
-
-	Subnet *import4.IPv4Address `json:"subnet,omitempty"`
+	*/IsSegmentationEnabled *bool                `json:"isSegmentationEnabled,omitempty"`
+	Netmask                 *import4.IPv4Address `json:"netmask,omitempty"`
+	Subnet                  *import4.IPv4Address `json:"subnet,omitempty"`
 	/*
 	  VLAN Id tagged to the backplane network on the cluster. This is part of cluster create payload.
-	*/
-	VlanTag *int64 `json:"vlanTag,omitempty"`
+	*/VlanTag *int64 `json:"vlanTag,omitempty"`
 }
 
 func (p *BackplaneNetworkParams) MarshalJSON() ([]byte, error) {
@@ -1024,19 +990,15 @@ func NewBackplaneNetworkParams() *BackplaneNetworkParams {
 Block item containing block serial and rack name.
 */
 type BlockItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rackable unit serial name.
-	*/
-	BlockId *string `json:"blockId,omitempty"`
+	*/BlockId *string `json:"blockId,omitempty"`
 	/*
 	  Rack name.
-	*/
-	RackName *string `json:"rackName,omitempty"`
+	*/RackName *string `json:"rackName,omitempty"`
 }
 
 func (p *BlockItem) MarshalJSON() ([]byte, error) {
@@ -1127,17 +1089,12 @@ func NewBlockItem() *BlockItem {
 BMC information, such as IP, username, password etc.
 */
 type BmcInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Credential *import4.BasicAuth `json:"credential,omitempty"`
-
-	IpAddress *import4.IPAddress `json:"ipAddress,omitempty"`
-
-	Status *CredentialStatus `json:"status,omitempty"`
+	Credential     *import4.BasicAuth     `json:"credential,omitempty"`
+	IpAddress      *import4.IPAddress     `json:"ipAddress,omitempty"`
+	Status         *CredentialStatus      `json:"status,omitempty"`
 }
 
 func (p *BmcInfo) MarshalJSON() ([]byte, error) {
@@ -1319,15 +1276,12 @@ func (e BondingMode) Ref() *BondingMode {
 Currently representing the build information to be used for the cluster creation.
 */
 type BuildInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Software version.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *BuildInfo) MarshalJSON() ([]byte, error) {
@@ -1414,31 +1368,24 @@ func NewBuildInfo() *BuildInfo {
 Build information details.
 */
 type BuildReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Software build type.
-	*/
-	BuildType *string `json:"buildType,omitempty"`
+	*/BuildType *string `json:"buildType,omitempty"`
 	/*
 	  Commit Id used for version.
-	*/
-	CommitId *string `json:"commitId,omitempty"`
+	*/CommitId *string `json:"commitId,omitempty"`
 	/*
 	  Full name of software version.
-	*/
-	FullVersion *string `json:"fullVersion,omitempty"`
+	*/FullVersion *string `json:"fullVersion,omitempty"`
 	/*
 	  Short commit Id used for version.
-	*/
-	ShortCommitId *string `json:"shortCommitId,omitempty"`
+	*/ShortCommitId *string `json:"shortCommitId,omitempty"`
 	/*
 	  Software version.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *BuildReference) MarshalJSON() ([]byte, error) {
@@ -1541,15 +1488,12 @@ func NewBuildReference() *BuildReference {
 Hypervisor bundle information.
 */
 type BundleInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the hypervisor bundle.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *BundleInfo) MarshalJSON() ([]byte, error) {
@@ -1636,17 +1580,14 @@ func NewBundleInfo() *BundleInfo {
 ISO attributes to validate compatibility.
 */
 type BundleParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	BundleInfo *BundleInfo `json:"bundleInfo"`
 	/*
-	  List of node attributes for validating bundle compatibility.
-	*/
-	NodeList []NodeInfo `json:"nodeList"`
+	  List of node attributes for validating bundle compatibility. (Required)
+	*/NodeList []NodeInfo `json:"nodeList"`
 }
 
 func (p *BundleParam) MarshalJSON() ([]byte, error) {
@@ -1829,15 +1770,12 @@ func (e CacheDeduplication) Ref() *CacheDeduplication {
 References to category entity required to update categories in association with the entity.
 */
 type CategoryEntityReferences struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of extIds of the categories to be updated for the entity.
-	*/
-	Categories []string `json:"categories"`
+	  List of extIds of the categories to be updated for the entity. (Required)
+	*/Categories []string `json:"categories"`
 }
 
 func (p *CategoryEntityReferences) MarshalJSON() ([]byte, error) {
@@ -1931,59 +1869,44 @@ func NewCategoryEntityReferences() *CategoryEntityReferences {
 Details of the certificate payload.
 */
 type Certificate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Base64 encoded certificate data.
-	*/
-	Certificate *string `json:"certificate,omitempty"`
+	*/Certificate *string `json:"certificate,omitempty"`
 	/*
 	  Base64 encoded certificate bundle data containing the certificate and certificate chain.
-	*/
-	CertificateBundle *string `json:"certificateBundle,omitempty"`
+	*/CertificateBundle *string `json:"certificateBundle,omitempty"`
 	/*
 	  Base64 encoded certificate chain data.
-	*/
-	CertificateChain *string `json:"certificateChain,omitempty"`
-
-	CertificateDetail *CertificateDetail `json:"certificateDetail,omitempty"`
-
+	*/CertificateChain  *string              `json:"certificateChain,omitempty"`
+	CertificateDetail   *CertificateDetail   `json:"certificateDetail,omitempty"`
 	CertificateMetadata *CertificateMetadata `json:"certificateMetadata,omitempty"`
 	/*
 	  External identifier of the Certificate Signing Request (CSR).
-	*/
-	CsrExtId *string `json:"csrExtId,omitempty"`
+	*/CsrExtId *string `json:"csrExtId,omitempty"`
 	/*
 	  Description of the certificate.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Base64 encoded private key data.
-	*/
-	PrivateKey *string `json:"privateKey,omitempty"`
+	*/PrivateKey *string `json:"privateKey,omitempty"`
 	/*
 	  Passphrase for the private key.
-	*/
-	PrivateKeyPassphrase *string `json:"privateKeyPassphrase,omitempty"`
+	*/PrivateKeyPassphrase *string `json:"privateKeyPassphrase,omitempty"`
 	/*
 	  Purpose of the certificate.
-	*/
-	Purpose *string `json:"purpose,omitempty"`
+	*/Purpose *string `json:"purpose,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Certificate) MarshalJSON() ([]byte, error) {
@@ -2118,39 +2041,29 @@ func NewCertificate() *Certificate {
 Details of the certificate authority payload.
 */
 type CertificateAuthority struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Base64 encoded certificate data.
-	*/
-	Certificate *string `json:"certificate"`
-
-	CertificateAuthorityDetails *CertificateInfo `json:"certificateAuthorityDetails,omitempty"`
-
-	CertificateMetadata *CertificateMetadata `json:"certificateMetadata,omitempty"`
+	  Base64 encoded certificate data. (Required)
+	*/Certificate               *string              `json:"certificate"`
+	CertificateAuthorityDetails *CertificateInfo     `json:"certificateAuthorityDetails,omitempty"`
+	CertificateMetadata         *CertificateMetadata `json:"certificateMetadata,omitempty"`
 	/*
 	  Description of the Certificate Authority.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Purpose of the certificate authority.
-	*/
-	Purpose *string `json:"purpose,omitempty"`
+	*/Purpose *string `json:"purpose,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CertificateAuthority) MarshalJSON() ([]byte, error) {
@@ -2269,39 +2182,29 @@ func NewCertificateAuthority() *CertificateAuthority {
 }
 
 type CertificateAuthorityProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Base64 encoded certificate data.
-	*/
-	Certificate *string `json:"certificate"`
-
-	CertificateAuthorityDetails *CertificateInfo `json:"certificateAuthorityDetails,omitempty"`
-
-	CertificateMetadata *CertificateMetadata `json:"certificateMetadata,omitempty"`
+	  Base64 encoded certificate data. (Required)
+	*/Certificate               *string              `json:"certificate"`
+	CertificateAuthorityDetails *CertificateInfo     `json:"certificateAuthorityDetails,omitempty"`
+	CertificateMetadata         *CertificateMetadata `json:"certificateMetadata,omitempty"`
 	/*
 	  Description of the Certificate Authority.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Purpose of the certificate authority.
-	*/
-	Purpose *string `json:"purpose,omitempty"`
+	*/Purpose *string `json:"purpose,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CertificateAuthorityProjection) MarshalJSON() ([]byte, error) {
@@ -2423,57 +2326,43 @@ func NewCertificateAuthorityProjection() *CertificateAuthorityProjection {
 Details of the certificate configuration.
 */
 type CertificateConfigInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  City or Locality (L) for the certificate request.
-	*/
-	City *string `json:"city"`
+	  City or Locality (L) for the certificate request. (Required)
+	*/City *string `json:"city"`
 	/*
-	  Common Name (CN) for the certificate request.
-	*/
-	CommonName *string `json:"commonName"`
+	  Common Name (CN) for the certificate request. (Required)
+	*/CommonName *string `json:"commonName"`
 	/*
-	  Country Code (C) for the certificate request.
-	*/
-	CountryCode *string `json:"countryCode"`
+	  Country Code (C) for the certificate request. (Required)
+	*/CountryCode *string `json:"countryCode"`
 	/*
 	  Details of the extended key usage for the certificate, supported extended key usages are Server Authentication and Client Authentication.
-	*/
-	ExtendedKeyUsages []ExtendedKeyUsage `json:"extendedKeyUsages,omitempty"`
-
-	Fingerprints *Fingerprints `json:"fingerprints,omitempty"`
+	*/ExtendedKeyUsages []ExtendedKeyUsage `json:"extendedKeyUsages,omitempty"`
+	Fingerprints        *Fingerprints      `json:"fingerprints,omitempty"`
 	/*
 	  Key size of the Certificate Authority.
-	*/
-	KeySizeBit *int `json:"keySizeBit,omitempty"`
+	*/KeySizeBit *int `json:"keySizeBit,omitempty"`
 	/*
 	  Details of the key usage for the certificate, supported key usages are Digital Signature and Key Encipherment.
-	*/
-	KeyUsages []KeyUsage `json:"keyUsages,omitempty"`
+	*/KeyUsages []KeyUsage `json:"keyUsages,omitempty"`
 	/*
 	  Organization (O) for the certificate.
-	*/
-	Organization *string `json:"organization,omitempty"`
+	*/Organization *string `json:"organization,omitempty"`
 	/*
 	  Organizational Unit (OU) for the certificate.
-	*/
-	OrganizationalUnit *string `json:"organizationalUnit,omitempty"`
-
-	PrivateKeyAlgorithm *PrivateKeyAlgo `json:"privateKeyAlgorithm"`
-
-	SignatureAlgorithm *SignatureAlgorithm `json:"signatureAlgorithm,omitempty"`
+	*/OrganizationalUnit *string `json:"organizationalUnit,omitempty"`
+	// (Required)
+	PrivateKeyAlgorithm *PrivateKeyAlgo     `json:"privateKeyAlgorithm"`
+	SignatureAlgorithm  *SignatureAlgorithm `json:"signatureAlgorithm,omitempty"`
 	/*
-	  State or Province (ST) for the certificate request.
-	*/
-	State *string `json:"state"`
+	  State or Province (ST) for the certificate request. (Required)
+	*/State *string `json:"state"`
 	/*
 	  Subject Alternative Names (SANs) for the certificate request.
-	*/
-	SubjectAlternativeNames []string `json:"subjectAlternativeNames,omitempty"`
+	*/SubjectAlternativeNames []string `json:"subjectAlternativeNames,omitempty"`
 }
 
 func (p *CertificateConfigInfo) MarshalJSON() ([]byte, error) {
@@ -2623,81 +2512,61 @@ func NewCertificateConfigInfo() *CertificateConfigInfo {
 Details of a certificate managed by the Certificate Manager.
 */
 type CertificateDetail struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  City or Locality (L) for the certificate request.
-	*/
-	City *string `json:"city"`
+	  City or Locality (L) for the certificate request. (Required)
+	*/City *string `json:"city"`
 	/*
-	  Common Name (CN) for the certificate request.
-	*/
-	CommonName *string `json:"commonName"`
+	  Common Name (CN) for the certificate request. (Required)
+	*/CommonName *string `json:"commonName"`
 	/*
-	  Country Code (C) for the certificate request.
-	*/
-	CountryCode *string `json:"countryCode"`
+	  Country Code (C) for the certificate request. (Required)
+	*/CountryCode *string `json:"countryCode"`
 	/*
 	  Details of the extended key usage for the certificate, supported extended key usages are Server Authentication and Client Authentication.
-	*/
-	ExtendedKeyUsages []ExtendedKeyUsage `json:"extendedKeyUsages,omitempty"`
-
-	Fingerprints *Fingerprints `json:"fingerprints,omitempty"`
+	*/ExtendedKeyUsages []ExtendedKeyUsage `json:"extendedKeyUsages,omitempty"`
+	Fingerprints        *Fingerprints      `json:"fingerprints,omitempty"`
 	/*
 	  Indicates whether the certificate has an associated private key.
-	*/
-	HasPrivateKey *bool `json:"hasPrivateKey,omitempty"`
+	*/HasPrivateKey *bool `json:"hasPrivateKey,omitempty"`
 	/*
 	  Indicates whether the private key associated with the certificate is encrypted.
-	*/
-	IsPrivateKeyEncrypted *bool `json:"isPrivateKeyEncrypted,omitempty"`
+	*/IsPrivateKeyEncrypted *bool `json:"isPrivateKeyEncrypted,omitempty"`
 	/*
 	  Issuer of the Certificate Authority.
-	*/
-	Issuer *string `json:"issuer,omitempty"`
+	*/Issuer *string `json:"issuer,omitempty"`
 	/*
 	  Key size of the Certificate Authority.
-	*/
-	KeySizeBit *int `json:"keySizeBit,omitempty"`
+	*/KeySizeBit *int `json:"keySizeBit,omitempty"`
 	/*
 	  Details of the key usage for the certificate, supported key usages are Digital Signature and Key Encipherment.
-	*/
-	KeyUsages []KeyUsage `json:"keyUsages,omitempty"`
+	*/KeyUsages []KeyUsage `json:"keyUsages,omitempty"`
 	/*
 	  Organization (O) for the certificate.
-	*/
-	Organization *string `json:"organization,omitempty"`
+	*/Organization *string `json:"organization,omitempty"`
 	/*
 	  Organizational Unit (OU) for the certificate.
-	*/
-	OrganizationalUnit *string `json:"organizationalUnit,omitempty"`
-
+	*/OrganizationalUnit *string `json:"organizationalUnit,omitempty"`
+	// (Required)
 	PrivateKeyAlgorithm *PrivateKeyAlgo `json:"privateKeyAlgorithm"`
 	/*
 	  Certificate Authority (CA) that issued the certificate.
-	*/
-	RelatedCaExtId *string `json:"relatedCaExtId,omitempty"`
+	*/RelatedCaExtId *string `json:"relatedCaExtId,omitempty"`
 	/*
 	  Serial number of the Certificate Authority.
-	*/
-	SerialNumber *string `json:"serialNumber,omitempty"`
-
+	*/SerialNumber     *string             `json:"serialNumber,omitempty"`
 	SignatureAlgorithm *SignatureAlgorithm `json:"signatureAlgorithm,omitempty"`
 	/*
-	  State or Province (ST) for the certificate request.
-	*/
-	State *string `json:"state"`
+	  State or Province (ST) for the certificate request. (Required)
+	*/State *string `json:"state"`
 	/*
 	  Subject of the Certificate Authority.
-	*/
-	Subject *string `json:"subject,omitempty"`
+	*/Subject *string `json:"subject,omitempty"`
 	/*
 	  Subject Alternative Names (SANs) for the certificate request.
-	*/
-	SubjectAlternativeNames []string `json:"subjectAlternativeNames,omitempty"`
+	*/SubjectAlternativeNames []string `json:"subjectAlternativeNames,omitempty"`
 }
 
 func (p *CertificateDetail) MarshalJSON() ([]byte, error) {
@@ -2856,69 +2725,52 @@ func NewCertificateDetail() *CertificateDetail {
 Details of the certificate information.
 */
 type CertificateInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  City or Locality (L) for the certificate request.
-	*/
-	City *string `json:"city"`
+	  City or Locality (L) for the certificate request. (Required)
+	*/City *string `json:"city"`
 	/*
-	  Common Name (CN) for the certificate request.
-	*/
-	CommonName *string `json:"commonName"`
+	  Common Name (CN) for the certificate request. (Required)
+	*/CommonName *string `json:"commonName"`
 	/*
-	  Country Code (C) for the certificate request.
-	*/
-	CountryCode *string `json:"countryCode"`
+	  Country Code (C) for the certificate request. (Required)
+	*/CountryCode *string `json:"countryCode"`
 	/*
 	  Details of the extended key usage for the certificate, supported extended key usages are Server Authentication and Client Authentication.
-	*/
-	ExtendedKeyUsages []ExtendedKeyUsage `json:"extendedKeyUsages,omitempty"`
-
-	Fingerprints *Fingerprints `json:"fingerprints,omitempty"`
+	*/ExtendedKeyUsages []ExtendedKeyUsage `json:"extendedKeyUsages,omitempty"`
+	Fingerprints        *Fingerprints      `json:"fingerprints,omitempty"`
 	/*
 	  Issuer of the Certificate Authority.
-	*/
-	Issuer *string `json:"issuer,omitempty"`
+	*/Issuer *string `json:"issuer,omitempty"`
 	/*
 	  Key size of the Certificate Authority.
-	*/
-	KeySizeBit *int `json:"keySizeBit,omitempty"`
+	*/KeySizeBit *int `json:"keySizeBit,omitempty"`
 	/*
 	  Details of the key usage for the certificate, supported key usages are Digital Signature and Key Encipherment.
-	*/
-	KeyUsages []KeyUsage `json:"keyUsages,omitempty"`
+	*/KeyUsages []KeyUsage `json:"keyUsages,omitempty"`
 	/*
 	  Organization (O) for the certificate.
-	*/
-	Organization *string `json:"organization,omitempty"`
+	*/Organization *string `json:"organization,omitempty"`
 	/*
 	  Organizational Unit (OU) for the certificate.
-	*/
-	OrganizationalUnit *string `json:"organizationalUnit,omitempty"`
-
+	*/OrganizationalUnit *string `json:"organizationalUnit,omitempty"`
+	// (Required)
 	PrivateKeyAlgorithm *PrivateKeyAlgo `json:"privateKeyAlgorithm"`
 	/*
 	  Serial number of the Certificate Authority.
-	*/
-	SerialNumber *string `json:"serialNumber,omitempty"`
-
+	*/SerialNumber     *string             `json:"serialNumber,omitempty"`
 	SignatureAlgorithm *SignatureAlgorithm `json:"signatureAlgorithm,omitempty"`
 	/*
-	  State or Province (ST) for the certificate request.
-	*/
-	State *string `json:"state"`
+	  State or Province (ST) for the certificate request. (Required)
+	*/State *string `json:"state"`
 	/*
 	  Subject of the Certificate Authority.
-	*/
-	Subject *string `json:"subject,omitempty"`
+	*/Subject *string `json:"subject,omitempty"`
 	/*
 	  Subject Alternative Names (SANs) for the certificate request.
-	*/
-	SubjectAlternativeNames []string `json:"subjectAlternativeNames,omitempty"`
+	*/SubjectAlternativeNames []string `json:"subjectAlternativeNames,omitempty"`
 }
 
 func (p *CertificateInfo) MarshalJSON() ([]byte, error) {
@@ -3080,27 +2932,21 @@ func NewCertificateInfo() *CertificateInfo {
 Metadata associated with the certificate.
 */
 type CertificateMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Creation time of the Certificate Authority.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  Start date and time of the Certificate Authority's validity period.
-	*/
-	ValidFromTime *time.Time `json:"validFromTime,omitempty"`
+	*/ValidFromTime *time.Time `json:"validFromTime,omitempty"`
 	/*
 	  End date and time of the Certificate Authority's validity period.
-	*/
-	ValidToTime *time.Time `json:"validToTime,omitempty"`
+	*/ValidToTime *time.Time `json:"validToTime,omitempty"`
 	/*
 	  Version of the Certificate.
-	*/
-	Version *int `json:"version,omitempty"`
+	*/Version *int `json:"version,omitempty"`
 }
 
 func (p *CertificateMetadata) MarshalJSON() ([]byte, error) {
@@ -3196,59 +3042,44 @@ func NewCertificateMetadata() *CertificateMetadata {
 }
 
 type CertificateProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Base64 encoded certificate data.
-	*/
-	Certificate *string `json:"certificate,omitempty"`
+	*/Certificate *string `json:"certificate,omitempty"`
 	/*
 	  Base64 encoded certificate bundle data containing the certificate and certificate chain.
-	*/
-	CertificateBundle *string `json:"certificateBundle,omitempty"`
+	*/CertificateBundle *string `json:"certificateBundle,omitempty"`
 	/*
 	  Base64 encoded certificate chain data.
-	*/
-	CertificateChain *string `json:"certificateChain,omitempty"`
-
-	CertificateDetail *CertificateDetail `json:"certificateDetail,omitempty"`
-
+	*/CertificateChain  *string              `json:"certificateChain,omitempty"`
+	CertificateDetail   *CertificateDetail   `json:"certificateDetail,omitempty"`
 	CertificateMetadata *CertificateMetadata `json:"certificateMetadata,omitempty"`
 	/*
 	  External identifier of the Certificate Signing Request (CSR).
-	*/
-	CsrExtId *string `json:"csrExtId,omitempty"`
+	*/CsrExtId *string `json:"csrExtId,omitempty"`
 	/*
 	  Description of the certificate.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Base64 encoded private key data.
-	*/
-	PrivateKey *string `json:"privateKey,omitempty"`
+	*/PrivateKey *string `json:"privateKey,omitempty"`
 	/*
 	  Passphrase for the private key.
-	*/
-	PrivateKeyPassphrase *string `json:"privateKeyPassphrase,omitempty"`
+	*/PrivateKeyPassphrase *string `json:"privateKeyPassphrase,omitempty"`
 	/*
 	  Purpose of the certificate.
-	*/
-	Purpose *string `json:"purpose,omitempty"`
+	*/Purpose *string `json:"purpose,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CertificateProjection) MarshalJSON() ([]byte, error) {
@@ -3383,19 +3214,15 @@ func NewCertificateProjection() *CertificateProjection {
 Contains the required specifications for a password update operation.
 */
 type ChangePasswordSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Existing password of a user account.
-	*/
-	CurrentPassword *string `json:"currentPassword,omitempty"`
+	*/CurrentPassword *string `json:"currentPassword,omitempty"`
 	/*
-	  New password for a user account.
-	*/
-	NewPassword *string `json:"newPassword"`
+	  New password for a user account. (Required)
+	*/NewPassword *string `json:"newPassword"`
 }
 
 func (p *ChangePasswordSpec) MarshalJSON() ([]byte, error) {
@@ -3493,19 +3320,14 @@ func NewChangePasswordSpec() *ChangePasswordSpec {
 REST response for all response codes in API path /clustermgmt/v4.4/config/system-user-passwords/{extId}/$actions/change-password Post operation
 */
 type ChangeSystemUserPasswordApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfChangeSystemUserPasswordApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfChangeSystemUserPasswordApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ChangeSystemUserPasswordApiResponse) MarshalJSON() ([]byte, error) {
@@ -3621,19 +3443,14 @@ func (p *ChangeSystemUserPasswordApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/check-hypervisor-requirements Post operation
 */
 type CheckHypervisorRequirementsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCheckHypervisorRequirementsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCheckHypervisorRequirementsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *CheckHypervisorRequirementsApiResponse) MarshalJSON() ([]byte, error) {
@@ -3749,19 +3566,14 @@ func (p *CheckHypervisorRequirementsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId}/$actions/clear-thick-provisioned-space Post operation
 */
 type ClearThickProvisionedSpaceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfClearThickProvisionedSpaceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfClearThickProvisionedSpaceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *ClearThickProvisionedSpaceApiResponse) MarshalJSON() ([]byte, error) {
@@ -3877,59 +3689,43 @@ func (p *ClearThickProvisionedSpaceApiResponse) SetData(v interface{}) error {
 Cluster entity with its attributes.
 */
 type Cluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Score to indicate how much cluster is eligible for storing domain manager backup.
-	*/
-	BackupEligibilityScore *int64 `json:"backupEligibilityScore,omitempty"`
+	*/BackupEligibilityScore *int64 `json:"backupEligibilityScore,omitempty"`
 	/*
 	  List of categories associated to the PE cluster.
-	*/
-	Categories []string `json:"categories,omitempty"`
+	*/Categories []string `json:"categories,omitempty"`
 	/*
 	  UUID of the cluster profile.
-	*/
-	ClusterProfileExtId *string `json:"clusterProfileExtId,omitempty"`
-
-	Config *ClusterConfigReference `json:"config,omitempty"`
+	*/ClusterProfileExtId *string                 `json:"clusterProfileExtId,omitempty"`
+	Config                *ClusterConfigReference `json:"config,omitempty"`
 	/*
 	  The name of the default container created as part of cluster creation. This is part of payload for cluster create operation only.
-	*/
-	ContainerName *string `json:"containerName,omitempty"`
+	*/ContainerName *string `json:"containerName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Number of inefficient VMs.
-	*/
-	InefficientVmCount *int64 `json:"inefficientVmCount,omitempty"`
+	*/InefficientVmCount *int64 `json:"inefficientVmCount,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Cluster name. This is part of payload for both cluster create &amp; update operations.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name  *string                  `json:"name,omitempty"`
 	Network *ClusterNetworkReference `json:"network,omitempty"`
-
-	Nodes *NodeReference `json:"nodes,omitempty"`
+	Nodes   *NodeReference           `json:"nodes,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId    *string        `json:"tenantId,omitempty"`
 	UpgradeStatus *UpgradeStatus `json:"upgradeStatus,omitempty"`
 	/*
 	  Number of VMs.
-	*/
-	VmCount *int64 `json:"vmCount,omitempty"`
+	*/VmCount *int64 `json:"vmCount,omitempty"`
 }
 
 func (p *Cluster) MarshalJSON() ([]byte, error) {
@@ -4065,17 +3861,12 @@ func NewCluster() *Cluster {
 }
 
 type ClusterAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfClusterAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                      `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}       `json:"$unknownFields,omitempty"`
+	Label                    *string                      `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                      `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfClusterAggregateResult `json:"result,omitempty"`
 }
 
 func (p *ClusterAggregate) MarshalJSON() ([]byte, error) {
@@ -4270,17 +4061,13 @@ func (e ClusterArchReference) Ref() *ClusterArchReference {
 Cluster Configuration required for a cluster to function properly.
 */
 type ClusterConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BuildInfo *BuildInfo `json:"buildInfo,omitempty"`
+	BuildInfo      *BuildInfo             `json:"buildInfo,omitempty"`
 	/*
 	  A boolean value indicating whether to enable lockdown mode for a cluster.
-	*/
-	ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
+	*/ShouldEnableLockdownMode *bool `json:"shouldEnableLockdownMode,omitempty"`
 }
 
 func (p *ClusterConfig) MarshalJSON() ([]byte, error) {
@@ -4371,81 +4158,58 @@ func NewClusterConfig() *ClusterConfig {
 Cluster configuration details.
 */
 type ClusterConfigReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Public ssh key details. This is part of payload for cluster update operation only.
-	*/
-	AuthorizedPublicKeyList []PublicKey `json:"authorizedPublicKeyList,omitempty"`
-
-	BuildInfo *BuildReference `json:"buildInfo,omitempty"`
-
-	ClusterArch *ClusterArchReference `json:"clusterArch,omitempty"`
+	*/AuthorizedPublicKeyList []PublicKey           `json:"authorizedPublicKeyList,omitempty"`
+	BuildInfo                 *BuildReference       `json:"buildInfo,omitempty"`
+	ClusterArch               *ClusterArchReference `json:"clusterArch,omitempty"`
 	/*
 	  Cluster function. This is part of payload for cluster create operation only (allowed enum values for creation are AOS, ONE_NODE &amp; TWO_NODE only).
-	*/
-	ClusterFunction []ClusterFunctionRef `json:"clusterFunction,omitempty"`
+	*/ClusterFunction []ClusterFunctionRef `json:"clusterFunction,omitempty"`
 	/*
 	  Cluster software version details.
-	*/
-	ClusterSoftwareMap []SoftwareMapReference `json:"clusterSoftwareMap,omitempty"`
-
-	ClusterType *ClusterType `json:"clusterType,omitempty"`
-
-	EncryptionInTransitStatus *EncryptionStatus `json:"encryptionInTransitStatus,omitempty"`
+	*/ClusterSoftwareMap      []SoftwareMapReference `json:"clusterSoftwareMap,omitempty"`
+	ClusterType               *ClusterType           `json:"clusterType,omitempty"`
+	EncryptionInTransitStatus *EncryptionStatus      `json:"encryptionInTransitStatus,omitempty"`
 	/*
 	  Encryption option.
-	*/
-	EncryptionOption []EncryptionOptionInfo `json:"encryptionOption,omitempty"`
+	*/EncryptionOption []EncryptionOptionInfo `json:"encryptionOption,omitempty"`
 	/*
 	  Encryption scope.
-	*/
-	EncryptionScope []EncryptionScopeInfo `json:"encryptionScope,omitempty"`
-
-	FaultToleranceState *FaultToleranceState `json:"faultToleranceState,omitempty"`
+	*/EncryptionScope   []EncryptionScopeInfo `json:"encryptionScope,omitempty"`
+	FaultToleranceState *FaultToleranceState  `json:"faultToleranceState,omitempty"`
 	/*
 	  Hypervisor type.
-	*/
-	HypervisorTypes []HypervisorType `json:"hypervisorTypes,omitempty"`
+	*/HypervisorTypes []HypervisorType `json:"hypervisorTypes,omitempty"`
 	/*
 	  Cluster incarnation Id. This is part of payload for cluster update operation only.
-	*/
-	IncarnationId *int64 `json:"incarnationId,omitempty"`
+	*/IncarnationId *int64 `json:"incarnationId,omitempty"`
 	/*
 	  Indicates if cluster is available to contact or not.
-	*/
-	IsAvailable *bool `json:"isAvailable,omitempty"`
+	*/IsAvailable *bool `json:"isAvailable,omitempty"`
 	/*
 	  Whether to disable monitoring of degraded nodes on the cluster.
-	*/
-	IsDegradedNodeMonitoringDisabled *bool `json:"isDegradedNodeMonitoringDisabled,omitempty"`
+	*/IsDegradedNodeMonitoringDisabled *bool `json:"isDegradedNodeMonitoringDisabled,omitempty"`
 	/*
 	  Indicates whether the release is categorized as Long-term or not.
-	*/
-	IsLts *bool `json:"isLts,omitempty"`
+	*/IsLts *bool `json:"isLts,omitempty"`
 	/*
 	  Indicates whether the password ssh into the cluster is enabled or not.
-	*/
-	IsPasswordRemoteLoginEnabled *bool `json:"isPasswordRemoteLoginEnabled,omitempty"`
+	*/IsPasswordRemoteLoginEnabled *bool `json:"isPasswordRemoteLoginEnabled,omitempty"`
 	/*
 	  Remote support status.
-	*/
-	IsRemoteSupportEnabled *bool `json:"isRemoteSupportEnabled,omitempty"`
-
-	OperationMode *OperationMode `json:"operationMode,omitempty"`
-
-	PulseStatus *PulseStatus `json:"pulseStatus,omitempty"`
+	*/IsRemoteSupportEnabled *bool          `json:"isRemoteSupportEnabled,omitempty"`
+	OperationMode            *OperationMode `json:"operationMode,omitempty"`
+	PulseStatus              *PulseStatus   `json:"pulseStatus,omitempty"`
 	/*
 	  Redundancy factor of a cluster. This is part of payload for both cluster create &amp; update operations.
-	*/
-	RedundancyFactor *int64 `json:"redundancyFactor,omitempty"`
+	*/RedundancyFactor *int64 `json:"redundancyFactor,omitempty"`
 	/*
 	  Time zone on a cluster.
-	*/
-	Timezone *string `json:"timezone,omitempty"`
+	*/Timezone *string `json:"timezone,omitempty"`
 }
 
 func (p *ClusterConfigReference) MarshalJSON() ([]byte, error) {
@@ -4799,23 +4563,15 @@ func (e ClusterFunctionRef) Ref() *ClusterFunctionRef {
 }
 
 type ClusterGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []ClusterAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfClusterGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfClusterGroupGroup `json:"group,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                      `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}       `json:"$unknownFields,omitempty"`
+	Aggregates              []ClusterAggregate           `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfClusterGroupData       `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                      `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfClusterGroupGroup      `json:"group,omitempty"`
+	Metadata                *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *ClusterGroup) MarshalJSON() ([]byte, error) {
@@ -4943,33 +4699,25 @@ func (p *ClusterGroup) SetData(v interface{}) error {
 Network details of a cluster.
 */
 type ClusterNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ExternalAddress *import4.IPAddress `json:"externalAddress,omitempty"`
+	ObjectType_     *string                `json:"$objectType,omitempty"`
+	Reserved_       map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_  map[string]interface{} `json:"$unknownFields,omitempty"`
+	ExternalAddress *import4.IPAddress     `json:"externalAddress,omitempty"`
 	/*
 	  Cluster fully qualified domain name. This is part of payload for cluster update operation only.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  List of HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	HttpProxyConfig []HttpProxyConfig `json:"httpProxyConfig,omitempty"`
+	*/HttpProxyConfig []HttpProxyConfig `json:"httpProxyConfig,omitempty"`
 	/*
 	  Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
-	*/
-	HttpProxyWhiteListConfig []HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
+	*/HttpProxyWhiteListConfig []HttpProxyWhiteListConfig `json:"httpProxyWhiteListConfig,omitempty"`
 	/*
 	  List of name servers on a cluster. This is a part of payload for both clusters create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NameServers []import4.IPAddressOrFQDN `json:"nameServers,omitempty"`
+	*/NameServers []import4.IPAddressOrFQDN `json:"nameServers,omitempty"`
 	/*
 	  List of NTP servers on a cluster. This is a part of payload for both cluster create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NtpServers []import4.IPAddressOrFQDN `json:"ntpServers,omitempty"`
+	*/NtpServers []import4.IPAddressOrFQDN `json:"ntpServers,omitempty"`
 }
 
 func (p *ClusterNetwork) MarshalJSON() ([]byte, error) {
@@ -5076,65 +4824,46 @@ func NewClusterNetwork() *ClusterNetwork {
 Network details of a cluster.
 */
 type ClusterNetworkReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Backplane *BackplaneNetworkParams `json:"backplane,omitempty"`
-
-	ExternalAddress *import4.IPAddress `json:"externalAddress,omitempty"`
-
-	ExternalDataServiceIp *import4.IPAddress `json:"externalDataServiceIp,omitempty"`
+	ObjectType_           *string                 `json:"$objectType,omitempty"`
+	Reserved_             map[string]interface{}  `json:"$reserved,omitempty"`
+	UnknownFields_        map[string]interface{}  `json:"$unknownFields,omitempty"`
+	Backplane             *BackplaneNetworkParams `json:"backplane,omitempty"`
+	ExternalAddress       *import4.IPAddress      `json:"externalAddress,omitempty"`
+	ExternalDataServiceIp *import4.IPAddress      `json:"externalDataServiceIp,omitempty"`
 	/*
 	  Cluster external subnet address.
-	*/
-	ExternalSubnet *string `json:"externalSubnet,omitempty"`
+	*/ExternalSubnet *string `json:"externalSubnet,omitempty"`
 	/*
 	  Cluster fully qualified domain name. This is part of payload for cluster update operation only.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 	/*
 	  List of HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	HttpProxyList []HttpProxyConfig `json:"httpProxyList,omitempty"`
+	*/HttpProxyList []HttpProxyConfig `json:"httpProxyList,omitempty"`
 	/*
 	  Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
-	*/
-	HttpProxyWhiteList []HttpProxyWhiteListConfig `json:"httpProxyWhiteList,omitempty"`
+	*/HttpProxyWhiteList []HttpProxyWhiteListConfig `json:"httpProxyWhiteList,omitempty"`
 	/*
 	  Cluster internal subnet address.
-	*/
-	InternalSubnet *string `json:"internalSubnet,omitempty"`
-
+	*/InternalSubnet        *string                  `json:"internalSubnet,omitempty"`
 	KeyManagementServerType *KeyManagementServerType `json:"keyManagementServerType,omitempty"`
-
-	ManagementServer *ManagementServerRef `json:"managementServer,omitempty"`
-
-	MasqueradingIp *import4.IPAddress `json:"masqueradingIp,omitempty"`
+	ManagementServer        *ManagementServerRef     `json:"managementServer,omitempty"`
+	MasqueradingIp          *import4.IPAddress       `json:"masqueradingIp,omitempty"`
 	/*
 	  The port to connect to the cluster when using masquerading IP.
-	*/
-	MasqueradingPort *int `json:"masqueradingPort,omitempty"`
+	*/MasqueradingPort *int `json:"masqueradingPort,omitempty"`
 	/*
 	  List of name servers on a cluster. This is a part of payload for both clusters create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NameServerIpList []import4.IPAddressOrFQDN `json:"nameServerIpList,omitempty"`
+	*/NameServerIpList []import4.IPAddressOrFQDN `json:"nameServerIpList,omitempty"`
 	/*
 	  NFS subnet allowlist addresses. This is part of the payload for cluster update operation only.
-	*/
-	NfsSubnetWhitelist []string `json:"nfsSubnetWhitelist,omitempty"`
+	*/NfsSubnetWhitelist []string `json:"nfsSubnetWhitelist,omitempty"`
 	/*
 	  List of NTP server configurations.
-	*/
-	NtpServerConfigList []NtpServerConfig `json:"ntpServerConfigList,omitempty"`
+	*/NtpServerConfigList []NtpServerConfig `json:"ntpServerConfigList,omitempty"`
 	/*
 	  List of NTP servers on a cluster. This is a part of payload for both cluster create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NtpServerIpList []import4.IPAddressOrFQDN `json:"ntpServerIpList,omitempty"`
-
-	SmtpServer *SmtpServerRef `json:"smtpServer,omitempty"`
+	*/NtpServerIpList []import4.IPAddressOrFQDN `json:"ntpServerIpList,omitempty"`
+	SmtpServer        *SmtpServerRef            `json:"smtpServer,omitempty"`
 }
 
 func (p *ClusterNetworkReference) MarshalJSON() ([]byte, error) {
@@ -5282,97 +5011,70 @@ func NewClusterNetworkReference() *ClusterNetworkReference {
 }
 
 type ClusterProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates if a configuration of attached clusters can be skipped from monitoring.
-	*/
-	AllowedOverrides []ConfigType `json:"allowedOverrides,omitempty"`
+	*/AllowedOverrides []ConfigType `json:"allowedOverrides,omitempty"`
 	/*
 	  Count of clusters associated to a cluster profile.
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  Managed cluster information.
-	*/
-	Clusters []ManagedCluster `json:"clusters,omitempty"`
+	*/Clusters []ManagedCluster `json:"clusters,omitempty"`
 	/*
 	  Creation time of a cluster profile.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  Details of the user who created the cluster profile.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Detailed description of a cluster profile.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The count indicates the number of clusters associated with a cluster profile that has experienced drift. Drifted clusters are those in which the configuration differs from the defined profile. For example, the NTP server has different values on a cluster as compared to the profile it is attached.
-	*/
-	DriftedClusterCount *int `json:"driftedClusterCount,omitempty"`
+	*/DriftedClusterCount *int `json:"driftedClusterCount,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId              *string                      `json:"extId,omitempty"`
 	FaultToleranceConfig *FaultToleranceConfiguration `json:"faultToleranceConfig,omitempty"`
-
-	HttpProxyConfig *HttpProxyConfiguration `json:"httpProxyConfig,omitempty"`
+	HttpProxyConfig      *HttpProxyConfiguration      `json:"httpProxyConfig,omitempty"`
 	/*
 	  The last updated time of a cluster profile.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  Details of the user who has recently updated the cluster profile.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the cluster profile.
-	*/
-	Name *string `json:"name"`
+	  Name of the cluster profile. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of name servers on a cluster. This is a part of payload for both clusters create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NameServerIpList []import4.IPAddress `json:"nameServerIpList,omitempty"`
+	*/NameServerIpList []import4.IPAddress `json:"nameServerIpList,omitempty"`
 	/*
 	  NFS subnet allowlist addresses. This is part of the payload for cluster update operation only.
-	*/
-	NfsSubnetWhitelist []string `json:"nfsSubnetWhitelist,omitempty"`
+	*/NfsSubnetWhitelist []string `json:"nfsSubnetWhitelist,omitempty"`
 	/*
 	  List of NTP server configurations.
-	*/
-	NtpServerConfigList []NtpServerConfig `json:"ntpServerConfigList,omitempty"`
+	*/NtpServerConfigList []NtpServerConfig `json:"ntpServerConfigList,omitempty"`
 	/*
 	  List of NTP servers on a cluster. This is a part of payload for both cluster create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NtpServerIpList []import4.IPAddressOrFQDN `json:"ntpServerIpList,omitempty"`
-
-	PulseStatus *PulseStatus `json:"pulseStatus,omitempty"`
-
-	RebuildReservationConfig *RebuildReservationConfig `json:"rebuildReservationConfig,omitempty"`
-
+	*/NtpServerIpList                       []import4.IPAddressOrFQDN                `json:"ntpServerIpList,omitempty"`
+	PulseStatus                             *PulseStatus                             `json:"pulseStatus,omitempty"`
+	RebuildReservationConfig                *RebuildReservationConfig                `json:"rebuildReservationConfig,omitempty"`
 	ResilientCapacityWarningThresholdConfig *ResilientCapacityWarningThresholdConfig `json:"resilientCapacityWarningThresholdConfig,omitempty"`
 	/*
 	  RSYSLOG Server.
-	*/
-	RsyslogServerList []RsyslogServer `json:"rsyslogServerList,omitempty"`
-
-	SmtpServer *SmtpServerRef `json:"smtpServer,omitempty"`
-
-	SnmpConfig *SnmpConfig `json:"snmpConfig,omitempty"`
+	*/RsyslogServerList []RsyslogServer `json:"rsyslogServerList,omitempty"`
+	SmtpServer          *SmtpServerRef  `json:"smtpServer,omitempty"`
+	SnmpConfig          *SnmpConfig     `json:"snmpConfig,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClusterProfile) MarshalJSON() ([]byte, error) {
@@ -5559,97 +5261,70 @@ func NewClusterProfile() *ClusterProfile {
 }
 
 type ClusterProfileProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates if a configuration of attached clusters can be skipped from monitoring.
-	*/
-	AllowedOverrides []ConfigType `json:"allowedOverrides,omitempty"`
+	*/AllowedOverrides []ConfigType `json:"allowedOverrides,omitempty"`
 	/*
 	  Count of clusters associated to a cluster profile.
-	*/
-	ClusterCount *int `json:"clusterCount,omitempty"`
+	*/ClusterCount *int `json:"clusterCount,omitempty"`
 	/*
 	  Managed cluster information.
-	*/
-	Clusters []ManagedCluster `json:"clusters,omitempty"`
+	*/Clusters []ManagedCluster `json:"clusters,omitempty"`
 	/*
 	  Creation time of a cluster profile.
-	*/
-	CreateTime *time.Time `json:"createTime,omitempty"`
+	*/CreateTime *time.Time `json:"createTime,omitempty"`
 	/*
 	  Details of the user who created the cluster profile.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Detailed description of a cluster profile.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The count indicates the number of clusters associated with a cluster profile that has experienced drift. Drifted clusters are those in which the configuration differs from the defined profile. For example, the NTP server has different values on a cluster as compared to the profile it is attached.
-	*/
-	DriftedClusterCount *int `json:"driftedClusterCount,omitempty"`
+	*/DriftedClusterCount *int `json:"driftedClusterCount,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId              *string                      `json:"extId,omitempty"`
 	FaultToleranceConfig *FaultToleranceConfiguration `json:"faultToleranceConfig,omitempty"`
-
-	HttpProxyConfig *HttpProxyConfiguration `json:"httpProxyConfig,omitempty"`
+	HttpProxyConfig      *HttpProxyConfiguration      `json:"httpProxyConfig,omitempty"`
 	/*
 	  The last updated time of a cluster profile.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  Details of the user who has recently updated the cluster profile.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the cluster profile.
-	*/
-	Name *string `json:"name"`
+	  Name of the cluster profile. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of name servers on a cluster. This is a part of payload for both clusters create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NameServerIpList []import4.IPAddress `json:"nameServerIpList,omitempty"`
+	*/NameServerIpList []import4.IPAddress `json:"nameServerIpList,omitempty"`
 	/*
 	  NFS subnet allowlist addresses. This is part of the payload for cluster update operation only.
-	*/
-	NfsSubnetWhitelist []string `json:"nfsSubnetWhitelist,omitempty"`
+	*/NfsSubnetWhitelist []string `json:"nfsSubnetWhitelist,omitempty"`
 	/*
 	  List of NTP server configurations.
-	*/
-	NtpServerConfigList []NtpServerConfig `json:"ntpServerConfigList,omitempty"`
+	*/NtpServerConfigList []NtpServerConfig `json:"ntpServerConfigList,omitempty"`
 	/*
 	  List of NTP servers on a cluster. This is a part of payload for both cluster create and update operations. Currently, only IPv4 address and FQDN (fully qualified domain name) values are supported for the create operation.
-	*/
-	NtpServerIpList []import4.IPAddressOrFQDN `json:"ntpServerIpList,omitempty"`
-
-	PulseStatus *PulseStatus `json:"pulseStatus,omitempty"`
-
-	RebuildReservationConfig *RebuildReservationConfig `json:"rebuildReservationConfig,omitempty"`
-
+	*/NtpServerIpList                       []import4.IPAddressOrFQDN                `json:"ntpServerIpList,omitempty"`
+	PulseStatus                             *PulseStatus                             `json:"pulseStatus,omitempty"`
+	RebuildReservationConfig                *RebuildReservationConfig                `json:"rebuildReservationConfig,omitempty"`
 	ResilientCapacityWarningThresholdConfig *ResilientCapacityWarningThresholdConfig `json:"resilientCapacityWarningThresholdConfig,omitempty"`
 	/*
 	  RSYSLOG Server.
-	*/
-	RsyslogServerList []RsyslogServer `json:"rsyslogServerList,omitempty"`
-
-	SmtpServer *SmtpServerRef `json:"smtpServer,omitempty"`
-
-	SnmpConfig *SnmpConfig `json:"snmpConfig,omitempty"`
+	*/RsyslogServerList []RsyslogServer `json:"rsyslogServerList,omitempty"`
+	SmtpServer          *SmtpServerRef  `json:"smtpServer,omitempty"`
+	SnmpConfig          *SnmpConfig     `json:"snmpConfig,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClusterProfileProjection) MarshalJSON() ([]byte, error) {
@@ -5836,65 +5511,46 @@ func NewClusterProfileProjection() *ClusterProfileProjection {
 }
 
 type ClusterProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Score to indicate how much cluster is eligible for storing domain manager backup.
-	*/
-	BackupEligibilityScore *int64 `json:"backupEligibilityScore,omitempty"`
+	*/BackupEligibilityScore *int64 `json:"backupEligibilityScore,omitempty"`
 	/*
 	  List of categories associated to the PE cluster.
-	*/
-	Categories []string `json:"categories,omitempty"`
+	*/Categories []string `json:"categories,omitempty"`
 	/*
 	  UUID of the cluster profile.
-	*/
-	ClusterProfileExtId *string `json:"clusterProfileExtId,omitempty"`
-
+	*/ClusterProfileExtId    *string                   `json:"clusterProfileExtId,omitempty"`
 	ClusterProfileProjection *ClusterProfileProjection `json:"clusterProfileProjection,omitempty"`
-
-	Config *ClusterConfigReference `json:"config,omitempty"`
+	Config                   *ClusterConfigReference   `json:"config,omitempty"`
 	/*
 	  The name of the default container created as part of cluster creation. This is part of payload for cluster create operation only.
-	*/
-	ContainerName *string `json:"containerName,omitempty"`
+	*/ContainerName *string `json:"containerName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Number of inefficient VMs.
-	*/
-	InefficientVmCount *int64 `json:"inefficientVmCount,omitempty"`
+	*/InefficientVmCount *int64 `json:"inefficientVmCount,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Cluster name. This is part of payload for both cluster create &amp; update operations.
-	*/
-	Name *string `json:"name,omitempty"`
-
-	Network *ClusterNetworkReference `json:"network,omitempty"`
-
-	Nodes *NodeReference `json:"nodes,omitempty"`
-
+	*/Name                   *string                   `json:"name,omitempty"`
+	Network                  *ClusterNetworkReference  `json:"network,omitempty"`
+	Nodes                    *NodeReference            `json:"nodes,omitempty"`
 	StorageConfigsProjection *StorageConfigsProjection `json:"storageConfigsProjection,omitempty"`
-
 	StorageSummaryProjection *StorageSummaryProjection `json:"storageSummaryProjection,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId    *string        `json:"tenantId,omitempty"`
 	UpgradeStatus *UpgradeStatus `json:"upgradeStatus,omitempty"`
 	/*
 	  Number of VMs.
-	*/
-	VmCount *int64 `json:"vmCount,omitempty"`
+	*/VmCount *int64 `json:"vmCount,omitempty"`
 }
 
 func (p *ClusterProjection) MarshalJSON() ([]byte, error) {
@@ -6045,19 +5701,15 @@ func NewClusterProjection() *ClusterProjection {
 Cluster reference for an entity.
 */
 type ClusterReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster name. This is part of payload for both cluster create &amp; update operations.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	Uuid *string `json:"uuid,omitempty"`
+	*/Uuid *string `json:"uuid,omitempty"`
 }
 
 func (p *ClusterReference) MarshalJSON() ([]byte, error) {
@@ -6145,15 +5797,12 @@ func NewClusterReference() *ClusterReference {
 }
 
 type ClusterReferenceListSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Cluster reference for an entity.
-	*/
-	Clusters []ClusterReference `json:"clusters"`
+	  Cluster reference for an entity. (Required)
+	*/Clusters []ClusterReference `json:"clusters"`
 }
 
 func (p *ClusterReferenceListSpec) MarshalJSON() ([]byte, error) {
@@ -6244,15 +5893,11 @@ func NewClusterReferenceListSpec() *ClusterReferenceListSpec {
 }
 
 type ClusterTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *ClusterTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -6422,27 +6067,20 @@ func (e ClusterType) Ref() *ClusterType {
 Fault tolerance information of a component.
 */
 type ComponentFaultTolerance struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DetailMessage *ToleranceMessage `json:"detailMessage,omitempty"`
+	DetailMessage  *ToleranceMessage      `json:"detailMessage,omitempty"`
 	/*
 	  Indicates whether the tolerance computation is in progress or not.
-	*/
-	IsUnderComputation *bool `json:"isUnderComputation,omitempty"`
+	*/IsUnderComputation *bool `json:"isUnderComputation,omitempty"`
 	/*
 	  Time of last update.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  Maximum fault tolerance.
-	*/
-	MaxFaultsTolerated *int `json:"maxFaultsTolerated,omitempty"`
-
-	Type *ComponentType `json:"type,omitempty"`
+	*/MaxFaultsTolerated *int           `json:"maxFaultsTolerated,omitempty"`
+	Type                 *ComponentType `json:"type,omitempty"`
 }
 
 func (p *ComponentFaultTolerance) MarshalJSON() ([]byte, error) {
@@ -6648,39 +6286,29 @@ func (e ComponentType) Ref() *ComponentType {
 Compute node details.
 */
 type ComputeNodeItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rackable unit Id in which node resides.
-	*/
-	BlockId *string `json:"blockId,omitempty"`
+	*/BlockId *string `json:"blockId,omitempty"`
 	/*
 	  List of objects containing digital_certificate_base64 and key_management_server_uuid fields for key management server.
-	*/
-	DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
+	*/DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
 	/*
 	  Name of the host.
-	*/
-	HypervisorHostname *string `json:"hypervisorHostname,omitempty"`
-
-	HypervisorIp *import4.IPAddress `json:"hypervisorIp,omitempty"`
-
-	IpmiIp *import4.IPAddress `json:"ipmiIp,omitempty"`
+	*/HypervisorHostname *string            `json:"hypervisorHostname,omitempty"`
+	HypervisorIp         *import4.IPAddress `json:"hypervisorIp,omitempty"`
+	IpmiIp               *import4.IPAddress `json:"ipmiIp,omitempty"`
 	/*
 	  Rackable unit model type.
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  Position of a node in a rackable unit.
-	*/
-	NodePosition *string `json:"nodePosition,omitempty"`
+	*/NodePosition *string `json:"nodePosition,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 }
 
 func (p *ComputeNodeItem) MarshalJSON() ([]byte, error) {
@@ -6795,19 +6423,14 @@ func NewComputeNodeItem() *ComputeNodeItem {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/compute-non-migratable-vms Post operation
 */
 type ComputeNonMigratableVmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfComputeNonMigratableVmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfComputeNonMigratableVmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ComputeNonMigratableVmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6923,16 +6546,12 @@ func (p *ComputeNonMigratableVmsApiResponse) SetData(v interface{}) error {
 Property of the host used to compute non-migratable VMs.
 */
 type ComputeNonMigratableVmsSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of host UUIDs associated with the cluster.
-	*/
-	Hosts []string `json:"hosts"`
-
+	  List of host UUIDs associated with the cluster. (Required)
+	*/Hosts     []string     `json:"hosts"`
 	VcenterInfo *VcenterInfo `json:"vcenterInfo,omitempty"`
 }
 
@@ -7031,41 +6650,31 @@ func NewComputeNonMigratableVmsSpec() *ComputeNonMigratableVmsSpec {
 Config parameters.
 */
 type ConfigParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Hyperv *HypervCredentials `json:"hyperv,omitempty"`
+	Hyperv         *HypervCredentials     `json:"hyperv,omitempty"`
 	/*
 	  Indicates whether the node is compute only or not.
-	*/
-	IsComputeOnly *bool `json:"isComputeOnly,omitempty"`
+	*/IsComputeOnly *bool `json:"isComputeOnly,omitempty"`
 	/*
 	  Indicates whether the node is marked to be never schedulable or not.
-	*/
-	IsNeverScheduleable *bool `json:"isNeverScheduleable,omitempty"`
+	*/IsNeverScheduleable *bool `json:"isNeverScheduleable,omitempty"`
 	/*
 	  Indicates if node is compatible or not.
-	*/
-	IsNosCompatible *bool `json:"isNosCompatible,omitempty"`
+	*/IsNosCompatible *bool `json:"isNosCompatible,omitempty"`
 	/*
 	  Indicates if node discovery need to be skipped or not.
-	*/
-	ShouldSkipDiscovery *bool `json:"shouldSkipDiscovery,omitempty"`
+	*/ShouldSkipDiscovery *bool `json:"shouldSkipDiscovery,omitempty"`
 	/*
 	  Indicates if node imaging needs to be skipped or not.
-	*/
-	ShouldSkipImaging *bool `json:"shouldSkipImaging,omitempty"`
+	*/ShouldSkipImaging *bool `json:"shouldSkipImaging,omitempty"`
 	/*
 	  Indicates if rack awareness needs to be validated or not.
-	*/
-	ShouldValidateRackAwareness *bool `json:"shouldValidateRackAwareness,omitempty"`
+	*/ShouldValidateRackAwareness *bool `json:"shouldValidateRackAwareness,omitempty"`
 	/*
 	  Target hypervisor.
-	*/
-	TargetHypervisor *string `json:"targetHypervisor,omitempty"`
+	*/TargetHypervisor *string `json:"targetHypervisor,omitempty"`
 }
 
 func (p *ConfigParams) MarshalJSON() ([]byte, error) {
@@ -7292,29 +6901,21 @@ func (e ConfigType) Ref() *ConfigType {
 Host entity with its attributes.
 */
 type ControllerVmReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackplaneAddress *import4.IPAddress `json:"backplaneAddress,omitempty"`
-
-	ExternalAddress *import4.IPAddress `json:"externalAddress,omitempty"`
+	ObjectType_      *string                `json:"$objectType,omitempty"`
+	Reserved_        map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_   map[string]interface{} `json:"$unknownFields,omitempty"`
+	BackplaneAddress *import4.IPAddress     `json:"backplaneAddress,omitempty"`
+	ExternalAddress  *import4.IPAddress     `json:"externalAddress,omitempty"`
 	/*
 	  Maintenance mode status.
-	*/
-	IsInMaintenanceMode *bool `json:"isInMaintenanceMode,omitempty"`
-
-	NatIp *import4.IPAddress `json:"natIp,omitempty"`
+	*/IsInMaintenanceMode *bool              `json:"isInMaintenanceMode,omitempty"`
+	NatIp                 *import4.IPAddress `json:"natIp,omitempty"`
 	/*
 	  NAT port.
-	*/
-	NatPort *int `json:"natPort,omitempty"`
+	*/NatPort *int `json:"natPort,omitempty"`
 	/*
 	  RDMA backplane address.
-	*/
-	RdmaBackplaneAddress []import4.IPAddress `json:"rdmaBackplaneAddress,omitempty"`
+	*/RdmaBackplaneAddress []import4.IPAddress `json:"rdmaBackplaneAddress,omitempty"`
 }
 
 func (p *ControllerVmReference) MarshalJSON() ([]byte, error) {
@@ -7421,19 +7022,14 @@ func NewControllerVmReference() *ControllerVmReference {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates Post operation
 */
 type CreateCertificateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCertificateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCertificateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *CreateCertificateApiResponse) MarshalJSON() ([]byte, error) {
@@ -7549,19 +7145,14 @@ func (p *CreateCertificateApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities Post operation
 */
 type CreateCertificateAuthorityApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCertificateAuthorityApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCertificateAuthorityApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *CreateCertificateAuthorityApiResponse) MarshalJSON() ([]byte, error) {
@@ -7677,19 +7268,14 @@ func (p *CreateCertificateAuthorityApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters Post operation
 */
 type CreateClusterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateClusterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateClusterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *CreateClusterApiResponse) MarshalJSON() ([]byte, error) {
@@ -7805,19 +7391,14 @@ func (p *CreateClusterApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles Post operation
 */
 type CreateClusterProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateClusterProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateClusterProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *CreateClusterProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -7933,19 +7514,14 @@ func (p *CreateClusterProfileApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs Post operation
 */
 type CreateCsrApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCsrApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCsrApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *CreateCsrApiResponse) MarshalJSON() ([]byte, error) {
@@ -8061,19 +7637,14 @@ func (p *CreateCsrApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages Post operation
 */
 type CreateExternalStorageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateExternalStorageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateExternalStorageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *CreateExternalStorageApiResponse) MarshalJSON() ([]byte, error) {
@@ -8189,19 +7760,14 @@ func (p *CreateExternalStorageApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools Post operation
 */
 type CreateIpPoolApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateIpPoolApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateIpPoolApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *CreateIpPoolApiResponse) MarshalJSON() ([]byte, error) {
@@ -8317,19 +7883,14 @@ func (p *CreateIpPoolApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments Post operation
 */
 type CreateNetworkSegmentApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateNetworkSegmentApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateNetworkSegmentApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *CreateNetworkSegmentApiResponse) MarshalJSON() ([]byte, error) {
@@ -8445,19 +8006,14 @@ func (p *CreateNetworkSegmentApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers Post operation
 */
 type CreateRsyslogServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateRsyslogServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateRsyslogServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *CreateRsyslogServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -8573,19 +8129,14 @@ func (p *CreateRsyslogServerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps Post operation
 */
 type CreateSnmpTrapApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateSnmpTrapApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateSnmpTrapApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *CreateSnmpTrapApiResponse) MarshalJSON() ([]byte, error) {
@@ -8701,19 +8252,14 @@ func (p *CreateSnmpTrapApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users Post operation
 */
 type CreateSnmpUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateSnmpUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateSnmpUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *CreateSnmpUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -8829,19 +8375,14 @@ func (p *CreateSnmpUserApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers Post operation
 */
 type CreateStorageContainerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateStorageContainerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateStorageContainerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *CreateStorageContainerApiResponse) MarshalJSON() ([]byte, error) {
@@ -9040,31 +8581,24 @@ func (e CredentialStatus) Ref() *CredentialStatus {
 Details of a Certificate Signing Request (CSR).
 */
 type Csr struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CertificateInfo *CertificateConfigInfo `json:"certificateInfo"`
-
-	CertificateMetadata *CertificateMetadata `json:"certificateMetadata,omitempty"`
+	// (Required)
+	CertificateInfo     *CertificateConfigInfo `json:"certificateInfo"`
+	CertificateMetadata *CertificateMetadata   `json:"certificateMetadata,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Purpose of the certificate signing request.
-	*/
-	Purpose *string `json:"purpose,omitempty"`
+	*/Purpose *string `json:"purpose,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Csr) MarshalJSON() ([]byte, error) {
@@ -9175,31 +8709,24 @@ func NewCsr() *Csr {
 }
 
 type CsrProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CertificateInfo *CertificateConfigInfo `json:"certificateInfo"`
-
-	CertificateMetadata *CertificateMetadata `json:"certificateMetadata,omitempty"`
+	// (Required)
+	CertificateInfo     *CertificateConfigInfo `json:"certificateInfo"`
+	CertificateMetadata *CertificateMetadata   `json:"certificateMetadata,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Purpose of the certificate signing request.
-	*/
-	Purpose *string `json:"purpose,omitempty"`
+	*/Purpose *string `json:"purpose,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CsrProjection) MarshalJSON() ([]byte, error) {
@@ -9313,49 +8840,36 @@ func NewCsrProjection() *CsrProjection {
 Reference to a CVM entity.
 */
 type Cvm struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackplaneIpAddress *import4.IPAddress `json:"backplaneIpAddress,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	BackplaneIpAddress *import4.IPAddress     `json:"backplaneIpAddress,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
-
-	IpAddress *import4.IPAddress `json:"ipAddress,omitempty"`
+	*/ExtId        *string            `json:"extId,omitempty"`
+	HypervisorType *HypervisorType    `json:"hypervisorType,omitempty"`
+	IpAddress      *import4.IPAddress `json:"ipAddress,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Memory for a given CVM in cluster.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  Name of the CVM.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeExtId *string `json:"nodeExtId,omitempty"`
+	*/NodeExtId *string `json:"nodeExtId,omitempty"`
 	/*
 	  Number of vCPUs assigned to the CVM.
-	*/
-	NumVcpus *int64 `json:"numVcpus,omitempty"`
+	*/NumVcpus *int64 `json:"numVcpus,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Cvm) MarshalJSON() ([]byte, error) {
@@ -9479,49 +8993,36 @@ func NewCvm() *Cvm {
 }
 
 type CvmProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BackplaneIpAddress *import4.IPAddress `json:"backplaneIpAddress,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	BackplaneIpAddress *import4.IPAddress     `json:"backplaneIpAddress,omitempty"`
 	/*
 	  UUID of the cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
-	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
-
-	IpAddress *import4.IPAddress `json:"ipAddress,omitempty"`
+	*/ExtId        *string            `json:"extId,omitempty"`
+	HypervisorType *HypervisorType    `json:"hypervisorType,omitempty"`
+	IpAddress      *import4.IPAddress `json:"ipAddress,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Memory for a given CVM in cluster.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  Name of the CVM.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeExtId *string `json:"nodeExtId,omitempty"`
+	*/NodeExtId *string `json:"nodeExtId,omitempty"`
 	/*
 	  Number of vCPUs assigned to the CVM.
-	*/
-	NumVcpus *int64 `json:"numVcpus,omitempty"`
+	*/NumVcpus *int64 `json:"numVcpus,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CvmProjection) MarshalJSON() ([]byte, error) {
@@ -9648,19 +9149,15 @@ func NewCvmProjection() *CvmProjection {
 Details for reconfiguring the CVM.
 */
 type CvmReconfigurationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Memory for a given CVM in cluster.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  Number of vCPUs assigned to the CVM.
-	*/
-	NumVcpus *int64 `json:"numVcpus,omitempty"`
+	*/NumVcpus *int64 `json:"numVcpus,omitempty"`
 }
 
 func (p *CvmReconfigurationSpec) MarshalJSON() ([]byte, error) {
@@ -9748,55 +9245,42 @@ func NewCvmReconfigurationSpec() *CvmReconfigurationSpec {
 }
 
 type DataStore struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Maximum physical capacity of the Storage Container in bytes.
-	*/
-	CapacityBytes *int64 `json:"capacityBytes,omitempty"`
+	*/CapacityBytes *int64 `json:"capacityBytes,omitempty"`
 	/*
 	  The external identifier of the Storage Container.
-	*/
-	ContainerExtId *string `json:"containerExtId,omitempty"`
+	*/ContainerExtId *string `json:"containerExtId,omitempty"`
 	/*
 	  Name of the Storage Container. Note that the name of Storage Container should be unique in every cluster.
-	*/
-	ContainerName *string `json:"containerName,omitempty"`
+	*/ContainerName *string `json:"containerName,omitempty"`
 	/*
 	  Name of the datastore.
-	*/
-	DatastoreName *string `json:"datastoreName,omitempty"`
+	*/DatastoreName *string `json:"datastoreName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The free space in the datastore.
-	*/
-	FreeSpaceBytes *int64 `json:"freeSpaceBytes,omitempty"`
+	*/FreeSpaceBytes *int64 `json:"freeSpaceBytes,omitempty"`
 	/*
 	  The external identifier of the host for the datastore.
-	*/
-	HostExtId *string `json:"hostExtId,omitempty"`
+	*/HostExtId *string `json:"hostExtId,omitempty"`
 	/*
 	  Host IP for datastore.
-	*/
-	HostIpAddress *string `json:"hostIpAddress,omitempty"`
+	*/HostIpAddress *string `json:"hostIpAddress,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  List of VM names in the datastore.
-	*/
-	VmNames []string `json:"vmNames,omitempty"`
+	*/VmNames []string `json:"vmNames,omitempty"`
 }
 
 func (p *DataStore) MarshalJSON() ([]byte, error) {
@@ -9920,43 +9404,33 @@ func NewDataStore() *DataStore {
 }
 
 type DataStoreMount struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the Storage Container. Note that the name of Storage Container should be unique in every cluster.
-	*/
-	ContainerName *string `json:"containerName"`
+	  Name of the Storage Container. Note that the name of Storage Container should be unique in every cluster. (Required)
+	*/ContainerName *string `json:"containerName"`
 	/*
 	  Name of the datastore.
-	*/
-	DatastoreName *string `json:"datastoreName,omitempty"`
+	*/DatastoreName *string `json:"datastoreName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates weather the host system has read-only access to the NFS share.
-	*/
-	IsReadOnly *bool `json:"isReadOnly,omitempty"`
+	*/IsReadOnly *bool `json:"isReadOnly,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  The UUIDs of the nodes where the NFS datastore has to be created.
-	*/
-	NodeExtIds []string `json:"nodeExtIds,omitempty"`
+	*/NodeExtIds []string `json:"nodeExtIds,omitempty"`
 	/*
 	  The target path on which to mount the NFS datastore.
-	*/
-	TargetPath *string `json:"targetPath,omitempty"`
+	*/TargetPath *string `json:"targetPath,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DataStoreMount) MarshalJSON() ([]byte, error) {
@@ -10075,31 +9549,24 @@ func NewDataStoreMount() *DataStoreMount {
 }
 
 type DataStoreUnmount struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the datastore.
-	*/
-	DatastoreName *string `json:"datastoreName"`
+	  Name of the datastore. (Required)
+	*/DatastoreName *string `json:"datastoreName"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  The UUIDs of the nodes where the NFS datastore has to be created.
-	*/
-	NodeExtIds []string `json:"nodeExtIds,omitempty"`
+	*/NodeExtIds []string `json:"nodeExtIds,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DataStoreUnmount) MarshalJSON() ([]byte, error) {
@@ -10209,19 +9676,14 @@ func NewDataStoreUnmount() *DataStoreUnmount {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities/{extId} Delete operation
 */
 type DeleteCertificateAuthorityApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteCertificateAuthorityApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteCertificateAuthorityApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteCertificateAuthorityApiResponse) MarshalJSON() ([]byte, error) {
@@ -10337,19 +9799,14 @@ func (p *DeleteCertificateAuthorityApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId} Delete operation
 */
 type DeleteClusterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteClusterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteClusterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *DeleteClusterApiResponse) MarshalJSON() ([]byte, error) {
@@ -10465,19 +9922,14 @@ func (p *DeleteClusterApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId} Delete operation
 */
 type DeleteClusterProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteClusterProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteClusterProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *DeleteClusterProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -10593,19 +10045,14 @@ func (p *DeleteClusterProfileApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{extId} Delete operation
 */
 type DeleteCsrApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteCsrApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteCsrApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *DeleteCsrApiResponse) MarshalJSON() ([]byte, error) {
@@ -10721,19 +10168,14 @@ func (p *DeleteCsrApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/disks/{extId} Delete operation
 */
 type DeleteDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -10849,19 +10291,14 @@ func (p *DeleteDiskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId} Delete operation
 */
 type DeleteIpPoolApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteIpPoolApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteIpPoolApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *DeleteIpPoolApiResponse) MarshalJSON() ([]byte, error) {
@@ -10977,19 +10414,14 @@ func (p *DeleteIpPoolApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments/{extId} Delete operation
 */
 type DeleteNetworkSegmentApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteNetworkSegmentApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteNetworkSegmentApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *DeleteNetworkSegmentApiResponse) MarshalJSON() ([]byte, error) {
@@ -11105,19 +10537,14 @@ func (p *DeleteNetworkSegmentApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Delete operation
 */
 type DeleteRsyslogServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRsyslogServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRsyslogServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRsyslogServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -11233,19 +10660,14 @@ func (p *DeleteRsyslogServerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId} Delete operation
 */
 type DeleteSnmpTrapApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteSnmpTrapApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteSnmpTrapApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *DeleteSnmpTrapApiResponse) MarshalJSON() ([]byte, error) {
@@ -11361,19 +10783,14 @@ func (p *DeleteSnmpTrapApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId} Delete operation
 */
 type DeleteSnmpUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteSnmpUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteSnmpUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *DeleteSnmpUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -11489,19 +10906,14 @@ func (p *DeleteSnmpUserApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId} Delete operation
 */
 type DeleteStorageContainerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteStorageContainerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteStorageContainerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DeleteStorageContainerApiResponse) MarshalJSON() ([]byte, error) {
@@ -11617,35 +11029,27 @@ func (p *DeleteStorageContainerApiResponse) SetData(v interface{}) error {
 The configuration for connecting to Dell PowerFlex storage.
 */
 type DellPowerFlexConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  The name of the protection domain from which the storage pool is created. This value cannot be modified after creation.
-	*/
-	ProtectionDomainName *string `json:"protectionDomainName,omitempty"`
+	*/ProtectionDomainName *string `json:"protectionDomainName,omitempty"`
 	/*
 	  Unique identifier for the Dell PowerFlex storage pool.
-	*/
-	StoragePoolId *string `json:"storagePoolId,omitempty"`
+	*/StoragePoolId *string `json:"storagePoolId,omitempty"`
 	/*
 	  The storage pool name from Dell PowerFlex Manager. This value cannot be modified after creation.
-	*/
-	StoragePoolName *string `json:"storagePoolName,omitempty"`
+	*/StoragePoolName *string `json:"storagePoolName,omitempty"`
 	/*
 	  The PowerFlex Manager system ID.
-	*/
-	SystemId *string `json:"systemId,omitempty"`
+	*/SystemId *string `json:"systemId,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *DellPowerFlexConfig) MarshalJSON() ([]byte, error) {
@@ -11749,35 +11153,27 @@ func NewDellPowerFlexConfig() *DellPowerFlexConfig {
 }
 
 type DellPowerFlexConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  The name of the protection domain from which the storage pool is created. This value cannot be modified after creation.
-	*/
-	ProtectionDomainName *string `json:"protectionDomainName,omitempty"`
+	*/ProtectionDomainName *string `json:"protectionDomainName,omitempty"`
 	/*
 	  Unique identifier for the Dell PowerFlex storage pool.
-	*/
-	StoragePoolId *string `json:"storagePoolId,omitempty"`
+	*/StoragePoolId *string `json:"storagePoolId,omitempty"`
 	/*
 	  The storage pool name from Dell PowerFlex Manager. This value cannot be modified after creation.
-	*/
-	StoragePoolName *string `json:"storagePoolName,omitempty"`
+	*/StoragePoolName *string `json:"storagePoolName,omitempty"`
 	/*
 	  The PowerFlex Manager system ID.
-	*/
-	SystemId *string `json:"systemId,omitempty"`
+	*/SystemId *string `json:"systemId,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *DellPowerFlexConfigProjection) MarshalJSON() ([]byte, error) {
@@ -11884,19 +11280,15 @@ func NewDellPowerFlexConfigProjection() *DellPowerFlexConfigProjection {
 The configuration for connecting to Dell PowerStore storage.
 */
 type DellPowerStoreConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *DellPowerStoreConfig) MarshalJSON() ([]byte, error) {
@@ -11984,19 +11376,15 @@ func NewDellPowerStoreConfig() *DellPowerStoreConfig {
 }
 
 type DellPowerStoreConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *DellPowerStoreConfigProjection) MarshalJSON() ([]byte, error) {
@@ -12087,19 +11475,15 @@ func NewDellPowerStoreConfigProjection() *DellPowerStoreConfigProjection {
 Object containing digital_certificate_base64 and key_management_server_uuid fields for key management server.
 */
 type DigitalCertificateMapReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Field containing digital_certificate_base64 and key_management_server_uuid for key management server.
-	*/
-	Key *string `json:"key,omitempty"`
+	*/Key *string `json:"key,omitempty"`
 	/*
 	  Value for the fields digital_certificate_base64 and key_management_server_uuid for key management server.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *DigitalCertificateMapReference) MarshalJSON() ([]byte, error) {
@@ -12190,19 +11574,14 @@ func NewDigitalCertificateMapReference() *DigitalCertificateMapReference {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/disassociate-categories Post operation
 */
 type DisassociateCategoriesFromClusterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDisassociateCategoriesFromClusterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDisassociateCategoriesFromClusterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                           `json:"metadata,omitempty"`
 }
 
 func (p *DisassociateCategoriesFromClusterApiResponse) MarshalJSON() ([]byte, error) {
@@ -12318,19 +11697,14 @@ func (p *DisassociateCategoriesFromClusterApiResponse) SetData(v interface{}) er
 REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId}/$actions/disassociate-cluster Post operation
 */
 type DisassociateClusterFromClusterProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDisassociateClusterFromClusterProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDisassociateClusterFromClusterProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                               `json:"metadata,omitempty"`
 }
 
 func (p *DisassociateClusterFromClusterProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -12446,19 +11820,14 @@ func (p *DisassociateClusterFromClusterProfileApiResponse) SetData(v interface{}
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/discover-unconfigured-nodes Post operation
 */
 type DiscoverUnconfiguredNodesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDiscoverUnconfiguredNodesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDiscoverUnconfiguredNodesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *DiscoverUnconfiguredNodesApiResponse) MarshalJSON() ([]byte, error) {
@@ -12574,97 +11943,71 @@ func (p *DiscoverUnconfiguredNodesApiResponse) SetData(v interface{}) error {
 A model that represents the Disk resources.
 */
 type Disk struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The external identifier of the cluster on which Disk will be added.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Cluster name of the Disk it belongs to.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
-
-	CvmIpAddress *import4.IPAddress `json:"cvmIpAddress,omitempty"`
-
+	*/ClusterName     *string            `json:"clusterName,omitempty"`
+	CvmIpAddress      *import4.IPAddress `json:"cvmIpAddress,omitempty"`
 	DiskAdvanceConfig *DiskAdvanceConfig `json:"diskAdvanceConfig,omitempty"`
 	/*
 	  Size of the Disk in bytes.
-	*/
-	DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
+	*/DiskSizeBytes *int64 `json:"diskSizeBytes,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Represents the current firmware version.
-	*/
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
+	*/FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	/*
 	  Host name of the Disk to which it belongs.
-	*/
-	HostName *string `json:"hostName,omitempty"`
+	*/HostName *string `json:"hostName,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Indicates the location of the Disk in a node.
-	*/
-	Location *int64 `json:"location,omitempty"`
+	*/Location *int64 `json:"location,omitempty"`
 	/*
 	  Represents the Disk model.
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  Represents the mount path of the Disk.
-	*/
-	MountPath *string `json:"mountPath,omitempty"`
+	*/MountPath *string `json:"mountPath,omitempty"`
 	/*
 	  The external identifier of the node.
-	*/
-	NodeExtId *string `json:"nodeExtId,omitempty"`
-
+	*/NodeExtId   *string            `json:"nodeExtId,omitempty"`
 	NodeIpAddress *import4.IPAddress `json:"nodeIpAddress,omitempty"`
 	/*
 	  Indicates the PCIe path of NVMe devices.
-	*/
-	NvmePciePath *string `json:"nvmePciePath,omitempty"`
+	*/NvmePciePath *string `json:"nvmePciePath,omitempty"`
 	/*
 	  Physical capacity of the Disk in bytes.
-	*/
-	PhysicalCapacityBytes *int64 `json:"physicalCapacityBytes,omitempty"`
+	*/PhysicalCapacityBytes *int64 `json:"physicalCapacityBytes,omitempty"`
 	/*
 	  Represents the Disk serial number.
-	*/
-	SerialNumber *string `json:"serialNumber,omitempty"`
+	*/SerialNumber *string `json:"serialNumber,omitempty"`
 	/*
 	  The service VM ID of the node.
-	*/
-	ServiceVMId *string `json:"serviceVMId,omitempty"`
-
-	Status *DiskStatus `json:"status,omitempty"`
+	*/ServiceVMId *string     `json:"serviceVMId,omitempty"`
+	Status        *DiskStatus `json:"status,omitempty"`
 	/*
 	  The external identifier of a storage pool.
-	*/
-	StoragePoolExtId *string `json:"storagePoolExtId,omitempty"`
-
-	StorageTier *StorageTier `json:"storageTier,omitempty"`
+	*/StoragePoolExtId *string      `json:"storagePoolExtId,omitempty"`
+	StorageTier        *StorageTier `json:"storageTier,omitempty"`
 	/*
 	  Represents the target firmware version.
-	*/
-	TargetFirmwareVersion *string `json:"targetFirmwareVersion,omitempty"`
+	*/TargetFirmwareVersion *string `json:"targetFirmwareVersion,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Represents the Disk vendor.
-	*/
-	Vendor *string `json:"vendor,omitempty"`
+	*/Vendor *string `json:"vendor,omitempty"`
 }
 
 func (p *Disk) MarshalJSON() ([]byte, error) {
@@ -12843,17 +12186,13 @@ func NewDisk() *Disk {
 Request model to add a disk to a cluster.
 */
 type DiskAdditionSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DiskPartitionInfo *DiskPartitionInfo `json:"diskPartitionInfo,omitempty"`
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	DiskPartitionInfo *DiskPartitionInfo     `json:"diskPartitionInfo,omitempty"`
 	/*
-	  Represents the Disk serial number.
-	*/
-	SerialNumber *string `json:"serialNumber"`
+	  Represents the Disk serial number. (Required)
+	*/SerialNumber *string `json:"serialNumber"`
 }
 
 func (p *DiskAdditionSpec) MarshalJSON() ([]byte, error) {
@@ -12951,75 +12290,57 @@ func NewDiskAdditionSpec() *DiskAdditionSpec {
 A model that represents Disk advance configuration properties.
 */
 type DiskAdvanceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates if the Disk is for boot only and no Disk operations will be performed on it.
-	*/
-	HasBootPartitionsOnly *bool `json:"hasBootPartitionsOnly,omitempty"`
+	*/HasBootPartitionsOnly *bool `json:"hasBootPartitionsOnly,omitempty"`
 	/*
 	  Indicates if the Disk is a boot Disk.
-	*/
-	IsBootDisk *bool `json:"isBootDisk,omitempty"`
+	*/IsBootDisk *bool `json:"isBootDisk,omitempty"`
 	/*
 	  Indicates if data migration is completed for the Disk.
-	*/
-	IsDataMigrated *bool `json:"isDataMigrated,omitempty"`
+	*/IsDataMigrated *bool `json:"isDataMigrated,omitempty"`
 	/*
 	  Indicates the Disk diagnostic information along with the device-related statistics are present.
-	*/
-	IsDiagnosticInfoAvailable *bool `json:"isDiagnosticInfoAvailable,omitempty"`
+	*/IsDiagnosticInfoAvailable *bool `json:"isDiagnosticInfoAvailable,omitempty"`
 	/*
 	  Indicates whether or not the Disk error is seen in the kernel logs.
-	*/
-	IsErrorFoundInLog *bool `json:"isErrorFoundInLog,omitempty"`
+	*/IsErrorFoundInLog *bool `json:"isErrorFoundInLog,omitempty"`
 	/*
 	  Indicates if the Disk is marked for removal.
-	*/
-	IsMarkedForRemoval *bool `json:"isMarkedForRemoval,omitempty"`
+	*/IsMarkedForRemoval *bool `json:"isMarkedForRemoval,omitempty"`
 	/*
 	  Indicates if the Disk is mounted.
-	*/
-	IsMounted *bool `json:"isMounted,omitempty"`
+	*/IsMounted *bool `json:"isMounted,omitempty"`
 	/*
 	  Indicates whether the Disk is online or offline.
-	*/
-	IsOnline *bool `json:"isOnline,omitempty"`
+	*/IsOnline *bool `json:"isOnline,omitempty"`
 	/*
 	  Indicates whether the Disk is password protected.
-	*/
-	IsPasswordProtected *bool `json:"isPasswordProtected,omitempty"`
+	*/IsPasswordProtected *bool `json:"isPasswordProtected,omitempty"`
 	/*
 	  Indicates if diagnostics are running on the Disk.
-	*/
-	IsPlannedOutage *bool `json:"isPlannedOutage,omitempty"`
+	*/IsPlannedOutage *bool `json:"isPlannedOutage,omitempty"`
 	/*
 	  Indicates whether the Disk has self-encryption enabled.
-	*/
-	IsSelfEncryptingDrive *bool `json:"isSelfEncryptingDrive,omitempty"`
+	*/IsSelfEncryptingDrive *bool `json:"isSelfEncryptingDrive,omitempty"`
 	/*
 	  Indicates if the NVMe Disk is self-managed and does not require a host/CVM reboot.
-	*/
-	IsSelfManagedNvme *bool `json:"isSelfManagedNvme,omitempty"`
+	*/IsSelfManagedNvme *bool `json:"isSelfManagedNvme,omitempty"`
 	/*
 	  Indicates if NVMe device is managed by storage performance development kit(SPDK).
-	*/
-	IsSpdkManaged *bool `json:"isSpdkManaged,omitempty"`
+	*/IsSpdkManaged *bool `json:"isSpdkManaged,omitempty"`
 	/*
 	  Indicates if the Disk is suspected to be unhealthy.
-	*/
-	IsSuspectedUnhealthy *bool `json:"isSuspectedUnhealthy,omitempty"`
+	*/IsSuspectedUnhealthy *bool `json:"isSuspectedUnhealthy,omitempty"`
 	/*
 	  Indicates if the Disk is under diagnosis.
-	*/
-	IsUnderDiagnosis *bool `json:"isUnderDiagnosis,omitempty"`
+	*/IsUnderDiagnosis *bool `json:"isUnderDiagnosis,omitempty"`
 	/*
 	  Indicates if the Disk is unhealthy.
-	*/
-	IsUnhealthy *bool `json:"isUnhealthy,omitempty"`
+	*/IsUnhealthy *bool `json:"isUnhealthy,omitempty"`
 }
 
 func (p *DiskAdvanceConfig) MarshalJSON() ([]byte, error) {
@@ -13163,17 +12484,12 @@ func NewDiskAdvanceConfig() *DiskAdvanceConfig {
 }
 
 type DiskAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfDiskAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                   `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}    `json:"$unknownFields,omitempty"`
+	Label                    *string                   `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                   `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfDiskAggregateResult `json:"result,omitempty"`
 }
 
 func (p *DiskAggregate) MarshalJSON() ([]byte, error) {
@@ -13286,23 +12602,15 @@ func (p *DiskAggregate) SetResult(v interface{}) error {
 }
 
 type DiskGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []DiskAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDiskGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfDiskGroupGroup `json:"group,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                      `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}       `json:"$unknownFields,omitempty"`
+	Aggregates              []DiskAggregate              `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfDiskGroupData          `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                      `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfDiskGroupGroup         `json:"group,omitempty"`
+	Metadata                *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *DiskGroup) MarshalJSON() ([]byte, error) {
@@ -13430,15 +12738,11 @@ func (p *DiskGroup) SetData(v interface{}) error {
 Model for Disk partition information.
 */
 type DiskPartitionInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_            *string                 `json:"$objectType,omitempty"`
+	Reserved_              map[string]interface{}  `json:"$reserved,omitempty"`
+	UnknownFields_         map[string]interface{}  `json:"$unknownFields,omitempty"`
 	DriveReplacementOption *DriveReplacementOption `json:"driveReplacementOption,omitempty"`
-
-	PartitionType *PartitionType `json:"partitionType,omitempty"`
+	PartitionType          *PartitionType          `json:"partitionType,omitempty"`
 }
 
 func (p *DiskPartitionInfo) MarshalJSON() ([]byte, error) {
@@ -13529,29 +12833,22 @@ func NewDiskPartitionInfo() *DiskPartitionInfo {
 Disk details attached to a host.
 */
 type DiskReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Disk mount path.
-	*/
-	MountPath *string `json:"mountPath,omitempty"`
+	*/MountPath *string `json:"mountPath,omitempty"`
 	/*
 	  Disk serial Id.
-	*/
-	SerialId *string `json:"serialId,omitempty"`
+	*/SerialId *string `json:"serialId,omitempty"`
 	/*
 	  Disk size.
-	*/
-	SizeInBytes *int64 `json:"sizeInBytes,omitempty"`
-
-	StorageTier *StorageTierReference `json:"storageTier,omitempty"`
+	*/SizeInBytes *int64                `json:"sizeInBytes,omitempty"`
+	StorageTier   *StorageTierReference `json:"storageTier,omitempty"`
 	/*
 	  Disk UUID.
-	*/
-	Uuid *string `json:"uuid,omitempty"`
+	*/Uuid *string `json:"uuid,omitempty"`
 }
 
 func (p *DiskReference) MarshalJSON() ([]byte, error) {
@@ -13738,15 +13035,11 @@ func (e DiskStatus) Ref() *DiskStatus {
 }
 
 type DiskTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *DiskTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -13924,17 +13217,13 @@ func (e DomainAwarenessLevel) Ref() *DomainAwarenessLevel {
 Fetches the domain fault tolerance status of the cluster identified by {extId}.
 */
 type DomainFaultTolerance struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of components in a domain.
-	*/
-	ComponentStatus []ComponentFaultTolerance `json:"componentStatus,omitempty"`
-
-	Type *DomainType `json:"type,omitempty"`
+	*/ComponentStatus []ComponentFaultTolerance `json:"componentStatus,omitempty"`
+	Type              *DomainType               `json:"type,omitempty"`
 }
 
 func (p *DomainFaultTolerance) MarshalJSON() ([]byte, error) {
@@ -14120,19 +13409,14 @@ func (e DomainType) Ref() *DomainType {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{csrExtId}/file Get operation
 */
 type DownloadCsrApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDownloadCsrApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDownloadCsrApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *DownloadCsrApiResponse) MarshalJSON() ([]byte, error) {
@@ -14248,19 +13532,14 @@ func (p *DownloadCsrApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/encryption-keys-backup/{extId} Get operation
 */
 type DownloadEncryptionKeysBackupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDownloadEncryptionKeysBackupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDownloadEncryptionKeysBackupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *DownloadEncryptionKeysBackupApiResponse) MarshalJSON() ([]byte, error) {
@@ -14538,19 +13817,15 @@ func (e EncryptionAlgorithm) Ref() *EncryptionAlgorithm {
 Encryption key backup specifications.
 */
 type EncryptionBackupSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password to encrypt the encryption key backup.
-	*/
-	BackupPassword *string `json:"backupPassword"`
+	  Password to encrypt the encryption key backup. (Required)
+	*/BackupPassword *string `json:"backupPassword"`
 	/*
 	  List of cluster IDs.
-	*/
-	ClusterExtIds []string `json:"clusterExtIds,omitempty"`
+	*/ClusterExtIds []string `json:"clusterExtIds,omitempty"`
 }
 
 func (p *EncryptionBackupSpec) MarshalJSON() ([]byte, error) {
@@ -14648,27 +13923,20 @@ func NewEncryptionBackupSpec() *EncryptionBackupSpec {
 Encryption configuration of a cluster.
 */
 type EncryptionConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	KmsSpec *KmsSpec `json:"kmsSpec,omitempty"`
+	KmsSpec        *KmsSpec               `json:"kmsSpec,omitempty"`
 	/*
 	  Timestamp of the last key backup operation.
-	*/
-	LastKeyBackupTime *time.Time `json:"lastKeyBackupTime,omitempty"`
+	*/LastKeyBackupTime *time.Time `json:"lastKeyBackupTime,omitempty"`
 	/*
 	  Timestamp of the last key generation operation.
-	*/
-	LastKeyGenTime *time.Time `json:"lastKeyGenTime,omitempty"`
-
-	Scope *EncryptionScope `json:"scope,omitempty"`
+	*/LastKeyGenTime *time.Time       `json:"lastKeyGenTime,omitempty"`
+	Scope            *EncryptionScope `json:"scope,omitempty"`
 	/*
 	  List of encryption types.
-	*/
-	Type []EncryptionType `json:"type,omitempty"`
+	*/Type []EncryptionType `json:"type,omitempty"`
 }
 
 func (p *EncryptionConfig) MarshalJSON() ([]byte, error) {
@@ -14771,15 +14039,12 @@ func NewEncryptionConfig() *EncryptionConfig {
 Specification for rotate encryption key operation on a cluster. This can be done for SOFTWARE encryption type.
 */
 type EncryptionKeyRotationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of encryption types.
-	*/
-	EncryptionTypes []EncryptionType `json:"encryptionTypes"`
+	  List of encryption types. (Required)
+	*/EncryptionTypes []EncryptionType `json:"encryptionTypes"`
 }
 
 func (p *EncryptionKeyRotationSpec) MarshalJSON() ([]byte, error) {
@@ -15351,35 +14616,27 @@ func (e ErasureCodeStatus) Ref() *ErasureCodeStatus {
 The configuration for connecting to Everpure FlashArray storage.
 */
 type EverpureFlashArrayConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Unique identifier for the Everpure FlashArray.
-	*/
-	Id *string `json:"id,omitempty"`
+	*/Id *string `json:"id,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Unique identifier for the Everpure FlashArray pod.
-	*/
-	PodId *string `json:"podId,omitempty"`
+	*/PodId *string `json:"podId,omitempty"`
 	/*
 	  Name of the Everpure FlashArray pod. This value cannot be modified after creation.
-	*/
-	PodName *string `json:"podName,omitempty"`
+	*/PodName *string `json:"podName,omitempty"`
 	/*
 	  The name of the realm the Everpure FlashArray pod is associated with. This value cannot be modified after creation.
-	*/
-	RealmName *string `json:"realmName,omitempty"`
+	*/RealmName *string `json:"realmName,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *EverpureFlashArrayConfig) MarshalJSON() ([]byte, error) {
@@ -15483,35 +14740,27 @@ func NewEverpureFlashArrayConfig() *EverpureFlashArrayConfig {
 }
 
 type EverpureFlashArrayConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Unique identifier for the Everpure FlashArray.
-	*/
-	Id *string `json:"id,omitempty"`
+	*/Id *string `json:"id,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Unique identifier for the Everpure FlashArray pod.
-	*/
-	PodId *string `json:"podId,omitempty"`
+	*/PodId *string `json:"podId,omitempty"`
 	/*
 	  Name of the Everpure FlashArray pod. This value cannot be modified after creation.
-	*/
-	PodName *string `json:"podName,omitempty"`
+	*/PodName *string `json:"podName,omitempty"`
 	/*
 	  The name of the realm the Everpure FlashArray pod is associated with. This value cannot be modified after creation.
-	*/
-	RealmName *string `json:"realmName,omitempty"`
+	*/RealmName *string `json:"realmName,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *EverpureFlashArrayConfigProjection) MarshalJSON() ([]byte, error) {
@@ -15618,19 +14867,14 @@ func NewEverpureFlashArrayConfigProjection() *EverpureFlashArrayConfigProjection
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/expand-cluster Post operation
 */
 type ExpandClusterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfExpandClusterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfExpandClusterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *ExpandClusterApiResponse) MarshalJSON() ([]byte, error) {
@@ -15746,23 +14990,18 @@ func (p *ExpandClusterApiResponse) SetData(v interface{}) error {
 Property of the node to be added.
 */
 type ExpandClusterParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ConfigParams *ConfigParams `json:"configParams,omitempty"`
-
+	ConfigParams   *ConfigParams          `json:"configParams,omitempty"`
+	// (Required)
 	NodeParams *NodeParam `json:"nodeParams"`
 	/*
 	  Indicates if node addition can be skipped.
-	*/
-	ShouldSkipAddNode *bool `json:"shouldSkipAddNode,omitempty"`
+	*/ShouldSkipAddNode *bool `json:"shouldSkipAddNode,omitempty"`
 	/*
 	  Indicates if pre-expand checks can be skipped for node addition.
-	*/
-	ShouldSkipPreExpandChecks *bool `json:"shouldSkipPreExpandChecks,omitempty"`
+	*/ShouldSkipPreExpandChecks *bool `json:"shouldSkipPreExpandChecks,omitempty"`
 }
 
 func (p *ExpandClusterParams) MarshalJSON() ([]byte, error) {
@@ -15979,57 +15218,42 @@ func (e ExtendedKeyUsage) Ref() *ExtendedKeyUsage {
 External storage configuration.
 */
 type ExternalStorage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the AOS cluster connected to this external storage. This value cannot be modified after creation.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 
-	 */
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	 */ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
 	/*
 	  Configuration details for the external storage. The configuration type cannot be changed after creation, but certain attributes within may be updated.
-	*/
-	Config *OneOfExternalStorageConfig `json:"config,omitempty"`
-
-	EndPointAddress *import4.IPAddressOrFQDN `json:"endPointAddress,omitempty"`
+	*/Config        *OneOfExternalStorageConfig `json:"config,omitempty"`
+	EndPointAddress *import4.IPAddressOrFQDN    `json:"endPointAddress,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Free capacity of the external storage in bytes.
-	*/
-	FreeCapacityBytes *int64 `json:"freeCapacityBytes,omitempty"`
-
-	Health *ExternalStorageHealth `json:"health,omitempty"`
+	*/FreeCapacityBytes *int64                 `json:"freeCapacityBytes,omitempty"`
+	Health              *ExternalStorageHealth `json:"health,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the external storage.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The UUID of the owner of this external storage.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
-
+	*/OwnerExtId *string                  `json:"ownerExtId,omitempty"`
 	ProviderType *ExternalStorageProvider `json:"providerType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Maximum capacity of the external storage in bytes.
-	*/
-	TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
+	*/TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
 }
 
 func (p *ExternalStorage) MarshalJSON() ([]byte, error) {
@@ -16185,21 +15409,17 @@ func (p *ExternalStorage) SetConfig(v interface{}) error {
 External storage driver installation specification.
 */
 type ExternalStorageDriverSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Object storage key of the driver package. This must be the same key used when uploading the driver package to object storage via S3 upload API.
-	*/
-	Key *string `json:"key"`
-
+	  Object storage key of the driver package. This must be the same key used when uploading the driver package to object storage via S3 upload API. (Required)
+	*/Key *string `json:"key"`
+	// (Required)
 	ProviderType *ExternalStorageProvider `json:"providerType"`
 	/*
-	  Version of the external storage driver. The version information can be obtained from the Nutanix portal.
-	*/
-	Version *string `json:"version"`
+	  Version of the external storage driver. The version information can be obtained from the Nutanix portal. (Required)
+	*/Version *string `json:"version"`
 }
 
 func (p *ExternalStorageDriverSpec) MarshalJSON() ([]byte, error) {
@@ -16381,57 +15601,41 @@ func (e ExternalStorageHealth) Ref() *ExternalStorageHealth {
 }
 
 type ExternalStorageProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The UUID of the AOS cluster connected to this external storage. This value cannot be modified after creation.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
-	ClusterProjection *ClusterProjection `json:"clusterProjection,omitempty"`
-
-	ConfigItemDiscriminator_ *string `json:"$configItemDiscriminator,omitempty"`
+	*/ClusterExtId           *string            `json:"clusterExtId,omitempty"`
+	ClusterProjection        *ClusterProjection `json:"clusterProjection,omitempty"`
+	ConfigItemDiscriminator_ *string            `json:"$configItemDiscriminator,omitempty"`
 	/*
 	  Configuration details for the external storage. The configuration type cannot be changed after creation, but certain attributes within may be updated.
-	*/
-	Config *OneOfExternalStorageProjectionConfig `json:"config,omitempty"`
-
-	EndPointAddress *import4.IPAddressOrFQDN `json:"endPointAddress,omitempty"`
+	*/Config        *OneOfExternalStorageProjectionConfig `json:"config,omitempty"`
+	EndPointAddress *import4.IPAddressOrFQDN              `json:"endPointAddress,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Free capacity of the external storage in bytes.
-	*/
-	FreeCapacityBytes *int64 `json:"freeCapacityBytes,omitempty"`
-
-	Health *ExternalStorageHealth `json:"health,omitempty"`
+	*/FreeCapacityBytes *int64                 `json:"freeCapacityBytes,omitempty"`
+	Health              *ExternalStorageHealth `json:"health,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the external storage.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The UUID of the owner of this external storage.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
-
+	*/OwnerExtId *string                  `json:"ownerExtId,omitempty"`
 	ProviderType *ExternalStorageProvider `json:"providerType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Maximum capacity of the external storage in bytes.
-	*/
-	TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
+	*/TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
 }
 
 func (p *ExternalStorageProjection) MarshalJSON() ([]byte, error) {
@@ -16661,21 +15865,16 @@ func (e ExternalStorageProvider) Ref() *ExternalStorageProvider {
 List of external storage provider including type, installation status, and compatible version.
 */
 type ExternalStorageProviderInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Compatible version of the external storage provider.
-	*/
-	CompatibleVersion *string `json:"compatibleVersion,omitempty"`
+	*/CompatibleVersion *string `json:"compatibleVersion,omitempty"`
 	/*
 	  External storage provider is installed on the cluster or not.
-	*/
-	IsInstalled *bool `json:"isInstalled,omitempty"`
-
-	ProviderType *ExternalStorageProvider `json:"providerType,omitempty"`
+	*/IsInstalled *bool                    `json:"isInstalled,omitempty"`
+	ProviderType  *ExternalStorageProvider `json:"providerType,omitempty"`
 }
 
 func (p *ExternalStorageProviderInfo) MarshalJSON() ([]byte, error) {
@@ -16770,12 +15969,9 @@ func NewExternalStorageProviderInfo() *ExternalStorageProviderInfo {
 Fault tolerant state of cluster.
 */
 type FaultToleranceConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                  *string                   `json:"$objectType,omitempty"`
+	Reserved_                    map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_               map[string]interface{}    `json:"$unknownFields,omitempty"`
 	DesiredClusterFaultTolerance *ClusterFaultToleranceRef `json:"desiredClusterFaultTolerance,omitempty"`
 }
 
@@ -16863,31 +16059,22 @@ func NewFaultToleranceConfiguration() *FaultToleranceConfiguration {
 Fault tolerant state of cluster.
 */
 type FaultToleranceState struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_                  *string                   `json:"$objectType,omitempty"`
+	Reserved_                    map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_               map[string]interface{}    `json:"$unknownFields,omitempty"`
 	CurrentClusterFaultTolerance *ClusterFaultToleranceRef `json:"currentClusterFaultTolerance,omitempty"`
 	/*
 	  Maximum fault tolerance that is supported currently.
-	*/
-	CurrentMaxFaultTolerance *int `json:"currentMaxFaultTolerance,omitempty"`
-
+	*/CurrentMaxFaultTolerance   *int                      `json:"currentMaxFaultTolerance,omitempty"`
 	DesiredClusterFaultTolerance *ClusterFaultToleranceRef `json:"desiredClusterFaultTolerance,omitempty"`
 	/*
 	  Maximum fault tolerance desired.
-	*/
-	DesiredMaxFaultTolerance *int `json:"desiredMaxFaultTolerance,omitempty"`
-
-	DomainAwarenessLevel *DomainAwarenessLevel `json:"domainAwarenessLevel,omitempty"`
+	*/DesiredMaxFaultTolerance *int                  `json:"desiredMaxFaultTolerance,omitempty"`
+	DomainAwarenessLevel       *DomainAwarenessLevel `json:"domainAwarenessLevel,omitempty"`
 	/*
 	  Flag to determine if strict rack awareness is enabled for the cluster.
-	*/
-	IsStrictRackAwarenessEnabled *bool `json:"isStrictRackAwarenessEnabled,omitempty"`
-
-	RedundancyStatus *RedundancyStatusDetails `json:"redundancyStatus,omitempty"`
+	*/IsStrictRackAwarenessEnabled *bool                    `json:"isStrictRackAwarenessEnabled,omitempty"`
+	RedundancyStatus               *RedundancyStatusDetails `json:"redundancyStatus,omitempty"`
 }
 
 func (p *FaultToleranceState) MarshalJSON() ([]byte, error) {
@@ -16998,19 +16185,14 @@ func NewFaultToleranceState() *FaultToleranceState {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/fetch-node-networking-details Post operation
 */
 type FetchNodeNetworkingDetailsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfFetchNodeNetworkingDetailsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfFetchNodeNetworkingDetailsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *FetchNodeNetworkingDetailsApiResponse) MarshalJSON() ([]byte, error) {
@@ -17126,19 +16308,14 @@ func (p *FetchNodeNetworkingDetailsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/task-response/{extId} Get operation
 */
 type FetchTaskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfFetchTaskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfFetchTaskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *FetchTaskApiResponse) MarshalJSON() ([]byte, error) {
@@ -17254,23 +16431,18 @@ func (p *FetchTaskApiResponse) SetData(v interface{}) error {
 Details of certificate fingerprints.
 */
 type Fingerprints struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  MD5 fingerprint of the Certificate.
-	*/
-	Md5 *string `json:"md5,omitempty"`
+	*/Md5 *string `json:"md5,omitempty"`
 	/*
 	  SHA-1 fingerprint of the Certificate.
-	*/
-	Sha1 *string `json:"sha1,omitempty"`
+	*/Sha1 *string `json:"sha1,omitempty"`
 	/*
 	  SHA-256 fingerprint of the Certificate.
-	*/
-	Sha256 *string `json:"sha256,omitempty"`
+	*/Sha256 *string `json:"sha256,omitempty"`
 }
 
 func (p *Fingerprints) MarshalJSON() ([]byte, error) {
@@ -17365,19 +16537,14 @@ func NewFingerprints() *Fingerprints {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info Get operation
 */
 type GetBmcInfoResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetBmcInfoResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetBmcInfoResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetBmcInfoResponse) MarshalJSON() ([]byte, error) {
@@ -17493,19 +16660,14 @@ func (p *GetBmcInfoResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates/{extId} Get operation
 */
 type GetCertificateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCertificateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCertificateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetCertificateApiResponse) MarshalJSON() ([]byte, error) {
@@ -17621,19 +16783,14 @@ func (p *GetCertificateApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities/{extId} Get operation
 */
 type GetCertificateAuthorityApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCertificateAuthorityApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCertificateAuthorityApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *GetCertificateAuthorityApiResponse) MarshalJSON() ([]byte, error) {
@@ -17749,19 +16906,14 @@ func (p *GetCertificateAuthorityApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId} Get operation
 */
 type GetClusterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetClusterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetClusterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetClusterApiResponse) MarshalJSON() ([]byte, error) {
@@ -17877,19 +17029,14 @@ func (p *GetClusterApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId} Get operation
 */
 type GetClusterProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetClusterProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetClusterProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetClusterProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -18005,19 +17152,14 @@ func (p *GetClusterProfileApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs/{extId} Get operation
 */
 type GetCsrApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCsrApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCsrApiResponseData  `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetCsrApiResponse) MarshalJSON() ([]byte, error) {
@@ -18133,19 +17275,14 @@ func (p *GetCsrApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/{extId} Get operation
 */
 type GetCvmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCvmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCvmApiResponseData  `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetCvmApiResponse) MarshalJSON() ([]byte, error) {
@@ -18261,19 +17398,14 @@ func (p *GetCvmApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/disks/{extId} Get operation
 */
 type GetDiskApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDiskApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDiskApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetDiskApiResponse) MarshalJSON() ([]byte, error) {
@@ -18389,19 +17521,14 @@ func (p *GetDiskApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/encryption-config Get operation
 */
 type GetEncryptionConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetEncryptionConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetEncryptionConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetEncryptionConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -18517,19 +17644,14 @@ func (p *GetEncryptionConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages/{extId} Get operation
 */
 type GetExternalStorageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetExternalStorageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetExternalStorageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *GetExternalStorageApiResponse) MarshalJSON() ([]byte, error) {
@@ -18645,19 +17767,14 @@ func (p *GetExternalStorageApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages Get operation
 */
 type GetExternalStorageListApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetExternalStorageListApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetExternalStorageListApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *GetExternalStorageListApiResponse) MarshalJSON() ([]byte, error) {
@@ -18773,19 +17890,14 @@ func (p *GetExternalStorageListApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId} Get operation
 */
 type GetHostApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetHostApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetHostApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetHostApiResponse) MarshalJSON() ([]byte, error) {
@@ -18901,19 +18013,14 @@ func (p *GetHostApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics/{extId} Get operation
 */
 type GetHostNicApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetHostNicApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetHostNicApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetHostNicApiResponse) MarshalJSON() ([]byte, error) {
@@ -19029,19 +18136,14 @@ func (p *GetHostNicApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId} Get operation
 */
 type GetIpPoolApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetIpPoolApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetIpPoolApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetIpPoolApiResponse) MarshalJSON() ([]byte, error) {
@@ -19157,19 +18259,14 @@ func (p *GetIpPoolApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments/{extId} Get operation
 */
 type GetNetworkSegmentApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNetworkSegmentApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNetworkSegmentApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetNetworkSegmentApiResponse) MarshalJSON() ([]byte, error) {
@@ -19285,19 +18382,14 @@ func (p *GetNetworkSegmentApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/non-migratable-vms-result/{extId} Get operation
 */
 type GetNonMigratableVmsResultApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetNonMigratableVmsResultApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetNonMigratableVmsResultApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *GetNonMigratableVmsResultApiResponse) MarshalJSON() ([]byte, error) {
@@ -19413,19 +18505,14 @@ func (p *GetNonMigratableVmsResultApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rackable-units/{extId} Get operation
 */
 type GetRackableUnitApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRackableUnitApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRackableUnitApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *GetRackableUnitApiResponse) MarshalJSON() ([]byte, error) {
@@ -19541,19 +18628,14 @@ func (p *GetRackableUnitApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Get operation
 */
 type GetRsyslogServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRsyslogServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRsyslogServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetRsyslogServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -19669,19 +18751,14 @@ func (p *GetRsyslogServerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ssl-certificate Get operation
 */
 type GetSSLCertificateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSSLCertificateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSSLCertificateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetSSLCertificateApiResponse) MarshalJSON() ([]byte, error) {
@@ -19797,19 +18874,14 @@ func (p *GetSSLCertificateApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp Get operation
 */
 type GetSnmpConfigByClusterIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSnmpConfigByClusterIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSnmpConfigByClusterIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *GetSnmpConfigByClusterIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -19925,19 +18997,14 @@ func (p *GetSnmpConfigByClusterIdApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId} Get operation
 */
 type GetSnmpTrapApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSnmpTrapApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSnmpTrapApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *GetSnmpTrapApiResponse) MarshalJSON() ([]byte, error) {
@@ -20053,19 +19120,14 @@ func (p *GetSnmpTrapApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId} Get operation
 */
 type GetSnmpUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSnmpUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSnmpUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *GetSnmpUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -20181,19 +19243,14 @@ func (p *GetSnmpUserApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-config Get operation
 */
 type GetStorageConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetStorageConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetStorageConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetStorageConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -20309,19 +19366,14 @@ func (p *GetStorageConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId} Get operation
 */
 type GetStorageContainerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetStorageContainerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetStorageContainerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetStorageContainerApiResponse) MarshalJSON() ([]byte, error) {
@@ -20437,19 +19489,14 @@ func (p *GetStorageContainerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions/{extId} Get operation
 */
 type GetVcenterExtensionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVcenterExtensionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVcenterExtensionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetVcenterExtensionApiResponse) MarshalJSON() ([]byte, error) {
@@ -20565,19 +19612,14 @@ func (p *GetVcenterExtensionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics/{extId} Get operation
 */
 type GetVirtualNicApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetVirtualNicApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetVirtualNicApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *GetVirtualNicApiResponse) MarshalJSON() ([]byte, error) {
@@ -20859,151 +19901,111 @@ func (e GpuType) Ref() *GpuType {
 Host entity with its attributes.
 */
 type Host struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rackable unit model name.
-	*/
-	BlockModel *string `json:"blockModel,omitempty"`
+	*/BlockModel *string `json:"blockModel,omitempty"`
 	/*
 	  Rackable unit serial name.
-	*/
-	BlockSerial *string `json:"blockSerial,omitempty"`
+	*/BlockSerial *string `json:"blockSerial,omitempty"`
 	/*
 	  Boot time in secs.
-	*/
-	BootTimeUsecs *int64 `json:"bootTimeUsecs,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
-
-	ControllerVm *ControllerVmReference `json:"controllerVm,omitempty"`
+	*/BootTimeUsecs *int64                 `json:"bootTimeUsecs,omitempty"`
+	Cluster         *ClusterReference      `json:"cluster,omitempty"`
+	ControllerVm    *ControllerVmReference `json:"controllerVm,omitempty"`
 	/*
 	  CPU capacity in Hz.
-	*/
-	CpuCapacityHz *int64 `json:"cpuCapacityHz,omitempty"`
+	*/CpuCapacityHz *int64 `json:"cpuCapacityHz,omitempty"`
 	/*
 	  CPU frequency in Hz.
-	*/
-	CpuFrequencyHz *int64 `json:"cpuFrequencyHz,omitempty"`
+	*/CpuFrequencyHz *int64 `json:"cpuFrequencyHz,omitempty"`
 	/*
 	  CPU model name.
-	*/
-	CpuModel *string `json:"cpuModel,omitempty"`
+	*/CpuModel *string `json:"cpuModel,omitempty"`
 	/*
 	  Default VHD container UUID.
-	*/
-	DefaultVhdContainerUuid *string `json:"defaultVhdContainerUuid,omitempty"`
+	*/DefaultVhdContainerUuid *string `json:"defaultVhdContainerUuid,omitempty"`
 	/*
 	  Default VHD location.
-	*/
-	DefaultVhdLocation *string `json:"defaultVhdLocation,omitempty"`
+	*/DefaultVhdLocation *string `json:"defaultVhdLocation,omitempty"`
 	/*
 	  Default VM container UUID.
-	*/
-	DefaultVmContainerUuid *string `json:"defaultVmContainerUuid,omitempty"`
+	*/DefaultVmContainerUuid *string `json:"defaultVmContainerUuid,omitempty"`
 	/*
 	  Default VM location.
-	*/
-	DefaultVmLocation *string `json:"defaultVmLocation,omitempty"`
+	*/DefaultVmLocation *string `json:"defaultVmLocation,omitempty"`
 	/*
 	  Disks attached to host.
-	*/
-	Disk []DiskReference `json:"disk,omitempty"`
+	*/Disk []DiskReference `json:"disk,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Failover cluster FQDN.
-	*/
-	FailoverClusterFqdn *string `json:"failoverClusterFqdn,omitempty"`
+	*/FailoverClusterFqdn *string `json:"failoverClusterFqdn,omitempty"`
 	/*
 	  Failover cluster node status.
-	*/
-	FailoverClusterNodeStatus *string `json:"failoverClusterNodeStatus,omitempty"`
+	*/FailoverClusterNodeStatus *string `json:"failoverClusterNodeStatus,omitempty"`
 	/*
 	  GPU driver version.
-	*/
-	GpuDriverVersion *string `json:"gpuDriverVersion,omitempty"`
+	*/GpuDriverVersion *string `json:"gpuDriverVersion,omitempty"`
 	/*
 	  GPU attached list.
-	*/
-	GpuList []string `json:"gpuList,omitempty"`
+	*/GpuList []string `json:"gpuList,omitempty"`
 	/*
 	  Certificate signing request status.
-	*/
-	HasCsr *bool `json:"hasCsr,omitempty"`
+	*/HasCsr *bool `json:"hasCsr,omitempty"`
 	/*
 	  Name of the host.
-	*/
-	HostName *string `json:"hostName,omitempty"`
-
-	HostType *HostTypeEnum `json:"hostType,omitempty"`
-
+	*/HostName *string              `json:"hostName,omitempty"`
+	HostType   *HostTypeEnum        `json:"hostType,omitempty"`
 	Hypervisor *HypervisorReference `json:"hypervisor,omitempty"`
-
-	Ipmi *IpmiReference `json:"ipmi,omitempty"`
+	Ipmi       *IpmiReference       `json:"ipmi,omitempty"`
 	/*
 	  Node degraded status.
-	*/
-	IsDegraded *bool `json:"isDegraded,omitempty"`
+	*/IsDegraded *bool `json:"isDegraded,omitempty"`
 	/*
 	  Indicates whether the hardware is virtualized or not.
-	*/
-	IsHardwareVirtualized *bool `json:"isHardwareVirtualized,omitempty"`
+	*/IsHardwareVirtualized *bool `json:"isHardwareVirtualized,omitempty"`
 	/*
 	  Reboot pending status.
-	*/
-	IsRebootPending *bool `json:"isRebootPending,omitempty"`
+	*/IsRebootPending *bool `json:"isRebootPending,omitempty"`
 	/*
 	  Secure boot status.
-	*/
-	IsSecureBooted *bool `json:"isSecureBooted,omitempty"`
+	*/IsSecureBooted *bool `json:"isSecureBooted,omitempty"`
 	/*
 	  Mapping of key management device to certificate status list.
-	*/
-	KeyManagementDeviceToCertStatus []KeyManagementDeviceToCertStatusInfo `json:"keyManagementDeviceToCertStatus,omitempty"`
+	*/KeyManagementDeviceToCertStatus []KeyManagementDeviceToCertStatusInfo `json:"keyManagementDeviceToCertStatus,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Host Maintenance State.
-	*/
-	MaintenanceState *string `json:"maintenanceState,omitempty"`
+	*/MaintenanceState *string `json:"maintenanceState,omitempty"`
 	/*
 	  Memory size in bytes.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  Node Serial Number Description
-	*/
-	NodeSerial *string `json:"nodeSerial,omitempty"`
-
-	NodeStatus *NodeStatus `json:"nodeStatus,omitempty"`
+	*/NodeSerial *string     `json:"nodeSerial,omitempty"`
+	NodeStatus   *NodeStatus `json:"nodeStatus,omitempty"`
 	/*
 	  Number of CPU cores.
-	*/
-	NumberOfCpuCores *int64 `json:"numberOfCpuCores,omitempty"`
+	*/NumberOfCpuCores *int64 `json:"numberOfCpuCores,omitempty"`
 	/*
 	  Number of CPU sockets.
-	*/
-	NumberOfCpuSockets *int64 `json:"numberOfCpuSockets,omitempty"`
+	*/NumberOfCpuSockets *int64 `json:"numberOfCpuSockets,omitempty"`
 	/*
 	  Number of CPU threads.
-	*/
-	NumberOfCpuThreads *int64 `json:"numberOfCpuThreads,omitempty"`
+	*/NumberOfCpuThreads *int64 `json:"numberOfCpuThreads,omitempty"`
 	/*
 	  Rackable unit UUID.
-	*/
-	RackableUnitUuid *string `json:"rackableUnitUuid,omitempty"`
+	*/RackableUnitUuid *string `json:"rackableUnitUuid,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Host) MarshalJSON() ([]byte, error) {
@@ -21235,17 +20237,12 @@ func NewHost() *Host {
 }
 
 type HostAggregate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Label *string `json:"label,omitempty"`
-
-	ResultItemDiscriminator_ *string `json:"$resultItemDiscriminator,omitempty"`
-
-	Result *OneOfHostAggregateResult `json:"result,omitempty"`
+	ObjectType_              *string                   `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}    `json:"$unknownFields,omitempty"`
+	Label                    *string                   `json:"label,omitempty"`
+	ResultItemDiscriminator_ *string                   `json:"$resultItemDiscriminator,omitempty"`
+	Result                   *OneOfHostAggregateResult `json:"result,omitempty"`
 }
 
 func (p *HostAggregate) MarshalJSON() ([]byte, error) {
@@ -21361,39 +20358,29 @@ func (p *HostAggregate) SetResult(v interface{}) error {
 Host GPU details.
 */
 type HostGpu struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Cluster *ClusterReference `json:"cluster,omitempty"`
-
-	Config *VirtualGpuConfig `json:"config,omitempty"`
+	Cluster        *ClusterReference      `json:"cluster,omitempty"`
+	Config         *VirtualGpuConfig      `json:"config,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Controller VM Id.
-	*/
-	NodeId *string `json:"nodeId,omitempty"`
+	*/NodeId *string `json:"nodeId,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  Number of vGPUs allocated.
-	*/
-	NumberOfVgpusAllocated *int64 `json:"numberOfVgpusAllocated,omitempty"`
+	*/NumberOfVgpusAllocated *int64 `json:"numberOfVgpusAllocated,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *HostGpu) MarshalJSON() ([]byte, error) {
@@ -21505,23 +20492,15 @@ func NewHostGpu() *HostGpu {
 }
 
 type HostGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Aggregates []HostAggregate `json:"aggregates,omitempty"`
-
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfHostGroupData `json:"data,omitempty"`
-
-	GroupItemDiscriminator_ *string `json:"$groupItemDiscriminator,omitempty"`
-
-	Group *OneOfHostGroupGroup `json:"group,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	ObjectType_             *string                      `json:"$objectType,omitempty"`
+	Reserved_               map[string]interface{}       `json:"$reserved,omitempty"`
+	UnknownFields_          map[string]interface{}       `json:"$unknownFields,omitempty"`
+	Aggregates              []HostAggregate              `json:"aggregates,omitempty"`
+	DataItemDiscriminator_  *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                    *OneOfHostGroupData          `json:"data,omitempty"`
+	GroupItemDiscriminator_ *string                      `json:"$groupItemDiscriminator,omitempty"`
+	Group                   *OneOfHostGroupGroup         `json:"group,omitempty"`
+	Metadata                *import3.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *HostGroup) MarshalJSON() ([]byte, error) {
@@ -21649,15 +20628,12 @@ func (p *HostGroup) SetData(v interface{}) error {
 Host rename parameters.
 */
 type HostNameParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Name of the host.
-	*/
-	Name *string `json:"name"`
+	  Name of the host. (Required)
+	*/Name *string `json:"name"`
 }
 
 func (p *HostNameParam) MarshalJSON() ([]byte, error) {
@@ -21751,147 +20727,110 @@ func NewHostNameParam() *HostNameParam {
 Host NIC details.
 */
 type HostNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of network switch interfaces attached to the host NIC.
-	*/
-	AttachedSwitchInterfaceList []NetworkSwitchInterface `json:"attachedSwitchInterfaceList,omitempty"`
+	*/AttachedSwitchInterfaceList []NetworkSwitchInterface `json:"attachedSwitchInterfaceList,omitempty"`
 	/*
 	  UUID of the cluster to which the host NIC belongs.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Network discovery protocol (either LLDP or None).
-	*/
-	DiscoveryProtocol *string `json:"discoveryProtocol,omitempty"`
+	*/DiscoveryProtocol *string `json:"discoveryProtocol,omitempty"`
 	/*
 	  Driver version of the host NIC.
-	*/
-	DriverVersion *string `json:"driverVersion,omitempty"`
+	*/DriverVersion *string `json:"driverVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Firmware version of the host NIC.
-	*/
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
+	*/FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	/*
 	  Host description.
-	*/
-	HostDescription *string `json:"hostDescription,omitempty"`
+	*/HostDescription *string `json:"hostDescription,omitempty"`
 	/*
 	  Host NIC label.
-	*/
-	HostNicLabel *string `json:"hostNicLabel,omitempty"`
+	*/HostNicLabel *string `json:"hostNicLabel,omitempty"`
 	/*
 	  Operational status of the interface to the port associated with the NIC entity.
-	*/
-	InterfaceStatus *string `json:"interfaceStatus,omitempty"`
+	*/InterfaceStatus *string `json:"interfaceStatus,omitempty"`
 	/*
 	  List of IPv4 addresses associated with the NIC entity for the network connection.
-	*/
-	Ipv4Addresses []import4.IPAddress `json:"ipv4Addresses,omitempty"`
+	*/Ipv4Addresses []import4.IPAddress `json:"ipv4Addresses,omitempty"`
 	/*
 	  List of IPv6 addresses associated with the NIC entity for the network connection.
-	*/
-	Ipv6Addresses []import4.IPAddress `json:"ipv6Addresses,omitempty"`
+	*/Ipv6Addresses []import4.IPAddress `json:"ipv6Addresses,omitempty"`
 	/*
 	  Status of DHCP protocol.
-	*/
-	IsDhcpEnabled *bool `json:"isDhcpEnabled,omitempty"`
+	*/IsDhcpEnabled *bool `json:"isDhcpEnabled,omitempty"`
 	/*
 	  Link max speed that can be configured in Mbps.
-	*/
-	LinkCapacityInMbps *int64 `json:"linkCapacityInMbps,omitempty"`
+	*/LinkCapacityInMbps *int64 `json:"linkCapacityInMbps,omitempty"`
 	/*
 	  Link current speed in Kbps.
-	*/
-	LinkSpeedInKbps *int64 `json:"linkSpeedInKbps,omitempty"`
+	*/LinkSpeedInKbps *int64 `json:"linkSpeedInKbps,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Host Mac address.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 	/*
 	  Maximum transmission unit in bytes.
-	*/
-	MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
+	*/MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
 	/*
 	  Name of the host NIC.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  NIC profile ID to which the host NIC is attached.
-	*/
-	NicProfileExtId *string `json:"nicProfileExtId,omitempty"`
+	*/NicProfileExtId *string `json:"nicProfileExtId,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  Numa ID on the node, where Host NIC is placed.
-	*/
-	NumaId *int64 `json:"numaId,omitempty"`
-
+	*/NumaId      *int64                 `json:"numaId,omitempty"`
 	OperatingMode *import5.OperatingMode `json:"operatingMode,omitempty"`
 	/*
 	  PCI model ID of the host NIC.
-	*/
-	PciModelId *string `json:"pciModelId,omitempty"`
+	*/PciModelId *string `json:"pciModelId,omitempty"`
 	/*
 	  Size of configured buffer (in bytes) to the port associated with NIC, storing the network packets received through the port.
-	*/
-	RxRingSizeInBytes *int64 `json:"rxRingSizeInBytes,omitempty"`
+	*/RxRingSizeInBytes *int64 `json:"rxRingSizeInBytes,omitempty"`
 	/*
 	  List of supported capabilities of the host NIC.
-	*/
-	SupportedCapabilities []string `json:"supportedCapabilities,omitempty"`
+	*/SupportedCapabilities []string `json:"supportedCapabilities,omitempty"`
 	/*
 	  Switch device Id learned through the discovery protocol.
-	*/
-	SwitchDeviceId *string `json:"switchDeviceId,omitempty"`
+	*/SwitchDeviceId *string `json:"switchDeviceId,omitempty"`
 	/*
 	  Switch Mac address
-	*/
-	SwitchMacAddress *string `json:"switchMacAddress,omitempty"`
-
+	*/SwitchMacAddress *string            `json:"switchMacAddress,omitempty"`
 	SwitchManagementIp *import4.IPAddress `json:"switchManagementIp,omitempty"`
 	/*
 	  Switch port Id learned through the discovery protocol.
-	*/
-	SwitchPortId *string `json:"switchPortId,omitempty"`
+	*/SwitchPortId *string `json:"switchPortId,omitempty"`
 	/*
 	  Switch vendor information learned through the discovery protocol.
-	*/
-	SwitchVendorInfo *string `json:"switchVendorInfo,omitempty"`
+	*/SwitchVendorInfo *string `json:"switchVendorInfo,omitempty"`
 	/*
 	  Switch VLAN Id learned through the discovery protocol.
-	*/
-	SwitchVlanId *int64 `json:"switchVlanId,omitempty"`
+	*/SwitchVlanId *int64 `json:"switchVlanId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Size of configured buffer (in bytes) to the port associated with NIC, storing the network packets that would be transmitted through the port.
-	*/
-	TxRingSizeInBytes *int64 `json:"txRingSizeInBytes,omitempty"`
+	*/TxRingSizeInBytes *int64 `json:"txRingSizeInBytes,omitempty"`
 	/*
 	  List of virtual NICs UUIDs associated with the host NIC.
-	*/
-	VirtualNicExtIds []string `json:"virtualNicExtIds,omitempty"`
+	*/VirtualNicExtIds []string `json:"virtualNicExtIds,omitempty"`
 	/*
 	  UUID of Virtual Switch to which host NIC is attached.
-	*/
-	VirtualSwitchExtId *string `json:"virtualSwitchExtId,omitempty"`
+	*/VirtualSwitchExtId *string `json:"virtualSwitchExtId,omitempty"`
 }
 
 func (p *HostNic) MarshalJSON() ([]byte, error) {
@@ -22115,147 +21054,110 @@ func NewHostNic() *HostNic {
 }
 
 type HostNicProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of network switch interfaces attached to the host NIC.
-	*/
-	AttachedSwitchInterfaceList []NetworkSwitchInterface `json:"attachedSwitchInterfaceList,omitempty"`
+	*/AttachedSwitchInterfaceList []NetworkSwitchInterface `json:"attachedSwitchInterfaceList,omitempty"`
 	/*
 	  UUID of the cluster to which the host NIC belongs.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Network discovery protocol (either LLDP or None).
-	*/
-	DiscoveryProtocol *string `json:"discoveryProtocol,omitempty"`
+	*/DiscoveryProtocol *string `json:"discoveryProtocol,omitempty"`
 	/*
 	  Driver version of the host NIC.
-	*/
-	DriverVersion *string `json:"driverVersion,omitempty"`
+	*/DriverVersion *string `json:"driverVersion,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Firmware version of the host NIC.
-	*/
-	FirmwareVersion *string `json:"firmwareVersion,omitempty"`
+	*/FirmwareVersion *string `json:"firmwareVersion,omitempty"`
 	/*
 	  Host description.
-	*/
-	HostDescription *string `json:"hostDescription,omitempty"`
+	*/HostDescription *string `json:"hostDescription,omitempty"`
 	/*
 	  Host NIC label.
-	*/
-	HostNicLabel *string `json:"hostNicLabel,omitempty"`
+	*/HostNicLabel *string `json:"hostNicLabel,omitempty"`
 	/*
 	  Operational status of the interface to the port associated with the NIC entity.
-	*/
-	InterfaceStatus *string `json:"interfaceStatus,omitempty"`
+	*/InterfaceStatus *string `json:"interfaceStatus,omitempty"`
 	/*
 	  List of IPv4 addresses associated with the NIC entity for the network connection.
-	*/
-	Ipv4Addresses []import4.IPAddress `json:"ipv4Addresses,omitempty"`
+	*/Ipv4Addresses []import4.IPAddress `json:"ipv4Addresses,omitempty"`
 	/*
 	  List of IPv6 addresses associated with the NIC entity for the network connection.
-	*/
-	Ipv6Addresses []import4.IPAddress `json:"ipv6Addresses,omitempty"`
+	*/Ipv6Addresses []import4.IPAddress `json:"ipv6Addresses,omitempty"`
 	/*
 	  Status of DHCP protocol.
-	*/
-	IsDhcpEnabled *bool `json:"isDhcpEnabled,omitempty"`
+	*/IsDhcpEnabled *bool `json:"isDhcpEnabled,omitempty"`
 	/*
 	  Link max speed that can be configured in Mbps.
-	*/
-	LinkCapacityInMbps *int64 `json:"linkCapacityInMbps,omitempty"`
+	*/LinkCapacityInMbps *int64 `json:"linkCapacityInMbps,omitempty"`
 	/*
 	  Link current speed in Kbps.
-	*/
-	LinkSpeedInKbps *int64 `json:"linkSpeedInKbps,omitempty"`
+	*/LinkSpeedInKbps *int64 `json:"linkSpeedInKbps,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Host Mac address.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 	/*
 	  Maximum transmission unit in bytes.
-	*/
-	MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
+	*/MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
 	/*
 	  Name of the host NIC.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  NIC profile ID to which the host NIC is attached.
-	*/
-	NicProfileExtId *string `json:"nicProfileExtId,omitempty"`
+	*/NicProfileExtId *string `json:"nicProfileExtId,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  Numa ID on the node, where Host NIC is placed.
-	*/
-	NumaId *int64 `json:"numaId,omitempty"`
-
+	*/NumaId      *int64                 `json:"numaId,omitempty"`
 	OperatingMode *import5.OperatingMode `json:"operatingMode,omitempty"`
 	/*
 	  PCI model ID of the host NIC.
-	*/
-	PciModelId *string `json:"pciModelId,omitempty"`
+	*/PciModelId *string `json:"pciModelId,omitempty"`
 	/*
 	  Size of configured buffer (in bytes) to the port associated with NIC, storing the network packets received through the port.
-	*/
-	RxRingSizeInBytes *int64 `json:"rxRingSizeInBytes,omitempty"`
+	*/RxRingSizeInBytes *int64 `json:"rxRingSizeInBytes,omitempty"`
 	/*
 	  List of supported capabilities of the host NIC.
-	*/
-	SupportedCapabilities []string `json:"supportedCapabilities,omitempty"`
+	*/SupportedCapabilities []string `json:"supportedCapabilities,omitempty"`
 	/*
 	  Switch device Id learned through the discovery protocol.
-	*/
-	SwitchDeviceId *string `json:"switchDeviceId,omitempty"`
+	*/SwitchDeviceId *string `json:"switchDeviceId,omitempty"`
 	/*
 	  Switch Mac address
-	*/
-	SwitchMacAddress *string `json:"switchMacAddress,omitempty"`
-
+	*/SwitchMacAddress *string            `json:"switchMacAddress,omitempty"`
 	SwitchManagementIp *import4.IPAddress `json:"switchManagementIp,omitempty"`
 	/*
 	  Switch port Id learned through the discovery protocol.
-	*/
-	SwitchPortId *string `json:"switchPortId,omitempty"`
+	*/SwitchPortId *string `json:"switchPortId,omitempty"`
 	/*
 	  Switch vendor information learned through the discovery protocol.
-	*/
-	SwitchVendorInfo *string `json:"switchVendorInfo,omitempty"`
+	*/SwitchVendorInfo *string `json:"switchVendorInfo,omitempty"`
 	/*
 	  Switch VLAN Id learned through the discovery protocol.
-	*/
-	SwitchVlanId *int64 `json:"switchVlanId,omitempty"`
+	*/SwitchVlanId *int64 `json:"switchVlanId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Size of configured buffer (in bytes) to the port associated with NIC, storing the network packets that would be transmitted through the port.
-	*/
-	TxRingSizeInBytes *int64 `json:"txRingSizeInBytes,omitempty"`
+	*/TxRingSizeInBytes *int64 `json:"txRingSizeInBytes,omitempty"`
 	/*
 	  List of virtual NICs UUIDs associated with the host NIC.
-	*/
-	VirtualNicExtIds []string `json:"virtualNicExtIds,omitempty"`
+	*/VirtualNicExtIds []string `json:"virtualNicExtIds,omitempty"`
 	/*
 	  UUID of Virtual Switch to which host NIC is attached.
-	*/
-	VirtualSwitchExtId *string `json:"virtualSwitchExtId,omitempty"`
+	*/VirtualSwitchExtId *string `json:"virtualSwitchExtId,omitempty"`
 }
 
 func (p *HostNicProjection) MarshalJSON() ([]byte, error) {
@@ -22475,15 +21377,11 @@ func NewHostNicProjection() *HostNicProjection {
 }
 
 type HostTimeValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	TimeStamp *int64 `json:"timeStamp,omitempty"`
-
-	Value *int64 `json:"value,omitempty"`
+	TimeStamp      *int64                 `json:"timeStamp,omitempty"`
+	Value          *int64                 `json:"value,omitempty"`
 }
 
 func (p *HostTimeValuePair) MarshalJSON() ([]byte, error) {
@@ -22657,33 +21555,25 @@ func (e HostTypeEnum) Ref() *HostTypeEnum {
 HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
 */
 type HttpProxyConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	IpAddress *import4.IPAddress `json:"ipAddress,omitempty"`
+	IpAddress      *import4.IPAddress     `json:"ipAddress,omitempty"`
 	/*
-	  HTTP Proxy server name configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Name *string `json:"name"`
+	  HTTP Proxy server name configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  HTTP Proxy server password needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  HTTP Proxy server port configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
 	  List of HTTP proxy types.
-	*/
-	ProxyTypes []HttpProxyType `json:"proxyTypes,omitempty"`
+	*/ProxyTypes []HttpProxyType `json:"proxyTypes,omitempty"`
 	/*
 	  HTTP Proxy server username needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *HttpProxyConfig) MarshalJSON() ([]byte, error) {
@@ -22797,19 +21687,15 @@ func NewHttpProxyConfig() *HttpProxyConfig {
 HTTP proxy configuration for the cluster.
 */
 type HttpProxyConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of HTTP Proxy server configuration needed to access a cluster which is hosted behind a HTTP Proxy to not reveal its identity.
-	*/
-	ProxyList []HttpProxyConfig `json:"proxyList,omitempty"`
+	*/ProxyList []HttpProxyConfig `json:"proxyList,omitempty"`
 	/*
 	  Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
-	*/
-	ProxyWhiteList []HttpProxyWhiteListConfig `json:"proxyWhiteList,omitempty"`
+	*/ProxyWhiteList []HttpProxyWhiteListConfig `json:"proxyWhiteList,omitempty"`
 }
 
 func (p *HttpProxyConfiguration) MarshalJSON() ([]byte, error) {
@@ -22983,16 +21869,13 @@ func (e HttpProxyType) Ref() *HttpProxyType {
 Targets HTTP traffic to which is exempted from going through the configured HTTP Proxy.
 */
 type HttpProxyWhiteListConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Target's identifier which is exempted from going through the configured HTTP Proxy.
-	*/
-	Target *string `json:"target"`
-
+	  Target's identifier which is exempted from going through the configured HTTP Proxy. (Required)
+	*/Target *string `json:"target"`
+	// (Required)
 	TargetType *HttpProxyWhiteListTargetType `json:"targetType"`
 }
 
@@ -23184,15 +22067,11 @@ func (e HttpProxyWhiteListTargetType) Ref() *HttpProxyWhiteListTargetType {
 HyperV Credentials.
 */
 type HypervCredentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DomainDetails *UserInfo `json:"domainDetails,omitempty"`
-
-	FailoverClusterDetails *UserInfo `json:"failoverClusterDetails,omitempty"`
+	ObjectType_            *string                `json:"$objectType,omitempty"`
+	Reserved_              map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_         map[string]interface{} `json:"$unknownFields,omitempty"`
+	DomainDetails          *UserInfo              `json:"domainDetails,omitempty"`
+	FailoverClusterDetails *UserInfo              `json:"failoverClusterDetails,omitempty"`
 }
 
 func (p *HypervCredentials) MarshalJSON() ([]byte, error) {
@@ -23283,17 +22162,13 @@ func NewHypervCredentials() *HypervCredentials {
 Map containing key as hypervisor type and value as md5sum of ISO.
 */
 type HypervisorIsoMap struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Md5sum of ISO.
-	*/
-	Md5Sum *string `json:"md5Sum,omitempty"`
-
-	Type *HypervisorType `json:"type,omitempty"`
+	*/Md5Sum *string         `json:"md5Sum,omitempty"`
+	Type     *HypervisorType `json:"type,omitempty"`
 }
 
 func (p *HypervisorIsoMap) MarshalJSON() ([]byte, error) {
@@ -23384,31 +22259,22 @@ func NewHypervisorIsoMap() *HypervisorIsoMap {
 Hypervisor details.
 */
 type HypervisorReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	ObjectType_              *string                   `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{}    `json:"$unknownFields,omitempty"`
 	AcropolisConnectionState *AcropolisConnectionState `json:"acropolisConnectionState,omitempty"`
-
-	ExternalAddress *import4.IPAddress `json:"externalAddress,omitempty"`
+	ExternalAddress          *import4.IPAddress        `json:"externalAddress,omitempty"`
 	/*
 	  Hypervisor full name.
-	*/
-	FullName *string `json:"fullName,omitempty"`
+	*/FullName *string `json:"fullName,omitempty"`
 	/*
 	  Number of VMs.
-	*/
-	NumberOfVms *int64 `json:"numberOfVms,omitempty"`
-
-	State *HypervisorState `json:"state,omitempty"`
-
-	Type *HypervisorType `json:"type,omitempty"`
+	*/NumberOfVms *int64           `json:"numberOfVms,omitempty"`
+	State         *HypervisorState `json:"state,omitempty"`
+	Type          *HypervisorType  `json:"type,omitempty"`
 	/*
 	  Hypervisor user name.
-	*/
-	UserName *string `json:"userName,omitempty"`
+	*/UserName *string `json:"userName,omitempty"`
 }
 
 func (p *HypervisorReference) MarshalJSON() ([]byte, error) {
@@ -23721,19 +22587,15 @@ func (e HypervisorType) Ref() *HypervisorType {
 Hypervisor upload required information.
 */
 type HypervisorUploadInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Error message.
-	*/
-	ErrorMessage *string `json:"errorMessage,omitempty"`
+	*/ErrorMessage *string `json:"errorMessage,omitempty"`
 	/*
 	  Node list containing upload information.
-	*/
-	UploadInfoNodeList []UploadInfoNodeItem `json:"uploadInfoNodeList,omitempty"`
+	*/UploadInfoNodeList []UploadInfoNodeItem `json:"uploadInfoNodeList,omitempty"`
 }
 
 func (p *HypervisorUploadInfo) MarshalJSON() ([]byte, error) {
@@ -23824,47 +22686,35 @@ func NewHypervisorUploadInfo() *HypervisorUploadInfo {
 Individual node item details for checking whether hypervisor ISO upload is required or not.
 */
 type HypervisorUploadNodeListItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rackable unit Id in which node resides.
-	*/
-	BlockId *string `json:"blockId,omitempty"`
-
+	*/BlockId      *string         `json:"blockId,omitempty"`
 	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
 	/*
 	  Host version of the node.
-	*/
-	HypervisorVersion *string `json:"hypervisorVersion,omitempty"`
+	*/HypervisorVersion *string `json:"hypervisorVersion,omitempty"`
 	/*
 	  Indicates whether the node is light compute or not.
-	*/
-	IsLightCompute *bool `json:"isLightCompute,omitempty"`
+	*/IsLightCompute *bool `json:"isLightCompute,omitempty"`
 	/*
 	  Indicates if node is minimum compute or not.
-	*/
-	IsMinimumComputeNode *bool `json:"isMinimumComputeNode,omitempty"`
+	*/IsMinimumComputeNode *bool `json:"isMinimumComputeNode,omitempty"`
 	/*
 	  Indicates whether the hypervisor is robo mixed or not.
-	*/
-	IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
-
-	LuksStatus *NodeLuksStatus `json:"luksStatus,omitempty"`
+	*/IsRoboMixedHypervisor *bool           `json:"isRoboMixedHypervisor,omitempty"`
+	LuksStatus              *NodeLuksStatus `json:"luksStatus,omitempty"`
 	/*
 	  Rackable unit model type.
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  NOS software version of a node.
-	*/
-	NosVersion *string `json:"nosVersion,omitempty"`
+	*/NosVersion *string `json:"nosVersion,omitempty"`
 }
 
 func (p *HypervisorUploadNodeListItem) MarshalJSON() ([]byte, error) {
@@ -23987,15 +22837,12 @@ func NewHypervisorUploadNodeListItem() *HypervisorUploadNodeListItem {
 Parameters to get information on whether hypervisor ISO upload is required or not.
 */
 type HypervisorUploadParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of node details for checking whether hypervisor ISO upload is required or not.
-	*/
-	NodeList []HypervisorUploadNodeListItem `json:"nodeList"`
+	  List of node details for checking whether hypervisor ISO upload is required or not. (Required)
+	*/NodeList []HypervisorUploadNodeListItem `json:"nodeList"`
 }
 
 func (p *HypervisorUploadParam) MarshalJSON() ([]byte, error) {
@@ -24089,39 +22936,29 @@ func NewHypervisorUploadParam() *HypervisorUploadParam {
 IP Pool entity containing name, ranges, type, and netmask.
 */
 type IpPool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the IP Pool is currently in use.
-	*/
-	IsInUse *bool `json:"isInUse,omitempty"`
+	*/IsInUse *bool `json:"isInUse,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the IP Pool.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name  *string            `json:"name,omitempty"`
 	Netmask *import4.IPAddress `json:"netmask,omitempty"`
 	/*
 	  List of IP address ranges in the IP Pool.
-	*/
-	Ranges []IpPoolRange `json:"ranges,omitempty"`
+	*/Ranges []IpPoolRange `json:"ranges,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *NsIpPoolType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *NsIpPoolType `json:"type,omitempty"`
 }
 
 func (p *IpPool) MarshalJSON() ([]byte, error) {
@@ -24233,39 +23070,29 @@ func NewIpPool() *IpPool {
 }
 
 type IpPoolProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the IP Pool is currently in use.
-	*/
-	IsInUse *bool `json:"isInUse,omitempty"`
+	*/IsInUse *bool `json:"isInUse,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the IP Pool.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name  *string            `json:"name,omitempty"`
 	Netmask *import4.IPAddress `json:"netmask,omitempty"`
 	/*
 	  List of IP address ranges in the IP Pool.
-	*/
-	Ranges []IpPoolRange `json:"ranges,omitempty"`
+	*/Ranges []IpPoolRange `json:"ranges,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *NsIpPoolType `json:"type,omitempty"`
+	*/TenantId *string       `json:"tenantId,omitempty"`
+	Type       *NsIpPoolType `json:"type,omitempty"`
 }
 
 func (p *IpPoolProjection) MarshalJSON() ([]byte, error) {
@@ -24380,14 +23207,12 @@ func NewIpPoolProjection() *IpPoolProjection {
 IP address range with start and end addresses.
 */
 type IpPoolRange struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndAddress *import4.IPAddress `json:"endAddress"`
-
+	// (Required)
 	StartAddress *import4.IPAddress `json:"startAddress"`
 }
 
@@ -24488,17 +23313,13 @@ func NewIpPoolRange() *IpPoolRange {
 IPMI reference.
 */
 type IpmiReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ip *import4.IPAddress `json:"ip,omitempty"`
+	Ip             *import4.IPAddress     `json:"ip,omitempty"`
 	/*
 	  IPMI username.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *IpmiReference) MarshalJSON() ([]byte, error) {
@@ -24589,19 +23410,15 @@ func NewIpmiReference() *IpmiReference {
 Mapping of key management device to certificate status list.
 */
 type KeyManagementDeviceToCertStatusInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Certificate status.
-	*/
-	IsCertificatePresent *bool `json:"isCertificatePresent,omitempty"`
+	*/IsCertificatePresent *bool `json:"isCertificatePresent,omitempty"`
 	/*
 	  Key management server name.
-	*/
-	KeyManagementServerName *string `json:"keyManagementServerName,omitempty"`
+	*/KeyManagementServerName *string `json:"keyManagementServerName,omitempty"`
 }
 
 func (p *KeyManagementDeviceToCertStatusInfo) MarshalJSON() ([]byte, error) {
@@ -24882,16 +23699,13 @@ func (e KeyUsage) Ref() *KeyUsage {
 Key Management Server type specification.
 */
 type KmsSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of External Key Management Server UUIDs. This can be specified only for type CLOUD or KMIP. Multiple UUIDs, if specified, should be of the same type.
-	*/
-	ExternalKmsExtIds []string `json:"externalKmsExtIds,omitempty"`
-
+	*/ExternalKmsExtIds []string `json:"externalKmsExtIds,omitempty"`
+	// (Required)
 	KmsType *KmsType `json:"kmsType"`
 }
 
@@ -25077,15 +23891,12 @@ func (e KmsType) Ref() *KmsType {
 Request model for updating LED state of the Disk.
 */
 type LEDStateUpdationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Indicates LED status of the Disk. It can either be on or off.
-	*/
-	IsEngaged *bool `json:"isEngaged"`
+	  Indicates LED status of the Disk. It can either be on or off. (Required)
+	*/IsEngaged *bool `json:"isEngaged"`
 }
 
 func (p *LEDStateUpdationSpec) MarshalJSON() ([]byte, error) {
@@ -25176,30 +23987,24 @@ func NewLEDStateUpdationSpec() *LEDStateUpdationSpec {
 }
 
 /*
-The configuration to connect to Lenovo Storage. Currently, the connection to Lenovo Storage is unsupported.
+The configuration to connect to Lenovo Storage.
 */
 type LenovoStorageConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
-	*/
-	NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	*/NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
 	/*
 	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
-	*/
-	NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	*/NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *LenovoStorageConfig) MarshalJSON() ([]byte, error) {
@@ -25298,19 +24103,14 @@ func NewLenovoStorageConfig() *LenovoStorageConfig {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificate-authorities Get operation
 */
 type ListCertificateAuthoritiesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCertificateAuthoritiesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCertificateAuthoritiesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *ListCertificateAuthoritiesApiResponse) MarshalJSON() ([]byte, error) {
@@ -25426,19 +24226,14 @@ func (p *ListCertificateAuthoritiesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/certificates Get operation
 */
 type ListCertificatesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCertificatesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCertificatesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListCertificatesApiResponse) MarshalJSON() ([]byte, error) {
@@ -25554,19 +24349,14 @@ func (p *ListCertificatesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles Get operation
 */
 type ListClusterProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListClusterProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListClusterProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListClusterProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -25682,19 +24472,14 @@ func (p *ListClusterProfilesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters Get operation
 */
 type ListClustersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListClustersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListClustersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListClustersApiResponse) MarshalJSON() ([]byte, error) {
@@ -25810,19 +24595,14 @@ func (p *ListClustersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/csrs Get operation
 */
 type ListCsrsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCsrsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCsrsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata  `json:"metadata,omitempty"`
 }
 
 func (p *ListCsrsApiResponse) MarshalJSON() ([]byte, error) {
@@ -25938,19 +24718,14 @@ func (p *ListCsrsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms Get operation
 */
 type ListCvmsByClusterIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCvmsByClusterIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCvmsByClusterIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListCvmsByClusterIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -26066,19 +24841,14 @@ func (p *ListCvmsByClusterIdApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-containers/datastores Get operation
 */
 type ListDataStoresByClusterIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDataStoresByClusterIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDataStoresByClusterIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ListDataStoresByClusterIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -26194,19 +24964,14 @@ func (p *ListDataStoresByClusterIdApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/disks Get operation
 */
 type ListDisksApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDisksApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDisksApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListDisksApiResponse) MarshalJSON() ([]byte, error) {
@@ -26322,19 +25087,14 @@ func (p *ListDisksApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/host-nics Get operation
 */
 type ListHostNicsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListHostNicsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListHostNicsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListHostNicsApiResponse) MarshalJSON() ([]byte, error) {
@@ -26450,19 +25210,14 @@ func (p *ListHostNicsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/host-nics Get operation
 */
 type ListHostNicsByHostIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListHostNicsByHostIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListHostNicsByHostIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListHostNicsByHostIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -26578,19 +25333,14 @@ func (p *ListHostNicsByHostIdApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/hosts Get operation
 */
 type ListHostsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListHostsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListHostsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListHostsApiResponse) MarshalJSON() ([]byte, error) {
@@ -26706,19 +25456,14 @@ func (p *ListHostsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts Get operation
 */
 type ListHostsByClusterIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListHostsByClusterIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListHostsByClusterIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *ListHostsByClusterIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -26834,19 +25579,14 @@ func (p *ListHostsByClusterIdApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools Get operation
 */
 type ListIpPoolsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListIpPoolsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListIpPoolsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListIpPoolsApiResponse) MarshalJSON() ([]byte, error) {
@@ -26962,19 +25702,14 @@ func (p *ListIpPoolsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/network-segments Get operation
 */
 type ListNetworkSegmentsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListNetworkSegmentsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListNetworkSegmentsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListNetworkSegmentsApiResponse) MarshalJSON() ([]byte, error) {
@@ -27090,19 +25825,14 @@ func (p *ListNetworkSegmentsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/physical-gpu-profiles Get operation
 */
 type ListPhysicalGpuProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListPhysicalGpuProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListPhysicalGpuProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListPhysicalGpuProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -27218,19 +25948,14 @@ func (p *ListPhysicalGpuProfilesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rackable-units Get operation
 */
 type ListRackableUnitsByClusterIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRackableUnitsByClusterIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRackableUnitsByClusterIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *ListRackableUnitsByClusterIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -27346,19 +26071,14 @@ func (p *ListRackableUnitsByClusterIdApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers Get operation
 */
 type ListRsyslogServersByClusterIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRsyslogServersByClusterIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRsyslogServersByClusterIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                       `json:"metadata,omitempty"`
 }
 
 func (p *ListRsyslogServersByClusterIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -27474,19 +26194,14 @@ func (p *ListRsyslogServersByClusterIdApiResponse) SetData(v interface{}) error 
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers Get operation
 */
 type ListStorageContainersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListStorageContainersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListStorageContainersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListStorageContainersApiResponse) MarshalJSON() ([]byte, error) {
@@ -27602,19 +26317,14 @@ func (p *ListStorageContainersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/system-user-passwords Get operation
 */
 type ListSystemUserPasswordsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSystemUserPasswordsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSystemUserPasswordsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListSystemUserPasswordsApiResponse) MarshalJSON() ([]byte, error) {
@@ -27730,19 +26440,14 @@ func (p *ListSystemUserPasswordsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions Get operation
 */
 type ListVcenterExtensionsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVcenterExtensionsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVcenterExtensionsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListVcenterExtensionsApiResponse) MarshalJSON() ([]byte, error) {
@@ -27858,19 +26563,14 @@ func (p *ListVcenterExtensionsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/virtual-gpu-profiles Get operation
 */
 type ListVirtualGpuProfilesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVirtualGpuProfilesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVirtualGpuProfilesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *ListVirtualGpuProfilesApiResponse) MarshalJSON() ([]byte, error) {
@@ -27986,19 +26686,14 @@ func (p *ListVirtualGpuProfilesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{hostExtId}/virtual-nics Get operation
 */
 type ListVirtualNicsByHostIdApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListVirtualNicsByHostIdApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListVirtualNicsByHostIdApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListVirtualNicsByHostIdApiResponse) MarshalJSON() ([]byte, error) {
@@ -28114,37 +26809,28 @@ func (p *ListVirtualNicsByHostIdApiResponse) SetData(v interface{}) error {
 LLDP configuration for the host NIC.
 */
 type LldpConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Switch hardware platform.
-	*/
-	SwitchHardwarePlatformDescription *string `json:"switchHardwarePlatformDescription,omitempty"`
+	*/SwitchHardwarePlatformDescription *string `json:"switchHardwarePlatformDescription,omitempty"`
 	/*
 	  Switch MAC address.
-	*/
-	SwitchMacAddress *string `json:"switchMacAddress,omitempty"`
-
+	*/SwitchMacAddress      *string            `json:"switchMacAddress,omitempty"`
 	SwitchManagementAddress *import4.IPAddress `json:"switchManagementAddress,omitempty"`
 	/*
 	  Switch name.
-	*/
-	SwitchName *string `json:"switchName,omitempty"`
+	*/SwitchName *string `json:"switchName,omitempty"`
 	/*
 	  Switch port description.
-	*/
-	SwitchPortDescription *string `json:"switchPortDescription,omitempty"`
+	*/SwitchPortDescription *string `json:"switchPortDescription,omitempty"`
 	/*
 	  Switch port name.
-	*/
-	SwitchPortName *string `json:"switchPortName,omitempty"`
+	*/SwitchPortName *string `json:"switchPortName,omitempty"`
 	/*
 	  Switch port native VLAN ID.
-	*/
-	SwitchPortNativeVlanId *int `json:"switchPortNativeVlanId,omitempty"`
+	*/SwitchPortNativeVlanId *int `json:"switchPortNativeVlanId,omitempty"`
 }
 
 func (p *LldpConfig) MarshalJSON() ([]byte, error) {
@@ -28255,27 +26941,21 @@ func NewLldpConfig() *LldpConfig {
 Managed cluster information.
 */
 type ManagedCluster struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Drifted settings information.
-	*/
-	ConfigDrifts []ConfigType `json:"configDrifts,omitempty"`
+	*/ConfigDrifts []ConfigType `json:"configDrifts,omitempty"`
 	/*
-	  Indicates the UUID of a cluster.
-	*/
-	ExtId *string `json:"extId"`
+	  Indicates the UUID of a cluster. (Required)
+	*/ExtId *string `json:"extId"`
 	/*
 	  Indicates if the attached cluster is compliant with the cluster profile or not.
-	*/
-	IsCompliant *bool `json:"isCompliant,omitempty"`
+	*/IsCompliant *bool `json:"isCompliant,omitempty"`
 	/*
 	  The most recent date and time when the cluster profile was monitored across all attached clusters.
-	*/
-	LastSyncedTime *time.Time `json:"lastSyncedTime,omitempty"`
+	*/LastSyncedTime *time.Time `json:"lastSyncedTime,omitempty"`
 }
 
 func (p *ManagedCluster) MarshalJSON() ([]byte, error) {
@@ -28381,27 +27061,20 @@ func NewManagedCluster() *ManagedCluster {
 Management server information.
 */
 type ManagementServerRef struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ip *import4.IPAddress `json:"ip,omitempty"`
+	Ip             *import4.IPAddress     `json:"ip,omitempty"`
 	/*
 	  Indicates whether it is DRS enabled or not.
-	*/
-	IsDrsEnabled *bool `json:"isDrsEnabled,omitempty"`
+	*/IsDrsEnabled *bool `json:"isDrsEnabled,omitempty"`
 	/*
 	  Indicates whether the host is managed by an entity or not.
-	*/
-	IsInUse *bool `json:"isInUse,omitempty"`
+	*/IsInUse *bool `json:"isInUse,omitempty"`
 	/*
 	  Indicates whether it is registered or not.
-	*/
-	IsRegistered *bool `json:"isRegistered,omitempty"`
-
-	Type *ManagementServerType `json:"type,omitempty"`
+	*/IsRegistered *bool                 `json:"isRegistered,omitempty"`
+	Type           *ManagementServerType `json:"type,omitempty"`
 }
 
 func (p *ManagementServerRef) MarshalJSON() ([]byte, error) {
@@ -28579,19 +27252,14 @@ func (e ManagementServerType) Ref() *ManagementServerType {
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId}/$actions/mount Post operation
 */
 type MountStorageContainerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfMountStorageContainerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfMountStorageContainerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *MountStorageContainerApiResponse) MarshalJSON() ([]byte, error) {
@@ -28704,27 +27372,21 @@ func (p *MountStorageContainerApiResponse) SetData(v interface{}) error {
 }
 
 type MultiDomainFaultToleranceStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Domain fault tolerance configuration for all domain types
-	*/
-	MultiDomainFaultToleranceStatus []DomainFaultTolerance `json:"multiDomainFaultToleranceStatus,omitempty"`
+	*/MultiDomainFaultToleranceStatus []DomainFaultTolerance `json:"multiDomainFaultToleranceStatus,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *MultiDomainFaultToleranceStatus) MarshalJSON() ([]byte, error) {
@@ -28823,30 +27485,22 @@ func NewMultiDomainFaultToleranceStatus() *MultiDomainFaultToleranceStatus {
 Interface name and mac address.
 */
 type NameMacRef struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Label of the host NIC.
-	*/
-	HostNicLabel *string `json:"hostNicLabel,omitempty"`
+	*/HostNicLabel *string `json:"hostNicLabel,omitempty"`
 	/*
 	  Interface speed in Kbps.
-	*/
-	InterfaceSpeedKbps *int64 `json:"interfaceSpeedKbps,omitempty"`
-
-	LldpConfig *LldpConfig `json:"lldpConfig,omitempty"`
+	*/InterfaceSpeedKbps *int64      `json:"interfaceSpeedKbps,omitempty"`
+	LldpConfig           *LldpConfig `json:"lldpConfig,omitempty"`
 	/*
 	  Mac address.
-	*/
-	Mac *string `json:"mac,omitempty"`
+	*/Mac *string `json:"mac,omitempty"`
 	/*
 	  Interface name.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name *string       `json:"name,omitempty"`
 	Status *UplinkStatus `json:"status,omitempty"`
 }
 
@@ -28954,32 +27608,23 @@ func NewNameMacRef() *NameMacRef {
 Name and network information.
 */
 type NameNetworkRef struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BondingMode *BondingMode `json:"bondingMode,omitempty"`
-
-	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
+	BondingMode    *BondingMode           `json:"bondingMode,omitempty"`
+	HypervisorType *HypervisorType        `json:"hypervisorType,omitempty"`
 	/*
 	  Interface name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  List of networks for interface.
-	*/
-	Networks []string `json:"networks,omitempty"`
+	*/Networks []string `json:"networks,omitempty"`
 	/*
 	  External ID of the vswitch.
-	*/
-	VswitchExtId *string `json:"vswitchExtId,omitempty"`
+	*/VswitchExtId *string `json:"vswitchExtId,omitempty"`
 	/*
 	  Name of the vswitch.
-	*/
-	VswitchName *string `json:"vswitchName,omitempty"`
-
+	*/VswitchName    *string           `json:"vswitchName,omitempty"`
 	VswitchOwnerType *VSwitchOwnerType `json:"vswitchOwnerType,omitempty"`
 }
 
@@ -29091,15 +27736,12 @@ func NewNameNetworkRef() *NameNetworkRef {
 The configuration for connecting to NetApp storage volume.
 */
 type NetAppExportPathConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  NFS export path name for connecting to NetApp storage volume.
-	*/
-	NfsExportPathName *string `json:"nfsExportPathName,omitempty"`
+	*/NfsExportPathName *string `json:"nfsExportPathName,omitempty"`
 }
 
 func (p *NetAppExportPathConfig) MarshalJSON() ([]byte, error) {
@@ -29186,27 +27828,21 @@ func NewNetAppExportPathConfig() *NetAppExportPathConfig {
 The configuration for connecting to NetApp Storage.
 */
 type NetAppStorageConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
-	*/
-	NfsDataExportPaths []NetAppExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	*/NfsDataExportPaths []NetAppExportPathConfig `json:"nfsDataExportPaths,omitempty"`
 	/*
 	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
-	*/
-	NfsManagementExportPaths []NetAppExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	*/NfsManagementExportPaths []NetAppExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *NetAppStorageConfig) MarshalJSON() ([]byte, error) {
@@ -29302,27 +27938,21 @@ func NewNetAppStorageConfig() *NetAppStorageConfig {
 }
 
 type NetAppStorageConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
-	*/
-	NfsDataExportPaths []NetAppExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	*/NfsDataExportPaths []NetAppExportPathConfig `json:"nfsDataExportPaths,omitempty"`
 	/*
 	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
-	*/
-	NfsManagementExportPaths []NetAppExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	*/NfsManagementExportPaths []NetAppExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *NetAppStorageConfigProjection) MarshalJSON() ([]byte, error) {
@@ -29421,19 +28051,15 @@ func NewNetAppStorageConfigProjection() *NetAppStorageConfigProjection {
 Network information of HCI and SO nodes.
 */
 type NetworkInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Network information of HCI nodes.
-	*/
-	Hci []NameNetworkRef `json:"hci,omitempty"`
+	*/Hci []NameNetworkRef `json:"hci,omitempty"`
 	/*
 	  Network information of SO nodes.
-	*/
-	So []NameNetworkRef `json:"so,omitempty"`
+	*/So []NameNetworkRef `json:"so,omitempty"`
 }
 
 func (p *NetworkInfo) MarshalJSON() ([]byte, error) {
@@ -29524,57 +28150,43 @@ func NewNetworkInfo() *NetworkInfo {
 Cluster Network Segment Information.
 */
 type NetworkSegment struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the CVM interface for the network segment.
-	*/
-	CvmNetworkSegmentInterfaceName *string `json:"cvmNetworkSegmentInterfaceName,omitempty"`
+	*/CvmNetworkSegmentInterfaceName *string `json:"cvmNetworkSegmentInterfaceName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External ID (UUID) of the IP Pool resource.
-	*/
-	IpPoolExtId *string `json:"ipPoolExtId,omitempty"`
+	*/IpPoolExtId *string `json:"ipPoolExtId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Maximum Transmission Unit for the network segment.
-	*/
-	Mtu *int `json:"mtu,omitempty"`
+	*/Mtu *int `json:"mtu,omitempty"`
 	/*
-	  Network Segment name.
-	*/
-	Name *string `json:"name"`
+	  Network Segment name. (Required)
+	*/Name *string `json:"name"`
 	/*
 
-	 */
-	NetworkSegmentInfoItemDiscriminator_ *string `json:"$networkSegmentInfoItemDiscriminator,omitempty"`
+	 */NetworkSegmentInfoItemDiscriminator_ *string `json:"$networkSegmentInfoItemDiscriminator,omitempty"`
 	/*
-	  Network segment information discriminator field for different segment types.
-	*/
-	NetworkSegmentInfo *OneOfNetworkSegmentNetworkSegmentInfo `json:"networkSegmentInfo"`
+	  Network segment information discriminator field for different segment types. (Required)
+	*/NetworkSegmentInfo *OneOfNetworkSegmentNetworkSegmentInfo `json:"networkSegmentInfo"`
 	/*
 	  Interface information for network segment.
-	*/
-	NetworkSegmentedIpInfo []NetworkSegmentedIPInfo `json:"networkSegmentedIpInfo,omitempty"`
-
-	ServiceName *ServiceName `json:"serviceName,omitempty"`
+	*/NetworkSegmentedIpInfo []NetworkSegmentedIPInfo `json:"networkSegmentedIpInfo,omitempty"`
+	ServiceName              *ServiceName             `json:"serviceName,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Vlan ID for network segment.
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *NetworkSegment) MarshalJSON() ([]byte, error) {
@@ -29738,15 +28350,12 @@ func (p *NetworkSegment) SetNetworkSegmentInfo(v interface{}) error {
 AHV-specific network backing configuration requiring only virtual switch backing.
 */
 type NetworkSegmentAhvBacking struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Hypervisor virtual switch backing for AHV.
-	*/
-	HypervisorInterfaceBacking *string `json:"hypervisorInterfaceBacking"`
+	  Hypervisor virtual switch backing for AHV. (Required)
+	*/HypervisorInterfaceBacking *string `json:"hypervisorInterfaceBacking"`
 }
 
 func (p *NetworkSegmentAhvBacking) MarshalJSON() ([]byte, error) {
@@ -29840,14 +28449,10 @@ func NewNetworkSegmentAhvBacking() *NetworkSegmentAhvBacking {
 Configuration for Backplane type network segment.
 */
 type NetworkSegmentBackplaneInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AhvNetworkBacking *NetworkSegmentAhvBacking `json:"ahvNetworkBacking,omitempty"`
-
+	ObjectType_        *string                   `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{}    `json:"$unknownFields,omitempty"`
+	AhvNetworkBacking  *NetworkSegmentAhvBacking `json:"ahvNetworkBacking,omitempty"`
 	EsxiNetworkBacking *NetworkSegmentEsxBacking `json:"esxiNetworkBacking,omitempty"`
 }
 
@@ -29939,17 +28544,13 @@ func NewNetworkSegmentBackplaneInfo() *NetworkSegmentBackplaneInfo {
 Disaster Recovery service configuration for the network segment.
 */
 type NetworkSegmentDRService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates whether this is a stretched network configuration. When enabled, the gateway is optional for DR segmentation.
-	*/
-	IsStretchedNetwork *bool `json:"isStretchedNetwork,omitempty"`
-
-	VirtualIpAddress *import4.IPAddress `json:"virtualIpAddress,omitempty"`
+	*/IsStretchedNetwork *bool              `json:"isStretchedNetwork,omitempty"`
+	VirtualIpAddress     *import4.IPAddress `json:"virtualIpAddress,omitempty"`
 }
 
 func (p *NetworkSegmentDRService) MarshalJSON() ([]byte, error) {
@@ -30043,19 +28644,15 @@ func NewNetworkSegmentDRService() *NetworkSegmentDRService {
 ESX-specific network backing configuration with CVM and hypervisor interface backing.
 */
 type NetworkSegmentEsxBacking struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Backing for CVM interface of the network segment (ESX-specific).
-	*/
-	CvmInterfaceBacking *string `json:"cvmInterfaceBacking,omitempty"`
+	*/CvmInterfaceBacking *string `json:"cvmInterfaceBacking,omitempty"`
 	/*
-	  Backing for hypervisor interface of the network segment (ESX-specific).
-	*/
-	HypervisorInterfaceBacking *string `json:"hypervisorInterfaceBacking"`
+	  Backing for hypervisor interface of the network segment (ESX-specific). (Required)
+	*/HypervisorInterfaceBacking *string `json:"hypervisorInterfaceBacking"`
 }
 
 func (p *NetworkSegmentEsxBacking) MarshalJSON() ([]byte, error) {
@@ -30153,15 +28750,12 @@ func NewNetworkSegmentEsxBacking() *NetworkSegmentEsxBacking {
 External Storage service configuration for the network segment.
 */
 type NetworkSegmentExternalStorageService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Routable subnet for external storage.
-	*/
-	RoutableSubnets []import4.IPAddress `json:"routableSubnets,omitempty"`
+	*/RoutableSubnets []import4.IPAddress `json:"routableSubnets,omitempty"`
 }
 
 func (p *NetworkSegmentExternalStorageService) MarshalJSON() ([]byte, error) {
@@ -30245,57 +28839,42 @@ func NewNetworkSegmentExternalStorageService() *NetworkSegmentExternalStorageSer
 }
 
 type NetworkSegmentProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the CVM interface for the network segment.
-	*/
-	CvmNetworkSegmentInterfaceName *string `json:"cvmNetworkSegmentInterfaceName,omitempty"`
+	*/CvmNetworkSegmentInterfaceName *string `json:"cvmNetworkSegmentInterfaceName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External ID (UUID) of the IP Pool resource.
-	*/
-	IpPoolExtId *string `json:"ipPoolExtId,omitempty"`
-
+	*/IpPoolExtId    *string           `json:"ipPoolExtId,omitempty"`
 	IpPoolProjection *IpPoolProjection `json:"ipPoolProjection,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Maximum Transmission Unit for the network segment.
-	*/
-	Mtu *int `json:"mtu,omitempty"`
+	*/Mtu *int `json:"mtu,omitempty"`
 	/*
-	  Network Segment name.
-	*/
-	Name *string `json:"name"`
-
+	  Network Segment name. (Required)
+	*/Name                               *string `json:"name"`
 	NetworkSegmentInfoItemDiscriminator_ *string `json:"$networkSegmentInfoItemDiscriminator,omitempty"`
 	/*
-	  Network segment information discriminator field for different segment types.
-	*/
-	NetworkSegmentInfo *OneOfNetworkSegmentProjectionNetworkSegmentInfo `json:"networkSegmentInfo"`
+	  Network segment information discriminator field for different segment types. (Required)
+	*/NetworkSegmentInfo *OneOfNetworkSegmentProjectionNetworkSegmentInfo `json:"networkSegmentInfo"`
 	/*
 	  Interface information for network segment.
-	*/
-	NetworkSegmentedIpInfo []NetworkSegmentedIPInfo `json:"networkSegmentedIpInfo,omitempty"`
-
-	ServiceName *ServiceName `json:"serviceName,omitempty"`
+	*/NetworkSegmentedIpInfo []NetworkSegmentedIPInfo `json:"networkSegmentedIpInfo,omitempty"`
+	ServiceName              *ServiceName             `json:"serviceName,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Vlan ID for network segment.
-	*/
-	VlanId *int `json:"vlanId,omitempty"`
+	*/VlanId *int `json:"vlanId,omitempty"`
 }
 
 func (p *NetworkSegmentProjection) MarshalJSON() ([]byte, error) {
@@ -30442,25 +29021,18 @@ func NewNetworkSegmentProjection() *NetworkSegmentProjection {
 Configuration for Service type network segment.
 */
 type NetworkSegmentServiceInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AhvNetworkBacking *NetworkSegmentAhvBacking `json:"ahvNetworkBacking,omitempty"`
-
+	ObjectType_        *string                   `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{}    `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{}    `json:"$unknownFields,omitempty"`
+	AhvNetworkBacking  *NetworkSegmentAhvBacking `json:"ahvNetworkBacking,omitempty"`
 	EsxiNetworkBacking *NetworkSegmentEsxBacking `json:"esxiNetworkBacking,omitempty"`
-
-	Gateway *import4.IPAddress `json:"gateway,omitempty"`
+	Gateway            *import4.IPAddress        `json:"gateway,omitempty"`
 	/*
 
-	 */
-	ServiceItemDiscriminator_ *string `json:"$serviceItemDiscriminator,omitempty"`
+	 */ServiceItemDiscriminator_ *string `json:"$serviceItemDiscriminator,omitempty"`
 	/*
-	  Service configuration which is using the network segment.
-	*/
-	Service *OneOfNetworkSegmentServiceInfoService `json:"service"`
+	  Service configuration which is using the network segment. (Required)
+	*/Service *OneOfNetworkSegmentServiceInfoService `json:"service"`
 }
 
 func (p *NetworkSegmentServiceInfo) MarshalJSON() ([]byte, error) {
@@ -30591,20 +29163,16 @@ func (p *NetworkSegmentServiceInfo) SetService(v interface{}) error {
 Volumes service configuration for the network segment.
 */
 type NetworkSegmentVolumesService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of subnets of clients who need to connect to the network.
-	*/
-	ClientSubnets []import4.IPAddress `json:"clientSubnets,omitempty"`
+	*/ClientSubnets []import4.IPAddress `json:"clientSubnets,omitempty"`
 	/*
 	  List of storage protocols used by the volumes service. Supported values are NVME and ISCSI.
-	*/
-	StorageProtocol []StorageProtocol `json:"storageProtocol,omitempty"`
-
+	*/StorageProtocol []StorageProtocol `json:"storageProtocol,omitempty"`
+	// (Required)
 	VirtualIpAddress *import4.IPAddress `json:"virtualIpAddress"`
 }
 
@@ -30707,19 +29275,14 @@ func NewNetworkSegmentVolumesService() *NetworkSegmentVolumesService {
 Interface information for network segment.
 */
 type NetworkSegmentedIPInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CvmInterfaceIp *import4.IPAddress `json:"cvmInterfaceIp,omitempty"`
-
-	HypervisorInterfaceIp *import4.IPAddress `json:"hypervisorInterfaceIp,omitempty"`
+	ObjectType_           *string                `json:"$objectType,omitempty"`
+	Reserved_             map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_        map[string]interface{} `json:"$unknownFields,omitempty"`
+	CvmInterfaceIp        *import4.IPAddress     `json:"cvmInterfaceIp,omitempty"`
+	HypervisorInterfaceIp *import4.IPAddress     `json:"hypervisorInterfaceIp,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 }
 
 func (p *NetworkSegmentedIPInfo) MarshalJSON() ([]byte, error) {
@@ -30814,73 +29377,55 @@ func NewNetworkSegmentedIPInfo() *NetworkSegmentedIPInfo {
 Network switch interface details.
 */
 type NetworkSwitchInterface struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of host NIC UUIDs connected to this interface.
-	*/
-	AttachedHostNicUuids []string `json:"attachedHostNicUuids,omitempty"`
+	*/AttachedHostNicUuids []string `json:"attachedHostNicUuids,omitempty"`
 	/*
 	  UUID of the host connected to the interface.
-	*/
-	AttachedHostUuid *string `json:"attachedHostUuid,omitempty"`
+	*/AttachedHostUuid *string `json:"attachedHostUuid,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Network switch interface index.
-	*/
-	Index *int64 `json:"index,omitempty"`
+	*/Index *int64 `json:"index,omitempty"`
 	/*
 	  Timestamp when the interface state was last changed or modified.
-	*/
-	LastChangeTime *time.Time `json:"lastChangeTime,omitempty"`
+	*/LastChangeTime *time.Time `json:"lastChangeTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Host Mac address.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 	/*
 	  Maximum transmission unit in bytes.
-	*/
-	MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
+	*/MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
 	/*
 	  Network switch interface port number.
-	*/
-	Port *int64 `json:"port,omitempty"`
+	*/Port *int64 `json:"port,omitempty"`
 	/*
 	  Network switch interface link speed in Kbps.
-	*/
-	SpeedInKbps *int64 `json:"speedInKbps,omitempty"`
+	*/SpeedInKbps *int64 `json:"speedInKbps,omitempty"`
 	/*
 	  Network switch interface description.
-	*/
-	SwitchInterfaceDescription *string `json:"switchInterfaceDescription,omitempty"`
+	*/SwitchInterfaceDescription *string `json:"switchInterfaceDescription,omitempty"`
 	/*
 	  Network switch interface name.
-	*/
-	SwitchInterfaceName *string `json:"switchInterfaceName,omitempty"`
+	*/SwitchInterfaceName *string `json:"switchInterfaceName,omitempty"`
 	/*
 	  Network switch interface type.
-	*/
-	SwitchInterfaceType *string `json:"switchInterfaceType,omitempty"`
-
+	*/SwitchInterfaceType   *string            `json:"switchInterfaceType,omitempty"`
 	SwitchManagementAddress *import4.IPAddress `json:"switchManagementAddress,omitempty"`
 	/*
 	  UUID of the switch.
-	*/
-	SwitchUuid *string `json:"switchUuid,omitempty"`
+	*/SwitchUuid *string `json:"switchUuid,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *NetworkSwitchInterface) MarshalJSON() ([]byte, error) {
@@ -31027,15 +29572,12 @@ func NewNetworkSwitchInterface() *NetworkSwitchInterface {
 The configuration for connecting to NFS storage volume of external storage.
 */
 type NfsExportPathConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  NFS export path name for connecting to NetApp storage volume.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *NfsExportPathConfig) MarshalJSON() ([]byte, error) {
@@ -31122,27 +29664,21 @@ func NewNfsExportPathConfig() *NfsExportPathConfig {
 The configuration for connecting to NFS storage of external storage.
 */
 type NfsStorageConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
-	*/
-	NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	*/NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
 	/*
 	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
-	*/
-	NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	*/NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *NfsStorageConfig) MarshalJSON() ([]byte, error) {
@@ -31238,27 +29774,21 @@ func NewNfsStorageConfig() *NfsStorageConfig {
 }
 
 type NfsStorageConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of NFS export paths for storing virtual disk data. The first export path in this list will be used to place the Nutanix default containers. Existing paths cannot be modified but new paths can be appended.
-	*/
-	NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
+	*/NfsDataExportPaths []NfsExportPathConfig `json:"nfsDataExportPaths,omitempty"`
 	/*
 	  List of NFS management export paths for Nutanix cluster management data. Currently, only one management export path is supported. This value cannot be modified after creation.
-	*/
-	NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
+	*/NfsManagementExportPaths []NfsExportPathConfig `json:"nfsManagementExportPaths,omitempty"`
 	/*
 	  Password to connect to the external storage.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username to connect to the external storage.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *NfsStorageConfigProjection) MarshalJSON() ([]byte, error) {
@@ -31357,19 +29887,15 @@ func NewNfsStorageConfigProjection() *NfsStorageConfigProjection {
 Request type and networking details for nodes.
 */
 type NodeDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Node specific details required to fetch node networking information.
-	*/
-	NodeList []NodeListNetworkingDetails `json:"nodeList"`
+	  Node specific details required to fetch node networking information. (Required)
+	*/NodeList []NodeListNetworkingDetails `json:"nodeList"`
 	/*
 	  Type of request, either it can be expand_cluster or npe.
-	*/
-	RequestType *string `json:"requestType,omitempty"`
+	*/RequestType *string `json:"requestType,omitempty"`
 }
 
 func (p *NodeDetails) MarshalJSON() ([]byte, error) {
@@ -31467,33 +29993,25 @@ func NewNodeDetails() *NodeDetails {
 Discover unconfigured node details.
 */
 type NodeDiscoveryParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AddressType *AddressType `json:"addressType,omitempty"`
+	AddressType    *AddressType           `json:"addressType,omitempty"`
 	/*
 	  Interface name that is used for packet broadcasting.
-	*/
-	InterfaceFilterList []string `json:"interfaceFilterList,omitempty"`
+	*/InterfaceFilterList []string `json:"interfaceFilterList,omitempty"`
 	/*
 	  IP addresses of the unconfigured nodes.
-	*/
-	IpFilterList []import4.IPAddress `json:"ipFilterList,omitempty"`
+	*/IpFilterList []import4.IPAddress `json:"ipFilterList,omitempty"`
 	/*
 	  Indicates if the discovery is manual or not.
-	*/
-	IsManualDiscovery *bool `json:"isManualDiscovery,omitempty"`
+	*/IsManualDiscovery *bool `json:"isManualDiscovery,omitempty"`
 	/*
 	  Timeout for the workflow in seconds.
-	*/
-	Timeout *int64 `json:"timeout,omitempty"`
+	*/Timeout *int64 `json:"timeout,omitempty"`
 	/*
 	  Unconfigured node UUIDs.
-	*/
-	UuidFilterList []string `json:"uuidFilterList,omitempty"`
+	*/UuidFilterList []string `json:"uuidFilterList,omitempty"`
 }
 
 func (p *NodeDiscoveryParams) MarshalJSON() ([]byte, error) {
@@ -31600,63 +30118,46 @@ func NewNodeDiscoveryParams() *NodeDiscoveryParams {
 Node item containing attributes of node.
 */
 type NodeInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rackable unit serial name.
-	*/
-	BlockId *string `json:"blockId,omitempty"`
+	*/BlockId *string `json:"blockId,omitempty"`
 	/*
 	  Current network interface of a node.
-	*/
-	CurrentNetworkInterface *string `json:"currentNetworkInterface,omitempty"`
-
-	CvmIp *import4.IPAddress `json:"cvmIp,omitempty"`
+	*/CurrentNetworkInterface *string            `json:"currentNetworkInterface,omitempty"`
+	CvmIp                     *import4.IPAddress `json:"cvmIp,omitempty"`
 	/*
 	  List of objects containing digital_certificate_base64 and key_management_server_uuid fields for key management server.
-	*/
-	DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
+	*/DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
 	/*
 	  Name of the host.
-	*/
-	HypervisorHostname *string `json:"hypervisorHostname,omitempty"`
-
-	HypervisorIp *import4.IPAddress `json:"hypervisorIp,omitempty"`
-
-	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
+	*/HypervisorHostname *string            `json:"hypervisorHostname,omitempty"`
+	HypervisorIp         *import4.IPAddress `json:"hypervisorIp,omitempty"`
+	HypervisorType       *HypervisorType    `json:"hypervisorType,omitempty"`
 	/*
 	  Host version of the node.
-	*/
-	HypervisorVersion *string `json:"hypervisorVersion,omitempty"`
-
-	IpmiIp *import4.IPAddress `json:"ipmiIp,omitempty"`
+	*/HypervisorVersion *string            `json:"hypervisorVersion,omitempty"`
+	IpmiIp              *import4.IPAddress `json:"ipmiIp,omitempty"`
 	/*
 	  Indicates whether the node is light compute or not.
-	*/
-	IsLightCompute *bool `json:"isLightCompute,omitempty"`
+	*/IsLightCompute *bool `json:"isLightCompute,omitempty"`
 	/*
 	  Indicates whether the hypervisor is robo mixed or not.
-	*/
-	IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
+	*/IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
 	/*
 	  Rackable unit model name.
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  Position of a node in a rackable unit.
-	*/
-	NodePosition *string `json:"nodePosition,omitempty"`
+	*/NodePosition *string `json:"nodePosition,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  NOS software version of a node.
-	*/
-	NosVersion *string `json:"nosVersion,omitempty"`
+	*/NosVersion *string `json:"nosVersion,omitempty"`
 }
 
 func (p *NodeInfo) MarshalJSON() ([]byte, error) {
@@ -31799,69 +30300,50 @@ func NewNodeInfo() *NodeInfo {
 Node item containing attributes of node.
 */
 type NodeItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rackable unit serial name.
-	*/
-	BlockId *string `json:"blockId,omitempty"`
+	*/BlockId *string `json:"blockId,omitempty"`
 	/*
 	  Current network interface of a node.
-	*/
-	CurrentNetworkInterface *string `json:"currentNetworkInterface,omitempty"`
-
-	CvmIp *import4.IPAddress `json:"cvmIp,omitempty"`
+	*/CurrentNetworkInterface *string            `json:"currentNetworkInterface,omitempty"`
+	CvmIp                     *import4.IPAddress `json:"cvmIp,omitempty"`
 	/*
 	  List of objects containing digital_certificate_base64 and key_management_server_uuid fields for key management server.
-	*/
-	DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
+	*/DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
 	/*
 	  Name of the host.
-	*/
-	HypervisorHostname *string `json:"hypervisorHostname,omitempty"`
-
-	HypervisorIp *import4.IPAddress `json:"hypervisorIp,omitempty"`
-
-	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
+	*/HypervisorHostname *string            `json:"hypervisorHostname,omitempty"`
+	HypervisorIp         *import4.IPAddress `json:"hypervisorIp,omitempty"`
+	HypervisorType       *HypervisorType    `json:"hypervisorType,omitempty"`
 	/*
 	  Host version of the node.
-	*/
-	HypervisorVersion *string `json:"hypervisorVersion,omitempty"`
-
-	IpmiIp *import4.IPAddress `json:"ipmiIp,omitempty"`
+	*/HypervisorVersion *string            `json:"hypervisorVersion,omitempty"`
+	IpmiIp              *import4.IPAddress `json:"ipmiIp,omitempty"`
 	/*
 	  Indicates whether the node is light compute or not.
-	*/
-	IsLightCompute *bool `json:"isLightCompute,omitempty"`
+	*/IsLightCompute *bool `json:"isLightCompute,omitempty"`
 	/*
 	  Indicates whether the hypervisor is robo mixed or not.
-	*/
-	IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
-
-	LuksStatus *NodeLuksStatus `json:"luksStatus,omitempty"`
+	*/IsRoboMixedHypervisor *bool           `json:"isRoboMixedHypervisor,omitempty"`
+	LuksStatus              *NodeLuksStatus `json:"luksStatus,omitempty"`
 	/*
 	  Rackable unit model name.
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  Active and standby uplink information of the target nodes.
-	*/
-	Networks []UplinkNetworkItem `json:"networks,omitempty"`
+	*/Networks []UplinkNetworkItem `json:"networks,omitempty"`
 	/*
 	  Position of a node in a rackable unit.
-	*/
-	NodePosition *string `json:"nodePosition,omitempty"`
+	*/NodePosition *string `json:"nodePosition,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  NOS software version of a node.
-	*/
-	NosVersion *string `json:"nosVersion,omitempty"`
+	*/NosVersion *string `json:"nosVersion,omitempty"`
 }
 
 func (p *NodeItem) MarshalJSON() ([]byte, error) {
@@ -32012,19 +30494,14 @@ func NewNodeItem() *NodeItem {
 List of nodes in a cluster.
 */
 type NodeListItemReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ControllerVmIp *import4.IPAddress `json:"controllerVmIp,omitempty"`
-
-	HostIp *import4.IPAddress `json:"hostIp,omitempty"`
+	ControllerVmIp *import4.IPAddress     `json:"controllerVmIp,omitempty"`
+	HostIp         *import4.IPAddress     `json:"hostIp,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 }
 
 func (p *NodeListItemReference) MarshalJSON() ([]byte, error) {
@@ -32119,63 +30596,46 @@ func NewNodeListItemReference() *NodeListItemReference {
 Node specific details required to fetch node networking information.
 */
 type NodeListNetworkingDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rackable unit Id in which node resides.
-	*/
-	BlockId *string `json:"blockId,omitempty"`
+	*/BlockId *string `json:"blockId,omitempty"`
 	/*
 	  Current network interface of a node.
-	*/
-	CurrentNetworkInterface *string `json:"currentNetworkInterface,omitempty"`
-
-	CvmIp *import4.IPAddress `json:"cvmIp,omitempty"`
+	*/CurrentNetworkInterface *string            `json:"currentNetworkInterface,omitempty"`
+	CvmIp                     *import4.IPAddress `json:"cvmIp,omitempty"`
 	/*
 	  List of objects containing digital_certificate_base64 and key_management_server_uuid fields for key management server.
-	*/
-	DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
-
-	HypervisorIp *import4.IPAddress `json:"hypervisorIp,omitempty"`
-
-	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
+	*/DigitalCertificateMapList []DigitalCertificateMapReference `json:"digitalCertificateMapList,omitempty"`
+	HypervisorIp                *import4.IPAddress               `json:"hypervisorIp,omitempty"`
+	HypervisorType              *HypervisorType                  `json:"hypervisorType,omitempty"`
 	/*
 	  Host version of the node.
-	*/
-	HypervisorVersion *string `json:"hypervisorVersion,omitempty"`
-
-	IpmiIp *import4.IPAddress `json:"ipmiIp,omitempty"`
+	*/HypervisorVersion *string            `json:"hypervisorVersion,omitempty"`
+	IpmiIp              *import4.IPAddress `json:"ipmiIp,omitempty"`
 	/*
 	  Indicates whether the node is compute only or not.
-	*/
-	IsComputeOnly *bool `json:"isComputeOnly,omitempty"`
+	*/IsComputeOnly *bool `json:"isComputeOnly,omitempty"`
 	/*
 	  Indicates whether the node is light compute or not.
-	*/
-	IsLightCompute *bool `json:"isLightCompute,omitempty"`
+	*/IsLightCompute *bool `json:"isLightCompute,omitempty"`
 	/*
 	  Indicates whether the hypervisor is robo mixed or not.
-	*/
-	IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
+	*/IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
 	/*
 	  Rackable unit model name.
-	*/
-	Model *string `json:"model,omitempty"`
+	*/Model *string `json:"model,omitempty"`
 	/*
 	  Position of a node in a rackable unit.
-	*/
-	NodePosition *string `json:"nodePosition,omitempty"`
+	*/NodePosition *string `json:"nodePosition,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  NOS software version of a node.
-	*/
-	NosVersion *string `json:"nosVersion,omitempty"`
+	*/NosVersion *string `json:"nosVersion,omitempty"`
 }
 
 func (p *NodeListNetworkingDetails) MarshalJSON() ([]byte, error) {
@@ -32405,13 +30865,10 @@ func (e NodeLuksStatus) Ref() *NodeLuksStatus {
 Individual Node of the cluster network configuration like ip address etc.
 */
 type NodeNetworkConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipaddress *import4.IPAddress `json:"ipaddress,omitempty"`
+	Ipaddress      *import4.IPAddress     `json:"ipaddress,omitempty"`
 }
 
 func (p *NodeNetworkConfig) MarshalJSON() ([]byte, error) {
@@ -32498,21 +30955,16 @@ func NewNodeNetworkConfig() *NodeNetworkConfig {
 Network details of nodes.
 */
 type NodeNetworkingDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	NetworkInfo *NetworkInfo `json:"networkInfo,omitempty"`
+	NetworkInfo    *NetworkInfo           `json:"networkInfo,omitempty"`
 	/*
 	  List of uplinks information for each CVM IP.
-	*/
-	Uplinks []UplinkInfo `json:"uplinks,omitempty"`
+	*/Uplinks []UplinkInfo `json:"uplinks,omitempty"`
 	/*
 	  List of warning messages.
-	*/
-	Warnings []string `json:"warnings,omitempty"`
+	*/Warnings []string `json:"warnings,omitempty"`
 }
 
 func (p *NodeNetworkingDetails) MarshalJSON() ([]byte, error) {
@@ -32607,37 +31059,28 @@ func NewNodeNetworkingDetails() *NodeNetworkingDetails {
 Parameters of the node to be added.
 */
 type NodeParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Block list of a cluster.
-	*/
-	BlockList []BlockItem `json:"blockList,omitempty"`
-
-	BundleInfo *BundleInfo `json:"bundleInfo,omitempty"`
+	*/BlockList []BlockItem `json:"blockList,omitempty"`
+	BundleInfo  *BundleInfo `json:"bundleInfo,omitempty"`
 	/*
 	  List of compute only nodes.
-	*/
-	ComputeNodeList []ComputeNodeItem `json:"computeNodeList,omitempty"`
+	*/ComputeNodeList []ComputeNodeItem `json:"computeNodeList,omitempty"`
 	/*
 	  Hyperv SKU.
-	*/
-	HypervSku *string `json:"hypervSku,omitempty"`
+	*/HypervSku *string `json:"hypervSku,omitempty"`
 	/*
 	  Hypervisor type to md5sum map.
-	*/
-	HypervisorIsos []HypervisorIsoMap `json:"hypervisorIsos,omitempty"`
+	*/HypervisorIsos []HypervisorIsoMap `json:"hypervisorIsos,omitempty"`
 	/*
 	  List of nodes in a cluster.
-	*/
-	NodeList []NodeItem `json:"nodeList,omitempty"`
+	*/NodeList []NodeItem `json:"nodeList,omitempty"`
 	/*
 	  Indicates if the host networking needs to be skipped or not.
-	*/
-	ShouldSkipHostNetworking *bool `json:"shouldSkipHostNetworking,omitempty"`
+	*/ShouldSkipHostNetworking *bool `json:"shouldSkipHostNetworking,omitempty"`
 }
 
 func (p *NodeParam) MarshalJSON() ([]byte, error) {
@@ -32748,19 +31191,15 @@ func NewNodeParam() *NodeParam {
 Node reference for a cluster.
 */
 type NodeReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of nodes in a cluster.
-	*/
-	NodeList []NodeListItemReference `json:"nodeList,omitempty"`
+	*/NodeList []NodeListItemReference `json:"nodeList,omitempty"`
 	/*
 	  Number of nodes in a cluster.
-	*/
-	NumberOfNodes *int `json:"numberOfNodes,omitempty"`
+	*/NumberOfNodes *int `json:"numberOfNodes,omitempty"`
 }
 
 func (p *NodeReference) MarshalJSON() ([]byte, error) {
@@ -32851,23 +31290,18 @@ func NewNodeReference() *NodeReference {
 Extra parameters for node addition.
 */
 type NodeRemovalExtraParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates if add node check need to be skip or not.
-	*/
-	ShouldSkipAddCheck *bool `json:"shouldSkipAddCheck,omitempty"`
+	*/ShouldSkipAddCheck *bool `json:"shouldSkipAddCheck,omitempty"`
 	/*
 	  Indicates if space check needs to be skip or not.
-	*/
-	ShouldSkipSpaceCheck *bool `json:"shouldSkipSpaceCheck,omitempty"`
+	*/ShouldSkipSpaceCheck *bool `json:"shouldSkipSpaceCheck,omitempty"`
 	/*
 	  Indicates if upgrade check needs to be skip or not.
-	*/
-	ShouldSkipUpgradeCheck *bool `json:"shouldSkipUpgradeCheck,omitempty"`
+	*/ShouldSkipUpgradeCheck *bool `json:"shouldSkipUpgradeCheck,omitempty"`
 }
 
 func (p *NodeRemovalExtraParam) MarshalJSON() ([]byte, error) {
@@ -32962,25 +31396,19 @@ func NewNodeRemovalExtraParam() *NodeRemovalExtraParam {
 Parameters to remove nodes from cluster.
 */
 type NodeRemovalParams struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ExtraParams *NodeRemovalExtraParam `json:"extraParams,omitempty"`
+	ExtraParams    *NodeRemovalExtraParam `json:"extraParams,omitempty"`
 	/*
-	  List of node UUIDs to remove.
-	*/
-	NodeUuids []string `json:"nodeUuids"`
+	  List of node UUIDs to remove. (Required)
+	*/NodeUuids []string `json:"nodeUuids"`
 	/*
 	  Indicates if prechecks can be skipped for node removal.
-	*/
-	ShouldSkipPrechecks *bool `json:"shouldSkipPrechecks,omitempty"`
+	*/ShouldSkipPrechecks *bool `json:"shouldSkipPrechecks,omitempty"`
 	/*
 	  Indicates if node removal can be skipped.
-	*/
-	ShouldSkipRemove *bool `json:"shouldSkipRemove,omitempty"`
+	*/ShouldSkipRemove *bool `json:"shouldSkipRemove,omitempty"`
 }
 
 func (p *NodeRemovalParams) MarshalJSON() ([]byte, error) {
@@ -33086,27 +31514,21 @@ func NewNodeRemovalParams() *NodeRemovalParams {
 Node resource configuration.
 */
 type NodeResourceConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  ExtId for the container on which Node storage has to be hosted on.
-	*/
-	ContainerExtId *string `json:"containerExtId,omitempty"`
+	*/ContainerExtId *string `json:"containerExtId,omitempty"`
 	/*
 	  Data disk size for a given node in cluster.
-	*/
-	DataDiskSizeBytes *int64 `json:"dataDiskSizeBytes,omitempty"`
+	*/DataDiskSizeBytes *int64 `json:"dataDiskSizeBytes,omitempty"`
 	/*
 	  Memory for a given CVM in cluster.
-	*/
-	MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
+	*/MemorySizeBytes *int64 `json:"memorySizeBytes,omitempty"`
 	/*
 	  Number of VCPUs for a given node in cluster.
-	*/
-	NumVcpus *int `json:"numVcpus,omitempty"`
+	*/NumVcpus *int `json:"numVcpus,omitempty"`
 }
 
 func (p *NodeResourceConfig) MarshalJSON() ([]byte, error) {
@@ -33300,19 +31722,15 @@ func (e NodeStatus) Ref() *NodeStatus {
 Non compatible cluster reference.
 */
 type NonCompatibleClusterReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster profile.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Cluster profile setting.
-	*/
-	ConfigDrifts []ConfigType `json:"configDrifts,omitempty"`
+	*/ConfigDrifts []ConfigType `json:"configDrifts,omitempty"`
 }
 
 func (p *NonCompatibleClusterReference) MarshalJSON() ([]byte, error) {
@@ -33403,25 +31821,19 @@ func NewNonCompatibleClusterReference() *NonCompatibleClusterReference {
 Non-migratable VM details.
 */
 type NonMigratableVmInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	HostIp *import4.IPAddress `json:"hostIp,omitempty"`
+	HostIp         *import4.IPAddress     `json:"hostIp,omitempty"`
 	/*
 	  Reason for a VM to be non-migratable.
-	*/
-	NonMigratableVmReason *string `json:"nonMigratableVmReason,omitempty"`
+	*/NonMigratableVmReason *string `json:"nonMigratableVmReason,omitempty"`
 	/*
 	  Name of the VM.
-	*/
-	VmName *string `json:"vmName,omitempty"`
+	*/VmName *string `json:"vmName,omitempty"`
 	/*
 	  UUID of the VM.
-	*/
-	VmUuid *string `json:"vmUuid,omitempty"`
+	*/VmUuid *string `json:"vmUuid,omitempty"`
 }
 
 func (p *NonMigratableVmInfo) MarshalJSON() ([]byte, error) {
@@ -33517,27 +31929,21 @@ func NewNonMigratableVmInfo() *NonMigratableVmInfo {
 }
 
 type NonMigratableVmsResult struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  List of non-migratable VMs.
-	*/
-	Vms []NonMigratableVmInfo `json:"vms,omitempty"`
+	*/Vms []NonMigratableVmInfo `json:"vms,omitempty"`
 }
 
 func (p *NonMigratableVmsResult) MarshalJSON() ([]byte, error) {
@@ -33711,22 +32117,17 @@ func (e NsIpPoolType) Ref() *NsIpPoolType {
 NTP server configuration details.
 */
 type NtpServerConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	EncryptionAlgorithm *EncryptionAlgorithm `json:"encryptionAlgorithm,omitempty"`
+	ObjectType_         *string                `json:"$objectType,omitempty"`
+	Reserved_           map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_      map[string]interface{} `json:"$unknownFields,omitempty"`
+	EncryptionAlgorithm *EncryptionAlgorithm   `json:"encryptionAlgorithm,omitempty"`
 	/*
 	  Encryption key in hexadecimal format used for NTP server authentication.
-	*/
-	EncryptionKey *string `json:"encryptionKey,omitempty"`
+	*/EncryptionKey *string `json:"encryptionKey,omitempty"`
 	/*
 	  Encryption key Id used for NTP server authentication.
-	*/
-	EncryptionKeyId *int `json:"encryptionKeyId,omitempty"`
-
+	*/EncryptionKeyId *int `json:"encryptionKeyId,omitempty"`
+	// (Required)
 	NtpServerAddress *import4.IPAddressOrFQDN `json:"ntpServerAddress"`
 }
 
@@ -34252,47 +32653,35 @@ func (e PasswordStatus) Ref() *PasswordStatus {
 Physical GPU configuration details.
 */
 type PhysicalGpuConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  GPU assignable.
-	*/
-	Assignable *int64 `json:"assignable,omitempty"`
+	*/Assignable *int64 `json:"assignable,omitempty"`
 	/*
 	  Device Id.
-	*/
-	DeviceId *int64 `json:"deviceId,omitempty"`
+	*/DeviceId *int64 `json:"deviceId,omitempty"`
 	/*
 	  Device name.
-	*/
-	DeviceName *string `json:"deviceName,omitempty"`
+	*/DeviceName *string `json:"deviceName,omitempty"`
 	/*
 	  The amount of GPU frame buffer memory allocated to the virtual GPU, measured in bytes. Larger frame buffer sizes support higher resolutions and more complex workloads.
-	*/
-	FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
+	*/FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
 	/*
 	  GPU in use.
-	*/
-	IsInUse *bool `json:"isInUse,omitempty"`
-
-	Mode *GpuMode `json:"mode,omitempty"`
+	*/IsInUse *bool    `json:"isInUse,omitempty"`
+	Mode      *GpuMode `json:"mode,omitempty"`
 	/*
 	  NUMA node.
-	*/
-	NumaNode *string `json:"numaNode,omitempty"`
+	*/NumaNode *string `json:"numaNode,omitempty"`
 	/*
 	  SBDF address.
-	*/
-	Sbdf *string `json:"sbdf,omitempty"`
-
-	Type *GpuType `json:"type,omitempty"`
+	*/Sbdf *string  `json:"sbdf,omitempty"`
+	Type   *GpuType `json:"type,omitempty"`
 	/*
 	  Vendor name.
-	*/
-	VendorName *string `json:"vendorName,omitempty"`
+	*/VendorName *string `json:"vendorName,omitempty"`
 }
 
 func (p *PhysicalGpuConfig) MarshalJSON() ([]byte, error) {
@@ -34418,29 +32807,22 @@ func NewPhysicalGpuConfig() *PhysicalGpuConfig {
 A physical GPU profile representing GPU hardware that can be attached to virtual machines in passthrough mode. These profiles are automatically discovered from installed GPU hardware across registered clusters.
 */
 type PhysicalGpuProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of UUIDs of virtual machines with an allocated GPU belonging to this profile.
-	*/
-	AllocatedVmExtIds []string `json:"allocatedVmExtIds,omitempty"`
+	*/AllocatedVmExtIds []string `json:"allocatedVmExtIds,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
+	*/Links           []import3.ApiLink  `json:"links,omitempty"`
 	PhysicalGpuConfig *PhysicalGpuConfig `json:"physicalGpuConfig,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *PhysicalGpuProfile) MarshalJSON() ([]byte, error) {
@@ -34543,19 +32925,14 @@ func NewPhysicalGpuProfile() *PhysicalGpuProfile {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/$actions/prepare-encryption-keys-backup Post operation
 */
 type PrepareEncryptionKeysBackupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfPrepareEncryptionKeysBackupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfPrepareEncryptionKeysBackupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *PrepareEncryptionKeysBackupApiResponse) MarshalJSON() ([]byte, error) {
@@ -34865,23 +33242,18 @@ func (e PrivateKeyAlgorithm) Ref() *PrivateKeyAlgorithm {
 Protected entity counts.
 */
 type ProtectedEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Protected entity type.
-	*/
-	EntityType *string `json:"entityType,omitempty"`
+	*/EntityType *string `json:"entityType,omitempty"`
 	/*
 	  Number of entities that are protected.
-	*/
-	ProtectedCount *int `json:"protectedCount,omitempty"`
+	*/ProtectedCount *int `json:"protectedCount,omitempty"`
 	/*
 	  Number of entities that are not protected.
-	*/
-	UnprotectedCount *int `json:"unprotectedCount,omitempty"`
+	*/UnprotectedCount *int `json:"unprotectedCount,omitempty"`
 }
 
 func (p *ProtectedEntity) MarshalJSON() ([]byte, error) {
@@ -34976,29 +33348,20 @@ func NewProtectedEntity() *ProtectedEntity {
 Protection details for a cluster.
 */
 type ProtectionInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID for a cluster
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
-	FailureReason *import2.AppMessage `json:"failureReason,omitempty"`
-
-	ProtectedEntities []ProtectedEntity `json:"protectedEntities,omitempty"`
+	*/ClusterExtId    *string             `json:"clusterExtId,omitempty"`
+	FailureReason     *import2.AppMessage `json:"failureReason,omitempty"`
+	ProtectedEntities []ProtectedEntity   `json:"protectedEntities,omitempty"`
 	/*
 	  Recovery point objective for protecting a cluster. The value determines the frequency of snapshots.
-	*/
-	ProtectionRpoMinutes *int `json:"protectionRpoMinutes,omitempty"`
-
-	ProtectionState *ProtectionState `json:"protectionState,omitempty"`
-
-	ProtectionTarget *ProtectionTarget `json:"protectionTarget,omitempty"`
-
-	TargetProtectionState *ProtectionState `json:"targetProtectionState,omitempty"`
+	*/ProtectionRpoMinutes *int              `json:"protectionRpoMinutes,omitempty"`
+	ProtectionState        *ProtectionState  `json:"protectionState,omitempty"`
+	ProtectionTarget       *ProtectionTarget `json:"protectionTarget,omitempty"`
+	TargetProtectionState  *ProtectionState  `json:"targetProtectionState,omitempty"`
 }
 
 func (p *ProtectionInfo) MarshalJSON() ([]byte, error) {
@@ -35109,21 +33472,16 @@ func NewProtectionInfo() *ProtectionInfo {
 Parameters that control the cluster protection.
 */
 type ProtectionSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of location snapshots that protection service should retain.
-	*/
-	LocalSnapshotRetentionPolicy *int `json:"localSnapshotRetentionPolicy,omitempty"`
+	*/LocalSnapshotRetentionPolicy *int `json:"localSnapshotRetentionPolicy,omitempty"`
 	/*
 	  Recovery point objective for protecting a cluster. The value determines the frequency of snapshots.
-	*/
-	ProtectionRpoMinutes *int `json:"protectionRpoMinutes,omitempty"`
-
-	ProtectionTarget *ProtectionTarget `json:"protectionTarget,omitempty"`
+	*/ProtectionRpoMinutes *int              `json:"protectionRpoMinutes,omitempty"`
+	ProtectionTarget       *ProtectionTarget `json:"protectionTarget,omitempty"`
 }
 
 func (p *ProtectionSpec) MarshalJSON() ([]byte, error) {
@@ -35405,19 +33763,15 @@ func (e ProtectionTarget) Ref() *ProtectionTarget {
 Public ssh key details. This is part of payload for cluster update operation only.
 */
 type PublicKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Ssh key value.
-	*/
-	Key *string `json:"key"`
+	  Ssh key value. (Required)
+	*/Key *string `json:"key"`
 	/*
-	  Ssh key name.
-	*/
-	Name *string `json:"name"`
+	  Ssh key name. (Required)
+	*/Name *string `json:"name"`
 }
 
 func (p *PublicKey) MarshalJSON() ([]byte, error) {
@@ -35517,16 +33871,12 @@ func NewPublicKey() *PublicKey {
 Pulse status for a cluster.
 */
 type PulseStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Flag determines whether pulse is enabled for a cluster.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
-
+	*/IsEnabled       *bool              `json:"isEnabled,omitempty"`
 	PiiScrubbingLevel *PIIScrubbingLevel `json:"piiScrubbingLevel,omitempty"`
 }
 
@@ -35618,19 +33968,15 @@ func NewPulseStatus() *PulseStatus {
 Rack reference for the block.
 */
 type RackReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Rack Id.
-	*/
-	Id *int64 `json:"id,omitempty"`
+	*/Id *int64 `json:"id,omitempty"`
 	/*
 	  Rack UUID.
-	*/
-	Uuid *string `json:"uuid,omitempty"`
+	*/Uuid *string `json:"uuid,omitempty"`
 }
 
 func (p *RackReference) MarshalJSON() ([]byte, error) {
@@ -35721,43 +34067,32 @@ func NewRackReference() *RackReference {
 Rackable Unit configuration.
 */
 type RackableUnit struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Rackable unit Id.
-	*/
-	Id *int64 `json:"id,omitempty"`
+	*/Id *int64 `json:"id,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	Model *RackableUnitModel `json:"model,omitempty"`
+	*/Links []import3.ApiLink  `json:"links,omitempty"`
+	Model   *RackableUnitModel `json:"model,omitempty"`
 	/*
 	  Rackable unit model name.
-	*/
-	ModelName *string `json:"modelName,omitempty"`
+	*/ModelName *string `json:"modelName,omitempty"`
 	/*
 	  List of node information registered to the block.
-	*/
-	Nodes []RackableUnitNode `json:"nodes,omitempty"`
-
-	Rack *RackReference `json:"rack,omitempty"`
+	*/Nodes []RackableUnitNode `json:"nodes,omitempty"`
+	Rack    *RackReference     `json:"rack,omitempty"`
 	/*
 	  Rackable unit serial name.
-	*/
-	Serial *string `json:"serial,omitempty"`
+	*/Serial *string `json:"serial,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RackableUnit) MarshalJSON() ([]byte, error) {
@@ -36011,23 +34346,18 @@ func (e RackableUnitModel) Ref() *RackableUnitModel {
 Node information registered to this rackable unit.
 */
 type RackableUnitNode struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Position of a node in a rackable unit.
-	*/
-	Position *int `json:"position,omitempty"`
+	*/Position *int `json:"position,omitempty"`
 	/*
 	  Controller VM Id.
-	*/
-	SvmId *int64 `json:"svmId,omitempty"`
+	*/SvmId *int64 `json:"svmId,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	Uuid *string `json:"uuid,omitempty"`
+	*/Uuid *string `json:"uuid,omitempty"`
 }
 
 func (p *RackableUnitNode) MarshalJSON() ([]byte, error) {
@@ -36122,15 +34452,12 @@ func NewRackableUnitNode() *RackableUnitNode {
 Rebuild capacity reservation configuration.
 */
 type RebuildReservationConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Enable rebuild capacity reservation to maintain free space for fault tolerance recovery operations.
-	*/
-	IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled,omitempty"`
+	*/IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled,omitempty"`
 }
 
 func (p *RebuildReservationConfig) MarshalJSON() ([]byte, error) {
@@ -36220,19 +34547,14 @@ func NewRebuildReservationConfig() *RebuildReservationConfig {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/$actions/reconfigure Post operation
 */
 type ReconfigureCvmsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfReconfigureCvmsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfReconfigureCvmsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *ReconfigureCvmsApiResponse) MarshalJSON() ([]byte, error) {
@@ -36348,15 +34670,11 @@ func (p *ReconfigureCvmsApiResponse) SetData(v interface{}) error {
 Recovery information for a cluster. Includes subnet information as users need to recreate subnets that may be destroyed by Cloud AZ failure.
 */
 type RecoveryInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	RecoveryStatus *RecoveryStatus `json:"recoveryStatus,omitempty"`
-
-	Subnets []Subnet `json:"subnets,omitempty"`
+	RecoveryStatus *RecoveryStatus        `json:"recoveryStatus,omitempty"`
+	Subnets        []Subnet               `json:"subnets,omitempty"`
 }
 
 func (p *RecoveryInfo) MarshalJSON() ([]byte, error) {
@@ -36447,15 +34765,12 @@ func NewRecoveryInfo() *RecoveryInfo {
 Details for recovering a faulted cluster.
 */
 type RecoverySpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The destination cluster UUID to recover the faulted cluster.
-	*/
-	DestinationClusterExtId *string `json:"destinationClusterExtId,omitempty"`
+	*/DestinationClusterExtId *string `json:"destinationClusterExtId,omitempty"`
 }
 
 func (p *RecoverySpec) MarshalJSON() ([]byte, error) {
@@ -36542,21 +34857,16 @@ func NewRecoverySpec() *RecoverySpec {
 Details for recovering a faulted cluster.
 */
 type RecoveryStatus struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The destination cluster UUID to recover the faulted cluster.
-	*/
-	DestinationClusterExtId *string `json:"destinationClusterExtId,omitempty"`
-
-	RecoveryState *ProtectionState `json:"recoveryState,omitempty"`
+	*/DestinationClusterExtId *string          `json:"destinationClusterExtId,omitempty"`
+	RecoveryState             *ProtectionState `json:"recoveryState,omitempty"`
 	/*
 	  The destination cluster UUID to recover the faulted cluster.
-	*/
-	SourceClusterExtId *string `json:"sourceClusterExtId,omitempty"`
+	*/SourceClusterExtId *string `json:"sourceClusterExtId,omitempty"`
 }
 
 func (p *RecoveryStatus) MarshalJSON() ([]byte, error) {
@@ -36651,19 +34961,15 @@ func NewRecoveryStatus() *RecoveryStatus {
 Redundancy Status of the cluster
 */
 type RedundancyStatusDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Boolean flag to indicate if Cassandra ensemble can meet the desired FT.
-	*/
-	IsCassandraPreparationDone *bool `json:"isCassandraPreparationDone,omitempty"`
+	*/IsCassandraPreparationDone *bool `json:"isCassandraPreparationDone,omitempty"`
 	/*
 	  Boolean flag to indicate if Zookeeper ensemble can meet the desired FT.
-	*/
-	IsZookeeperPreparationDone *bool `json:"isZookeeperPreparationDone,omitempty"`
+	*/IsZookeeperPreparationDone *bool `json:"isZookeeperPreparationDone,omitempty"`
 }
 
 func (p *RedundancyStatusDetails) MarshalJSON() ([]byte, error) {
@@ -36754,19 +35060,14 @@ func NewRedundancyStatusDetails() *RedundancyStatusDetails {
 REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions/{extId}/$actions/register Post operation
 */
 type RegisterVcenterExtensionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRegisterVcenterExtensionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRegisterVcenterExtensionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *RegisterVcenterExtensionApiResponse) MarshalJSON() ([]byte, error) {
@@ -36882,19 +35183,14 @@ func (p *RegisterVcenterExtensionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/remove-node Post operation
 */
 type RemoveNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoveNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoveNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *RemoveNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -37010,19 +35306,14 @@ func (p *RemoveNodeApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/remove-transports Post operation
 */
 type RemoveSnmpTransportsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRemoveSnmpTransportsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRemoveSnmpTransportsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *RemoveSnmpTransportsApiResponse) MarshalJSON() ([]byte, error) {
@@ -37138,15 +35429,12 @@ func (p *RemoveSnmpTransportsApiResponse) SetData(v interface{}) error {
 Resilient capacity warning threshold configuration.
 */
 type ResilientCapacityWarningThresholdConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Warning threshold percentage for resilient storage capacity.
-	*/
-	ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage,omitempty"`
+	*/ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage,omitempty"`
 }
 
 func (p *ResilientCapacityWarningThresholdConfig) MarshalJSON() ([]byte, error) {
@@ -37236,19 +35524,14 @@ func NewResilientCapacityWarningThresholdConfig() *ResilientCapacityWarningThres
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/rotate-encryption-keys Post operation
 */
 type RotateEncryptionKeysApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRotateEncryptionKeysApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRotateEncryptionKeysApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *RotateEncryptionKeysApiResponse) MarshalJSON() ([]byte, error) {
@@ -37364,19 +35647,16 @@ func (p *RotateEncryptionKeysApiResponse) SetData(v interface{}) error {
 RSYSLOG Module information.
 */
 type RsyslogModuleItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	LogSeverityLevel *RsyslogModuleLogSeverityLevel `json:"logSeverityLevel"`
-
+	// (Required)
 	Name *RsyslogModuleName `json:"name"`
 	/*
 	  Option to log, monitor/output files of a module.
-	*/
-	ShouldLogMonitorFiles *bool `json:"shouldLogMonitorFiles,omitempty"`
+	*/ShouldLogMonitorFiles *bool `json:"shouldLogMonitorFiles,omitempty"`
 }
 
 func (p *RsyslogModuleItem) MarshalJSON() ([]byte, error) {
@@ -37824,39 +36104,31 @@ func (e RsyslogNetworkProtocol) Ref() *RsyslogNetworkProtocol {
 RSYSLOG Server.
 */
 type RsyslogServer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId *string `json:"extId,omitempty"`
+	// (Required)
 	IpAddress *import4.IPAddress `json:"ipAddress"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  List of modules registered to RSYSLOG server.
-	*/
-	Modules []RsyslogModuleItem `json:"modules,omitempty"`
-
+	*/Modules []RsyslogModuleItem `json:"modules,omitempty"`
+	// (Required)
 	NetworkProtocol *RsyslogNetworkProtocol `json:"networkProtocol"`
 	/*
-	  RSYSLOG server port.
-	*/
-	Port *int `json:"port"`
+	  RSYSLOG server port. (Required)
+	*/Port *int `json:"port"`
 	/*
-	  RSYSLOG server name.
-	*/
-	ServerName *string `json:"serverName"`
+	  RSYSLOG server name. (Required)
+	*/ServerName *string `json:"serverName"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RsyslogServer) MarshalJSON() ([]byte, error) {
@@ -37984,29 +36256,23 @@ func NewRsyslogServer() *RsyslogServer {
 Detailed description of SSL certificate properties.
 */
 type SSLCertificate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Description of the certificate authority (CA) chain.
-	*/
-	CaChain *string `json:"caChain,omitempty"`
+	*/CaChain *string `json:"caChain,omitempty"`
 	/*
 	  Passphrase used to decrypt private keys.
-	*/
-	Passphrase *string `json:"passphrase,omitempty"`
+	*/Passphrase *string `json:"passphrase,omitempty"`
 	/*
 	  Information about the private key in SSL.
-	*/
-	PrivateKey *string `json:"privateKey,omitempty"`
-
+	*/PrivateKey *string `json:"privateKey,omitempty"`
+	// (Required)
 	PrivateKeyAlgorithm *PrivateKeyAlgorithm `json:"privateKeyAlgorithm"`
 	/*
 	  Details about the public SSL certificate.
-	*/
-	PublicCertificate *string `json:"publicCertificate,omitempty"`
+	*/PublicCertificate *string `json:"publicCertificate,omitempty"`
 }
 
 func (p *SSLCertificate) MarshalJSON() ([]byte, error) {
@@ -38302,25 +36568,20 @@ func (e SignatureAlgorithm) Ref() *SignatureAlgorithm {
 SMTP network details.
 */
 type SmtpNetwork struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	IpAddress *import4.IPAddressOrFQDN `json:"ipAddress"`
 	/*
 	  SMTP server password.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  SMTP port.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
 	  SMTP server user name.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *SmtpNetwork) MarshalJSON() ([]byte, error) {
@@ -38426,19 +36687,15 @@ func NewSmtpNetwork() *SmtpNetwork {
 SMTP servers on a cluster. This is part of payload for cluster update operation only.
 */
 type SmtpServerRef struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  SMTP email address.
-	*/
-	EmailAddress *string `json:"emailAddress"`
-
+	  SMTP email address. (Required)
+	*/EmailAddress *string `json:"emailAddress"`
+	// (Required)
 	Server *SmtpNetwork `json:"server"`
-
-	Type *SmtpType `json:"type,omitempty"`
+	Type   *SmtpType    `json:"type,omitempty"`
 }
 
 func (p *SmtpServerRef) MarshalJSON() ([]byte, error) {
@@ -38720,39 +36977,30 @@ func (e SnmpAuthType) Ref() *SnmpAuthType {
 SNMP information.
 */
 type SnmpConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  SNMP status.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  SNMP transport details.
-	*/
-	Transports []SnmpTransport `json:"transports,omitempty"`
+	*/Transports []SnmpTransport `json:"transports,omitempty"`
 	/*
 	  SNMP trap details.
-	*/
-	Traps []SnmpTrap `json:"traps,omitempty"`
+	*/Traps []SnmpTrap `json:"traps,omitempty"`
 	/*
 	  SNMP user information.
-	*/
-	Users []SnmpUser `json:"users,omitempty"`
+	*/Users []SnmpUser `json:"users,omitempty"`
 }
 
 func (p *SnmpConfig) MarshalJSON() ([]byte, error) {
@@ -39037,15 +37285,12 @@ func (e SnmpProtocol) Ref() *SnmpProtocol {
 SNMP status.
 */
 type SnmpStatusParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  SNMP user information.
-	*/
-	IsEnabled *bool `json:"isEnabled"`
+	  SNMP user information. (Required)
+	*/IsEnabled *bool `json:"isEnabled"`
 }
 
 func (p *SnmpStatusParam) MarshalJSON() ([]byte, error) {
@@ -39139,16 +37384,13 @@ func NewSnmpStatusParam() *SnmpStatusParam {
 SNMP transport details.
 */
 type SnmpTransport struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  SNMP port.
-	*/
-	Port *int `json:"port"`
-
+	  SNMP port. (Required)
+	*/Port *int `json:"port"`
+	// (Required)
 	Protocol *SnmpProtocol `json:"protocol"`
 }
 
@@ -39249,52 +37491,40 @@ func NewSnmpTransport() *SnmpTransport {
 SNMP trap details.
 */
 type SnmpTrap struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Address *import4.IPAddress `json:"address"`
 	/*
 	  Community string(plaintext) for SNMP version 2.0.
-	*/
-	CommunityString *string `json:"communityString,omitempty"`
+	*/CommunityString *string `json:"communityString,omitempty"`
 	/*
 	  SNMP engine Id.
-	*/
-	EngineId *string `json:"engineId,omitempty"`
+	*/EngineId *string `json:"engineId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  SNMP port.
-	*/
-	Port *int `json:"port,omitempty"`
-
+	*/Port   *int          `json:"port,omitempty"`
 	Protocol *SnmpProtocol `json:"protocol,omitempty"`
 	/*
 	  SNMP receiver name.
-	*/
-	RecieverName *string `json:"recieverName,omitempty"`
+	*/RecieverName *string `json:"recieverName,omitempty"`
 	/*
 	  SNMP information status.
-	*/
-	ShouldInform *bool `json:"shouldInform,omitempty"`
+	*/ShouldInform *bool `json:"shouldInform,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  SNMP username. For SNMP trap v3 version, SNMP username is required parameter.
-	*/
-	Username *string `json:"username,omitempty"`
-
+	*/Username *string `json:"username,omitempty"`
+	// (Required)
 	Version *SnmpTrapVersion `json:"version"`
 }
 
@@ -39514,39 +37744,30 @@ func (e SnmpTrapVersion) Ref() *SnmpTrapVersion {
 SNMP user information.
 */
 type SnmpUser struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  SNMP user authentication key.
-	*/
-	AuthKey *string `json:"authKey"`
-
+	  SNMP user authentication key. (Required)
+	*/AuthKey *string `json:"authKey"`
+	// (Required)
 	AuthType *SnmpAuthType `json:"authType"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  SNMP user encryption key.
-	*/
-	PrivKey *string `json:"privKey,omitempty"`
-
-	PrivType *SnmpPrivType `json:"privType,omitempty"`
+	*/PrivKey *string       `json:"privKey,omitempty"`
+	PrivType  *SnmpPrivType `json:"privType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
-	  SNMP username. For SNMP trap v3 version, SNMP username is required parameter.
-	*/
-	Username *string `json:"username"`
+	  SNMP username. For SNMP trap v3 version, SNMP username is required parameter. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *SnmpUser) MarshalJSON() ([]byte, error) {
@@ -39672,17 +37893,13 @@ func NewSnmpUser() *SnmpUser {
 Cluster software version details.
 */
 type SoftwareMapReference struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	SoftwareType *SoftwareTypeRef `json:"softwareType,omitempty"`
+	SoftwareType   *SoftwareTypeRef       `json:"softwareType,omitempty"`
 	/*
 	  Software version.
-	*/
-	Version *string `json:"version,omitempty"`
+	*/Version *string `json:"version,omitempty"`
 }
 
 func (p *SoftwareMapReference) MarshalJSON() ([]byte, error) {
@@ -39856,31 +38073,24 @@ func (e SoftwareTypeRef) Ref() *SoftwareTypeRef {
 Storage configuration settings for a Nutanix cluster.
 */
 type StorageConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Indicates whether delayed maintenance resiliency is enabled on the cluster.
-	*/
-	IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
+	  Indicates whether delayed maintenance resiliency is enabled on the cluster. (Required)
+	*/IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
 	/*
-	  Indicates whether rebuild capacity reservation is enabled on the cluster.
-	*/
-	IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
+	  Indicates whether rebuild capacity reservation is enabled on the cluster. (Required)
+	*/IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
 	/*
-	  Indicates whether replication factor 1 (RF1) containers are enabled on the cluster.
-	*/
-	IsRf1Enabled *bool `json:"isRf1Enabled"`
+	  Indicates whether replication factor 1 (RF1) containers are enabled on the cluster. (Required)
+	*/IsRf1Enabled *bool `json:"isRf1Enabled"`
 	/*
-	  The percentage threshold at which a resilient capacity warning is triggered. Valid range is 0 to 100.
-	*/
-	ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
+	  The percentage threshold at which a resilient capacity warning is triggered. Valid range is 0 to 100. (Required)
+	*/ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
 	/*
-	  The threshold for triggering a storage over-provisioning caution alert. Value must be -1 (default) or between 1 and 100.
-	*/
-	StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
+	  The threshold for triggering a storage over-provisioning caution alert. Value must be -1 (default) or between 1 and 100. (Required)
+	*/StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
 }
 
 func (p *StorageConfig) MarshalJSON() ([]byte, error) {
@@ -39995,31 +38205,24 @@ func NewStorageConfig() *StorageConfig {
 }
 
 type StorageConfigProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Indicates whether delayed maintenance resiliency is enabled on the cluster.
-	*/
-	IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
+	  Indicates whether delayed maintenance resiliency is enabled on the cluster. (Required)
+	*/IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
 	/*
-	  Indicates whether rebuild capacity reservation is enabled on the cluster.
-	*/
-	IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
+	  Indicates whether rebuild capacity reservation is enabled on the cluster. (Required)
+	*/IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
 	/*
-	  Indicates whether replication factor 1 (RF1) containers are enabled on the cluster.
-	*/
-	IsRf1Enabled *bool `json:"isRf1Enabled"`
+	  Indicates whether replication factor 1 (RF1) containers are enabled on the cluster. (Required)
+	*/IsRf1Enabled *bool `json:"isRf1Enabled"`
 	/*
-	  The percentage threshold at which a resilient capacity warning is triggered. Valid range is 0 to 100.
-	*/
-	ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
+	  The percentage threshold at which a resilient capacity warning is triggered. Valid range is 0 to 100. (Required)
+	*/ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
 	/*
-	  The threshold for triggering a storage over-provisioning caution alert. Value must be -1 (default) or between 1 and 100.
-	*/
-	StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
+	  The threshold for triggering a storage over-provisioning caution alert. Value must be -1 (default) or between 1 and 100. (Required)
+	*/StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
 }
 
 func (p *StorageConfigProjection) MarshalJSON() ([]byte, error) {
@@ -40137,31 +38340,24 @@ func NewStorageConfigProjection() *StorageConfigProjection {
 Configuration details for the storage configuration.
 */
 type StorageConfigs struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Whether the delayed maintenance resiliency is enabled.
-	*/
-	IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
+	  Whether the delayed maintenance resiliency is enabled. (Required)
+	*/IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
 	/*
-	  Whether the rebuild reservation is enabled.
-	*/
-	IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
+	  Whether the rebuild reservation is enabled. (Required)
+	*/IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
 	/*
-	  Whether the RF1 is enabled.
-	*/
-	IsRf1Enabled *bool `json:"isRf1Enabled"`
+	  Whether the RF1 is enabled. (Required)
+	*/IsRf1Enabled *bool `json:"isRf1Enabled"`
 	/*
-	  The threshold percentage for the resilient capacity warning.
-	*/
-	ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
+	  The threshold percentage for the resilient capacity warning. (Required)
+	*/ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
 	/*
-	  The threshold for the storage over provisioning caution. Value must be -1 (default) or between 1 and 100.
-	*/
-	StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
+	  The threshold for the storage over provisioning caution. Value must be -1 (default) or between 1 and 100. (Required)
+	*/StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
 }
 
 func (p *StorageConfigs) MarshalJSON() ([]byte, error) {
@@ -40276,31 +38472,24 @@ func NewStorageConfigs() *StorageConfigs {
 }
 
 type StorageConfigsProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Whether the delayed maintenance resiliency is enabled.
-	*/
-	IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
+	  Whether the delayed maintenance resiliency is enabled. (Required)
+	*/IsDelayedMaintenanceResiliencyEnabled *bool `json:"isDelayedMaintenanceResiliencyEnabled"`
 	/*
-	  Whether the rebuild reservation is enabled.
-	*/
-	IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
+	  Whether the rebuild reservation is enabled. (Required)
+	*/IsRebuildReservationEnabled *bool `json:"isRebuildReservationEnabled"`
 	/*
-	  Whether the RF1 is enabled.
-	*/
-	IsRf1Enabled *bool `json:"isRf1Enabled"`
+	  Whether the RF1 is enabled. (Required)
+	*/IsRf1Enabled *bool `json:"isRf1Enabled"`
 	/*
-	  The threshold percentage for the resilient capacity warning.
-	*/
-	ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
+	  The threshold percentage for the resilient capacity warning. (Required)
+	*/ResilientCapacityWarningThresholdPercentage *int `json:"resilientCapacityWarningThresholdPercentage"`
 	/*
-	  The threshold for the storage over provisioning caution. Value must be -1 (default) or between 1 and 100.
-	*/
-	StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
+	  The threshold for the storage over provisioning caution. Value must be -1 (default) or between 1 and 100. (Required)
+	*/StorageOverProvisioningCautionThreshold *float64 `json:"storageOverProvisioningCautionThreshold"`
 }
 
 func (p *StorageConfigsProjection) MarshalJSON() ([]byte, error) {
@@ -40415,129 +38604,96 @@ func NewStorageConfigsProjection() *StorageConfigsProjection {
 }
 
 type StorageContainer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Affinity host external identifier for RF-1 Storage Container.
-	*/
-	AffinityHostExtId *string `json:"affinityHostExtId,omitempty"`
-
-	CacheDeduplication *CacheDeduplication `json:"cacheDeduplication,omitempty"`
+	*/AffinityHostExtId *string             `json:"affinityHostExtId,omitempty"`
+	CacheDeduplication  *CacheDeduplication `json:"cacheDeduplication,omitempty"`
 	/*
 	  The external identifier of the cluster owning the Storage Container.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  The corresponding name of the cluster owning the Storage Container instance.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  The compression delay in seconds.
-	*/
-	CompressionDelaySecs *int `json:"compressionDelaySecs,omitempty"`
+	*/CompressionDelaySecs *int `json:"compressionDelaySecs,omitempty"`
 	/*
 	  The external identifier of the Storage Container.
-	*/
-	ContainerExtId *string `json:"containerExtId,omitempty"`
-
-	ErasureCode *ErasureCodeStatus `json:"erasureCode,omitempty"`
+	*/ContainerExtId *string            `json:"containerExtId,omitempty"`
+	ErasureCode      *ErasureCodeStatus `json:"erasureCode,omitempty"`
 	/*
 	  Delay in performing Erasure Code for the current Storage Container instance.
-	*/
-	ErasureCodeDelaySecs *int `json:"erasureCodeDelaySecs,omitempty"`
+	*/ErasureCodeDelaySecs *int `json:"erasureCodeDelaySecs,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The external identifier of the external storage where this storage container is hosted.
-	*/
-	ExternalStorageExtId *string `json:"externalStorageExtId,omitempty"`
+	*/ExternalStorageExtId *string `json:"externalStorageExtId,omitempty"`
 	/*
 	  Indicates whether to prefer a higher Erasure Code fault domain.
-	*/
-	HasHigherEcFaultDomainPreference *bool `json:"hasHigherEcFaultDomainPreference,omitempty"`
+	*/HasHigherEcFaultDomainPreference *bool `json:"hasHigherEcFaultDomainPreference,omitempty"`
 	/*
 	  Indicates whether the compression is enabled for the Storage Container.
-	*/
-	IsCompressionEnabled *bool `json:"isCompressionEnabled,omitempty"`
+	*/IsCompressionEnabled *bool `json:"isCompressionEnabled,omitempty"`
 	/*
 	  Indicates whether the Storage Container is encrypted or not.
-	*/
-	IsEncrypted *bool `json:"isEncrypted,omitempty"`
+	*/IsEncrypted *bool `json:"isEncrypted,omitempty"`
 	/*
 	  Indicates whether data written to this Storage Container should be inline erasure-coded or not. This field is only considered if ErasureCoding is enabled.
-	*/
-	IsInlineEcEnabled *bool `json:"isInlineEcEnabled,omitempty"`
+	*/IsInlineEcEnabled *bool `json:"isInlineEcEnabled,omitempty"`
 	/*
 	  Indicates whether the Storage Container is internal and is managed by Nutanix.
-	*/
-	IsInternal *bool `json:"isInternal,omitempty"`
+	*/IsInternal *bool `json:"isInternal,omitempty"`
 	/*
 	  Indicates whether the Storage Container is marked for removal. This field is set when the Storage Container is about to be destroyed.
-	*/
-	IsMarkedForRemoval *bool `json:"isMarkedForRemoval,omitempty"`
+	*/IsMarkedForRemoval *bool `json:"isMarkedForRemoval,omitempty"`
 	/*
 	  Indicates whether the NFS whitelist is inherited from the global configuration.
-	*/
-	IsNfsWhitelistInherited *bool `json:"isNfsWhitelistInherited,omitempty"`
+	*/IsNfsWhitelistInherited *bool `json:"isNfsWhitelistInherited,omitempty"`
 	/*
 	  Indicates whether the Storage Container is shared. When shared, all PEs registered under the same PC can access and utilize its storage. Once the field is set during the creation, it is immutable except in the case of SelfServiceContainer. Even for SelfServiceContainer only FALSE to TRUE is allowed.
-	*/
-	IsShared *bool `json:"isShared,omitempty"`
+	*/IsShared *bool `json:"isShared,omitempty"`
 	/*
 	  Indicates whether the Storage Container instance has software encryption enabled.
-	*/
-	IsSoftwareEncryptionEnabled *bool `json:"isSoftwareEncryptionEnabled,omitempty"`
+	*/IsSoftwareEncryptionEnabled *bool `json:"isSoftwareEncryptionEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Maximum capacity of the Storage Container as defined by the user.
-	*/
-	LogicalAdvertisedCapacityBytes *int64 `json:"logicalAdvertisedCapacityBytes,omitempty"`
+	*/LogicalAdvertisedCapacityBytes *int64 `json:"logicalAdvertisedCapacityBytes,omitempty"`
 	/*
 	  Total reserved size (in bytes) of the Storage Container (set by Admin). This also includes the replication factor of the Storage Container. The actual reserved capacity of the Storage Container will be the maximum of explicitReservedCapacity and implicitReservedCapacity.
-	*/
-	LogicalExplicitReservedCapacityBytes *int64 `json:"logicalExplicitReservedCapacityBytes,omitempty"`
+	*/LogicalExplicitReservedCapacityBytes *int64 `json:"logicalExplicitReservedCapacityBytes,omitempty"`
 	/*
 	  This is the sum of the  of reservations provisioned on all vDisks in the Storage Container. The actual reserved capacity of the Storage Container will be the maximum of explicitReservedCapacity and implicitReservedCapacity.
-	*/
-	LogicalImplicitReservedCapacityBytes *int64 `json:"logicalImplicitReservedCapacityBytes,omitempty"`
+	*/LogicalImplicitReservedCapacityBytes *int64 `json:"logicalImplicitReservedCapacityBytes,omitempty"`
 	/*
 	  Maximum physical capacity of the Storage Container in bytes.
-	*/
-	MaxCapacityBytes *int64 `json:"maxCapacityBytes,omitempty"`
+	*/MaxCapacityBytes *int64 `json:"maxCapacityBytes,omitempty"`
 	/*
-	  Name of the Storage Container. Note that the name of Storage Container should be unique in every cluster.
-	*/
-	Name *string `json:"name"`
+	  Name of the Storage Container. Note that the name of Storage Container should be unique in every cluster. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of NFS addresses that need to be whitelisted.
-	*/
-	NfsWhitelistAddress []import4.IPAddressOrFQDN `json:"nfsWhitelistAddress,omitempty"`
-
-	OnDiskDedup *OnDiskDedup `json:"onDiskDedup,omitempty"`
+	*/NfsWhitelistAddress []import4.IPAddressOrFQDN `json:"nfsWhitelistAddress,omitempty"`
+	OnDiskDedup           *OnDiskDedup              `json:"onDiskDedup,omitempty"`
 	/*
 	  The external identifier of the owner.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Replication factor of the Storage Container.
-	*/
-	ReplicationFactor *int `json:"replicationFactor,omitempty"`
+	*/ReplicationFactor *int `json:"replicationFactor,omitempty"`
 	/*
 	  The external identifier  of the Storage Pool owning the Storage Container instance.
-	*/
-	StoragePoolExtId *string `json:"storagePoolExtId,omitempty"`
+	*/StoragePoolExtId *string `json:"storagePoolExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *StorageContainer) MarshalJSON() ([]byte, error) {
@@ -40748,131 +38904,97 @@ func NewStorageContainer() *StorageContainer {
 }
 
 type StorageContainerProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Affinity host external identifier for RF-1 Storage Container.
-	*/
-	AffinityHostExtId *string `json:"affinityHostExtId,omitempty"`
-
-	CacheDeduplication *CacheDeduplication `json:"cacheDeduplication,omitempty"`
+	*/AffinityHostExtId *string             `json:"affinityHostExtId,omitempty"`
+	CacheDeduplication  *CacheDeduplication `json:"cacheDeduplication,omitempty"`
 	/*
 	  The external identifier of the cluster owning the Storage Container.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  The corresponding name of the cluster owning the Storage Container instance.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  The compression delay in seconds.
-	*/
-	CompressionDelaySecs *int `json:"compressionDelaySecs,omitempty"`
+	*/CompressionDelaySecs *int `json:"compressionDelaySecs,omitempty"`
 	/*
 	  The external identifier of the Storage Container.
-	*/
-	ContainerExtId *string `json:"containerExtId,omitempty"`
-
-	ErasureCode *ErasureCodeStatus `json:"erasureCode,omitempty"`
+	*/ContainerExtId *string            `json:"containerExtId,omitempty"`
+	ErasureCode      *ErasureCodeStatus `json:"erasureCode,omitempty"`
 	/*
 	  Delay in performing Erasure Code for the current Storage Container instance.
-	*/
-	ErasureCodeDelaySecs *int `json:"erasureCodeDelaySecs,omitempty"`
+	*/ErasureCodeDelaySecs *int `json:"erasureCodeDelaySecs,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The external identifier of the external storage where this storage container is hosted.
-	*/
-	ExternalStorageExtId *string `json:"externalStorageExtId,omitempty"`
+	*/ExternalStorageExtId *string `json:"externalStorageExtId,omitempty"`
 	/*
 	  Indicates whether to prefer a higher Erasure Code fault domain.
-	*/
-	HasHigherEcFaultDomainPreference *bool `json:"hasHigherEcFaultDomainPreference,omitempty"`
+	*/HasHigherEcFaultDomainPreference *bool `json:"hasHigherEcFaultDomainPreference,omitempty"`
 	/*
 	  Indicates whether the compression is enabled for the Storage Container.
-	*/
-	IsCompressionEnabled *bool `json:"isCompressionEnabled,omitempty"`
+	*/IsCompressionEnabled *bool `json:"isCompressionEnabled,omitempty"`
 	/*
 	  Indicates whether the Storage Container is encrypted or not.
-	*/
-	IsEncrypted *bool `json:"isEncrypted,omitempty"`
+	*/IsEncrypted *bool `json:"isEncrypted,omitempty"`
 	/*
 	  Indicates whether data written to this Storage Container should be inline erasure-coded or not. This field is only considered if ErasureCoding is enabled.
-	*/
-	IsInlineEcEnabled *bool `json:"isInlineEcEnabled,omitempty"`
+	*/IsInlineEcEnabled *bool `json:"isInlineEcEnabled,omitempty"`
 	/*
 	  Indicates whether the Storage Container is internal and is managed by Nutanix.
-	*/
-	IsInternal *bool `json:"isInternal,omitempty"`
+	*/IsInternal *bool `json:"isInternal,omitempty"`
 	/*
 	  Indicates whether the Storage Container is marked for removal. This field is set when the Storage Container is about to be destroyed.
-	*/
-	IsMarkedForRemoval *bool `json:"isMarkedForRemoval,omitempty"`
+	*/IsMarkedForRemoval *bool `json:"isMarkedForRemoval,omitempty"`
 	/*
 	  Indicates whether the NFS whitelist is inherited from the global configuration.
-	*/
-	IsNfsWhitelistInherited *bool `json:"isNfsWhitelistInherited,omitempty"`
+	*/IsNfsWhitelistInherited *bool `json:"isNfsWhitelistInherited,omitempty"`
 	/*
 	  Indicates whether the Storage Container is shared. When shared, all PEs registered under the same PC can access and utilize its storage. Once the field is set during the creation, it is immutable except in the case of SelfServiceContainer. Even for SelfServiceContainer only FALSE to TRUE is allowed.
-	*/
-	IsShared *bool `json:"isShared,omitempty"`
+	*/IsShared *bool `json:"isShared,omitempty"`
 	/*
 	  Indicates whether the Storage Container instance has software encryption enabled.
-	*/
-	IsSoftwareEncryptionEnabled *bool `json:"isSoftwareEncryptionEnabled,omitempty"`
+	*/IsSoftwareEncryptionEnabled *bool `json:"isSoftwareEncryptionEnabled,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Maximum capacity of the Storage Container as defined by the user.
-	*/
-	LogicalAdvertisedCapacityBytes *int64 `json:"logicalAdvertisedCapacityBytes,omitempty"`
+	*/LogicalAdvertisedCapacityBytes *int64 `json:"logicalAdvertisedCapacityBytes,omitempty"`
 	/*
 	  Total reserved size (in bytes) of the Storage Container (set by Admin). This also includes the replication factor of the Storage Container. The actual reserved capacity of the Storage Container will be the maximum of explicitReservedCapacity and implicitReservedCapacity.
-	*/
-	LogicalExplicitReservedCapacityBytes *int64 `json:"logicalExplicitReservedCapacityBytes,omitempty"`
+	*/LogicalExplicitReservedCapacityBytes *int64 `json:"logicalExplicitReservedCapacityBytes,omitempty"`
 	/*
 	  This is the sum of the  of reservations provisioned on all vDisks in the Storage Container. The actual reserved capacity of the Storage Container will be the maximum of explicitReservedCapacity and implicitReservedCapacity.
-	*/
-	LogicalImplicitReservedCapacityBytes *int64 `json:"logicalImplicitReservedCapacityBytes,omitempty"`
+	*/LogicalImplicitReservedCapacityBytes *int64 `json:"logicalImplicitReservedCapacityBytes,omitempty"`
 	/*
 	  Maximum physical capacity of the Storage Container in bytes.
-	*/
-	MaxCapacityBytes *int64 `json:"maxCapacityBytes,omitempty"`
+	*/MaxCapacityBytes *int64 `json:"maxCapacityBytes,omitempty"`
 	/*
-	  Name of the Storage Container. Note that the name of Storage Container should be unique in every cluster.
-	*/
-	Name *string `json:"name"`
+	  Name of the Storage Container. Note that the name of Storage Container should be unique in every cluster. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  List of NFS addresses that need to be whitelisted.
-	*/
-	NfsWhitelistAddress []import4.IPAddressOrFQDN `json:"nfsWhitelistAddress,omitempty"`
-
-	OnDiskDedup *OnDiskDedup `json:"onDiskDedup,omitempty"`
+	*/NfsWhitelistAddress []import4.IPAddressOrFQDN `json:"nfsWhitelistAddress,omitempty"`
+	OnDiskDedup           *OnDiskDedup              `json:"onDiskDedup,omitempty"`
 	/*
 	  The external identifier of the owner.
-	*/
-	OwnerExtId *string `json:"ownerExtId,omitempty"`
+	*/OwnerExtId *string `json:"ownerExtId,omitempty"`
 	/*
 	  Replication factor of the Storage Container.
-	*/
-	ReplicationFactor *int `json:"replicationFactor,omitempty"`
-
+	*/ReplicationFactor             *int                                     `json:"replicationFactor,omitempty"`
 	StorageContainerStatsProjection *import6.StorageContainerStatsProjection `json:"storageContainerStatsProjection,omitempty"`
 	/*
 	  The external identifier  of the Storage Pool owning the Storage Container instance.
-	*/
-	StoragePoolExtId *string `json:"storagePoolExtId,omitempty"`
+	*/StoragePoolExtId *string `json:"storagePoolExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *StorageContainerProjection) MarshalJSON() ([]byte, error) {
@@ -41165,19 +39287,15 @@ func (e StorageProtocol) Ref() *StorageProtocol {
 Storage summary entity and its attribute related to cluster fault tolerance.
 */
 type StorageSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster fault tolerance defines how many simultaneous failures within a fault domain the cluster can sustain.
-	*/
-	ClusterFaultTolerantCapacityInBytes *int64 `json:"clusterFaultTolerantCapacityInBytes,omitempty"`
+	*/ClusterFaultTolerantCapacityInBytes *int64 `json:"clusterFaultTolerantCapacityInBytes,omitempty"`
 	/*
 	  Returns the usage status of the cluster. Possible values are: 'OK', 'WARNING', 'CRITICAL' or empty.
-	*/
-	ClusterUsageStatus *string `json:"clusterUsageStatus,omitempty"`
+	*/ClusterUsageStatus *string `json:"clusterUsageStatus,omitempty"`
 }
 
 func (p *StorageSummary) MarshalJSON() ([]byte, error) {
@@ -41265,19 +39383,15 @@ func NewStorageSummary() *StorageSummary {
 }
 
 type StorageSummaryProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster fault tolerance defines how many simultaneous failures within a fault domain the cluster can sustain.
-	*/
-	ClusterFaultTolerantCapacityInBytes *int64 `json:"clusterFaultTolerantCapacityInBytes,omitempty"`
+	*/ClusterFaultTolerantCapacityInBytes *int64 `json:"clusterFaultTolerantCapacityInBytes,omitempty"`
 	/*
 	  Returns the usage status of the cluster. Possible values are: 'OK', 'WARNING', 'CRITICAL' or empty.
-	*/
-	ClusterUsageStatus *string `json:"clusterUsageStatus,omitempty"`
+	*/ClusterUsageStatus *string `json:"clusterUsageStatus,omitempty"`
 }
 
 func (p *StorageSummaryProjection) MarshalJSON() ([]byte, error) {
@@ -41542,61 +39656,47 @@ func (e StorageTierReference) Ref() *StorageTierReference {
 Subnet details for a cluster.
 */
 type Subnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Annotation string for cloud resources.
-	*/
-	Annotation *string `json:"annotation,omitempty"`
+	*/Annotation *string `json:"annotation,omitempty"`
 	/*
-	  Availability Zone in which resource is situated.
-	*/
-	AvailabilityZone *string `json:"availabilityZone"`
+	  Availability Zone in which resource is situated. (Required)
+	*/AvailabilityZone *string `json:"availabilityZone"`
 	/*
-	  Cloud subnet mask.
-	*/
-	Cidr *string `json:"cidr"`
-
+	  Cloud subnet mask. (Required)
+	*/Cidr *string `json:"cidr"`
+	// (Required)
 	CloudType *import7.CloudType `json:"cloudType"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
-	  Cloud subnet gateway IP.
-	*/
-	GatewayIp *string `json:"gatewayIp"`
+	  Cloud subnet gateway IP. (Required)
+	*/GatewayIp *string `json:"gatewayIp"`
 	/*
 	  IP address range
-	*/
-	IpPoolRanges []import4.IpRange `json:"ipPoolRanges,omitempty"`
+	*/IpPoolRanges []import4.IpRange `json:"ipPoolRanges,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Subnet name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
-	  Cloud subnet Id.
-	*/
-	SubnetId *string `json:"subnetId"`
+	  Cloud subnet Id. (Required)
+	*/SubnetId *string `json:"subnetId"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Subnet type.
-	*/
-	Type *string `json:"type,omitempty"`
+	*/Type *string `json:"type,omitempty"`
 	/*
-	  AWS VPC ID where cluster is deployed.
-	*/
-	VpcId *string `json:"vpcId"`
+	  AWS VPC ID where cluster is deployed. (Required)
+	*/VpcId *string `json:"vpcId"`
 }
 
 func (p *Subnet) MarshalJSON() ([]byte, error) {
@@ -41835,49 +39935,36 @@ func (e SystemType) Ref() *SystemType {
 Contains information about system user password.
 */
 type SystemUserPassword struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster to which the host NIC belongs.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  Expiry of a new password.
-	*/
-	ExpiryTime *time.Time `json:"expiryTime,omitempty"`
+	*/ExpiryTime *time.Time `json:"expiryTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the high-strength password is in use or not.
-	*/
-	HasHspInUse *bool `json:"hasHspInUse,omitempty"`
-
-	HostIp *import4.IPv4Address `json:"hostIp,omitempty"`
+	*/HasHspInUse *bool                `json:"hasHspInUse,omitempty"`
+	HostIp        *import4.IPv4Address `json:"hostIp,omitempty"`
 	/*
 	  Timestamp of last password change.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	Status *PasswordStatus `json:"status,omitempty"`
-
-	SystemType *SystemType `json:"systemType,omitempty"`
+	*/Links    []import3.ApiLink `json:"links,omitempty"`
+	Status     *PasswordStatus   `json:"status,omitempty"`
+	SystemType *SystemType       `json:"systemType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Username.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *SystemUserPassword) MarshalJSON() ([]byte, error) {
@@ -42001,51 +40088,37 @@ func NewSystemUserPassword() *SystemUserPassword {
 }
 
 type SystemUserPasswordProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID of the cluster to which the host NIC belongs.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
-
+	*/ClusterExtId    *string            `json:"clusterExtId,omitempty"`
 	ClusterProjection *ClusterProjection `json:"clusterProjection,omitempty"`
 	/*
 	  Expiry of a new password.
-	*/
-	ExpiryTime *time.Time `json:"expiryTime,omitempty"`
+	*/ExpiryTime *time.Time `json:"expiryTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the high-strength password is in use or not.
-	*/
-	HasHspInUse *bool `json:"hasHspInUse,omitempty"`
-
-	HostIp *import4.IPv4Address `json:"hostIp,omitempty"`
+	*/HasHspInUse *bool                `json:"hasHspInUse,omitempty"`
+	HostIp        *import4.IPv4Address `json:"hostIp,omitempty"`
 	/*
 	  Timestamp of last password change.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	Status *PasswordStatus `json:"status,omitempty"`
-
-	SystemType *SystemType `json:"systemType,omitempty"`
+	*/Links    []import3.ApiLink `json:"links,omitempty"`
+	Status     *PasswordStatus   `json:"status,omitempty"`
+	SystemType *SystemType       `json:"systemType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Username.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *SystemUserPasswordProjection) MarshalJSON() ([]byte, error) {
@@ -42173,31 +40246,23 @@ func NewSystemUserPasswordProjection() *SystemUserPasswordProjection {
 }
 
 type TaskResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
-
-	ResponseItemDiscriminator_ *string `json:"$responseItemDiscriminator,omitempty"`
+	*/Links                    []import3.ApiLink `json:"links,omitempty"`
+	ResponseItemDiscriminator_ *string           `json:"$responseItemDiscriminator,omitempty"`
 	/*
 	  Task Response which is one of node-discovery, networking-details, hypervisor-upload, validate-bundle-info, non-compatible-cluster-reference  information.
-	*/
-	Response *OneOfTaskResponseResponse `json:"response,omitempty"`
-
-	TaskResponseType *TaskResponseType `json:"taskResponseType,omitempty"`
+	*/Response       *OneOfTaskResponseResponse `json:"response,omitempty"`
+	TaskResponseType *TaskResponseType          `json:"taskResponseType,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *TaskResponse) MarshalJSON() ([]byte, error) {
@@ -42416,19 +40481,15 @@ func (e TaskResponseType) Ref() *TaskResponseType {
 Message contains the component domain fault tolerance text details.
 */
 type ToleranceMessage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of tolerance message attributes.
-	*/
-	AttributeList []AttributeItem `json:"attributeList,omitempty"`
+	*/AttributeList []AttributeItem `json:"attributeList,omitempty"`
 	/*
 	  Message Id.
-	*/
-	Id *string `json:"id,omitempty"`
+	*/Id *string `json:"id,omitempty"`
 }
 
 func (p *ToleranceMessage) MarshalJSON() ([]byte, error) {
@@ -42519,15 +40580,12 @@ func NewToleranceMessage() *ToleranceMessage {
 List of unconfigured nodes.
 */
 type UnconfigureNodeDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of unconfigured nodes.
-	*/
-	NodeList []UnconfiguredNodeListItem `json:"nodeList,omitempty"`
+	*/NodeList []UnconfiguredNodeListItem `json:"nodeList,omitempty"`
 }
 
 func (p *UnconfigureNodeDetails) MarshalJSON() ([]byte, error) {
@@ -42614,31 +40672,24 @@ func NewUnconfigureNodeDetails() *UnconfigureNodeDetails {
 Map providing additional node attributes for the unconfigured node.
 */
 type UnconfiguredNodeAttributeMap struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Default workload.
-	*/
-	DefaultWorkload *string `json:"defaultWorkload,omitempty"`
+	*/DefaultWorkload *string `json:"defaultWorkload,omitempty"`
 	/*
 	  Indicates whether the model is supported or not.
-	*/
-	IsModelSupported *bool `json:"isModelSupported,omitempty"`
+	*/IsModelSupported *bool `json:"isModelSupported,omitempty"`
 	/*
 	  Indicates whether the hypervisor is robo mixed or not.
-	*/
-	IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
+	*/IsRoboMixedHypervisor *bool `json:"isRoboMixedHypervisor,omitempty"`
 	/*
 	  LCM family name.
-	*/
-	LcmFamily *string `json:"lcmFamily,omitempty"`
+	*/LcmFamily *string `json:"lcmFamily,omitempty"`
 	/*
 	  Indicates if cvm interface can work with 1 GIG NIC or not.
-	*/
-	ShouldWorkWith1GNic *bool `json:"shouldWorkWith1GNic,omitempty"`
+	*/ShouldWorkWith1GNic *bool `json:"shouldWorkWith1GNic,omitempty"`
 }
 
 func (p *UnconfiguredNodeAttributeMap) MarshalJSON() ([]byte, error) {
@@ -42741,89 +40792,64 @@ func NewUnconfiguredNodeAttributeMap() *UnconfiguredNodeAttributeMap {
 Unconfigured node details.
 */
 type UnconfiguredNodeListItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster arch.
-	*/
-	Arch *string `json:"arch,omitempty"`
-
+	*/Arch     *string                       `json:"arch,omitempty"`
 	Attributes *UnconfiguredNodeAttributeMap `json:"attributes,omitempty"`
 	/*
 	  Cluster ID.
-	*/
-	ClusterId *string `json:"clusterId,omitempty"`
+	*/ClusterId *string `json:"clusterId,omitempty"`
 	/*
 	  CPU type.
-	*/
-	CpuType []string `json:"cpuType,omitempty"`
+	*/CpuType []string `json:"cpuType,omitempty"`
 	/*
 	  Current CVM VLAN tag.
-	*/
-	CurrentCvmVlanTag *string `json:"currentCvmVlanTag,omitempty"`
+	*/CurrentCvmVlanTag *string `json:"currentCvmVlanTag,omitempty"`
 	/*
 	  Current network interface of a node.
-	*/
-	CurrentNetworkInterface *string `json:"currentNetworkInterface,omitempty"`
-
-	CvmIp *import4.IPAddress `json:"cvmIp,omitempty"`
+	*/CurrentNetworkInterface *string            `json:"currentNetworkInterface,omitempty"`
+	CvmIp                     *import4.IPAddress `json:"cvmIp,omitempty"`
 	/*
 	  Foundation version.
-	*/
-	FoundationVersion *string `json:"foundationVersion,omitempty"`
-
-	HostType *HostTypeEnum `json:"hostType,omitempty"`
-
-	HypervisorIp *import4.IPAddress `json:"hypervisorIp,omitempty"`
-
-	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
+	*/FoundationVersion *string            `json:"foundationVersion,omitempty"`
+	HostType            *HostTypeEnum      `json:"hostType,omitempty"`
+	HypervisorIp        *import4.IPAddress `json:"hypervisorIp,omitempty"`
+	HypervisorType      *HypervisorType    `json:"hypervisorType,omitempty"`
 	/*
 	  Host version of the node.
-	*/
-	HypervisorVersion *string `json:"hypervisorVersion,omitempty"`
+	*/HypervisorVersion *string `json:"hypervisorVersion,omitempty"`
 	/*
 	  Interface IPV6 address.
-	*/
-	InterfaceIpv6 *string `json:"interfaceIpv6,omitempty"`
-
-	IpmiIp *import4.IPAddress `json:"ipmiIp,omitempty"`
+	*/InterfaceIpv6 *string            `json:"interfaceIpv6,omitempty"`
+	IpmiIp          *import4.IPAddress `json:"ipmiIp,omitempty"`
 	/*
 	  Indicates whether a CVM exists on the node.
-	*/
-	IsCvmExists *bool `json:"isCvmExists,omitempty"`
+	*/IsCvmExists *bool `json:"isCvmExists,omitempty"`
 	/*
 	  Secure boot status.
-	*/
-	IsSecureBooted *bool `json:"isSecureBooted,omitempty"`
-
-	LuksStatus *NodeLuksStatus `json:"luksStatus,omitempty"`
+	*/IsSecureBooted *bool           `json:"isSecureBooted,omitempty"`
+	LuksStatus       *NodeLuksStatus `json:"luksStatus,omitempty"`
 	/*
 	  Position of a node in a rackable unit.
-	*/
-	NodePosition *string `json:"nodePosition,omitempty"`
+	*/NodePosition *string `json:"nodePosition,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  NOS software version of a node.
-	*/
-	NosVersion *string `json:"nosVersion,omitempty"`
+	*/NosVersion *string `json:"nosVersion,omitempty"`
 	/*
 	  Maximum number of nodes in rackable-unit.
-	*/
-	RackableUnitMaxNodes *int64 `json:"rackableUnitMaxNodes,omitempty"`
+	*/RackableUnitMaxNodes *int64 `json:"rackableUnitMaxNodes,omitempty"`
 	/*
 	  Rackable unit model type.
-	*/
-	RackableUnitModel *string `json:"rackableUnitModel,omitempty"`
+	*/RackableUnitModel *string `json:"rackableUnitModel,omitempty"`
 	/*
 	  Rackable unit serial name.
-	*/
-	RackableUnitSerial *string `json:"rackableUnitSerial,omitempty"`
+	*/RackableUnitSerial *string `json:"rackableUnitSerial,omitempty"`
 }
 
 func (p *UnconfiguredNodeListItem) MarshalJSON() ([]byte, error) {
@@ -42998,19 +41024,14 @@ func NewUnconfiguredNodeListItem() *UnconfiguredNodeListItem {
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId}/$actions/unmount Post operation
 */
 type UnmountStorageContainerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnmountStorageContainerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnmountStorageContainerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *UnmountStorageContainerApiResponse) MarshalJSON() ([]byte, error) {
@@ -43126,19 +41147,14 @@ func (p *UnmountStorageContainerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/vcenter-extensions/{extId}/$actions/unregister Post operation
 */
 type UnregisterVcenterExtensionApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnregisterVcenterExtensionApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnregisterVcenterExtensionApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *UnregisterVcenterExtensionApiResponse) MarshalJSON() ([]byte, error) {
@@ -43254,19 +41270,14 @@ func (p *UnregisterVcenterExtensionApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/hosts/{extId}/bmc-info Put operation
 */
 type UpdateBmcInfoResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateBmcInfoResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateBmcInfoResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateBmcInfoResponse) MarshalJSON() ([]byte, error) {
@@ -43382,19 +41393,14 @@ func (p *UpdateBmcInfoResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{extId} Put operation
 */
 type UpdateClusterApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateClusterApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateClusterApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *UpdateClusterApiResponse) MarshalJSON() ([]byte, error) {
@@ -43510,19 +41516,14 @@ func (p *UpdateClusterApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/cluster-profiles/{extId} Put operation
 */
 type UpdateClusterProfileApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateClusterProfileApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateClusterProfileApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *UpdateClusterProfileApiResponse) MarshalJSON() ([]byte, error) {
@@ -43638,19 +41639,14 @@ func (p *UpdateClusterProfileApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/cvms/{extId} Put operation
 */
 type UpdateCvmApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateCvmApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateCvmApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *UpdateCvmApiResponse) MarshalJSON() ([]byte, error) {
@@ -43766,19 +41762,14 @@ func (p *UpdateCvmApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/disks/{extId}/$actions/update-led-state Post operation
 */
 type UpdateDiskLEDStateTaskResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateDiskLEDStateTaskResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateDiskLEDStateTaskResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpdateDiskLEDStateTaskResponse) MarshalJSON() ([]byte, error) {
@@ -43894,19 +41885,14 @@ func (p *UpdateDiskLEDStateTaskResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/encryption-config Put operation
 */
 type UpdateEncryptionConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateEncryptionConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateEncryptionConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *UpdateEncryptionConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -44022,19 +42008,14 @@ func (p *UpdateEncryptionConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/external-storages/{extId} Put operation
 */
 type UpdateExternalStorageApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateExternalStorageApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateExternalStorageApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *UpdateExternalStorageApiResponse) MarshalJSON() ([]byte, error) {
@@ -44150,19 +42131,14 @@ func (p *UpdateExternalStorageApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ip-pools/{extId} Put operation
 */
 type UpdateIpPoolApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateIpPoolApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateIpPoolApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *UpdateIpPoolApiResponse) MarshalJSON() ([]byte, error) {
@@ -44278,19 +42254,14 @@ func (p *UpdateIpPoolApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/rsyslog-servers/{extId} Put operation
 */
 type UpdateRsyslogServerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateRsyslogServerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateRsyslogServerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpdateRsyslogServerApiResponse) MarshalJSON() ([]byte, error) {
@@ -44406,19 +42377,14 @@ func (p *UpdateRsyslogServerApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/ssl-certificate Put operation
 */
 type UpdateSSLCertificateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSSLCertificateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSSLCertificateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSSLCertificateApiResponse) MarshalJSON() ([]byte, error) {
@@ -44534,19 +42500,14 @@ func (p *UpdateSSLCertificateApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/$actions/update-status Post operation
 */
 type UpdateSnmpStatusApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSnmpStatusApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSnmpStatusApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSnmpStatusApiResponse) MarshalJSON() ([]byte, error) {
@@ -44662,19 +42623,14 @@ func (p *UpdateSnmpStatusApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/traps/{extId} Put operation
 */
 type UpdateSnmpTrapApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSnmpTrapApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSnmpTrapApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSnmpTrapApiResponse) MarshalJSON() ([]byte, error) {
@@ -44790,19 +42746,14 @@ func (p *UpdateSnmpTrapApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/snmp/users/{extId} Put operation
 */
 type UpdateSnmpUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSnmpUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSnmpUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSnmpUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -44918,19 +42869,14 @@ func (p *UpdateSnmpUserApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/storage-config Put operation
 */
 type UpdateStorageConfigApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateStorageConfigApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateStorageConfigApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpdateStorageConfigApiResponse) MarshalJSON() ([]byte, error) {
@@ -45046,19 +42992,14 @@ func (p *UpdateStorageConfigApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /clustermgmt/v4.4/config/storage-containers/{extId} Put operation
 */
 type UpdateStorageContainerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateStorageContainerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateStorageContainerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *UpdateStorageContainerApiResponse) MarshalJSON() ([]byte, error) {
@@ -45281,17 +43222,13 @@ func (e UpgradeStatus) Ref() *UpgradeStatus {
 Uplink information for controller VM.
 */
 type UplinkInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CvmIp *import4.IPAddress `json:"cvmIp,omitempty"`
+	CvmIp          *import4.IPAddress     `json:"cvmIp,omitempty"`
 	/*
 	  Uplink details for a controller VM.
-	*/
-	UplinkList []NameMacRef `json:"uplinkList,omitempty"`
+	*/UplinkList []NameMacRef `json:"uplinkList,omitempty"`
 }
 
 func (p *UplinkInfo) MarshalJSON() ([]byte, error) {
@@ -45382,25 +43319,19 @@ func NewUplinkInfo() *UplinkInfo {
 Active and standby uplink information of the target nodes.
 */
 type UplinkNetworkItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the uplink.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  List of network types.
-	*/
-	Networks []string `json:"networks,omitempty"`
-
-	Uplinks *Uplinks `json:"uplinks,omitempty"`
+	*/Networks []string `json:"networks,omitempty"`
+	Uplinks    *Uplinks `json:"uplinks,omitempty"`
 	/*
 	  External ID of the vswitch.
-	*/
-	VswitchExtId *string `json:"vswitchExtId,omitempty"`
+	*/VswitchExtId *string `json:"vswitchExtId,omitempty"`
 }
 
 func (p *UplinkNetworkItem) MarshalJSON() ([]byte, error) {
@@ -45499,19 +43430,15 @@ func NewUplinkNetworkItem() *UplinkNetworkItem {
 Uplink information of the target nodes.
 */
 type UplinkNode struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	CvmIp *import4.IPAddress `json:"cvmIp"`
-
+	// (Required)
+	CvmIp        *import4.IPAddress `json:"cvmIp"`
 	HypervisorIp *import4.IPAddress `json:"hypervisorIp,omitempty"`
 	/*
-	  Active and standby uplink information of the target nodes.
-	*/
-	Networks []UplinkNetworkItem `json:"networks"`
+	  Active and standby uplink information of the target nodes. (Required)
+	*/Networks []UplinkNetworkItem `json:"networks"`
 }
 
 func (p *UplinkNode) MarshalJSON() ([]byte, error) {
@@ -45694,19 +43621,15 @@ func (e UplinkStatus) Ref() *UplinkStatus {
 Active and standby uplink information of the target nodes.
 */
 type Uplinks struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Active uplink information.
-	*/
-	Active []UplinksField `json:"active,omitempty"`
+	*/Active []UplinksField `json:"active,omitempty"`
 	/*
 	  Standby uplink information.
-	*/
-	Standby []UplinksField `json:"standby,omitempty"`
+	*/Standby []UplinksField `json:"standby,omitempty"`
 }
 
 func (p *Uplinks) MarshalJSON() ([]byte, error) {
@@ -45797,23 +43720,18 @@ func NewUplinks() *Uplinks {
 Properties of active and standby uplink.
 */
 type UplinksField struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Mac address.
-	*/
-	Mac *string `json:"mac,omitempty"`
+	*/Mac *string `json:"mac,omitempty"`
 	/*
 	  Interface name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Interface value.
-	*/
-	Value *string `json:"value,omitempty"`
+	*/Value *string `json:"value,omitempty"`
 }
 
 func (p *UplinksField) MarshalJSON() ([]byte, error) {
@@ -45908,40 +43826,30 @@ func NewUplinksField() *UplinksField {
 Upload information for a node.
 */
 type UploadInfoNodeItem struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Error message if any, for available hypervisor ISO.
-	*/
-	AvailableHypervisorIsoError *string `json:"availableHypervisorIsoError,omitempty"`
+	*/AvailableHypervisorIsoError *string `json:"availableHypervisorIsoError,omitempty"`
 	/*
 	  Name of the hypervisor bundle.
-	*/
-	BundleName *string `json:"bundleName,omitempty"`
+	*/BundleName *string `json:"bundleName,omitempty"`
 	/*
 	  Provides information on whether hypervisor ISO upload is required or not. This API is not supported for XEN hypervisor type.
-	*/
-	IsHypervisorUploadRequired *bool `json:"isHypervisorUploadRequired,omitempty"`
+	*/IsHypervisorUploadRequired *bool `json:"isHypervisorUploadRequired,omitempty"`
 	/*
 	  Indicates if imaging is required or not.
-	*/
-	IsImagingMandatory *bool `json:"isImagingMandatory,omitempty"`
+	*/IsImagingMandatory *bool `json:"isImagingMandatory,omitempty"`
 	/*
 	  Indicates if node is compatible or not.
-	*/
-	IsNodeCompatible *bool `json:"isNodeCompatible,omitempty"`
+	*/IsNodeCompatible *bool `json:"isNodeCompatible,omitempty"`
 	/*
 	  Md5sum of ISO.
-	*/
-	Md5Sum *string `json:"md5Sum,omitempty"`
+	*/Md5Sum *string `json:"md5Sum,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
-
+	*/NodeUuid             *string         `json:"nodeUuid,omitempty"`
 	RequiredHypervisorType *HypervisorType `json:"requiredHypervisorType,omitempty"`
 }
 
@@ -46057,23 +43965,18 @@ func NewUploadInfoNodeItem() *UploadInfoNodeItem {
 UserName and Password model.
 */
 type UserInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Cluster name. This is part of payload for both cluster create &amp; update operations.
-	*/
-	ClusterName *string `json:"clusterName,omitempty"`
+	*/ClusterName *string `json:"clusterName,omitempty"`
 	/*
 	  Password.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Username.
-	*/
-	UserName *string `json:"userName,omitempty"`
+	*/UserName *string `json:"userName,omitempty"`
 }
 
 func (p *UserInfo) MarshalJSON() ([]byte, error) {
@@ -46247,15 +44150,12 @@ func (e VSwitchOwnerType) Ref() *VSwitchOwnerType {
 Information of the bundle to verify.
 */
 type ValidateBundleInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Md5sum of ISO.
-	*/
-	Md5Sum *string `json:"md5Sum,omitempty"`
+	*/Md5Sum *string `json:"md5Sum,omitempty"`
 }
 
 func (p *ValidateBundleInfo) MarshalJSON() ([]byte, error) {
@@ -46342,19 +44242,14 @@ func NewValidateBundleInfo() *ValidateBundleInfo {
 REST response for all response codes in API path /clustermgmt/v4.4/config/clusters/{clusterExtId}/$actions/validate-node Post operation
 */
 type ValidateNodeApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfValidateNodeApiResponseData `json:"data,omitempty"`
-
-	Metadata *import3.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfValidateNodeApiResponseData `json:"data,omitempty"`
+	Metadata                  *import3.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ValidateNodeApiResponse) MarshalJSON() ([]byte, error) {
@@ -46470,19 +44365,15 @@ func (p *ValidateNodeApiResponse) SetData(v interface{}) error {
 Request body for node validation. It can be OneOf between hypervisor bundle and node uplinks.
 */
 type ValidateNodeParam struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
+	 */SpecItemDiscriminator_ *string `json:"$specItemDiscriminator,omitempty"`
 	/*
-	  ValidateNodeParam specs. It can be OneOf between hypervisor bundle and node uplinks.
-	*/
-	Spec *OneOfValidateNodeParamSpec `json:"spec"`
+	  ValidateNodeParam specs. It can be OneOf between hypervisor bundle and node uplinks. (Required)
+	*/Spec *OneOfValidateNodeParamSpec `json:"spec"`
 }
 
 func (p *ValidateNodeParam) MarshalJSON() ([]byte, error) {
@@ -46601,23 +44492,18 @@ func (p *ValidateNodeParam) SetSpec(v interface{}) error {
 Credentials for registering/unregistering vCenter Server extension for Nutanix to manage VMs of the cluster.
 */
 type VcenterCredentials struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password for vCenter Server extension registration/unregistration.
-	*/
-	Password *string `json:"password"`
+	  Password for vCenter Server extension registration/unregistration. (Required)
+	*/Password *string `json:"password"`
 	/*
 	  vCenter port to connect for registering/unregistering extension.
-	*/
-	Port *int `json:"port,omitempty"`
+	*/Port *int `json:"port,omitempty"`
 	/*
-	  Username for vCenter Server extension registration/unregistration.
-	*/
-	Username *string `json:"username"`
+	  Username for vCenter Server extension registration/unregistration. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *VcenterCredentials) MarshalJSON() ([]byte, error) {
@@ -46724,35 +44610,27 @@ func NewVcenterCredentials() *VcenterCredentials {
 vCenter Server extension information of the cluster. Nutanix Prism requires registering vCenter Server extension keys to be able to perform VM Management and other operations.
 */
 type VcenterExtension struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The globally unique identifier of cluster instance. It should be of type UUID.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  IP Address of vCenter.
-	*/
-	IpAddress *string `json:"ipAddress,omitempty"`
+	*/IpAddress *string `json:"ipAddress,omitempty"`
 	/*
 	  Indicates whether the vCenter Server extension is registered for the cluster.
-	*/
-	IsRegistered *bool `json:"isRegistered,omitempty"`
+	*/IsRegistered *bool `json:"isRegistered,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *VcenterExtension) MarshalJSON() ([]byte, error) {
@@ -46859,14 +44737,12 @@ func NewVcenterExtension() *VcenterExtension {
 Vcenter information for ESX.
 */
 type VcenterInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Address *import4.IPAddressOrFQDN `json:"address"`
-
+	// (Required)
 	Credentials *VcenterCredentials `json:"credentials"`
 }
 
@@ -46967,69 +44843,52 @@ func NewVcenterInfo() *VcenterInfo {
 Virtual GPU configuration details.
 */
 type VirtualGpuConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  GPU assignable.
-	*/
-	Assignable *int64 `json:"assignable,omitempty"`
+	*/Assignable *int64 `json:"assignable,omitempty"`
 	/*
 	  Device Id.
-	*/
-	DeviceId *int64 `json:"deviceId,omitempty"`
+	*/DeviceId *int64 `json:"deviceId,omitempty"`
 	/*
 	  Device name.
-	*/
-	DeviceName *string `json:"deviceName,omitempty"`
+	*/DeviceName *string `json:"deviceName,omitempty"`
 	/*
 	  GPU fraction.
-	*/
-	Fraction *int64 `json:"fraction,omitempty"`
+	*/Fraction *int64 `json:"fraction,omitempty"`
 	/*
 	  The amount of GPU frame buffer memory allocated to the virtual GPU, measured in bytes. Larger frame buffer sizes support higher resolutions and more complex workloads.
-	*/
-	FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
+	*/FrameBufferSizeBytes *int64 `json:"frameBufferSizeBytes,omitempty"`
 	/*
 	  Guest driver version.
-	*/
-	GuestDriverVersion *string `json:"guestDriverVersion,omitempty"`
+	*/GuestDriverVersion *string `json:"guestDriverVersion,omitempty"`
 	/*
 	  GPU in use.
-	*/
-	IsInUse *bool `json:"isInUse,omitempty"`
+	*/IsInUse *bool `json:"isInUse,omitempty"`
 	/*
 	  GPU license list.
-	*/
-	Licenses []string `json:"licenses,omitempty"`
+	*/Licenses []string `json:"licenses,omitempty"`
 	/*
 	  The maximum number of virtual GPU instances of this profile that can be assigned to a single virtual machine.
-	*/
-	MaxInstancesPerVm *int64 `json:"maxInstancesPerVm,omitempty"`
+	*/MaxInstancesPerVm *int64 `json:"maxInstancesPerVm,omitempty"`
 	/*
 	  The maximum display resolution supported by the profile, formatted as 'width x height' (e.g., '4096x2160').
-	*/
-	MaxResolution *string `json:"maxResolution,omitempty"`
+	*/MaxResolution *string `json:"maxResolution,omitempty"`
 	/*
 	  NUMA node.
-	*/
-	NumaNode *string `json:"numaNode,omitempty"`
+	*/NumaNode *string `json:"numaNode,omitempty"`
 	/*
 	  The number of virtual display heads (monitors) supported by this profile. Each display head can drive an independent display output.
-	*/
-	NumberOfVirtualDisplayHeads *int64 `json:"numberOfVirtualDisplayHeads,omitempty"`
+	*/NumberOfVirtualDisplayHeads *int64 `json:"numberOfVirtualDisplayHeads,omitempty"`
 	/*
 	  SBDF address.
-	*/
-	Sbdf *string `json:"sbdf,omitempty"`
-
-	Type *GpuType `json:"type,omitempty"`
+	*/Sbdf *string  `json:"sbdf,omitempty"`
+	Type   *GpuType `json:"type,omitempty"`
 	/*
 	  Vendor name.
-	*/
-	VendorName *string `json:"vendorName,omitempty"`
+	*/VendorName *string `json:"vendorName,omitempty"`
 }
 
 func (p *VirtualGpuConfig) MarshalJSON() ([]byte, error) {
@@ -47175,28 +45034,21 @@ func NewVirtualGpuConfig() *VirtualGpuConfig {
 A virtual GPU profile that defines resource allocation for virtual GPUs. Profiles specify GPU resources such as frame buffer, display heads, and resolution available to virtual machines across registered clusters.
 */
 type VirtualGpuProfile struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of UUIDs of virtual machines with an allocated GPU belonging to this profile.
-	*/
-	AllocatedVmExtIds []string `json:"allocatedVmExtIds,omitempty"`
+	*/AllocatedVmExtIds []string `json:"allocatedVmExtIds,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId       *string           `json:"tenantId,omitempty"`
 	VirtualGpuConfig *VirtualGpuConfig `json:"virtualGpuConfig,omitempty"`
 }
 
@@ -47300,71 +45152,54 @@ func NewVirtualGpuProfile() *VirtualGpuProfile {
 Virtual NIC details.
 */
 type VirtualNic struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Host description.
-	*/
-	HostDescription *string `json:"hostDescription,omitempty"`
+	*/HostDescription *string `json:"hostDescription,omitempty"`
 	/*
 	  List of host NIC UUID associated with the host virtual NIC.
-	*/
-	HostNicsUuids []string `json:"hostNicsUuids,omitempty"`
+	*/HostNicsUuids []string `json:"hostNicsUuids,omitempty"`
 	/*
 	  Operational status of the interface to the port associated with the NIC entity.
-	*/
-	InterfaceStatus *string `json:"interfaceStatus,omitempty"`
+	*/InterfaceStatus *string `json:"interfaceStatus,omitempty"`
 	/*
 	  List of IPv4 addresses associated with the NIC entity for the network connection.
-	*/
-	Ipv4Addresses []import4.IPAddress `json:"ipv4Addresses,omitempty"`
+	*/Ipv4Addresses []import4.IPAddress `json:"ipv4Addresses,omitempty"`
 	/*
 	  List of IPv6 addresses associated with the NIC entity for the network connection.
-	*/
-	Ipv6Addresses []import4.IPAddress `json:"ipv6Addresses,omitempty"`
+	*/Ipv6Addresses []import4.IPAddress `json:"ipv6Addresses,omitempty"`
 	/*
 	  Status of DHCP protocol.
-	*/
-	IsDhcpEnabled *bool `json:"isDhcpEnabled,omitempty"`
+	*/IsDhcpEnabled *bool `json:"isDhcpEnabled,omitempty"`
 	/*
 	  Link current speed in Kbps.
-	*/
-	LinkSpeedInKbps *int64 `json:"linkSpeedInKbps,omitempty"`
+	*/LinkSpeedInKbps *int64 `json:"linkSpeedInKbps,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import3.ApiLink `json:"links,omitempty"`
+	*/Links []import3.ApiLink `json:"links,omitempty"`
 	/*
 	  Host Mac address.
-	*/
-	MacAddress *string `json:"macAddress,omitempty"`
+	*/MacAddress *string `json:"macAddress,omitempty"`
 	/*
 	  Maximum transmission unit in bytes.
-	*/
-	MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
+	*/MtuInBytes *int64 `json:"mtuInBytes,omitempty"`
 	/*
 	  Virtual NIC name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  UUID of the host.
-	*/
-	NodeUuid *string `json:"nodeUuid,omitempty"`
+	*/NodeUuid *string `json:"nodeUuid,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  VLAN Id.
-	*/
-	VlanId *int64 `json:"vlanId,omitempty"`
+	*/VlanId *int64 `json:"vlanId,omitempty"`
 }
 
 func (p *VirtualNic) MarshalJSON() ([]byte, error) {
