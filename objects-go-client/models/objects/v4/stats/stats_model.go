@@ -1,7 +1,7 @@
 /*
  * Generated file models/objects/v4/stats/stats_model.go.
  *
- * Product version: 4.1.2
+ * Product version: 4.1.3
  *
  * Part of the Nutanix Objects Storage Management APIs
  *
@@ -28,19 +28,14 @@ import (
 REST response for all response codes in API path /objects/v4.1/stats/object-stores/{extId} Get operation
 */
 type GetObjectstoreStatsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetObjectstoreStatsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetObjectstoreStatsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetObjectstoreStatsApiResponse) MarshalJSON() ([]byte, error) {
@@ -153,111 +148,84 @@ func (p *GetObjectstoreStatsApiResponse) SetData(v interface{}) error {
 }
 
 type ObjectstoreStats struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of Buckets in the Object store. This stat is updated every 10 minutes.
-	*/
-	BucketCount []import3.TimeIntValuePair `json:"bucketCount,omitempty"`
+	*/BucketCount []import3.TimeIntValuePair `json:"bucketCount,omitempty"`
 	/*
 	  Number of HTTP DELETE requests per second on the Objects and Buckets of the Object store.
-	*/
-	DeleteRequestsPerSecond []TimeFloatValuePair `json:"deleteRequestsPerSecond,omitempty"`
+	*/DeleteRequestsPerSecond []TimeFloatValuePair `json:"deleteRequestsPerSecond,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Number of GetBucket operations per second.
-	*/
-	GetBucketOperationsPerSecond []TimeFloatValuePair `json:"getBucketOperationsPerSecond,omitempty"`
+	*/GetBucketOperationsPerSecond []TimeFloatValuePair `json:"getBucketOperationsPerSecond,omitempty"`
 	/*
 	  Time to the first byte in milliseconds for Get Object requests.
-	*/
-	GetObjectTtfbMsecs []TimeFloatValuePair `json:"getObjectTtfbMsecs,omitempty"`
+	*/GetObjectTtfbMsecs []TimeFloatValuePair `json:"getObjectTtfbMsecs,omitempty"`
 	/*
 	  Throughput of HTTP GET requests in bytes per second.
-	*/
-	GetRequestThroughputBytesPerSecond []TimeFloatValuePair `json:"getRequestThroughputBytesPerSecond,omitempty"`
+	*/GetRequestThroughputBytesPerSecond []TimeFloatValuePair `json:"getRequestThroughputBytesPerSecond,omitempty"`
 	/*
 	  Number of HTTP GET requests per second on the Objects and Buckets of the Object store.
-	*/
-	GetRequestsPerSecond []TimeFloatValuePair `json:"getRequestsPerSecond,omitempty"`
+	*/GetRequestsPerSecond []TimeFloatValuePair `json:"getRequestsPerSecond,omitempty"`
 	/*
 	  Number of HTTP HEAD requests per second on the Objects and Buckets of the Object store.
-	*/
-	HeadRequestsPerSecond []TimeFloatValuePair `json:"headRequestsPerSecond,omitempty"`
+	*/HeadRequestsPerSecond []TimeFloatValuePair `json:"headRequestsPerSecond,omitempty"`
 	/*
 	  Number of bytes written per second to the Object store from operations on the Objects and Buckets.
-	*/
-	InboundBytesPerSecond []TimeFloatValuePair `json:"inboundBytesPerSecond,omitempty"`
+	*/InboundBytesPerSecond []TimeFloatValuePair `json:"inboundBytesPerSecond,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The number of ListMultipartUploads operations per second.
-	*/
-	ListMultipartUploadsOperationsPerSecond []TimeFloatValuePair `json:"listMultipartUploadsOperationsPerSecond,omitempty"`
+	*/ListMultipartUploadsOperationsPerSecond []TimeFloatValuePair `json:"listMultipartUploadsOperationsPerSecond,omitempty"`
 	/*
 	  The number of CreateMultipartUpload operations per second.
-	*/
-	MultipartUploadStartOperationsPerSecond []TimeFloatValuePair `json:"multipartUploadStartOperationsPerSecond,omitempty"`
+	*/MultipartUploadStartOperationsPerSecond []TimeFloatValuePair `json:"multipartUploadStartOperationsPerSecond,omitempty"`
 	/*
 	  Number of Network File System (NFS) read requests per second on the objects of the Object store.
-	*/
-	NfsReadRequestsPerSecond []TimeFloatValuePair `json:"nfsReadRequestsPerSecond,omitempty"`
+	*/NfsReadRequestsPerSecond []TimeFloatValuePair `json:"nfsReadRequestsPerSecond,omitempty"`
 	/*
 	  Throughput of Network File System (NFS) read operations in bytes per second on the objects of the Object store.
-	*/
-	NfsReadThroughputBytesPerSecond []TimeFloatValuePair `json:"nfsReadThroughputBytesPerSecond,omitempty"`
+	*/NfsReadThroughputBytesPerSecond []TimeFloatValuePair `json:"nfsReadThroughputBytesPerSecond,omitempty"`
 	/*
 	  Number of Network File System (NFS) write requests per second on the objects of the Object store.
-	*/
-	NfsWriteRequestsPerSecond []TimeFloatValuePair `json:"nfsWriteRequestsPerSecond,omitempty"`
+	*/NfsWriteRequestsPerSecond []TimeFloatValuePair `json:"nfsWriteRequestsPerSecond,omitempty"`
 	/*
 	  Throughput of Network File System (NFS) write operations in bytes per second on the objects of the Object store.
-	*/
-	NfsWriteThroughputBytesPerSecond []TimeFloatValuePair `json:"nfsWriteThroughputBytesPerSecond,omitempty"`
+	*/NfsWriteThroughputBytesPerSecond []TimeFloatValuePair `json:"nfsWriteThroughputBytesPerSecond,omitempty"`
 	/*
 	  Number of Objects in the Object store. This stat is updated every 10 minutes. It includes the count of the incomplete multipart uploads.
-	*/
-	ObjectCount []import3.TimeIntValuePair `json:"objectCount,omitempty"`
+	*/ObjectCount []import3.TimeIntValuePair `json:"objectCount,omitempty"`
 	/*
 	  Number of operations per second on the objects of the Object store.
-	*/
-	ObjectOperationsPerSecond []TimeFloatValuePair `json:"objectOperationsPerSecond,omitempty"`
+	*/ObjectOperationsPerSecond []TimeFloatValuePair `json:"objectOperationsPerSecond,omitempty"`
 	/*
 	  Number of bytes read per second from the Object store from operations on the Objects and Buckets.
-	*/
-	OutboundBytesPerSecond []TimeFloatValuePair `json:"outboundBytesPerSecond,omitempty"`
+	*/OutboundBytesPerSecond []TimeFloatValuePair `json:"outboundBytesPerSecond,omitempty"`
 	/*
 	  Number of HTTP POST requests per second on the Objects and Buckets of the Object store.
-	*/
-	PostRequestsPerSecond []TimeFloatValuePair `json:"postRequestsPerSecond,omitempty"`
+	*/PostRequestsPerSecond []TimeFloatValuePair `json:"postRequestsPerSecond,omitempty"`
 	/*
 	  Throughput of HTTP PUT requests in bytes per second.
-	*/
-	PutRequestThroughputBytesPerSecond []TimeFloatValuePair `json:"putRequestThroughputBytesPerSecond,omitempty"`
+	*/PutRequestThroughputBytesPerSecond []TimeFloatValuePair `json:"putRequestThroughputBytesPerSecond,omitempty"`
 	/*
 	  Number of HTTP PUT requests per second on the Objects and Buckets of the Object store.
-	*/
-	PutRequestsPerSecond []TimeFloatValuePair `json:"putRequestsPerSecond,omitempty"`
+	*/PutRequestsPerSecond []TimeFloatValuePair `json:"putRequestsPerSecond,omitempty"`
 	/*
 	  The number of SelectObjectContent operations per second.
-	*/
-	SelectObjectContentOperationsPerSecond []TimeFloatValuePair `json:"selectObjectContentOperationsPerSecond,omitempty"`
+	*/SelectObjectContentOperationsPerSecond []TimeFloatValuePair `json:"selectObjectContentOperationsPerSecond,omitempty"`
 	/*
 	  Total storage in bytes used by the Objects and Buckets. This stat is updated every 10 minutes. It includes the storage used by the incomplete multipart uploads.
-	*/
-	StorageUsageBytes []import3.TimeIntValuePair `json:"storageUsageBytes,omitempty"`
+	*/StorageUsageBytes []import3.TimeIntValuePair `json:"storageUsageBytes,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ObjectstoreStats) MarshalJSON() ([]byte, error) {
@@ -440,19 +408,15 @@ func NewObjectstoreStats() *ObjectstoreStats {
 A time value pair representing a stat associated with a given entity at a given point of date and time represented in extended ISO-8601 format.
 */
 type TimeFloatValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The date and time at which the stat was recorded.The value should be in extended ISO-8601 format. For example, start time of 2022-04-23T01:23:45.678+09:00 would consider all stats starting at 1:23:45.678 on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 	/*
 	  Value of the stat at the recorded date and time in extended ISO-8601 format.
-	*/
-	Value *float32 `json:"value,omitempty"`
+	*/Value *float32 `json:"value,omitempty"`
 }
 
 func (p *TimeFloatValuePair) MarshalJSON() ([]byte, error) {

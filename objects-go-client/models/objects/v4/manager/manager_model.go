@@ -1,7 +1,7 @@
 /*
  * Generated file models/objects/v4/manager/manager_model.go.
  *
- * Product version: 4.1.2
+ * Product version: 4.1.3
  *
  * Part of the Nutanix Objects Storage Management APIs
  *
@@ -19,15 +19,12 @@ import (
 )
 
 type ObjectsManagerConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The version of Objects manager.
-	*/
-	Version *string `json:"version"`
+	  The version of Objects manager. (Required)
+	*/Version *string `json:"version"`
 }
 
 func (p *ObjectsManagerConfig) MarshalJSON() ([]byte, error) {

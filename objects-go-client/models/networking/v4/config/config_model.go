@@ -1,7 +1,7 @@
 /*
  * Generated file models/networking/v4/config/config_model.go.
  *
- * Product version: 4.1.2
+ * Product version: 4.1.3
  *
  * Part of the Nutanix Objects Storage Management APIs
  *
@@ -23,15 +23,11 @@ import (
 IP configuration.
 */
 type IPConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Ipv4 *IPv4Config `json:"ipv4,omitempty"`
-
-	Ipv6 *IPv6Config `json:"ipv6,omitempty"`
+	Ipv4           *IPv4Config            `json:"ipv4,omitempty"`
+	Ipv6           *IPv6Config            `json:"ipv6,omitempty"`
 }
 
 func (p *IPConfig) MarshalJSON() ([]byte, error) {
@@ -133,21 +129,16 @@ func (i *IPConfig) IsValid() bool {
 IP V4 configuration.
 */
 type IPv4Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DefaultGatewayIp *import1.IPv4Address `json:"defaultGatewayIp,omitempty"`
-
-	DhcpServerAddress *import1.IPv4Address `json:"dhcpServerAddress,omitempty"`
-
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	DefaultGatewayIp  *import1.IPv4Address   `json:"defaultGatewayIp,omitempty"`
+	DhcpServerAddress *import1.IPv4Address   `json:"dhcpServerAddress,omitempty"`
+	// (Required)
 	IpSubnet *IPv4Subnet `json:"ipSubnet"`
 	/*
 	  Pool of IP addresses from where IPs are allocated.
-	*/
-	PoolList []IPv4Pool `json:"poolList,omitempty"`
+	*/PoolList []IPv4Pool `json:"poolList,omitempty"`
 }
 
 func (p *IPv4Config) MarshalJSON() ([]byte, error) {
@@ -253,14 +244,12 @@ func NewIPv4Config() *IPv4Config {
 Start/end IP address range.
 */
 type IPv4Pool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndIp *import1.IPv4Address `json:"endIp"`
-
+	// (Required)
 	StartIp *import1.IPv4Address `json:"startIp"`
 }
 
@@ -361,17 +350,14 @@ func NewIPv4Pool() *IPv4Pool {
 IPv4 subnet.
 */
 type IPv4Subnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Ip *import1.IPv4Address `json:"ip"`
 	/*
-	  Prefix length of the IPv4 subnet.
-	*/
-	PrefixLength *int `json:"prefixLength"`
+	  Prefix length of the IPv4 subnet. (Required)
+	*/PrefixLength *int `json:"prefixLength"`
 }
 
 func (p *IPv4Subnet) MarshalJSON() ([]byte, error) {
@@ -471,21 +457,16 @@ func NewIPv4Subnet() *IPv4Subnet {
 IP V6 configuration.
 */
 type IPv6Config struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DefaultGatewayIp *import1.IPv6Address `json:"defaultGatewayIp,omitempty"`
-
-	DhcpServerAddress *import1.IPv6Address `json:"dhcpServerAddress,omitempty"`
-
+	ObjectType_       *string                `json:"$objectType,omitempty"`
+	Reserved_         map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_    map[string]interface{} `json:"$unknownFields,omitempty"`
+	DefaultGatewayIp  *import1.IPv6Address   `json:"defaultGatewayIp,omitempty"`
+	DhcpServerAddress *import1.IPv6Address   `json:"dhcpServerAddress,omitempty"`
+	// (Required)
 	IpSubnet *IPv6Subnet `json:"ipSubnet"`
 	/*
 	  Pool of IP addresses from where IPs are allocated.
-	*/
-	PoolList []IPv6Pool `json:"poolList,omitempty"`
+	*/PoolList []IPv6Pool `json:"poolList,omitempty"`
 }
 
 func (p *IPv6Config) MarshalJSON() ([]byte, error) {
@@ -591,14 +572,12 @@ func NewIPv6Config() *IPv6Config {
 Start/end IP address range.
 */
 type IPv6Pool struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	EndIp *import1.IPv6Address `json:"endIp"`
-
+	// (Required)
 	StartIp *import1.IPv6Address `json:"startIp"`
 }
 
@@ -699,17 +678,14 @@ func NewIPv6Pool() *IPv6Pool {
 IPv6 subnet.
 */
 type IPv6Subnet struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Ip *import1.IPv6Address `json:"ip"`
 	/*
-	  Prefix length of the IPv6 subnet.
-	*/
-	PrefixLength *int `json:"prefixLength"`
+	  Prefix length of the IPv6 subnet. (Required)
+	*/PrefixLength *int `json:"prefixLength"`
 }
 
 func (p *IPv6Subnet) MarshalJSON() ([]byte, error) {

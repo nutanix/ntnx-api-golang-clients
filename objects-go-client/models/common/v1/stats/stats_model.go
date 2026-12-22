@@ -1,7 +1,7 @@
 /*
  * Generated file models/common/v1/stats/stats_model.go.
  *
- * Product version: 4.1.2
+ * Product version: 4.1.3
  *
  * Part of the Nutanix Objects Storage Management APIs
  *
@@ -121,19 +121,15 @@ func (e DownSamplingOperator) Ref() *DownSamplingOperator {
 A time value pair representing a stat associated with a given entity at a given point of date and time represented in extended ISO-8601 format."
 */
 type TimeIntValuePair struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The date and time at which the stat was recorded.The value should be in extended ISO-8601 format. For example, start time of 2022-04-23T01:23:45.678+09:00 would consider all stats starting at 1:23:45.678 on the 23rd of April 2022. Details around ISO-8601 format can be found at https://www.iso.org/standard/70907.html
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
+	*/Timestamp *time.Time `json:"timestamp,omitempty"`
 	/*
 	  Value of the stat at the recorded date and time in extended ISO-8601 format."
-	*/
-	Value *int64 `json:"value,omitempty"`
+	*/Value *int64 `json:"value,omitempty"`
 }
 
 func (p *TimeIntValuePair) MarshalJSON() ([]byte, error) {

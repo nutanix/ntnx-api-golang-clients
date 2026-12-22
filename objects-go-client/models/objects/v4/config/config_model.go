@@ -1,7 +1,7 @@
 /*
  * Generated file models/objects/v4/config/config_model.go.
  *
- * Product version: 4.1.2
+ * Product version: 4.1.3
  *
  * Part of the Nutanix Objects Storage Management APIs
  *
@@ -28,75 +28,55 @@ import (
 )
 
 type Bucket struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	InboundReplicationStatus *ReplicationStatus `json:"inboundReplicationStatus,omitempty"`
+	ObjectType_              *string                `json:"$objectType,omitempty"`
+	Reserved_                map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_           map[string]interface{} `json:"$unknownFields,omitempty"`
+	InboundReplicationStatus *ReplicationStatus     `json:"inboundReplicationStatus,omitempty"`
 	/*
 	  Indicates whether CORS is enabled for the bucket. It is disabled by default.
-	*/
-	IsCorsEnabled *bool `json:"isCorsEnabled,omitempty"`
+	*/IsCorsEnabled *bool `json:"isCorsEnabled,omitempty"`
 	/*
 	  Indicates whether multi-protocol access is enabled for the bucket. It is disabled by default.
-	*/
-	IsMultiProtocolAccessEnabled *bool `json:"isMultiProtocolAccessEnabled,omitempty"`
+	*/IsMultiProtocolAccessEnabled *bool `json:"isMultiProtocolAccessEnabled,omitempty"`
 	/*
 	  Indicates whether object lock is enabled for the bucket. It is disabled by default.
-	*/
-	IsObjectLockEnabled *bool `json:"isObjectLockEnabled,omitempty"`
+	*/IsObjectLockEnabled *bool `json:"isObjectLockEnabled,omitempty"`
 	/*
 	  Indicates whether static website hosting is enabled for the bucket. It is disabled by default.
-	*/
-	IsStaticWebsiteEnabled *bool `json:"isStaticWebsiteEnabled,omitempty"`
+	*/IsStaticWebsiteEnabled *bool `json:"isStaticWebsiteEnabled,omitempty"`
 	/*
 	  "The name of the bucket. It must contain only lowercase letters, numbers, hyphens and dots. It must start with a letter or number and end with a letter or number. It must be between 3 and 63 characters long. It must not contain consecutive dots or end with a dot. It must not be an IP address."
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  The number of objects in the bucket. It includes the count of the incomplete multipart uploads.
-	*/
-	ObjectCount *int64 `json:"objectCount,omitempty"`
+	*/ObjectCount *int64 `json:"objectCount,omitempty"`
 	/*
 	  The time when object lock was enabled for the bucket.
-	*/
-	ObjectLockEnabledTime *time.Time `json:"objectLockEnabledTime,omitempty"`
+	*/ObjectLockEnabledTime *time.Time `json:"objectLockEnabledTime,omitempty"`
 	/*
 	  The retention period in seconds for objects in the bucket when object lock is enabled.
-	*/
-	ObjectLockRetentionSecs *int64 `json:"objectLockRetentionSecs,omitempty"`
-
+	*/ObjectLockRetentionSecs *int64             `json:"objectLockRetentionSecs,omitempty"`
 	OutboundReplicationStatus *ReplicationStatus `json:"outboundReplicationStatus,omitempty"`
 	/*
 	  The name of the bucket owner.
-	*/
-	OwnerName *string `json:"ownerName,omitempty"`
+	*/OwnerName *string `json:"ownerName,omitempty"`
 	/*
 	  Amount of data belonging to the objects that are pending to be tiered out to remote endpoint. Note that this is updated periodically.
-	*/
-	PendingTieredUsageBytes *int64 `json:"pendingTieredUsageBytes,omitempty"`
+	*/PendingTieredUsageBytes *int64 `json:"pendingTieredUsageBytes,omitempty"`
 	/*
 	  List of replication relations for this bucket. This includes both incoming and outgoing replication relations.
-	*/
-	ReplicationRelations []ReplicationRelation `json:"replicationRelations,omitempty"`
-
-	State *BucketState `json:"state,omitempty"`
+	*/ReplicationRelations []ReplicationRelation `json:"replicationRelations,omitempty"`
+	State                  *BucketState          `json:"state,omitempty"`
 	/*
 	  The storage usage in bytes of the bucket. It includes the storage used by the incomplete multipart uploads and storage tiered to external storage.
-	*/
-	StorageUsageBytes *int64 `json:"storageUsageBytes,omitempty"`
+	*/StorageUsageBytes *int64 `json:"storageUsageBytes,omitempty"`
 	/*
 	  Amount of data belonging to the objects that are tiered out and are deleted. Note that this is updated periodically.
-	*/
-	TieredGarbageBytes *int64 `json:"tieredGarbageBytes,omitempty"`
+	*/TieredGarbageBytes *int64 `json:"tieredGarbageBytes,omitempty"`
 	/*
 	  Amount of data tiered out and stored remotely based on lifecycle policies. This does not include data tiered to another Nutanix Objects endpoint. Note that this is updated periodically.
-	*/
-	TieredUsageBytes *int64 `json:"tieredUsageBytes,omitempty"`
-
-	VersioningState *VersioningState `json:"versioningState,omitempty"`
+	*/TieredUsageBytes *int64           `json:"tieredUsageBytes,omitempty"`
+	VersioningState    *VersioningState `json:"versioningState,omitempty"`
 }
 
 func (p *Bucket) MarshalJSON() ([]byte, error) {
@@ -327,57 +307,43 @@ func (e BucketState) Ref() *BucketState {
 }
 
 type Certificate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of alternate FQDNs for accessing the Object store. The FQDNs must consist of at least 2 parts separated by a '.'. Each part can contain upper and lower case letters, digits, hyphens or underscores but must begin and end with a letter. Each part can be up to 63 characters long. For e.g 'objects-0.pc_nutanix.com'.
-	*/
-	AlternateFqdns []import1.FQDN `json:"alternateFqdns,omitempty"`
+	*/AlternateFqdns []import1.FQDN `json:"alternateFqdns,omitempty"`
 	/*
 	  A list of the IPs included as Subject Alternative Names (SANs) in the certificate. The IPs must be among the public IPs of the Object store (publicNetworkIps).
-	*/
-	AlternateIps []import1.IPAddress `json:"alternateIps,omitempty"`
+	*/AlternateIps []import1.IPAddress `json:"alternateIps,omitempty"`
 	/*
 	  The CA certificate or chain to upload.
-	*/
-	Ca *string `json:"ca,omitempty"`
+	*/Ca *string `json:"ca,omitempty"`
 	/*
 	  A list of the DNS names included as Subject Alternative Names (SANs) in the certificate.
-	*/
-	DnsNames []import1.FQDN `json:"dnsNames,omitempty"`
+	*/DnsNames []import1.FQDN `json:"dnsNames,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A list of the IP addresses included as Subject Alternative Names (SANs) in the certificate.
-	*/
-	IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
+	*/IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  The private key to upload.
-	*/
-	PrivateKey *string `json:"privateKey,omitempty"`
+	*/PrivateKey *string `json:"privateKey,omitempty"`
 	/*
 	  The public certificate to upload.
-	*/
-	PublicCert *string `json:"publicCert,omitempty"`
+	*/PublicCert *string `json:"publicCert,omitempty"`
 	/*
 	  If true, the certificate is generated with the provided alternate FQDNs and IPs.
-	*/
-	ShouldGenerate *bool `json:"shouldGenerate,omitempty"`
+	*/ShouldGenerate *bool `json:"shouldGenerate,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Certificate) MarshalJSON() ([]byte, error) {
@@ -508,57 +474,43 @@ func NewCertificate() *Certificate {
 }
 
 type CertificateProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The list of alternate FQDNs for accessing the Object store. The FQDNs must consist of at least 2 parts separated by a '.'. Each part can contain upper and lower case letters, digits, hyphens or underscores but must begin and end with a letter. Each part can be up to 63 characters long. For e.g 'objects-0.pc_nutanix.com'.
-	*/
-	AlternateFqdns []import1.FQDN `json:"alternateFqdns,omitempty"`
+	*/AlternateFqdns []import1.FQDN `json:"alternateFqdns,omitempty"`
 	/*
 	  A list of the IPs included as Subject Alternative Names (SANs) in the certificate. The IPs must be among the public IPs of the Object store (publicNetworkIps).
-	*/
-	AlternateIps []import1.IPAddress `json:"alternateIps,omitempty"`
+	*/AlternateIps []import1.IPAddress `json:"alternateIps,omitempty"`
 	/*
 	  The CA certificate or chain to upload.
-	*/
-	Ca *string `json:"ca,omitempty"`
+	*/Ca *string `json:"ca,omitempty"`
 	/*
 	  A list of the DNS names included as Subject Alternative Names (SANs) in the certificate.
-	*/
-	DnsNames []import1.FQDN `json:"dnsNames,omitempty"`
+	*/DnsNames []import1.FQDN `json:"dnsNames,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A list of the IP addresses included as Subject Alternative Names (SANs) in the certificate.
-	*/
-	IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
+	*/IpAddresses []import1.IPAddress `json:"ipAddresses,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
-
+	*/Links  []import2.ApiLink `json:"links,omitempty"`
 	Metadata *import1.Metadata `json:"metadata,omitempty"`
 	/*
 	  The private key to upload.
-	*/
-	PrivateKey *string `json:"privateKey,omitempty"`
+	*/PrivateKey *string `json:"privateKey,omitempty"`
 	/*
 	  The public certificate to upload.
-	*/
-	PublicCert *string `json:"publicCert,omitempty"`
+	*/PublicCert *string `json:"publicCert,omitempty"`
 	/*
 	  If true, the certificate is generated with the provided alternate FQDNs and IPs.
-	*/
-	ShouldGenerate *bool `json:"shouldGenerate,omitempty"`
+	*/ShouldGenerate *bool `json:"shouldGenerate,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CertificateProjection) MarshalJSON() ([]byte, error) {
@@ -692,19 +644,14 @@ func NewCertificateProjection() *CertificateProjection {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/certificates Post operation
 */
 type CreateCertificateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCertificateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCertificateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *CreateCertificateApiResponse) MarshalJSON() ([]byte, error) {
@@ -820,19 +767,14 @@ func (p *CreateCertificateApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/data-movement-targets Post operation
 */
 type CreateDataMovementTargetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDataMovementTargetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDataMovementTargetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *CreateDataMovementTargetApiResponse) MarshalJSON() ([]byte, error) {
@@ -948,19 +890,14 @@ func (p *CreateDataMovementTargetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores Post operation
 */
 type CreateObjectstoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateObjectstoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateObjectstoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *CreateObjectstoreApiResponse) MarshalJSON() ([]byte, error) {
@@ -1073,34 +1010,26 @@ func (p *CreateObjectstoreApiResponse) SetData(v interface{}) error {
 }
 
 type DataMovementTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DetailsItemDiscriminator_ *string `json:"$detailsItemDiscriminator,omitempty"`
+	ObjectType_               *string                `json:"$objectType,omitempty"`
+	Reserved_                 map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_            map[string]interface{} `json:"$unknownFields,omitempty"`
+	DetailsItemDiscriminator_ *string                `json:"$detailsItemDiscriminator,omitempty"`
 	/*
-	  The details specific to the type of the data movement target in the Object store.
-	*/
-	Details *OneOfDataMovementTargetDetails `json:"details"`
+	  The details specific to the type of the data movement target in the Object store. (Required)
+	*/Details *OneOfDataMovementTargetDetails `json:"details"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  The name of the data movement target in the Object store. The name can contain only letters, numbers, and hyphens but must begin with a letter and end with a letter or a number. For example - 'data-movement-target-1'.
-	*/
-	Name *string `json:"name"`
+	  The name of the data movement target in the Object store. The name can contain only letters, numbers, and hyphens but must begin with a letter and end with a letter or a number. For example - 'data-movement-target-1'. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
+	*/TenantId *string `json:"tenantId,omitempty"`
+	// (Required)
 	Type *DataMovementTargetType `json:"type"`
 }
 
@@ -1319,19 +1248,14 @@ func (e DataMovementTargetType) Ref() *DataMovementTargetType {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{extId} Delete operation
 */
 type DeleteObjectstoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteObjectstoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteObjectstoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *DeleteObjectstoreApiResponse) MarshalJSON() ([]byte, error) {
@@ -1447,19 +1371,14 @@ func (p *DeleteObjectstoreApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/buckets/{bucketName} Get operation
 */
 type GetBucketApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetBucketApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetBucketApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetBucketApiResponse) MarshalJSON() ([]byte, error) {
@@ -1575,19 +1494,14 @@ func (p *GetBucketApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/certificates/{certificateExtId}/certificate-authority Get operation
 */
 type GetCaApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCaApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCaApiResponseData   `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetCaApiResponse) MarshalJSON() ([]byte, error) {
@@ -1703,19 +1617,14 @@ func (p *GetCaApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/certificates/{extId} Get operation
 */
 type GetCertificateApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCertificateApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCertificateApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetCertificateApiResponse) MarshalJSON() ([]byte, error) {
@@ -1831,19 +1740,14 @@ func (p *GetCertificateApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/data-movement-targets/{extId} Get operation
 */
 type GetDataMovementTargetApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDataMovementTargetApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDataMovementTargetApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *GetDataMovementTargetApiResponse) MarshalJSON() ([]byte, error) {
@@ -1959,19 +1863,14 @@ func (p *GetDataMovementTargetApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{extId} Get operation
 */
 type GetObjectstoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetObjectstoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetObjectstoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *GetObjectstoreApiResponse) MarshalJSON() ([]byte, error) {
@@ -2087,19 +1986,14 @@ func (p *GetObjectstoreApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/storage-backends/{extId} Get operation
 */
 type GetStorageBackendApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetStorageBackendApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetStorageBackendApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetStorageBackendApiResponse) MarshalJSON() ([]byte, error) {
@@ -2294,19 +2188,14 @@ func (e HypervisorType) Ref() *HypervisorType {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/buckets Get operation
 */
 type ListBucketsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListBucketsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListBucketsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata     `json:"metadata,omitempty"`
 }
 
 func (p *ListBucketsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2422,19 +2311,14 @@ func (p *ListBucketsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/certificates Get operation
 */
 type ListCertificatesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCertificatesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCertificatesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListCertificatesApiResponse) MarshalJSON() ([]byte, error) {
@@ -2550,19 +2434,14 @@ func (p *ListCertificatesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/data-movement-targets Get operation
 */
 type ListDataMovementTargetsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDataMovementTargetsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDataMovementTargetsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *ListDataMovementTargetsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2678,19 +2557,14 @@ func (p *ListDataMovementTargetsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores Get operation
 */
 type ListObjectstoresApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListObjectstoresApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListObjectstoresApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *ListObjectstoresApiResponse) MarshalJSON() ([]byte, error) {
@@ -2806,19 +2680,14 @@ func (p *ListObjectstoresApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{objectStoreExtId}/storage-backends Get operation
 */
 type ListStorageBackendsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListStorageBackendsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListStorageBackendsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListStorageBackendsApiResponse) MarshalJSON() ([]byte, error) {
@@ -2934,29 +2803,23 @@ func (p *ListStorageBackendsApiResponse) SetData(v interface{}) error {
 Remote Nutanix Objects data movement target details.
 */
 type NTNXObjectsDataMovementTarget struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The UUID of the Domain Manager (Prism Central) instance that hosts the remote Nutanix Objects. This instance should already be registered with Prism Central that is hosting the source Object store if the source and target Object stores are hosted in different Prism Central instances.
-	*/
-	DomainManagerExtId *string `json:"domainManagerExtId"`
+	  The UUID of the Domain Manager (Prism Central) instance that hosts the remote Nutanix Objects. This instance should already be registered with Prism Central that is hosting the source Object store if the source and target Object stores are hosted in different Prism Central instances. (Required)
+	*/DomainManagerExtId *string `json:"domainManagerExtId"`
 	/*
 	  The name of the Domain Manager (Prism Central) instance that hosts the remote Nutanix Objects.
-	*/
-	DomainManagerName *string `json:"domainManagerName,omitempty"`
+	*/DomainManagerName *string `json:"domainManagerName,omitempty"`
 	/*
-	  The extId of the remote Object store associated with the Nutanix Objects data movement target.
-	*/
-	ObjectStoreExtId *string `json:"objectStoreExtId"`
-
+	  The extId of the remote Object store associated with the Nutanix Objects data movement target. (Required)
+	*/ObjectStoreExtId *string `json:"objectStoreExtId"`
+	// (Required)
 	ObjectStoreFqdn *import1.FQDN `json:"objectStoreFqdn"`
 	/*
-	  The public network IP addresses of the Nutanix Objects associated with the data movement target.
-	*/
-	ObjectStorePublicNetworkIps []import1.IPAddress `json:"objectStorePublicNetworkIps"`
+	  The public network IP addresses of the Nutanix Objects associated with the data movement target. (Required)
+	*/ObjectStorePublicNetworkIps []import1.IPAddress `json:"objectStorePublicNetworkIps"`
 }
 
 func (p *NTNXObjectsDataMovementTarget) MarshalJSON() ([]byte, error) {
@@ -3069,139 +2932,101 @@ func NewNTNXObjectsDataMovementTarget() *NTNXObjectsDataMovementTarget {
 }
 
 type ObjectStore struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Current number of Buckets in the Object store. -1 indicates that the bucket count is not available.
-	*/
-	BucketCount *int64 `json:"bucketCount,omitempty"`
+	*/BucketCount *int64 `json:"bucketCount,omitempty"`
 	/*
 	  A list of the UUIDs of the certificates of an Object store.
-	*/
-	CertificateExtIds []string `json:"certificateExtIds,omitempty"`
+	*/CertificateExtIds []string `json:"certificateExtIds,omitempty"`
 	/*
 	  UUID of the AHV or ESXi cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  The time when the Object store was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  Object store deployment version.
-	*/
-	DeploymentVersion *string `json:"deploymentVersion,omitempty"`
+	*/DeploymentVersion *string `json:"deploymentVersion,omitempty"`
 	/*
 	  A brief description of the Object store.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DnsIp *import1.IPAddress `json:"dnsIp,omitempty"`
+	*/Description *string            `json:"description,omitempty"`
+	DnsIp         *import1.IPAddress `json:"dnsIp,omitempty"`
 	/*
 	  The DNS domain/subdomain the Object store belongs to. All the Object stores under one Prism Central must have the same domain name. The domain name must consist of at least 2 parts separated by a '.'. Each part can contain upper and lower case letters, digits, hyphens, or underscores. Each part can be up to 63 characters long. The domain must begin and end with an alphanumeric character. For example - 'objects-0.pc_nutanix.com'.
-	*/
-	Domain *string `json:"domain,omitempty"`
+	*/Domain *string `json:"domain,omitempty"`
 	/*
 	  The error message with details about the failed operation if state is in any of the failed states.
-	*/
-	ErrorMessage *string `json:"errorMessage,omitempty"`
+	*/ErrorMessage *string `json:"errorMessage,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId        *string         `json:"extId,omitempty"`
 	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
 	/*
 	  Flag to denote whether to deploy this Object store with high performance config. This will use increased resources for the Object store deployment that will provide increased performance on all flash clusters.
-	*/
-	IsHighPerfConfigEnabled *bool `json:"isHighPerfConfigEnabled,omitempty"`
+	*/IsHighPerfConfigEnabled *bool `json:"isHighPerfConfigEnabled,omitempty"`
 	/*
 	  The time when the Object store was last updated.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  Usage from this object store accounted against the licensed capacity. It is calculated as (LocalUsageBytes + TieredUsageBytes). Note that this is updated periodically and does not include data tiered to another Nutanix Objects endpoint. -1 indicates that the licensing usage is not available.
-	*/
-	LicensingUsageBytes *int64 `json:"licensingUsageBytes,omitempty"`
+	*/LicensingUsageBytes *int64 `json:"licensingUsageBytes,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Amount of data stored locally on the Objects cluster. Note that this is updated periodically. -1 indicates that the local usage is not available.
-	*/
-	LocalUsageBytes *int64 `json:"localUsageBytes,omitempty"`
+	*/LocalUsageBytes *int64 `json:"localUsageBytes,omitempty"`
 	/*
 	  Management network reference of the Object store. This is the subnet UUID for an AHV cluster or the IPAM name for an ESXi cluster.
-	*/
-	ManagementNetworkReference *string `json:"managementNetworkReference,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	*/ManagementNetworkReference *string           `json:"managementNetworkReference,omitempty"`
+	Metadata                     *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  The name of the Object store.
-	*/
-	Name *string `json:"name"`
+	  The name of the Object store. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  The number of worker nodes (VMs) to be created for the Object store. Each worker node requires 10 vCPUs and 32 GiB of memory.
-	*/
-	NumWorkerNodes *int64 `json:"numWorkerNodes,omitempty"`
+	*/NumWorkerNodes *int64 `json:"numWorkerNodes,omitempty"`
 	/*
 	  Current number of Objects in the Object store. It includes the count of the incomplete multipart uploads. -1 indicates that the object count is not available.
-	*/
-	ObjectCount *int64 `json:"objectCount,omitempty"`
-
+	*/ObjectCount       *int64            `json:"objectCount,omitempty"`
 	PublicNetworkConfig *import5.IPConfig `json:"publicNetworkConfig,omitempty"`
 	/*
 	  A list of static IP addresses used as public IPs to access the Object store.
-	*/
-	PublicNetworkIps []import1.IPAddress `json:"publicNetworkIps,omitempty"`
+	*/PublicNetworkIps []import1.IPAddress `json:"publicNetworkIps,omitempty"`
 	/*
 	  Public network reference of the Object store. This is the subnet UUID for an AHV cluster or the IPAM name for an ESXi cluster.
-	*/
-	PublicNetworkReference *string `json:"publicNetworkReference,omitempty"`
+	*/PublicNetworkReference *string `json:"publicNetworkReference,omitempty"`
 	/*
 	  The region in which the Object store is deployed.
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 	/*
 	  Flag to denote whether to deploy numWorkerNodes-1 load balancers incase of 6 or more numWorkerNodes on a hybrid cluster.
-	*/
-	ShouldUseMaxLbForHybridCluster *bool `json:"shouldUseMaxLbForHybridCluster,omitempty"`
-
-	State *State `json:"state,omitempty"`
-
-	StorageNetworkDnsIp *import1.IPAddress `json:"storageNetworkDnsIp,omitempty"`
+	*/ShouldUseMaxLbForHybridCluster *bool              `json:"shouldUseMaxLbForHybridCluster,omitempty"`
+	State                            *State             `json:"state,omitempty"`
+	StorageNetworkDnsIp              *import1.IPAddress `json:"storageNetworkDnsIp,omitempty"`
 	/*
 	  Reference to the Storage Network of the Object store. This is the subnet UUID for an AHV cluster or the IPAM name for an ESXi cluster.
-	*/
-	StorageNetworkReference *string `json:"storageNetworkReference,omitempty"`
-
-	StorageNetworkVip *import1.IPAddress `json:"storageNetworkVip,omitempty"`
+	*/StorageNetworkReference *string            `json:"storageNetworkReference,omitempty"`
+	StorageNetworkVip         *import1.IPAddress `json:"storageNetworkVip,omitempty"`
 	/*
 	  Current total storage in bytes used by the objects in all buckets. It includes the storage used by the incomplete multipart uploads and storage tiered to external storage. -1 indicates that the storage usage is not available.
-	*/
-	StorageUsageBytes *int64 `json:"storageUsageBytes,omitempty"`
+	*/StorageUsageBytes *int64 `json:"storageUsageBytes,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Amount of data belonging to the objects that are tiered out and are deleted. Note that this is updated periodically. -1 indicates that the tiered garbage usage is not available.
-	*/
-	TieredGarbageBytes *int64 `json:"tieredGarbageBytes,omitempty"`
+	*/TieredGarbageBytes *int64 `json:"tieredGarbageBytes,omitempty"`
 	/*
 	  Amount of data tiered out and stored remotely based on lifecycle policies. This does not include data tiered to another Nutanix Objects endpoint. Note that this is updated periodically. -1 indicates that the tiered usage is not available.
-	*/
-	TieredUsageBytes *int64 `json:"tieredUsageBytes,omitempty"`
+	*/TieredUsageBytes *int64 `json:"tieredUsageBytes,omitempty"`
 	/*
 	  Size of the Object store in GiB.
-	*/
-	TotalCapacityGiB *int64 `json:"totalCapacityGiB,omitempty"`
-
-	Vip *import1.IPAddress `json:"vip,omitempty"`
+	*/TotalCapacityGiB *int64             `json:"totalCapacityGiB,omitempty"`
+	Vip                *import1.IPAddress `json:"vip,omitempty"`
 }
 
 func (p *ObjectStore) MarshalJSON() ([]byte, error) {
@@ -3432,141 +3257,102 @@ func NewObjectStore() *ObjectStore {
 }
 
 type ObjectStoreProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Current number of Buckets in the Object store. -1 indicates that the bucket count is not available.
-	*/
-	BucketCount *int64 `json:"bucketCount,omitempty"`
+	*/BucketCount *int64 `json:"bucketCount,omitempty"`
 	/*
 	  A list of the UUIDs of the certificates of an Object store.
-	*/
-	CertificateExtIds []string `json:"certificateExtIds,omitempty"`
-
+	*/CertificateExtIds   []string                `json:"certificateExtIds,omitempty"`
 	CertificateProjection []CertificateProjection `json:"certificateProjection,omitempty"`
 	/*
 	  UUID of the AHV or ESXi cluster.
-	*/
-	ClusterExtId *string `json:"clusterExtId,omitempty"`
+	*/ClusterExtId *string `json:"clusterExtId,omitempty"`
 	/*
 	  The time when the Object store was created.
-	*/
-	CreationTime *time.Time `json:"creationTime,omitempty"`
+	*/CreationTime *time.Time `json:"creationTime,omitempty"`
 	/*
 	  Object store deployment version.
-	*/
-	DeploymentVersion *string `json:"deploymentVersion,omitempty"`
+	*/DeploymentVersion *string `json:"deploymentVersion,omitempty"`
 	/*
 	  A brief description of the Object store.
-	*/
-	Description *string `json:"description,omitempty"`
-
-	DnsIp *import1.IPAddress `json:"dnsIp,omitempty"`
+	*/Description *string            `json:"description,omitempty"`
+	DnsIp         *import1.IPAddress `json:"dnsIp,omitempty"`
 	/*
 	  The DNS domain/subdomain the Object store belongs to. All the Object stores under one Prism Central must have the same domain name. The domain name must consist of at least 2 parts separated by a '.'. Each part can contain upper and lower case letters, digits, hyphens, or underscores. Each part can be up to 63 characters long. The domain must begin and end with an alphanumeric character. For example - 'objects-0.pc_nutanix.com'.
-	*/
-	Domain *string `json:"domain,omitempty"`
+	*/Domain *string `json:"domain,omitempty"`
 	/*
 	  The error message with details about the failed operation if state is in any of the failed states.
-	*/
-	ErrorMessage *string `json:"errorMessage,omitempty"`
+	*/ErrorMessage *string `json:"errorMessage,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId        *string         `json:"extId,omitempty"`
 	HypervisorType *HypervisorType `json:"hypervisorType,omitempty"`
 	/*
 	  Flag to denote whether to deploy this Object store with high performance config. This will use increased resources for the Object store deployment that will provide increased performance on all flash clusters.
-	*/
-	IsHighPerfConfigEnabled *bool `json:"isHighPerfConfigEnabled,omitempty"`
+	*/IsHighPerfConfigEnabled *bool `json:"isHighPerfConfigEnabled,omitempty"`
 	/*
 	  The time when the Object store was last updated.
-	*/
-	LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
+	*/LastUpdateTime *time.Time `json:"lastUpdateTime,omitempty"`
 	/*
 	  Usage from this object store accounted against the licensed capacity. It is calculated as (LocalUsageBytes + TieredUsageBytes). Note that this is updated periodically and does not include data tiered to another Nutanix Objects endpoint. -1 indicates that the licensing usage is not available.
-	*/
-	LicensingUsageBytes *int64 `json:"licensingUsageBytes,omitempty"`
+	*/LicensingUsageBytes *int64 `json:"licensingUsageBytes,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Amount of data stored locally on the Objects cluster. Note that this is updated periodically. -1 indicates that the local usage is not available.
-	*/
-	LocalUsageBytes *int64 `json:"localUsageBytes,omitempty"`
+	*/LocalUsageBytes *int64 `json:"localUsageBytes,omitempty"`
 	/*
 	  Management network reference of the Object store. This is the subnet UUID for an AHV cluster or the IPAM name for an ESXi cluster.
-	*/
-	ManagementNetworkReference *string `json:"managementNetworkReference,omitempty"`
-
-	Metadata *import1.Metadata `json:"metadata,omitempty"`
+	*/ManagementNetworkReference *string           `json:"managementNetworkReference,omitempty"`
+	Metadata                     *import1.Metadata `json:"metadata,omitempty"`
 	/*
-	  The name of the Object store.
-	*/
-	Name *string `json:"name"`
+	  The name of the Object store. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  The number of worker nodes (VMs) to be created for the Object store. Each worker node requires 10 vCPUs and 32 GiB of memory.
-	*/
-	NumWorkerNodes *int64 `json:"numWorkerNodes,omitempty"`
+	*/NumWorkerNodes *int64 `json:"numWorkerNodes,omitempty"`
 	/*
 	  Current number of Objects in the Object store. It includes the count of the incomplete multipart uploads. -1 indicates that the object count is not available.
-	*/
-	ObjectCount *int64 `json:"objectCount,omitempty"`
-
+	*/ObjectCount       *int64            `json:"objectCount,omitempty"`
 	PublicNetworkConfig *import5.IPConfig `json:"publicNetworkConfig,omitempty"`
 	/*
 	  A list of static IP addresses used as public IPs to access the Object store.
-	*/
-	PublicNetworkIps []import1.IPAddress `json:"publicNetworkIps,omitempty"`
+	*/PublicNetworkIps []import1.IPAddress `json:"publicNetworkIps,omitempty"`
 	/*
 	  Public network reference of the Object store. This is the subnet UUID for an AHV cluster or the IPAM name for an ESXi cluster.
-	*/
-	PublicNetworkReference *string `json:"publicNetworkReference,omitempty"`
+	*/PublicNetworkReference *string `json:"publicNetworkReference,omitempty"`
 	/*
 	  The region in which the Object store is deployed.
-	*/
-	Region *string `json:"region,omitempty"`
+	*/Region *string `json:"region,omitempty"`
 	/*
 	  Flag to denote whether to deploy numWorkerNodes-1 load balancers incase of 6 or more numWorkerNodes on a hybrid cluster.
-	*/
-	ShouldUseMaxLbForHybridCluster *bool `json:"shouldUseMaxLbForHybridCluster,omitempty"`
-
-	State *State `json:"state,omitempty"`
-
-	StorageNetworkDnsIp *import1.IPAddress `json:"storageNetworkDnsIp,omitempty"`
+	*/ShouldUseMaxLbForHybridCluster *bool              `json:"shouldUseMaxLbForHybridCluster,omitempty"`
+	State                            *State             `json:"state,omitempty"`
+	StorageNetworkDnsIp              *import1.IPAddress `json:"storageNetworkDnsIp,omitempty"`
 	/*
 	  Reference to the Storage Network of the Object store. This is the subnet UUID for an AHV cluster or the IPAM name for an ESXi cluster.
-	*/
-	StorageNetworkReference *string `json:"storageNetworkReference,omitempty"`
-
-	StorageNetworkVip *import1.IPAddress `json:"storageNetworkVip,omitempty"`
+	*/StorageNetworkReference *string            `json:"storageNetworkReference,omitempty"`
+	StorageNetworkVip         *import1.IPAddress `json:"storageNetworkVip,omitempty"`
 	/*
 	  Current total storage in bytes used by the objects in all buckets. It includes the storage used by the incomplete multipart uploads and storage tiered to external storage. -1 indicates that the storage usage is not available.
-	*/
-	StorageUsageBytes *int64 `json:"storageUsageBytes,omitempty"`
+	*/StorageUsageBytes *int64 `json:"storageUsageBytes,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Amount of data belonging to the objects that are tiered out and are deleted. Note that this is updated periodically. -1 indicates that the tiered garbage usage is not available.
-	*/
-	TieredGarbageBytes *int64 `json:"tieredGarbageBytes,omitempty"`
+	*/TieredGarbageBytes *int64 `json:"tieredGarbageBytes,omitempty"`
 	/*
 	  Amount of data tiered out and stored remotely based on lifecycle policies. This does not include data tiered to another Nutanix Objects endpoint. Note that this is updated periodically. -1 indicates that the tiered usage is not available.
-	*/
-	TieredUsageBytes *int64 `json:"tieredUsageBytes,omitempty"`
+	*/TieredUsageBytes *int64 `json:"tieredUsageBytes,omitempty"`
 	/*
 	  Size of the Object store in GiB.
-	*/
-	TotalCapacityGiB *int64 `json:"totalCapacityGiB,omitempty"`
-
-	Vip *import1.IPAddress `json:"vip,omitempty"`
+	*/TotalCapacityGiB *int64             `json:"totalCapacityGiB,omitempty"`
+	Vip                *import1.IPAddress `json:"vip,omitempty"`
 }
 
 func (p *ObjectStoreProjection) MarshalJSON() ([]byte, error) {
@@ -3804,45 +3590,34 @@ func NewObjectStoreProjection() *ObjectStoreProjection {
 The replication relation for the bucket.
 */
 type ReplicationRelation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Auto generated UUID for replication relation based on created replication rules.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The number of objects that are pending full sync replication to the remote endpoint. This includes the objects that were created before and after the replication relation was created.
-	*/
-	FullSyncPendingObjectCount *int64 `json:"fullSyncPendingObjectCount,omitempty"`
+	*/FullSyncPendingObjectCount *int64 `json:"fullSyncPendingObjectCount,omitempty"`
 	/*
 	  The size in bytes of the objects that are pending full sync replication to the remote endpoint. This includes the objects that were created before and after the replication relation was created.
-	*/
-	FullSyncPendingObjectSizeBytes *int64 `json:"fullSyncPendingObjectSizeBytes,omitempty"`
+	*/FullSyncPendingObjectSizeBytes *int64 `json:"fullSyncPendingObjectSizeBytes,omitempty"`
 	/*
 	  The progress percentage of replicating all objects in the bucket to the remote endpoint.
-	*/
-	FullSyncProgressPercentage *int64 `json:"fullSyncProgressPercentage,omitempty"`
+	*/FullSyncProgressPercentage *int64 `json:"fullSyncProgressPercentage,omitempty"`
 	/*
 	  Indicates whether the bucket is a source for the replication relation.
-	*/
-	IsReplicationSource *bool `json:"isReplicationSource,omitempty"`
+	*/IsReplicationSource *bool `json:"isReplicationSource,omitempty"`
 	/*
 	  The last time the replication relation was synced in microseconds since the epoch.
-	*/
-	LastSyncTimeUsecs *int64 `json:"lastSyncTimeUsecs,omitempty"`
-
-	Peer *ReplicationRelationPeer `json:"peer,omitempty"`
+	*/LastSyncTimeUsecs *int64                   `json:"lastSyncTimeUsecs,omitempty"`
+	Peer                *ReplicationRelationPeer `json:"peer,omitempty"`
 	/*
 	  The number of objects that are pending replication to the remote endpoint. This only includes the objects that were created after the replication relation was created.
-	*/
-	PendingObjectCount *int64 `json:"pendingObjectCount,omitempty"`
+	*/PendingObjectCount *int64 `json:"pendingObjectCount,omitempty"`
 	/*
 	  The size in bytes of the objects that are pending replication to the remote endpoint. This only includes the objects that were created after the replication relation was created.
-	*/
-	PendingObjectSizeBytes *int64 `json:"pendingObjectSizeBytes,omitempty"`
+	*/PendingObjectSizeBytes *int64 `json:"pendingObjectSizeBytes,omitempty"`
 }
 
 func (p *ReplicationRelation) MarshalJSON() ([]byte, error) {
@@ -3961,19 +3736,15 @@ func NewReplicationRelation() *ReplicationRelation {
 The replication peer details for the relation. When the bucket is a replication source, this contains the target details. Otherwise, it contains the source details.
 */
 type ReplicationRelationPeer struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The name of the bucket at the replication peer used by the relation.
-	*/
-	BucketName *string `json:"bucketName,omitempty"`
+	*/BucketName *string `json:"bucketName,omitempty"`
 	/*
 	  The FQDN of the replication peer. This FQDN can be of another Nutanix Objects or AWS S3 or Azure Blob Storage.
-	*/
-	Fqdn *string `json:"fqdn,omitempty"`
+	*/Fqdn *string `json:"fqdn,omitempty"`
 }
 
 func (p *ReplicationRelationPeer) MarshalJSON() ([]byte, error) {
@@ -4255,59 +4026,45 @@ func (e State) Ref() *State {
 }
 
 type StorageBackend struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Available capacity in bytes from this storage backend that can be used by this Object store within the maximum usage percentage. It is possible that there may not be free capacity available for the Object store to consume even if current consumed capacity is less than maximum usage percentage since there may be other workloads consuming capacity from this storage backend.
-	*/
-	AvailableCapacityBytes *int64 `json:"availableCapacityBytes,omitempty"`
+	*/AvailableCapacityBytes *int64 `json:"availableCapacityBytes,omitempty"`
 	/*
-	  The extId of the storage backend cluster on which the data is stored.
-	*/
-	ClusterExtId *string `json:"clusterExtId"`
+	  The extId of the storage backend cluster on which the data is stored. (Required)
+	*/ClusterExtId *string `json:"clusterExtId"`
 	/*
 	  The name of the storage container on the storage backend cluster on which the data is stored.
-	*/
-	ContainerName *string `json:"containerName,omitempty"`
+	*/ContainerName *string `json:"containerName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A boolean flag indicating whether the storage backend is the primary data store for the Object store. This will be true for the storage backend (Prism Element) on which this Object store is primarily deployed.
-	*/
-	IsPrimary *bool `json:"isPrimary,omitempty"`
+	*/IsPrimary *bool `json:"isPrimary,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Logical capacity used by this Object store on this storage backend.
-	*/
-	LogicalUsedCapacityBytes *int64 `json:"logicalUsedCapacityBytes,omitempty"`
+	*/LogicalUsedCapacityBytes *int64 `json:"logicalUsedCapacityBytes,omitempty"`
 	/*
-	  Maximum percentage of the available capacity in the storage backend that can be used by this Object store. This will be 100% for the primary storage backend.
-	*/
-	MaxUsagePct *int `json:"maxUsagePct"`
+	  Maximum percentage of the available capacity in the storage backend that can be used by this Object store. This will be 100% for the primary storage backend. (Required)
+	*/MaxUsagePct *int `json:"maxUsagePct"`
 	/*
 	  The name of the Storage backend on which the data is stored.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Physical capacity used by this Object store on this storage backend.
-	*/
-	PhysicalUsedCapacityBytes *int64 `json:"physicalUsedCapacityBytes,omitempty"`
+	*/PhysicalUsedCapacityBytes *int64 `json:"physicalUsedCapacityBytes,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  The total capacity in bytes of this Storage backend.
-	*/
-	TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
+	*/TotalCapacityBytes *int64 `json:"totalCapacityBytes,omitempty"`
 }
 
 func (p *StorageBackend) MarshalJSON() ([]byte, error) {
@@ -4447,19 +4204,14 @@ func NewStorageBackend() *StorageBackend {
 REST response for all response codes in API path /objects/v4.1/config/object-stores/{extId} Put operation
 */
 type UpdateObjectstoreApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateObjectstoreApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateObjectstoreApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *UpdateObjectstoreApiResponse) MarshalJSON() ([]byte, error) {
