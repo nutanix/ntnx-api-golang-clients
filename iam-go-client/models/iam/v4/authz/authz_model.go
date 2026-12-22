@@ -1,7 +1,7 @@
 /*
  * Generated file models/iam/v4/authz/authz_model.go.
  *
- * Product version: 4.1.3-beta-3
+ * Product version: 4.1.4-beta-3
  *
  * Part of the Nutanix Identity and Access Management APIs
  *
@@ -108,19 +108,14 @@ func (e ApiVersion) Ref() *ApiVersion {
 The object which defines the API endpoint, API version, and HTTP method for the API endpoint.
 */
 type AssociatedEndpoint struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ApiVersion *ApiVersion `json:"apiVersion,omitempty"`
+	ApiVersion     *ApiVersion            `json:"apiVersion,omitempty"`
 	/*
 	  Endpoint URL.
-	*/
-	EndpointUrl *string `json:"endpointUrl,omitempty"`
-
-	HttpMethod *HttpMethod `json:"httpMethod,omitempty"`
+	*/EndpointUrl *string     `json:"endpointUrl,omitempty"`
+	HttpMethod    *HttpMethod `json:"httpMethod,omitempty"`
 }
 
 func (p *AssociatedEndpoint) MarshalJSON() ([]byte, error) {
@@ -215,39 +210,30 @@ func NewAssociatedEndpoint() *AssociatedEndpoint {
 List of attributes supported for access control on this entity.
 */
 type AttributeEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of attributes supported for access control on this entity.
-	*/
-	AttributeValues []interface{} `json:"attributeValues,omitempty"`
+	*/AttributeValues []interface{} `json:"attributeValues,omitempty"`
 	/*
 	  Display name of the entity's attribute used in Authorization Policy filters.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the entity's attribute used in Authorization Policy filters.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  List of supported operators for this entity.
-	*/
-	SupportedOperators []EntityOperators `json:"supportedOperators,omitempty"`
+	*/SupportedOperators []EntityOperators `json:"supportedOperators,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AttributeEntity) MarshalJSON() ([]byte, error) {
@@ -358,89 +344,67 @@ func NewAttributeEntity() *AttributeEntity {
 An authorization policy that defines who can perform what operation on which entity.
 */
 type AuthorizationPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of user groups assigned to the authorization policy.
-	*/
-	AssignedUserGroupsCount *int `json:"assignedUserGroupsCount,omitempty"`
+	*/AssignedUserGroupsCount *int `json:"assignedUserGroupsCount,omitempty"`
 	/*
 	  Number of users assigned to the authorization policy.
-	*/
-	AssignedUsersCount *int `json:"assignedUsersCount,omitempty"`
-
+	*/AssignedUsersCount    *int                     `json:"assignedUsersCount,omitempty"`
 	AuthorizationPolicyType *AuthorizationPolicyType `json:"authorizationPolicyType,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the authorization policy.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the authorization policy.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the Authorization Policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name for the authorization policy.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  External identifiers (UUIDs) of the domains that are linked to or governed by the authorization policy. These identifiers are used to specify which domains the policy applies to, enabling domain-specific access control and management within the system.
-	*/
-	DomainExtIds []string `json:"domainExtIds,omitempty"`
+	*/DomainExtIds []string `json:"domainExtIds,omitempty"`
 	/*
 	  The entities being qualified by the authorization policy.
-	*/
-	Entities []EntityFilter `json:"entities,omitempty"`
+	*/Entities []EntityFilter `json:"entities,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The identities for which the authorization policy is created.
-	*/
-	Identities []IdentityFilter `json:"identities,omitempty"`
+	*/Identities []IdentityFilter `json:"identities,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  Flag indicating if the authorization policy is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag identifying if the authorization policy is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The time when the authorization policy was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Project reference for the authorization policy.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  The role associated with the authorization policy.
-	*/
-	Role *string `json:"role,omitempty"`
+	*/Role *string `json:"role,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AuthorizationPolicy) MarshalJSON() ([]byte, error) {
@@ -605,97 +569,73 @@ func NewAuthorizationPolicy() *AuthorizationPolicy {
 }
 
 type AuthorizationPolicyConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of user groups assigned to the authorization policy.
-	*/
-	AssignedUserGroupsCount *int `json:"assignedUserGroupsCount,omitempty"`
+	*/AssignedUserGroupsCount *int `json:"assignedUserGroupsCount,omitempty"`
 	/*
 	  Number of users assigned to the authorization policy.
-	*/
-	AssignedUsersCount *int `json:"assignedUsersCount,omitempty"`
-
+	*/AssignedUsersCount    *int                     `json:"assignedUsersCount,omitempty"`
 	AuthorizationPolicyType *AuthorizationPolicyType `json:"authorizationPolicyType,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the authorization policy.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the authorization policy.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the Authorization Policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name for the authorization policy.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  External identifiers (UUIDs) of the domains that are linked to or governed by the authorization policy. These identifiers are used to specify which domains the policy applies to, enabling domain-specific access control and management within the system.
-	*/
-	DomainExtIds []string `json:"domainExtIds,omitempty"`
+	*/DomainExtIds []string `json:"domainExtIds,omitempty"`
 	/*
 	  The entities being qualified by the authorization policy.
-	*/
-	Entities []EntityFilter `json:"entities,omitempty"`
+	*/Entities []EntityFilter `json:"entities,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The identities for which the authorization policy is created.
-	*/
-	Identities []IdentityFilter `json:"identities,omitempty"`
+	*/Identities []IdentityFilter `json:"identities,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  Flag identifying if the authorization policy is internal or not.
-	*/
-	IsInternal *bool `json:"isInternal,omitempty"`
+	*/IsInternal *bool `json:"isInternal,omitempty"`
 	/*
 	  Flag indicating if the authorization policy is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag identifying if the authorization policy is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The time when the authorization policy was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Opaque data refers to the legacy filters used in the authorization policy.
-	*/
-	Opaquedata *string `json:"opaquedata,omitempty"`
+	*/Opaquedata *string `json:"opaquedata,omitempty"`
 	/*
 	  Project reference for the authorization policy.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  The role associated with the authorization policy.
-	*/
-	Role *string `json:"role,omitempty"`
+	*/Role *string `json:"role,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AuthorizationPolicyConfig) MarshalJSON() ([]byte, error) {
@@ -870,91 +810,68 @@ func NewAuthorizationPolicyConfig() *AuthorizationPolicyConfig {
 }
 
 type AuthorizationPolicyProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Number of user groups assigned to the authorization policy.
-	*/
-	AssignedUserGroupsCount *int `json:"assignedUserGroupsCount,omitempty"`
+	*/AssignedUserGroupsCount *int `json:"assignedUserGroupsCount,omitempty"`
 	/*
 	  Number of users assigned to the authorization policy.
-	*/
-	AssignedUsersCount *int `json:"assignedUsersCount,omitempty"`
-
+	*/AssignedUsersCount    *int                     `json:"assignedUsersCount,omitempty"`
 	AuthorizationPolicyType *AuthorizationPolicyType `json:"authorizationPolicyType,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the authorization policy.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the authorization policy.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the Authorization Policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name for the authorization policy.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  External identifiers (UUIDs) of the domains that are linked to or governed by the authorization policy. These identifiers are used to specify which domains the policy applies to, enabling domain-specific access control and management within the system.
-	*/
-	DomainExtIds []string `json:"domainExtIds,omitempty"`
+	*/DomainExtIds []string `json:"domainExtIds,omitempty"`
 	/*
 	  The entities being qualified by the authorization policy.
-	*/
-	Entities []EntityFilter `json:"entities,omitempty"`
+	*/Entities []EntityFilter `json:"entities,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The identities for which the authorization policy is created.
-	*/
-	Identities []IdentityFilter `json:"identities,omitempty"`
+	*/Identities []IdentityFilter `json:"identities,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  Flag indicating if the authorization policy is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag identifying if the authorization policy is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The time when the authorization policy was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Project reference for the authorization policy.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  The role associated with the authorization policy.
-	*/
-	Role *string `json:"role,omitempty"`
-
+	*/Role         *string         `json:"role,omitempty"`
 	RoleProjection *RoleProjection `json:"roleProjection,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AuthorizationPolicyProjection) MarshalJSON() ([]byte, error) {
@@ -1221,17 +1138,14 @@ func (e AuthorizationPolicyType) Ref() *AuthorizationPolicyType {
 Request body for the authorization request.
 */
 type AuthorizationRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Identity *IdentityObject `json:"identity"`
 	/*
-	  List of requests to be authorized.
-	*/
-	RequestList []RequestObject `json:"requestList"`
+	  List of requests to be authorized. (Required)
+	*/RequestList []RequestObject `json:"requestList"`
 }
 
 func (p *AuthorizationRequest) MarshalJSON() ([]byte, error) {
@@ -1331,15 +1245,12 @@ func NewAuthorizationRequest() *AuthorizationRequest {
 Entity on which the action is being performed.
 */
 type AuthorizationResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of responses for the Authorization request.
-	*/
-	Response []AuthorizationResponseObject `json:"response,omitempty"`
+	*/Response []AuthorizationResponseObject `json:"response,omitempty"`
 }
 
 func (p *AuthorizationResponse) MarshalJSON() ([]byte, error) {
@@ -1426,28 +1337,21 @@ func NewAuthorizationResponse() *AuthorizationResponse {
 Authorization enforcement response.
 */
 type AuthorizationResponseObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  True if request was authorized, otherwise False.
-	*/
-	Authorized *interface{} `json:"authorized,omitempty"`
+	*/Authorized *interface{} `json:"authorized,omitempty"`
 	/*
 	  Filter expression.
-	*/
-	Filters *interface{} `json:"filters,omitempty"`
+	*/Filters *interface{} `json:"filters,omitempty"`
 	/*
 	  Optional message providing additional context about the authorization decision, such as the reason for denial.
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 	/*
 	  Authorization Request Id.
-	*/
-	RequestId *string `json:"requestId,omitempty"`
-
+	*/RequestId  *string       `json:"requestId,omitempty"`
 	ResponseType *ResponseType `json:"responseType,omitempty"`
 }
 
@@ -1551,23 +1455,18 @@ func NewAuthorizationResponseObject() *AuthorizationResponseObject {
 Entity on which the action is being performed.
 */
 type AuthorizeEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Map of attributes for the entity.
-	*/
-	Attributes *interface{} `json:"attributes,omitempty"`
+	*/Attributes *interface{} `json:"attributes,omitempty"`
 	/*
-	  operation being performed on the entity.
-	*/
-	Operation *string `json:"operation"`
+	  operation being performed on the entity. (Required)
+	*/Operation *string `json:"operation"`
 	/*
-	  Type of the entity.
-	*/
-	Type *string `json:"type"`
+	  Type of the entity. (Required)
+	*/Type *string `json:"type"`
 }
 
 func (p *AuthorizeEntity) MarshalJSON() ([]byte, error) {
@@ -1671,31 +1570,24 @@ func NewAuthorizeEntity() *AuthorizeEntity {
 The object comprising migration flag name and value.
 */
 type AuthzMigrationFlags struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The migration flag name.
-	*/
-	FlagName *string `json:"flagName,omitempty"`
+	*/FlagName *string `json:"flagName,omitempty"`
 	/*
 	  The migration flag value.
-	*/
-	FlagValue *string `json:"flagValue,omitempty"`
+	*/FlagValue *string `json:"flagValue,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *AuthzMigrationFlags) MarshalJSON() ([]byte, error) {
@@ -1798,14 +1690,11 @@ func NewAuthzMigrationFlags() *AuthzMigrationFlags {
 The authZ migration API request body.
 */
 type AuthzMigrationRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	MigrationType *AuthzMigrationType `json:"migrationType"`
-
+	// (Required)
+	MigrationType          *AuthzMigrationType     `json:"migrationType"`
 	ProjectApMigrationData *ProjectApMigrationData `json:"projectApMigrationData,omitempty"`
 }
 
@@ -2007,51 +1896,39 @@ func (e AuthzMigrationType) Ref() *AuthzMigrationType {
 An authorization policy that defines who can perform what operation on which entity, without including identity details.
 */
 type BaseAuthorizationPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  Description of the Authorization Policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name for the authorization policy.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  External identifiers (UUIDs) of the domains that are linked to or governed by the authorization policy. These identifiers are used to specify which domains the policy applies to, enabling domain-specific access control and management within the system.
-	*/
-	DomainExtIds []string `json:"domainExtIds,omitempty"`
+	*/DomainExtIds []string `json:"domainExtIds,omitempty"`
 	/*
 	  The entities being qualified by the authorization policy.
-	*/
-	Entities []EntityFilter `json:"entities,omitempty"`
+	*/Entities []EntityFilter `json:"entities,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The role associated with the authorization policy.
-	*/
-	Role *string `json:"role,omitempty"`
+	*/Role *string `json:"role,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BaseAuthorizationPolicy) MarshalJSON() ([]byte, error) {
@@ -2174,53 +2051,40 @@ func NewBaseAuthorizationPolicy() *BaseAuthorizationPolicy {
 }
 
 type BaseAuthorizationPolicyProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	BaseRoleProjection *BaseRoleProjection `json:"baseRoleProjection,omitempty"`
+	ObjectType_        *string                `json:"$objectType,omitempty"`
+	Reserved_          map[string]interface{} `json:"$reserved,omitempty"`
+	UnknownFields_     map[string]interface{} `json:"$unknownFields,omitempty"`
+	BaseRoleProjection *BaseRoleProjection    `json:"baseRoleProjection,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  Description of the Authorization Policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name for the authorization policy.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  External identifiers (UUIDs) of the domains that are linked to or governed by the authorization policy. These identifiers are used to specify which domains the policy applies to, enabling domain-specific access control and management within the system.
-	*/
-	DomainExtIds []string `json:"domainExtIds,omitempty"`
+	*/DomainExtIds []string `json:"domainExtIds,omitempty"`
 	/*
 	  The entities being qualified by the authorization policy.
-	*/
-	Entities []EntityFilter `json:"entities,omitempty"`
+	*/Entities []EntityFilter `json:"entities,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The role associated with the authorization policy.
-	*/
-	Role *string `json:"role,omitempty"`
+	*/Role *string `json:"role,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BaseAuthorizationPolicyProjection) MarshalJSON() ([]byte, error) {
@@ -2350,35 +2214,27 @@ func NewBaseAuthorizationPolicyProjection() *BaseAuthorizationPolicyProjection {
 A base role is a group of operations, but does not include the operation details.
 */
 type BaseRole struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  The display name of the role.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BaseRole) MarshalJSON() ([]byte, error) {
@@ -2485,35 +2341,27 @@ func NewBaseRole() *BaseRole {
 }
 
 type BaseRoleProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  The display name of the role.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *BaseRoleProjection) MarshalJSON() ([]byte, error) {
@@ -2623,51 +2471,39 @@ func NewBaseRoleProjection() *BaseRoleProjection {
 Information of the client registered.
 */
 type Client struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or Service Name that created the client.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the client.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Deployment List related to the client.
-	*/
-	DeploymentList []string `json:"deploymentList,omitempty"`
+	*/DeploymentList []string `json:"deploymentList,omitempty"`
 	/*
 	  Description of the client.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
-	  UI name of the client.
-	*/
-	DisplayName *string `json:"displayName"`
+	  UI name of the client. (Required)
+	*/DisplayName *string `json:"displayName"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The time when the client was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Unique name of the client.
-	*/
-	Name *string `json:"name"`
+	  Unique name of the client. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Client) MarshalJSON() ([]byte, error) {
@@ -2799,55 +2635,42 @@ func NewClient() *Client {
 Information of the client configuration that is registered.
 */
 type ClientConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or Service Name that created the client.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the client.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Deployment List related to the client.
-	*/
-	DeploymentList []string `json:"deploymentList,omitempty"`
+	*/DeploymentList []string `json:"deploymentList,omitempty"`
 	/*
 	  Description of the client.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
-	  UI name of the client.
-	*/
-	DisplayName *string `json:"displayName"`
+	  UI name of the client. (Required)
+	*/DisplayName *string `json:"displayName"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The time when the client was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  Identifier for the old/legacy client name.
-	*/
-	LegacyClientName *string `json:"legacyClientName,omitempty"`
+	*/LegacyClientName *string `json:"legacyClientName,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
-	  Unique name of the client.
-	*/
-	Name *string `json:"name"`
+	  Unique name of the client. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ClientConfig) MarshalJSON() ([]byte, error) {
@@ -2983,43 +2806,32 @@ func NewClientConfig() *ClientConfig {
 IAM configuration changset instance describing the change happened over the last deployed version.
 */
 type ConfigChangeset struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Changeset *ConfigChangesetData `json:"changeset,omitempty"`
+	Changeset      *ConfigChangesetData   `json:"changeset,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
-
-	ConfigType *ConfigType `json:"configType,omitempty"`
+	*/ClientName *string     `json:"clientName,omitempty"`
+	ConfigType   *ConfigType `json:"configType,omitempty"`
 	/*
 	  The creation time of the IAM configuration changeset record.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  The display name of the IAM configuration entity for which the changeset is generated.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The time when the IAM configuration changeset record was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ConfigChangeset) MarshalJSON() ([]byte, error) {
@@ -3138,18 +2950,12 @@ func NewConfigChangeset() *ConfigChangeset {
 The difference in the IAM configuration entity from the last deployed version.
 */
 type ConfigChangesetData struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	DisplayNameChangeset *ConfigChangesetDisplayName `json:"displayNameChangeset,omitempty"`
-
-	LegacyObjectListChangeset *ConfigChangesetDataObjects `json:"legacyObjectListChangeset,omitempty"`
-
-	LegacyOperationListChangeset *ConfigChangesetDataOperations `json:"legacyOperationListChangeset,omitempty"`
-
+	ObjectType_                        *string                        `json:"$objectType,omitempty"`
+	Reserved_                          map[string]interface{}         `json:"$reserved,omitempty"`
+	UnknownFields_                     map[string]interface{}         `json:"$unknownFields,omitempty"`
+	DisplayNameChangeset               *ConfigChangesetDisplayName    `json:"displayNameChangeset,omitempty"`
+	LegacyObjectListChangeset          *ConfigChangesetDataObjects    `json:"legacyObjectListChangeset,omitempty"`
+	LegacyOperationListChangeset       *ConfigChangesetDataOperations `json:"legacyOperationListChangeset,omitempty"`
 	LegacyParentOperationListChangeset *ConfigChangesetDataOperations `json:"legacyParentOperationListChangeset,omitempty"`
 }
 
@@ -3249,19 +3055,15 @@ func NewConfigChangesetData() *ConfigChangesetData {
 The changeset data corresponding to IAM configuration "entity".
 */
 type ConfigChangesetDataObjects struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Configuration changeset data for added legacyObjectList entries.
-	*/
-	AddedObjects []string `json:"addedObjects,omitempty"`
+	*/AddedObjects []string `json:"addedObjects,omitempty"`
 	/*
 	  Configuration changeset data for removed legacyObjectList entries.
-	*/
-	RemovedObjects []string `json:"removedObjects,omitempty"`
+	*/RemovedObjects []string `json:"removedObjects,omitempty"`
 }
 
 func (p *ConfigChangesetDataObjects) MarshalJSON() ([]byte, error) {
@@ -3352,19 +3154,15 @@ func NewConfigChangesetDataObjects() *ConfigChangesetDataObjects {
 Configuration changeset data associated with the IAM configuration "Operation".
 */
 type ConfigChangesetDataOperations struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Configuration changeset data for added IAM configuration "Operation" entries.
-	*/
-	AddedOperations []string `json:"addedOperations,omitempty"`
+	*/AddedOperations []string `json:"addedOperations,omitempty"`
 	/*
 	  Configuration changeset data for removed IAM configuration "Operation" entries.
-	*/
-	RemovedOperations []string `json:"removedOperations,omitempty"`
+	*/RemovedOperations []string `json:"removedOperations,omitempty"`
 }
 
 func (p *ConfigChangesetDataOperations) MarshalJSON() ([]byte, error) {
@@ -3455,19 +3253,15 @@ func NewConfigChangesetDataOperations() *ConfigChangesetDataOperations {
 The changeset corresponding to the change in the display name of the IAM configuration entity.
 */
 type ConfigChangesetDisplayName struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The current display name of the IAM configuration entity.
-	*/
-	NewDisplayName *string `json:"newDisplayName"`
+	  The current display name of the IAM configuration entity. (Required)
+	*/NewDisplayName *string `json:"newDisplayName"`
 	/*
-	  The old display name of the IAM configuration entity.
-	*/
-	PreviousDisplayName *string `json:"previousDisplayName"`
+	  The old display name of the IAM configuration entity. (Required)
+	*/PreviousDisplayName *string `json:"previousDisplayName"`
 }
 
 func (p *ConfigChangesetDisplayName) MarshalJSON() ([]byte, error) {
@@ -3564,43 +3358,32 @@ func NewConfigChangesetDisplayName() *ConfigChangesetDisplayName {
 }
 
 type ConfigChangesetProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Changeset *ConfigChangesetData `json:"changeset,omitempty"`
+	Changeset      *ConfigChangesetData   `json:"changeset,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
-
-	ConfigType *ConfigType `json:"configType,omitempty"`
+	*/ClientName *string     `json:"clientName,omitempty"`
+	ConfigType   *ConfigType `json:"configType,omitempty"`
 	/*
 	  The creation time of the IAM configuration changeset record.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  The display name of the IAM configuration entity for which the changeset is generated.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The time when the IAM configuration changeset record was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ConfigChangesetProjection) MarshalJSON() ([]byte, error) {
@@ -3798,19 +3581,14 @@ func (e ConfigType) Ref() *ConfigType {
 REST response for all response codes in API path /iam/v4.1.b3/authz/authorization-policies Post operation
 */
 type CreateAuthorizationPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateAuthorizationPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateAuthorizationPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *CreateAuthorizationPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -3926,19 +3704,14 @@ func (p *CreateAuthorizationPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/roles Post operation
 */
 type CreateRoleApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateRoleApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateRoleApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *CreateRoleApiResponse) MarshalJSON() ([]byte, error) {
@@ -4054,19 +3827,14 @@ func (p *CreateRoleApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/role-memberships Post operation
 */
 type CreateRoleMembershipApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateRoleMembershipApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateRoleMembershipApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *CreateRoleMembershipApiResponse) MarshalJSON() ([]byte, error) {
@@ -4182,19 +3950,14 @@ func (p *CreateRoleMembershipApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/authorization-policies/{extId} Delete operation
 */
 type DeleteAuthorizationPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteAuthorizationPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteAuthorizationPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *DeleteAuthorizationPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -4310,19 +4073,14 @@ func (p *DeleteAuthorizationPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/roles/{extId} Delete operation
 */
 type DeleteRoleApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRoleApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRoleApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRoleApiResponse) MarshalJSON() ([]byte, error) {
@@ -4438,19 +4196,14 @@ func (p *DeleteRoleApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/role-memberships/{extId} Delete operation
 */
 type DeleteRoleMembershipApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteRoleMembershipApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteRoleMembershipApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *DeleteRoleMembershipApiResponse) MarshalJSON() ([]byte, error) {
@@ -4566,61 +4319,46 @@ func (p *DeleteRoleMembershipApiResponse) SetData(v interface{}) error {
 Information of the entity.
 */
 type Entity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AttributeList []AttributeEntity `json:"attributeList,omitempty"`
+	AttributeList  []AttributeEntity      `json:"attributeList,omitempty"`
 	/*
 	  Name of client the entity belongs to.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the entity.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the entity.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the entity.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  UI display name of the entity.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Indicates whether the entity supports scoping using multiple attributes which will result in a logical AND.
-	*/
-	IsLogicalAndSupportedForAttributes *bool `json:"isLogicalAndSupportedForAttributes,omitempty"`
+	*/IsLogicalAndSupportedForAttributes *bool `json:"isLogicalAndSupportedForAttributes,omitempty"`
 	/*
 	  The time when the entity was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Unique name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  URL provided by the client to search the entities.
-	*/
-	SearchURL *string `json:"searchURL,omitempty"`
+	*/SearchURL *string `json:"searchURL,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Entity) MarshalJSON() ([]byte, error) {
@@ -4755,69 +4493,52 @@ func NewEntity() *Entity {
 Information of the entity configuration.
 */
 type EntityConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	AttributeList []AttributeEntity `json:"attributeList,omitempty"`
+	AttributeList  []AttributeEntity      `json:"attributeList,omitempty"`
 	/*
 	  Name of client the entity belongs to.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the entity.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the entity.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the entity.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  UI display name of the entity.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag identifying if the entity is internal or not.
-	*/
-	IsInternal *bool `json:"isInternal,omitempty"`
+	*/IsInternal *bool `json:"isInternal,omitempty"`
 	/*
 	  Indicates whether the entity supports scoping using multiple attributes which will result in a logical AND.
-	*/
-	IsLogicalAndSupportedForAttributes *bool `json:"isLogicalAndSupportedForAttributes,omitempty"`
+	*/IsLogicalAndSupportedForAttributes *bool `json:"isLogicalAndSupportedForAttributes,omitempty"`
 	/*
 	  The time when the entity was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  List of old displayNames of the given entity which have been consolidated or renamed.
-	*/
-	LegacyObjectList []string `json:"legacyObjectList,omitempty"`
+	*/LegacyObjectList []string `json:"legacyObjectList,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Unique name of the entity.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  URL provided by the client to search the entities.
-	*/
-	SearchURL *string `json:"searchURL,omitempty"`
+	*/SearchURL *string `json:"searchURL,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *EntityConfig) MarshalJSON() ([]byte, error) {
@@ -4960,15 +4681,12 @@ func NewEntityConfig() *EntityConfig {
 Entity filter object definition for the entities.
 */
 type EntityFilter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Information of the entity filter present in the EntityFilter object.
-	*/
-	EntityFilter *interface{} `json:"entityFilter,omitempty"`
+	*/EntityFilter *interface{} `json:"entityFilter,omitempty"`
 }
 
 func (p *EntityFilter) MarshalJSON() ([]byte, error) {
@@ -5146,19 +4864,14 @@ func (e EntityOperators) Ref() *EntityOperators {
 REST response for all response codes in API path /iam/v4.1.b3/authz/authorization-policies/{extId} Get operation
 */
 type GetAuthorizationPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetAuthorizationPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetAuthorizationPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *GetAuthorizationPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -5274,19 +4987,14 @@ func (p *GetAuthorizationPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/clients/{extId} Get operation
 */
 type GetClientApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetClientApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetClientApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetClientApiResponse) MarshalJSON() ([]byte, error) {
@@ -5402,19 +5110,14 @@ func (p *GetClientApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/entities/{extId} Get operation
 */
 type GetEntityApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetEntityApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetEntityApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *GetEntityApiResponse) MarshalJSON() ([]byte, error) {
@@ -5530,19 +5233,14 @@ func (p *GetEntityApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/operations/{extId} Get operation
 */
 type GetOperationApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetOperationApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetOperationApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetOperationApiResponse) MarshalJSON() ([]byte, error) {
@@ -5658,19 +5356,14 @@ func (p *GetOperationApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/roles/{extId} Get operation
 */
 type GetRoleApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRoleApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRoleApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetRoleApiResponse) MarshalJSON() ([]byte, error) {
@@ -5786,19 +5479,14 @@ func (p *GetRoleApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/role-memberships/{extId} Get operation
 */
 type GetRoleMembershipApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetRoleMembershipApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetRoleMembershipApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetRoleMembershipApiResponse) MarshalJSON() ([]byte, error) {
@@ -6005,15 +5693,12 @@ func (e HttpMethod) Ref() *HttpMethod {
 Identity filter object definition for the identities.
 */
 type IdentityFilter struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Information of the identity filter present in the IdentityFilter object.
-	*/
-	IdentityFilter *interface{} `json:"identityFilter,omitempty"`
+	*/IdentityFilter *interface{} `json:"identityFilter,omitempty"`
 }
 
 func (p *IdentityFilter) MarshalJSON() ([]byte, error) {
@@ -6100,19 +5785,15 @@ func NewIdentityFilter() *IdentityFilter {
 A mapping from an identity (user or user group) external identifier to its identity provider external identifier.
 */
 type IdentityIdpMapping struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External identifier of the identity (user or user group).
-	*/
-	IdentityExtId *string `json:"identityExtId"`
+	  External identifier of the identity (user or user group). (Required)
+	*/IdentityExtId *string `json:"identityExtId"`
 	/*
-	  External identifier of the identity provider that the identity belongs to.
-	*/
-	IdpExtId *string `json:"idpExtId"`
+	  External identifier of the identity provider that the identity belongs to. (Required)
+	*/IdpExtId *string `json:"idpExtId"`
 }
 
 func (p *IdentityIdpMapping) MarshalJSON() ([]byte, error) {
@@ -6212,16 +5893,12 @@ func NewIdentityIdpMapping() *IdentityIdpMapping {
 Object defining the attributes of Identity (who).
 */
 type IdentityObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Map of attributes for the Identity.
-	*/
-	Attributes *interface{} `json:"attributes,omitempty"`
-
+	*/Attributes *interface{}  `json:"attributes,omitempty"`
 	IdentityType *IdentityType `json:"identityType,omitempty"`
 }
 
@@ -6388,19 +6065,14 @@ func (e IdentityType) Ref() *IdentityType {
 REST response for all response codes in API path /iam/v4.1.b3/authz/authorization-policies Get operation
 */
 type ListAuthorizationPoliciesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListAuthorizationPoliciesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListAuthorizationPoliciesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ListAuthorizationPoliciesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6516,19 +6188,14 @@ func (p *ListAuthorizationPoliciesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/entities Get operation
 */
 type ListEntitiesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListEntitiesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListEntitiesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListEntitiesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6644,19 +6311,14 @@ func (p *ListEntitiesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/operations Get operation
 */
 type ListOperationsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListOperationsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListOperationsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *ListOperationsApiResponse) MarshalJSON() ([]byte, error) {
@@ -6772,19 +6434,14 @@ func (p *ListOperationsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/role-membership-summaries Get operation
 */
 type ListRoleMembershipSummariesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRoleMembershipSummariesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRoleMembershipSummariesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *ListRoleMembershipSummariesApiResponse) MarshalJSON() ([]byte, error) {
@@ -6900,19 +6557,14 @@ func (p *ListRoleMembershipSummariesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/role-memberships Get operation
 */
 type ListRoleMembershipsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRoleMembershipsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRoleMembershipsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *ListRoleMembershipsApiResponse) MarshalJSON() ([]byte, error) {
@@ -7028,19 +6680,14 @@ func (p *ListRoleMembershipsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/roles Get operation
 */
 type ListRolesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListRolesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListRolesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListRolesApiResponse) MarshalJSON() ([]byte, error) {
@@ -7156,15 +6803,12 @@ func (p *ListRolesApiResponse) SetData(v interface{}) error {
 Migrate role spec details.
 */
 type MigrateRoleSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Flag indicating whether to include related operations in the final list after migration.
-	*/
-	ShouldIncludeRelatedOperations *bool `json:"shouldIncludeRelatedOperations"`
+	  Flag indicating whether to include related operations in the final list after migration. (Required)
+	*/ShouldIncludeRelatedOperations *bool `json:"shouldIncludeRelatedOperations"`
 }
 
 func (p *MigrateRoleSpec) MarshalJSON() ([]byte, error) {
@@ -7258,15 +6902,12 @@ func NewMigrateRoleSpec() *MigrateRoleSpec {
 Operation schema change-specific notes for capturing information to surface to the user to take relevant actions.
 */
 type MigrationActionNotes struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Specific detailed description around operation schema changes for the end user to understand the impact.
-	*/
-	Notes *string `json:"notes"`
+	  Specific detailed description around operation schema changes for the end user to understand the impact. (Required)
+	*/Notes *string `json:"notes"`
 }
 
 func (p *MigrationActionNotes) MarshalJSON() ([]byte, error) {
@@ -7357,63 +6998,47 @@ func NewMigrationActionNotes() *MigrationActionNotes {
 }
 
 type Operation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Flag to denote if the operation will be allowed to be executed on a shared resource.
-	*/
-	AllowOnSharedEntity *bool `json:"allowOnSharedEntity,omitempty"`
+	*/AllowOnSharedEntity *bool `json:"allowOnSharedEntity,omitempty"`
 	/*
 	  List of associated endpoint objects for the operation.
-	*/
-	AssociatedEndpointList []AssociatedEndpoint `json:"associatedEndpointList,omitempty"`
+	*/AssociatedEndpointList []AssociatedEndpoint `json:"associatedEndpointList,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  The creation time of the operation.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the operation.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Name of the operation.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Type of entity associated with this operation.
-	*/
-	EntityType *string `json:"entityType,omitempty"`
+	*/EntityType *string `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  The time when the operation was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links              []import1.ApiLink     `json:"links,omitempty"`
 	MigrationActionNotes *MigrationActionNotes `json:"migrationActionNotes,omitempty"`
-
-	OperationType *OperationType `json:"operationType,omitempty"`
+	OperationType        *OperationType        `json:"operationType,omitempty"`
 	/*
 	  List of related operations. These are the operations that may need to be accessed along with the current operation in order for certain workflows to succeed.
-	*/
-	RelatedOperationList []string `json:"relatedOperationList,omitempty"`
+	*/RelatedOperationList []string `json:"relatedOperationList,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Operation) MarshalJSON() ([]byte, error) {
@@ -7552,75 +7177,56 @@ func NewOperation() *Operation {
 }
 
 type OperationConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Flag to denote if the operation will be allowed to be executed on a shared resource.
-	*/
-	AllowOnSharedEntity *bool `json:"allowOnSharedEntity,omitempty"`
+	*/AllowOnSharedEntity *bool `json:"allowOnSharedEntity,omitempty"`
 	/*
 	  List of associated endpoint objects for the operation.
-	*/
-	AssociatedEndpointList []AssociatedEndpoint `json:"associatedEndpointList,omitempty"`
+	*/AssociatedEndpointList []AssociatedEndpoint `json:"associatedEndpointList,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  The creation time of the operation.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the operation.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Name of the operation.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Type of entity associated with this operation.
-	*/
-	EntityType *string `json:"entityType,omitempty"`
+	*/EntityType *string `json:"entityType,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to denote if operation is internal or not.
-	*/
-	IsInternal *bool `json:"isInternal,omitempty"`
+	*/IsInternal *bool `json:"isInternal,omitempty"`
 	/*
 	  The time when the operation was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  Legacy or existing Operation name(s) which have been replaced/consolidated by the new Operation name.
-	*/
-	LegacyOperationList []string `json:"legacyOperationList,omitempty"`
+	*/LegacyOperationList []string `json:"legacyOperationList,omitempty"`
 	/*
 	  Existing operation name(s) which have been split into operations including the given new Operation name.
-	*/
-	LegacyParentOperationList []string `json:"legacyParentOperationList,omitempty"`
+	*/LegacyParentOperationList []string `json:"legacyParentOperationList,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links              []import1.ApiLink     `json:"links,omitempty"`
 	MigrationActionNotes *MigrationActionNotes `json:"migrationActionNotes,omitempty"`
-
-	OperationType *OperationType `json:"operationType,omitempty"`
+	OperationType        *OperationType        `json:"operationType,omitempty"`
 	/*
 	  List of related operations. These are the operations that may need to be accessed along with the current operation in order for certain workflows to succeed.
-	*/
-	RelatedOperationList []string `json:"relatedOperationList,omitempty"`
+	*/RelatedOperationList []string `json:"relatedOperationList,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *OperationConfig) MarshalJSON() ([]byte, error) {
@@ -7940,27 +7546,21 @@ func (e OperationType) Ref() *OperationType {
 Input payload for the migrate-project-ap-to-role-membership migration. Required only when the migration type is MIGRATE_PROJECT_AP_TO_ROLE_MEMBERSHIP.
 */
 type ProjectApMigrationData struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of external identifiers of authorization policies to migrate to role memberships.
-	*/
-	ApExtIds []string `json:"apExtIds"`
+	  List of external identifiers of authorization policies to migrate to role memberships. (Required)
+	*/ApExtIds []string `json:"apExtIds"`
 	/*
-	  External identifier of the project. All role memberships created during this migration are scoped to this project.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  External identifier of the project. All role memberships created during this migration are scoped to this project. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 	/*
 	  List of mappings from user group external identifier to identity provider external identifier. Used while creating role memberships for user groups referenced by the migrated authorization policies.
-	*/
-	UserGroupIdpMappings []IdentityIdpMapping `json:"userGroupIdpMappings,omitempty"`
+	*/UserGroupIdpMappings []IdentityIdpMapping `json:"userGroupIdpMappings,omitempty"`
 	/*
 	  List of mappings from user external identifier to identity provider external identifier. Used while creating role memberships for users referenced by the migrated authorization policies.
-	*/
-	UserIdpMappings []IdentityIdpMapping `json:"userIdpMappings,omitempty"`
+	*/UserIdpMappings []IdentityIdpMapping `json:"userIdpMappings,omitempty"`
 }
 
 func (p *ProjectApMigrationData) MarshalJSON() ([]byte, error) {
@@ -8068,18 +7668,14 @@ func NewProjectApMigrationData() *ProjectApMigrationData {
 The incoming request.
 */
 type RequestObject struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Entity *AuthorizeEntity `json:"entity"`
 	/*
-	  Unique qualifier of the request.
-	*/
-	RequestID *string `json:"requestID"`
-
+	  Unique qualifier of the request. (Required)
+	*/RequestID  *string       `json:"requestID"`
 	ResponseType *ResponseType `json:"responseType,omitempty"`
 }
 
@@ -8342,93 +7938,70 @@ func (e RmIdentityType) Ref() *RmIdentityType {
 A role to group the operations.
 */
 type Role struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of Accessible clients for the role.
-	*/
-	AccessibleClients []string `json:"accessibleClients,omitempty"`
+	*/AccessibleClients []string `json:"accessibleClients,omitempty"`
 	/*
 	  Count of Accessible clients for the role.
-	*/
-	AccessibleClientsCount *int `json:"accessibleClientsCount,omitempty"`
+	*/AccessibleClientsCount *int `json:"accessibleClientsCount,omitempty"`
 	/*
 	  List of Accessible Entity Types for the role.
-	*/
-	AccessibleEntityTypes []string `json:"accessibleEntityTypes,omitempty"`
+	*/AccessibleEntityTypes []string `json:"accessibleEntityTypes,omitempty"`
 	/*
 	  Count of Accessible Entity Types for the role.
-	*/
-	AccessibleEntityTypesCount *int `json:"accessibleEntityTypesCount,omitempty"`
+	*/AccessibleEntityTypesCount *int `json:"accessibleEntityTypesCount,omitempty"`
 	/*
 	  Deprecated: This field is no longer supported and will always return -1. Previously represented the number of user groups assigned to the given role.
-	*/
-	AssignedUserGroupsCount *int64 `json:"assignedUserGroupsCount,omitempty"`
+	*/AssignedUserGroupsCount *int64 `json:"assignedUserGroupsCount,omitempty"`
 	/*
 	  Deprecated: This field is no longer supported and will always return -1. Previously represented the number of users assigned to the given role.
-	*/
-	AssignedUsersCount *int64 `json:"assignedUsersCount,omitempty"`
+	*/AssignedUsersCount *int64 `json:"assignedUsersCount,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the role.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the role.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the role.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name of the role.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  Flag indicating if the role is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag identifying if the role is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The time when the role was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links                     []import1.ApiLink            `json:"links,omitempty"`
 	OperationSchemaChangeImpact *OperationSchemaChangeImpact `json:"operationSchemaChangeImpact,omitempty"`
 	/*
 	  List of operations for the role.
-	*/
-	Operations []string `json:"operations,omitempty"`
+	*/Operations []string `json:"operations,omitempty"`
 	/*
 	  Project reference for the role.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Role) MarshalJSON() ([]byte, error) {
@@ -8597,101 +8170,76 @@ func NewRole() *Role {
 }
 
 type RoleConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of Accessible clients for the role.
-	*/
-	AccessibleClients []string `json:"accessibleClients,omitempty"`
+	*/AccessibleClients []string `json:"accessibleClients,omitempty"`
 	/*
 	  Count of Accessible clients for the role.
-	*/
-	AccessibleClientsCount *int `json:"accessibleClientsCount,omitempty"`
+	*/AccessibleClientsCount *int `json:"accessibleClientsCount,omitempty"`
 	/*
 	  List of Accessible Entity Types for the role.
-	*/
-	AccessibleEntityTypes []string `json:"accessibleEntityTypes,omitempty"`
+	*/AccessibleEntityTypes []string `json:"accessibleEntityTypes,omitempty"`
 	/*
 	  Count of Accessible Entity Types for the role.
-	*/
-	AccessibleEntityTypesCount *int `json:"accessibleEntityTypesCount,omitempty"`
+	*/AccessibleEntityTypesCount *int `json:"accessibleEntityTypesCount,omitempty"`
 	/*
 	  Deprecated: This field is no longer supported and will always return -1. Previously represented the number of user groups assigned to the given role.
-	*/
-	AssignedUserGroupsCount *int64 `json:"assignedUserGroupsCount,omitempty"`
+	*/AssignedUserGroupsCount *int64 `json:"assignedUserGroupsCount,omitempty"`
 	/*
 	  Deprecated: This field is no longer supported and will always return -1. Previously represented the number of users assigned to the given role.
-	*/
-	AssignedUsersCount *int64 `json:"assignedUsersCount,omitempty"`
+	*/AssignedUsersCount *int64 `json:"assignedUsersCount,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the role.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the role.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the role.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name of the role.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  Flag identifying if the role is internal or not.
-	*/
-	IsInternal *bool `json:"isInternal,omitempty"`
+	*/IsInternal *bool `json:"isInternal,omitempty"`
 	/*
 	  Flag indicating if the role is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag identifying if the role is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The time when the role was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  Old IUN of the role.
-	*/
-	LegacyRole *string `json:"legacyRole,omitempty"`
+	*/LegacyRole *string `json:"legacyRole,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links                     []import1.ApiLink            `json:"links,omitempty"`
 	OperationSchemaChangeImpact *OperationSchemaChangeImpact `json:"operationSchemaChangeImpact,omitempty"`
 	/*
 	  List of operations for the role.
-	*/
-	Operations []string `json:"operations,omitempty"`
+	*/Operations []string `json:"operations,omitempty"`
 	/*
 	  Project reference for the role.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RoleConfig) MarshalJSON() ([]byte, error) {
@@ -8871,61 +8419,46 @@ func NewRoleConfig() *RoleConfig {
 Role membership information.
 */
 type RoleMembership struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or Service who created the role membership.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the role membership.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External identifier of the identity (user or group) associated with the role membership.
-	*/
-	IdentityExtId *string `json:"identityExtId,omitempty"`
-
-	IdentityType *RmIdentityType `json:"identityType,omitempty"`
+	*/IdentityExtId *string         `json:"identityExtId,omitempty"`
+	IdentityType    *RmIdentityType `json:"identityType,omitempty"`
 	/*
 	  External Identifier of the identity provider associated with the role membership.
-	*/
-	IdpExtId *string `json:"idpExtId,omitempty"`
+	*/IdpExtId *string `json:"idpExtId,omitempty"`
 	/*
 	  Last updated time of the role membership.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  External identifier of the project associated with the role membership.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Role associated with the role membership.
-	*/
-	RoleExtId *string `json:"roleExtId,omitempty"`
+	*/RoleExtId *string `json:"roleExtId,omitempty"`
 	/*
 	  Display name of the scope template for the authorization policy created via the role membership.
-	*/
-	ScopeTemplateName *string `json:"scopeTemplateName,omitempty"`
+	*/ScopeTemplateName *string `json:"scopeTemplateName,omitempty"`
 	/*
 	  Name Value pairs to substitute in the scope template variables referenced by the role membership.
-	*/
-	ScopeTemplateNameValues []import3.KVPair `json:"scopeTemplateNameValues,omitempty"`
+	*/ScopeTemplateNameValues []import3.KVPair `json:"scopeTemplateNameValues,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RoleMembership) MarshalJSON() ([]byte, error) {
@@ -9060,63 +8593,47 @@ func NewRoleMembership() *RoleMembership {
 }
 
 type RoleMembershipProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or Service who created the role membership.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the role membership.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  External identifier of the identity (user or group) associated with the role membership.
-	*/
-	IdentityExtId *string `json:"identityExtId,omitempty"`
-
-	IdentityType *RmIdentityType `json:"identityType,omitempty"`
+	*/IdentityExtId *string         `json:"identityExtId,omitempty"`
+	IdentityType    *RmIdentityType `json:"identityType,omitempty"`
 	/*
 	  External Identifier of the identity provider associated with the role membership.
-	*/
-	IdpExtId *string `json:"idpExtId,omitempty"`
+	*/IdpExtId *string `json:"idpExtId,omitempty"`
 	/*
 	  Last updated time of the role membership.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  External identifier of the project associated with the role membership.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Role associated with the role membership.
-	*/
-	RoleExtId *string `json:"roleExtId,omitempty"`
-
+	*/RoleExtId    *string         `json:"roleExtId,omitempty"`
 	RoleProjection *RoleProjection `json:"roleProjection,omitempty"`
 	/*
 	  Display name of the scope template for the authorization policy created via the role membership.
-	*/
-	ScopeTemplateName *string `json:"scopeTemplateName,omitempty"`
+	*/ScopeTemplateName *string `json:"scopeTemplateName,omitempty"`
 	/*
 	  Name Value pairs to substitute in the scope template variables referenced by the role membership.
-	*/
-	ScopeTemplateNameValues []import3.KVPair `json:"scopeTemplateNameValues,omitempty"`
+	*/ScopeTemplateNameValues []import3.KVPair `json:"scopeTemplateNameValues,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RoleMembershipProjection) MarshalJSON() ([]byte, error) {
@@ -9258,39 +8775,30 @@ func NewRoleMembershipProjection() *RoleMembershipProjection {
 Summary of role memberships for a project, including counts of identities and roles.
 */
 type RoleMembershipSummary struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Count of distinct groups in the project.
-	*/
-	GroupsCount *int64 `json:"groupsCount,omitempty"`
+	*/GroupsCount *int64 `json:"groupsCount,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  Count of distinct roles assigned in the project.
-	*/
-	RolesCount *int64 `json:"rolesCount,omitempty"`
+	*/RolesCount *int64 `json:"rolesCount,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Total count of distinct identities (users and groups) in the project.
-	*/
-	TotalIdentitiesCount *int64 `json:"totalIdentitiesCount,omitempty"`
+	*/TotalIdentitiesCount *int64 `json:"totalIdentitiesCount,omitempty"`
 	/*
 	  Count of distinct users in the project.
-	*/
-	UsersCount *int64 `json:"usersCount,omitempty"`
+	*/UsersCount *int64 `json:"usersCount,omitempty"`
 }
 
 func (p *RoleMembershipSummary) MarshalJSON() ([]byte, error) {
@@ -9398,93 +8906,70 @@ func NewRoleMembershipSummary() *RoleMembershipSummary {
 }
 
 type RoleProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of Accessible clients for the role.
-	*/
-	AccessibleClients []string `json:"accessibleClients,omitempty"`
+	*/AccessibleClients []string `json:"accessibleClients,omitempty"`
 	/*
 	  Count of Accessible clients for the role.
-	*/
-	AccessibleClientsCount *int `json:"accessibleClientsCount,omitempty"`
+	*/AccessibleClientsCount *int `json:"accessibleClientsCount,omitempty"`
 	/*
 	  List of Accessible Entity Types for the role.
-	*/
-	AccessibleEntityTypes []string `json:"accessibleEntityTypes,omitempty"`
+	*/AccessibleEntityTypes []string `json:"accessibleEntityTypes,omitempty"`
 	/*
 	  Count of Accessible Entity Types for the role.
-	*/
-	AccessibleEntityTypesCount *int `json:"accessibleEntityTypesCount,omitempty"`
+	*/AccessibleEntityTypesCount *int `json:"accessibleEntityTypesCount,omitempty"`
 	/*
 	  Deprecated: This field is no longer supported and will always return -1. Previously represented the number of user groups assigned to the given role.
-	*/
-	AssignedUserGroupsCount *int64 `json:"assignedUserGroupsCount,omitempty"`
+	*/AssignedUserGroupsCount *int64 `json:"assignedUserGroupsCount,omitempty"`
 	/*
 	  Deprecated: This field is no longer supported and will always return -1. Previously represented the number of users assigned to the given role.
-	*/
-	AssignedUsersCount *int64 `json:"assignedUsersCount,omitempty"`
+	*/AssignedUsersCount *int64 `json:"assignedUsersCount,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  User or Service Name that created the role.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the role.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the role.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name of the role.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  Flag indicating if the role is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag identifying if the role is system-defined or not.
-	*/
-	IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
+	*/IsSystemDefined *bool `json:"isSystemDefined,omitempty"`
 	/*
 	  The time when the role was last updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
-
+	*/Links                     []import1.ApiLink            `json:"links,omitempty"`
 	OperationSchemaChangeImpact *OperationSchemaChangeImpact `json:"operationSchemaChangeImpact,omitempty"`
 	/*
 	  List of operations for the role.
-	*/
-	Operations []string `json:"operations,omitempty"`
+	*/Operations []string `json:"operations,omitempty"`
 	/*
 	  Project reference for the role.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *RoleProjection) MarshalJSON() ([]byte, error) {
@@ -9656,43 +9141,33 @@ func NewRoleProjection() *RoleProjection {
 Defines a template for scoping, specifying entities and variable placeholders.
 */
 type ScopeTemplate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Service Name that created the scope template.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the scope template.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Description of the scope template.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name for the scope template.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  List of entities being scoped for the template.
-	*/
-	Entities []EntityFilter `json:"entities,omitempty"`
+	*/Entities []EntityFilter `json:"entities,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *ScopeTemplate) MarshalJSON() ([]byte, error) {
@@ -9807,15 +9282,12 @@ func NewScopeTemplate() *ScopeTemplate {
 The authorization policies config that will be seeded.
 */
 type SeedConfigAuthorizationPolicyList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The authorization policies config that will be seeded.
-	*/
-	AuthorizationPolicies []AuthorizationPolicyConfig `json:"authorizationPolicies,omitempty"`
+	*/AuthorizationPolicies []AuthorizationPolicyConfig `json:"authorizationPolicies,omitempty"`
 }
 
 func (p *SeedConfigAuthorizationPolicyList) MarshalJSON() ([]byte, error) {
@@ -9902,15 +9374,12 @@ func NewSeedConfigAuthorizationPolicyList() *SeedConfigAuthorizationPolicyList {
 The entities config that will be seeded.
 */
 type SeedConfigEntityList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The entities config that will be seeded.
-	*/
-	Entities []EntityConfig `json:"entities,omitempty"`
+	*/Entities []EntityConfig `json:"entities,omitempty"`
 }
 
 func (p *SeedConfigEntityList) MarshalJSON() ([]byte, error) {
@@ -9997,15 +9466,12 @@ func NewSeedConfigEntityList() *SeedConfigEntityList {
 The operation objects that will be seeded.
 */
 type SeedConfigOperationList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The operation objects that will be seeded.
-	*/
-	Operations []OperationConfig `json:"operations,omitempty"`
+	*/Operations []OperationConfig `json:"operations,omitempty"`
 }
 
 func (p *SeedConfigOperationList) MarshalJSON() ([]byte, error) {
@@ -10171,31 +9637,25 @@ func (e SeedConfigOperationType) Ref() *SeedConfigOperationType {
 Request body for the configuration seeding request.
 */
 type SeedConfigRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The name of the client for which the entities will be seeded.
-	*/
-	ClientName *string `json:"clientName"`
+	  The name of the client for which the entities will be seeded. (Required)
+	*/ClientName *string `json:"clientName"`
 	/*
 
-	 */
-	ConfigListItemDiscriminator_ *string `json:"$configListItemDiscriminator,omitempty"`
+	 */ConfigListItemDiscriminator_ *string `json:"$configListItemDiscriminator,omitempty"`
 	/*
-	  List of entities to be seeded.
-	*/
-	ConfigList *OneOfSeedConfigRequestConfigList `json:"configList"`
-
+	  List of entities to be seeded. (Required)
+	*/ConfigList *OneOfSeedConfigRequestConfigList `json:"configList"`
+	// (Required)
 	ConfigType *SeedConfigType `json:"configType"`
-
+	// (Required)
 	OperationType *SeedConfigOperationType `json:"operationType"`
 	/*
 	  ID of tenant for which configuration is being set up.
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *SeedConfigRequest) MarshalJSON() ([]byte, error) {
@@ -10336,15 +9796,12 @@ func (p *SeedConfigRequest) SetConfigList(v interface{}) error {
 The role objects that will be seeded.
 */
 type SeedConfigRoleList struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The role objects that will be seeded.
-	*/
-	Roles []RoleConfig `json:"roles,omitempty"`
+	*/Roles []RoleConfig `json:"roles,omitempty"`
 }
 
 func (p *SeedConfigRoleList) MarshalJSON() ([]byte, error) {
@@ -10522,27 +9979,21 @@ func (e SeedConfigType) Ref() *SeedConfigType {
 Tenant details for tenant to be onboarded to IAM.
 */
 type Tenant struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Name of tenant for which configuration is being set up.
-	*/
-	TenantName *string `json:"tenantName,omitempty"`
+	*/TenantName *string `json:"tenantName,omitempty"`
 }
 
 func (p *Tenant) MarshalJSON() ([]byte, error) {
@@ -10641,19 +10092,14 @@ func NewTenant() *Tenant {
 REST response for all response codes in API path /iam/v4.1.b3/authz/authorization-policies/{extId} Put operation
 */
 type UpdateAuthorizationPolicyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateAuthorizationPolicyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateAuthorizationPolicyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *UpdateAuthorizationPolicyApiResponse) MarshalJSON() ([]byte, error) {
@@ -10769,19 +10215,14 @@ func (p *UpdateAuthorizationPolicyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authz/roles/{extId} Put operation
 */
 type UpdateRoleApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateRoleApiResponseData `json:"data,omitempty"`
-
-	Metadata *import1.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateRoleApiResponseData `json:"data,omitempty"`
+	Metadata                  *import1.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateRoleApiResponse) MarshalJSON() ([]byte, error) {
@@ -10897,51 +10338,39 @@ func (p *UpdateRoleApiResponse) SetData(v interface{}) error {
 The list of authorization policies associated with the user who is making the API call.
 */
 type UserAuthorizationPolicy struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  Description of the Authorization Policy.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The display name for the authorization policy.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  External identifiers (UUIDs) of the domains that are linked to or governed by the authorization policy. These identifiers are used to specify which domains the policy applies to, enabling domain-specific access control and management within the system.
-	*/
-	DomainExtIds []string `json:"domainExtIds,omitempty"`
+	*/DomainExtIds []string `json:"domainExtIds,omitempty"`
 	/*
 	  The entities being qualified by the authorization policy.
-	*/
-	Entities []EntityFilter `json:"entities,omitempty"`
+	*/Entities []EntityFilter `json:"entities,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The role associated with the authorization policy.
-	*/
-	Role *string `json:"role,omitempty"`
+	*/Role *string `json:"role,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *UserAuthorizationPolicy) MarshalJSON() ([]byte, error) {
@@ -11067,39 +10496,30 @@ func NewUserAuthorizationPolicy() *UserAuthorizationPolicy {
 List the roles associated with the identity/user making the API call
 */
 type UserRole struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  The display name of the role.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The list of operations, presented as FQN, that belong to the given role, where FQN is of the format entity_type:client_name:operation_display_name(e.g. role:IAM:View_User_Role).
-	*/
-	Operations []string `json:"operations,omitempty"`
+	*/Operations []string `json:"operations,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *UserRole) MarshalJSON() ([]byte, error) {
@@ -11210,39 +10630,30 @@ func NewUserRole() *UserRole {
 }
 
 type UserRoleProjection struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Client that created the entity.
-	*/
-	ClientName *string `json:"clientName,omitempty"`
+	*/ClientName *string `json:"clientName,omitempty"`
 	/*
 	  The display name of the role.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to indicate if the entity is global or not.
-	*/
-	IsGlobal *bool `json:"isGlobal,omitempty"`
+	*/IsGlobal *bool `json:"isGlobal,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  The list of operations, presented as FQN, that belong to the given role, where FQN is of the format entity_type:client_name:operation_display_name(e.g. role:IAM:View_User_Role).
-	*/
-	Operations []string `json:"operations,omitempty"`
+	*/Operations []string `json:"operations,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *UserRoleProjection) MarshalJSON() ([]byte, error) {

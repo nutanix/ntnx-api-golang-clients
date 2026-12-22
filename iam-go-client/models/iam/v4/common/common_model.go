@@ -1,7 +1,7 @@
 /*
  * Generated file models/iam/v4/common/common_model.go.
  *
- * Product version: 4.1.3-beta-3
+ * Product version: 4.1.4-beta-3
  *
  * Part of the Nutanix Identity and Access Management APIs
  *
@@ -27,15 +27,12 @@ import (
 Base model for action API response.
 */
 type ActionBaseResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *ActionBaseResponse) MarshalJSON() ([]byte, error) {
@@ -129,13 +126,10 @@ func NewActionBaseResponse() *ActionBaseResponse {
 Schema Validation Error
 */
 type SchemaValidationError struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Error *SchemaValidationErrorMessage `json:"error,omitempty"`
+	ObjectType_    *string                       `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}        `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}        `json:"$unknownFields,omitempty"`
+	Error          *SchemaValidationErrorMessage `json:"error,omitempty"`
 }
 
 func (p *SchemaValidationError) MarshalJSON() ([]byte, error) {
@@ -222,36 +216,27 @@ func NewSchemaValidationError() *SchemaValidationError {
 Schema Validation Error Object
 */
 type SchemaValidationErrorMessage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Error code for Schema Validation Error
-	*/
-	Code *string `json:"code,omitempty"`
+	*/Code *string `json:"code,omitempty"`
 	/*
 	  The generic error message for the response
-	*/
-	Error *string `json:"error,omitempty"`
+	*/Error *string `json:"error,omitempty"`
 	/*
 	  Error group for Schema Validation error code
-	*/
-	ErrorGroup *string `json:"errorGroup,omitempty"`
+	*/ErrorGroup *string `json:"errorGroup,omitempty"`
 	/*
 	  API path on which the request was made
-	*/
-	Path *string `json:"path,omitempty"`
+	*/Path *string `json:"path,omitempty"`
 	/*
 	  The HTTP status code of the response
-	*/
-	StatusCode *int `json:"statusCode,omitempty"`
+	*/StatusCode *int `json:"statusCode,omitempty"`
 	/*
 	  Timestamp of the response
-	*/
-	Timestamp *time.Time `json:"timestamp,omitempty"`
-
+	*/Timestamp             *time.Time               `json:"timestamp,omitempty"`
 	ValidationErrorMessages []ValidationErrorMessage `json:"validationErrorMessages,omitempty"`
 }
 
@@ -363,25 +348,19 @@ func NewSchemaValidationErrorMessage() *SchemaValidationErrorMessage {
 Api Response to Schema Validation Error
 */
 type SchemaValidationErrorResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Data *SchemaValidationError `json:"data,omitempty"`
+	Data           *SchemaValidationError `json:"data,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import1.ApiLink `json:"links,omitempty"`
+	*/Links []import1.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *SchemaValidationErrorResponse) MarshalJSON() ([]byte, error) {
@@ -559,15 +538,12 @@ func (e SortOrderType) Ref() *SortOrderType {
 Schema Validation Error Message
 */
 type ValidationErrorMessage struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The detailed message for the validation error
-	*/
-	Message *string `json:"message,omitempty"`
+	*/Message *string `json:"message,omitempty"`
 }
 
 func (p *ValidationErrorMessage) MarshalJSON() ([]byte, error) {

@@ -138,46 +138,53 @@ func (api *CertificateAuthenticationProvidersServiceApi) CreateCertAuthProvider(
 		}
 	}
 
-	// Form Params
-	formParams.Add("clientCaChain", client.ParameterToString(*request.ClientCaChain, ""))
+	multipartTextFields := map[string]string{}
+	multipartJsonFields := map[string]interface{}{}
+	multipartFileFields := map[string]client.MultipartFile{}
+	multipartTextFields["clientCaChain"] = client.ParameterToString(*request.ClientCaChain, "")
 	if request.DirSvcExtID != nil {
-		formParams.Add("dirSvcExtID", client.ParameterToString(*request.DirSvcExtID, ""))
+		multipartTextFields["dirSvcExtID"] = client.ParameterToString(*request.DirSvcExtID, "")
 	}
 	if request.CertRevocationInfo != nil {
-		formParams.Add("certRevocationInfo", client.ParameterToString(*request.CertRevocationInfo, ""))
+		multipartJsonFields["certRevocationInfo"] = *request.CertRevocationInfo
 	}
-	formParams.Add("caCertFileName", client.ParameterToString(*request.CaCertFileName, ""))
-	formParams.Add("isCertAuthEnabled", client.ParameterToString(*request.IsCertAuthEnabled, ""))
+	multipartTextFields["caCertFileName"] = client.ParameterToString(*request.CaCertFileName, "")
+	multipartTextFields["isCertAuthEnabled"] = client.ParameterToString(*request.IsCertAuthEnabled, "")
 	if request.CreatedBy != nil {
-		formParams.Add("createdBy", client.ParameterToString(*request.CreatedBy, ""))
+		multipartTextFields["createdBy"] = client.ParameterToString(*request.CreatedBy, "")
 	}
 	if request.ProjectExtId != nil {
-		formParams.Add("projectExtId", client.ParameterToString(*request.ProjectExtId, ""))
+		multipartTextFields["projectExtId"] = client.ParameterToString(*request.ProjectExtId, "")
 	}
 	if request.TenantId != nil {
-		formParams.Add("tenantId", client.ParameterToString(*request.TenantId, ""))
+		multipartTextFields["tenantId"] = client.ParameterToString(*request.TenantId, "")
 	}
-	formParams.Add("name", client.ParameterToString(*request.Name, ""))
+	multipartTextFields["name"] = client.ParameterToString(*request.Name, "")
 	if request.CreatedTime != nil {
-		formParams.Add("createdTime", client.ParameterToString(*request.CreatedTime, ""))
+		multipartTextFields["createdTime"] = client.ParameterToString(*request.CreatedTime, "")
 	}
 	if request.Links != nil {
-		formParams.Add("links", client.ParameterToString(*request.Links, "multi"))
+		multipartJsonFields["links"] = *request.Links
 	}
-	formParams.Add("isCacEnabled", client.ParameterToString(*request.IsCacEnabled, ""))
+	multipartTextFields["isCacEnabled"] = client.ParameterToString(*request.IsCacEnabled, "")
 	if request.LastUpdatedTime != nil {
-		formParams.Add("lastUpdatedTime", client.ParameterToString(*request.LastUpdatedTime, ""))
+		multipartTextFields["lastUpdatedTime"] = client.ParameterToString(*request.LastUpdatedTime, "")
 	}
 	if request.ExtId != nil {
-		formParams.Add("extId", client.ParameterToString(*request.ExtId, ""))
+		multipartTextFields["extId"] = client.ParameterToString(*request.ExtId, "")
 	}
 	if request.IsSharedWithAllProjects != nil {
-		formParams.Add("isSharedWithAllProjects", client.ParameterToString(*request.IsSharedWithAllProjects, ""))
+		multipartTextFields["isSharedWithAllProjects"] = client.ParameterToString(*request.IsSharedWithAllProjects, "")
 	}
+	multipartBody, multipartContentType, err := client.BuildMultipartBody(multipartTextFields, multipartJsonFields, multipartFileFields)
+	if err != nil {
+		return nil, err
+	}
+	headerParams["Content-Type"] = multipartContentType
 
 	authNames := []string{"apiKeyAuthScheme", "basicAuthScheme"}
 
-	apiClientResponse, err := api.ApiClient.CallApiWithContext(ctx, &uri, http.MethodPost, nil, queryParams, headerParams, formParams, accepts, contentTypes, authNames)
+	apiClientResponse, err := api.ApiClient.CallApiWithContext(ctx, &uri, http.MethodPost, multipartBody, queryParams, headerParams, formParams, accepts, contentTypes, authNames)
 	if nil != err || nil == apiClientResponse {
 		return nil, err
 	}
@@ -475,46 +482,53 @@ func (api *CertificateAuthenticationProvidersServiceApi) UpdateCertAuthProviderB
 		}
 	}
 
-	// Form Params
-	formParams.Add("clientCaChain", client.ParameterToString(*request.ClientCaChain, ""))
+	multipartTextFields := map[string]string{}
+	multipartJsonFields := map[string]interface{}{}
+	multipartFileFields := map[string]client.MultipartFile{}
+	multipartTextFields["clientCaChain"] = client.ParameterToString(*request.ClientCaChain, "")
 	if request.DirSvcExtID != nil {
-		formParams.Add("dirSvcExtID", client.ParameterToString(*request.DirSvcExtID, ""))
+		multipartTextFields["dirSvcExtID"] = client.ParameterToString(*request.DirSvcExtID, "")
 	}
 	if request.CertRevocationInfo != nil {
-		formParams.Add("certRevocationInfo", client.ParameterToString(*request.CertRevocationInfo, ""))
+		multipartJsonFields["certRevocationInfo"] = *request.CertRevocationInfo
 	}
-	formParams.Add("caCertFileName", client.ParameterToString(*request.CaCertFileName, ""))
-	formParams.Add("isCertAuthEnabled", client.ParameterToString(*request.IsCertAuthEnabled, ""))
+	multipartTextFields["caCertFileName"] = client.ParameterToString(*request.CaCertFileName, "")
+	multipartTextFields["isCertAuthEnabled"] = client.ParameterToString(*request.IsCertAuthEnabled, "")
 	if request.CreatedBy != nil {
-		formParams.Add("createdBy", client.ParameterToString(*request.CreatedBy, ""))
+		multipartTextFields["createdBy"] = client.ParameterToString(*request.CreatedBy, "")
 	}
 	if request.ProjectExtId != nil {
-		formParams.Add("projectExtId", client.ParameterToString(*request.ProjectExtId, ""))
+		multipartTextFields["projectExtId"] = client.ParameterToString(*request.ProjectExtId, "")
 	}
 	if request.TenantId != nil {
-		formParams.Add("tenantId", client.ParameterToString(*request.TenantId, ""))
+		multipartTextFields["tenantId"] = client.ParameterToString(*request.TenantId, "")
 	}
-	formParams.Add("name", client.ParameterToString(*request.Name, ""))
+	multipartTextFields["name"] = client.ParameterToString(*request.Name, "")
 	if request.CreatedTime != nil {
-		formParams.Add("createdTime", client.ParameterToString(*request.CreatedTime, ""))
+		multipartTextFields["createdTime"] = client.ParameterToString(*request.CreatedTime, "")
 	}
 	if request.Links != nil {
-		formParams.Add("links", client.ParameterToString(*request.Links, "multi"))
+		multipartJsonFields["links"] = *request.Links
 	}
-	formParams.Add("isCacEnabled", client.ParameterToString(*request.IsCacEnabled, ""))
+	multipartTextFields["isCacEnabled"] = client.ParameterToString(*request.IsCacEnabled, "")
 	if request.LastUpdatedTime != nil {
-		formParams.Add("lastUpdatedTime", client.ParameterToString(*request.LastUpdatedTime, ""))
+		multipartTextFields["lastUpdatedTime"] = client.ParameterToString(*request.LastUpdatedTime, "")
 	}
 	if request.ExtId2 != nil {
-		formParams.Add("extId", client.ParameterToString(*request.ExtId2, ""))
+		multipartTextFields["extId"] = client.ParameterToString(*request.ExtId2, "")
 	}
 	if request.IsSharedWithAllProjects != nil {
-		formParams.Add("isSharedWithAllProjects", client.ParameterToString(*request.IsSharedWithAllProjects, ""))
+		multipartTextFields["isSharedWithAllProjects"] = client.ParameterToString(*request.IsSharedWithAllProjects, "")
 	}
+	multipartBody, multipartContentType, err := client.BuildMultipartBody(multipartTextFields, multipartJsonFields, multipartFileFields)
+	if err != nil {
+		return nil, err
+	}
+	headerParams["Content-Type"] = multipartContentType
 
 	authNames := []string{"apiKeyAuthScheme", "basicAuthScheme"}
 
-	apiClientResponse, err := api.ApiClient.CallApiWithContext(ctx, &uri, http.MethodPut, nil, queryParams, headerParams, formParams, accepts, contentTypes, authNames)
+	apiClientResponse, err := api.ApiClient.CallApiWithContext(ctx, &uri, http.MethodPut, multipartBody, queryParams, headerParams, formParams, accepts, contentTypes, authNames)
 	if nil != err || nil == apiClientResponse {
 		return nil, err
 	}

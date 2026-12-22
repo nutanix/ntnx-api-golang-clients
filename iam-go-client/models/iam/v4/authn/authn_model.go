@@ -1,7 +1,7 @@
 /*
  * Generated file models/iam/v4/authn/authn_model.go.
  *
- * Product version: 4.1.3-beta-3
+ * Product version: 4.1.4-beta-3
  *
  * Part of the Nutanix Identity and Access Management APIs
  *
@@ -29,19 +29,14 @@ import (
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{extId}/$actions/change-state Post operation
 */
 type ActivateUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfActivateUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfActivateUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ActivateUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -232,15 +227,12 @@ func (e AlgoType) Ref() *AlgoType {
 The API key details.
 */
 type ApiKeyDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The actual API key value, returned only during creation.
-	*/
-	ApiKey *string `json:"apiKey,omitempty"`
+	*/ApiKey *string `json:"apiKey,omitempty"`
 }
 
 func (p *ApiKeyDetails) MarshalJSON() ([]byte, error) {
@@ -406,15 +398,12 @@ func (e AuthMethodType) Ref() *AuthMethodType {
 Authentication response from validation APIs.
 */
 type AuthenticationResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Auth Code URI for redirection to mercury.
-	*/
-	AuthCodeUri *string `json:"authCodeUri,omitempty"`
+	*/AuthCodeUri *string `json:"authCodeUri,omitempty"`
 }
 
 func (p *AuthenticationResponse) MarshalJSON() ([]byte, error) {
@@ -501,12 +490,10 @@ func NewAuthenticationResponse() *AuthenticationResponse {
 The authN migration API request body.
 */
 type AuthnMigrationRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	MigrationType *AuthnMigrationType `json:"migrationType"`
 }
 
@@ -676,67 +663,50 @@ func (e AuthnMigrationType) Ref() *AuthnMigrationType {
 Information of bucket access key.
 */
 type BucketsAccessKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Access key identifier.
-	*/
-	AccessKeyId *string `json:"accessKeyId,omitempty"`
+	*/AccessKeyId *string `json:"accessKeyId,omitempty"`
 	/*
-	  Name of the bucket access key.
-	*/
-	AccessKeyName *string `json:"accessKeyName"`
+	  Name of the bucket access key. (Required)
+	*/AccessKeyName *string `json:"accessKeyName"`
 	/*
 	  External client to whom this key is allocated.
-	*/
-	AssignedTo *string `json:"assignedTo,omitempty"`
+	*/AssignedTo *string `json:"assignedTo,omitempty"`
 	/*
 	  Service account user who created the buckets access key.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time for the bucket access key.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time    `json:"createdTime,omitempty"`
+	CreationType  *CreationType `json:"creationType,omitempty"`
 	/*
 	  The expiry time of the buckets access Key.
-	*/
-	ExpiryTime *time.Time `json:"expiryTime,omitempty"`
+	*/ExpiryTime *time.Time `json:"expiryTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Entity that updated the buckets access key.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  Creation time for the bucket access key.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  This represents secret access key, which will be returned only during access key creation.
-	*/
-	SecretAccessKey *string `json:"secretAccessKey,omitempty"`
-
-	Status *BucketsAccessKeyStatusType `json:"status,omitempty"`
+	*/SecretAccessKey *string                     `json:"secretAccessKey,omitempty"`
+	Status            *BucketsAccessKeyStatusType `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  User identifier who owns the bucket access key.
-	*/
-	UserId *string `json:"userId,omitempty"`
+	*/UserId *string `json:"userId,omitempty"`
 }
 
 func (p *BucketsAccessKey) MarshalJSON() ([]byte, error) {
@@ -969,69 +939,52 @@ func (e BucketsAccessKeyStatusType) Ref() *BucketsAccessKeyStatusType {
 A certificate-based authentication provider.
 */
 type CertAuthProvider struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the uploaded CA chain file.
-	*/
-	CaCertFileName *string `json:"caCertFileName,omitempty"`
-
+	*/CaCertFileName   *string             `json:"caCertFileName,omitempty"`
 	CertRevocationInfo *CertRevocationInfo `json:"certRevocationInfo,omitempty"`
 	/*
 	  CA chain file.
-	*/
-	ClientCaChain *string `json:"clientCaChain,omitempty"`
+	*/ClientCaChain *string `json:"clientCaChain,omitempty"`
 	/*
 	  User or service who created the certificate authentication provider.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the certificate authentication provider.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  UUID of an existing directory service.
-	*/
-	DirSvcExtID *string `json:"dirSvcExtID,omitempty"`
+	*/DirSvcExtID *string `json:"dirSvcExtID,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to enable/disable certificate authentication for the current certificate-based authentication provider.
-	*/
-	IsCacEnabled *bool `json:"isCacEnabled,omitempty"`
+	*/IsCacEnabled *bool `json:"isCacEnabled,omitempty"`
 	/*
 	  Flag to enable/disable CAC for the current certificate-based authentication provider.
-	*/
-	IsCertAuthEnabled *bool `json:"isCertAuthEnabled,omitempty"`
+	*/IsCertAuthEnabled *bool `json:"isCertAuthEnabled,omitempty"`
 	/*
 	  Flag to indicate if the certificate-based authentication provider is shared with all projects.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Last updated time of the certificate authentication provider.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Unique name of the certificate-based authentication provider.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Project reference for the certificate-based authentication provider.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *CertAuthProvider) MarshalJSON() ([]byte, error) {
@@ -1179,31 +1132,24 @@ func NewCertAuthProvider() *CertAuthProvider {
 Configuration details used for determining if the client certificate is revoked.
 */
 type CertRevocationInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  List of the CRL distribution points which will be used to fetch the CRLs. For the POST/PUT APIs, you must add this attribute directly to the payload, not under the certRevocationInfo object.
-	*/
-	CrlDps []string `json:"crlDps,omitempty"`
+	*/CrlDps []string `json:"crlDps,omitempty"`
 	/*
 	  Interval in seconds at which the CRL should be fetched from the CRLDP. The default is 86400 seconds(1 day). For the POST/PUT APIs, you must add this attribute directly to the payload, not under the certRevocationInfo object.
-	*/
-	GlobalCrlRefreshInterval *int `json:"globalCrlRefreshInterval,omitempty"`
+	*/GlobalCrlRefreshInterval *int `json:"globalCrlRefreshInterval,omitempty"`
 	/*
 	  Flag to enable/disable CRL revocation check. For the POST/PUT APIs, you must add this attribute directly to the payload, not under the certRevocationInfo object.
-	*/
-	IsCrlEnabled *bool `json:"isCrlEnabled,omitempty"`
+	*/IsCrlEnabled *bool `json:"isCrlEnabled,omitempty"`
 	/*
 	  Flag to enable/disable OCSP revocation check. For the POST/PUT APIs, you must add this attribute directly to the payload, not under the certRevocationInfo object.
-	*/
-	IsOcspEnabled *bool `json:"isOcspEnabled,omitempty"`
+	*/IsOcspEnabled *bool `json:"isOcspEnabled,omitempty"`
 	/*
 	  URL of the OCSP responder used to override the URL from AIA extension. For the POST/PUT APIs, you must add this attribute directly to the payload, not under the certRevocationInfo object.
-	*/
-	OcspResponder *string `json:"ocspResponder,omitempty"`
+	*/OcspResponder *string `json:"ocspResponder,omitempty"`
 }
 
 func (p *CertRevocationInfo) MarshalJSON() ([]byte, error) {
@@ -1306,15 +1252,12 @@ func NewCertRevocationInfo() *CertRevocationInfo {
 The certificate login API request body.
 */
 type CertificateLoginRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The session ID value tracking the current login session.
-	*/
-	RelayState *string `json:"relayState"`
+	  The session ID value tracking the current login session. (Required)
+	*/RelayState *string `json:"relayState"`
 }
 
 func (p *CertificateLoginRequest) MarshalJSON() ([]byte, error) {
@@ -1408,19 +1351,14 @@ func NewCertificateLoginRequest() *CertificateLoginRequest {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/$actions/change-password Post operation
 */
 type ChangeUserPasswordApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfChangeUserPasswordApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfChangeUserPasswordApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ChangeUserPasswordApiResponse) MarshalJSON() ([]byte, error) {
@@ -1647,19 +1585,14 @@ func (e ClaimsType) Ref() *ClaimsType {
 REST response for all response codes in API path /iam/v4.1.b3/authn/directory-services/{extId}/$actions/verify-connection-status Post operation
 */
 type ConnectionDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfConnectionDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfConnectionDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *ConnectionDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -1775,19 +1708,14 @@ func (p *ConnectionDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/cert-auth-providers Post operation
 */
 type CreateCertAuthProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateCertAuthProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateCertAuthProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *CreateCertAuthProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -1903,19 +1831,14 @@ func (p *CreateCertAuthProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/directory-services Post operation
 */
 type CreateDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *CreateDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -2031,19 +1954,14 @@ func (p *CreateDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{userExtId}/keys Post operation
 */
 type CreateKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *CreateKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -2159,19 +2077,14 @@ func (p *CreateKeyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/saml-identity-providers Post operation
 */
 type CreateSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *CreateSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -2287,19 +2200,14 @@ func (p *CreateSamlIdentityProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users Post operation
 */
 type CreateUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *CreateUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -2415,19 +2323,14 @@ func (p *CreateUserApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/user-groups Post operation
 */
 type CreateUserGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfCreateUserGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfCreateUserGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *CreateUserGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -2626,19 +2529,14 @@ func (e CreationType) Ref() *CreationType {
 REST response for all response codes in API path /iam/v4.1.b3/authn/cert-auth-providers/{extId} Delete operation
 */
 type DeleteCertAuthProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteCertAuthProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteCertAuthProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DeleteCertAuthProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -2754,19 +2652,14 @@ func (p *DeleteCertAuthProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/directory-services/{extId} Delete operation
 */
 type DeleteDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *DeleteDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -2882,19 +2775,14 @@ func (p *DeleteDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/saml-identity-providers/{extId} Delete operation
 */
 type DeleteSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *DeleteSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -3010,19 +2898,14 @@ func (p *DeleteSamlIdentityProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/user-groups/{extId} Delete operation
 */
 type DeleteUserGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteUserGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                              `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteUserGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata         `json:"metadata,omitempty"`
 }
 
 func (p *DeleteUserGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -3138,19 +3021,14 @@ func (p *DeleteUserGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{userExtId}/keys/{extId} Delete operation
 */
 type DeleteUserKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfDeleteUserKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfDeleteUserKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *DeleteUserKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -3266,75 +3144,55 @@ func (p *DeleteUserKeyApiResponse) SetData(v interface{}) error {
 Information of a directory service.
 */
 type DirectoryService struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or service who created the directory service.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the directory service.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
+	*/CreatedTime *time.Time     `json:"createdTime,omitempty"`
 	DirectoryType *DirectoryType `json:"directoryType,omitempty"`
 	/*
 	  Domain name for the directory service.
-	*/
-	DomainName *string `json:"domainName,omitempty"`
+	*/DomainName *string `json:"domainName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId         *string          `json:"extId,omitempty"`
 	GroupSearchType *GroupSearchType `json:"groupSearchType,omitempty"`
 	/*
 	  Flag indicating whether the directory service is shared with all projects or not.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Last updated time of the directory service.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name for the directory service.
-	*/
-	Name *string `json:"name,omitempty"`
-
+	*/Name                *string         `json:"name,omitempty"`
 	OpenLdapConfiguration *OpenLdapConfig `json:"openLdapConfiguration,omitempty"`
 	/*
 	  Project reference for the directory service.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  Secondary URL for the directory service.
-	*/
-	SecondaryUrls []string `json:"secondaryUrls,omitempty"`
-
-	ServiceAccount *DsServiceAccount `json:"serviceAccount,omitempty"`
+	*/SecondaryUrls []string          `json:"secondaryUrls,omitempty"`
+	ServiceAccount  *DsServiceAccount `json:"serviceAccount,omitempty"`
 	/*
 	  List of projects with which the directory service is shared.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  URL for the directory service.
-	*/
-	Url *string `json:"url,omitempty"`
+	*/Url *string `json:"url,omitempty"`
 	/*
 	  List of allowed user groups for the directory service.
-	*/
-	WhiteListedGroups []string `json:"whiteListedGroups,omitempty"`
+	*/WhiteListedGroups []string `json:"whiteListedGroups,omitempty"`
 }
 
 func (p *DirectoryService) MarshalJSON() ([]byte, error) {
@@ -3489,19 +3347,15 @@ func NewDirectoryService() *DirectoryService {
 Information for directory service connection request.
 */
 type DirectoryServiceConnectionRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password to connect to the directory service.
-	*/
-	Password *string `json:"password"`
+	  Password to connect to the directory service. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  Username to connect to the directory service.
-	*/
-	Username *string `json:"username"`
+	  Username to connect to the directory service. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *DirectoryServiceConnectionRequest) MarshalJSON() ([]byte, error) {
@@ -3601,15 +3455,12 @@ func NewDirectoryServiceConnectionRequest() *DirectoryServiceConnectionRequest {
 Verify directory service connection response object.
 */
 type DirectoryServiceConnectionResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *DirectoryServiceConnectionResponse) MarshalJSON() ([]byte, error) {
@@ -3703,23 +3554,18 @@ func NewDirectoryServiceConnectionResponse() *DirectoryServiceConnectionResponse
 AD/LDAP information of the user.
 */
 type DirectoryServiceInfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  List of AD/LDAP groups having the user.
-	*/
-	Groups []DirectoryServiceInfoGroup `json:"groups"`
+	  List of AD/LDAP groups having the user. (Required)
+	*/Groups []DirectoryServiceInfoGroup `json:"groups"`
 	/*
-	  List of AD/LDAP OUs having the given user.
-	*/
-	Ous []DirectoryServiceInfoOu `json:"ous"`
+	  List of AD/LDAP OUs having the given user. (Required)
+	*/Ous []DirectoryServiceInfoOu `json:"ous"`
 	/*
-	  External identifier of a user.
-	*/
-	UserId *string `json:"userId"`
+	  External identifier of a user. (Required)
+	*/UserId *string `json:"userId"`
 }
 
 func (p *DirectoryServiceInfo) MarshalJSON() ([]byte, error) {
@@ -3825,27 +3671,21 @@ func NewDirectoryServiceInfo() *DirectoryServiceInfo {
 Information of AD group having the user.
 */
 type DirectoryServiceInfoGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the group.
-	*/
-	Name *string `json:"name"`
+	  Name of the group. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DirectoryServiceInfoGroup) MarshalJSON() ([]byte, error) {
@@ -3951,27 +3791,21 @@ func NewDirectoryServiceInfoGroup() *DirectoryServiceInfoGroup {
 Information of OUs having the user.
 */
 type DirectoryServiceInfoOu struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Name of the OU.
-	*/
-	Name *string `json:"name"`
+	  Name of the OU. (Required)
+	*/Name *string `json:"name"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *DirectoryServiceInfoOu) MarshalJSON() ([]byte, error) {
@@ -4077,19 +3911,15 @@ func NewDirectoryServiceInfoOu() *DirectoryServiceInfoOu {
 Information of searched attributes.
 */
 type DirectoryServiceSearchAttribute struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Name of the attribute.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Value of the attribute.
-	*/
-	Values []string `json:"values,omitempty"`
+	*/Values []string `json:"values,omitempty"`
 }
 
 func (p *DirectoryServiceSearchAttribute) MarshalJSON() ([]byte, error) {
@@ -4180,25 +4010,19 @@ func NewDirectoryServiceSearchAttribute() *DirectoryServiceSearchAttribute {
 Information of single search entity.
 */
 type DirectoryServiceSearchEntity struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
-	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	Attributes []DirectoryServiceSearchAttribute `json:"attributes,omitempty"`
+	ObjectType_    *string                           `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{}            `json:"$reserved,omitempty"`
+	UnknownFields_ map[string]interface{}            `json:"$unknownFields,omitempty"`
+	Attributes     []DirectoryServiceSearchAttribute `json:"attributes,omitempty"`
 	/*
 	  Type of entity either user or group.
-	*/
-	EntityType *string `json:"entityType,omitempty"`
+	*/EntityType *string `json:"entityType,omitempty"`
 	/*
 	  External identifier of the identity (if exists) in the directory service.
-	*/
-	IdentityExtId *string `json:"identityExtId,omitempty"`
+	*/IdentityExtId *string `json:"identityExtId,omitempty"`
 	/*
 	  Name of the entity in canonical format.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *DirectoryServiceSearchEntity) MarshalJSON() ([]byte, error) {
@@ -4297,27 +4121,21 @@ func NewDirectoryServiceSearchEntity() *DirectoryServiceSearchEntity {
 Information for directory search query.
 */
 type DirectoryServiceSearchQuery struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Flag indicating whether the search should be a wildcard search or not.
-	*/
-	IsWildcardSearch *bool `json:"isWildcardSearch,omitempty"`
+	*/IsWildcardSearch *bool `json:"isWildcardSearch,omitempty"`
 	/*
-	  Query string for directory service search.
-	*/
-	Query *string `json:"query"`
+	  Query string for directory service search. (Required)
+	*/Query *string `json:"query"`
 	/*
 	  Attributes returned by the search operation.
-	*/
-	ReturnedAttributes []string `json:"returnedAttributes,omitempty"`
+	*/ReturnedAttributes []string `json:"returnedAttributes,omitempty"`
 	/*
 	  Attributes for search operation. By default, the search will be performed with a common name.
-	*/
-	SearchedAttributes []string `json:"searchedAttributes,omitempty"`
+	*/SearchedAttributes []string `json:"searchedAttributes,omitempty"`
 }
 
 func (p *DirectoryServiceSearchQuery) MarshalJSON() ([]byte, error) {
@@ -4426,19 +4244,15 @@ func NewDirectoryServiceSearchQuery() *DirectoryServiceSearchQuery {
 Information of directory service search result.
 */
 type DirectoryServiceSearchResult struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Domain name for the directory service.
-	*/
-	DomainName *string `json:"domainName,omitempty"`
+	*/DomainName *string `json:"domainName,omitempty"`
 	/*
 	  Result of directory service search.
-	*/
-	SearchResults []DirectoryServiceSearchEntity `json:"searchResults,omitempty"`
+	*/SearchResults []DirectoryServiceSearchEntity `json:"searchResults,omitempty"`
 }
 
 func (p *DirectoryServiceSearchResult) MarshalJSON() ([]byte, error) {
@@ -4529,15 +4343,12 @@ func NewDirectoryServiceSearchResult() *DirectoryServiceSearchResult {
 Response for directory service share all operation.
 */
 type DirectoryServiceShareAllResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *DirectoryServiceShareAllResponse) MarshalJSON() ([]byte, error) {
@@ -4631,15 +4442,12 @@ func NewDirectoryServiceShareAllResponse() *DirectoryServiceShareAllResponse {
 Information for the share directory service request. It requires the projectExtId attribute.
 */
 type DirectoryServiceShareRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Project reference for the directory service.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  Project reference for the directory service. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 }
 
 func (p *DirectoryServiceShareRequest) MarshalJSON() ([]byte, error) {
@@ -4733,15 +4541,12 @@ func NewDirectoryServiceShareRequest() *DirectoryServiceShareRequest {
 Response for directory service share operation.
 */
 type DirectoryServiceShareResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *DirectoryServiceShareResponse) MarshalJSON() ([]byte, error) {
@@ -4835,15 +4640,12 @@ func NewDirectoryServiceShareResponse() *DirectoryServiceShareResponse {
 Response for directory service unshare all operation.
 */
 type DirectoryServiceUnshareAllResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *DirectoryServiceUnshareAllResponse) MarshalJSON() ([]byte, error) {
@@ -4937,15 +4739,12 @@ func NewDirectoryServiceUnshareAllResponse() *DirectoryServiceUnshareAllResponse
 Information for the unshare directory service request. It requires the projectExtId attribute.
 */
 type DirectoryServiceUnshareRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Project reference for the directory service.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  Project reference for the directory service. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 }
 
 func (p *DirectoryServiceUnshareRequest) MarshalJSON() ([]byte, error) {
@@ -5039,15 +4838,12 @@ func NewDirectoryServiceUnshareRequest() *DirectoryServiceUnshareRequest {
 Response for directory service unshare operation.
 */
 type DirectoryServiceUnshareResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *DirectoryServiceUnshareResponse) MarshalJSON() ([]byte, error) {
@@ -5295,19 +5091,15 @@ func (e DiscoverySubjectType) Ref() *DiscoverySubjectType {
 Information on the service account to connect to the directory service.
 */
 type DsServiceAccount struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password to connect to the directory service.
-	*/
-	Password *string `json:"password"`
+	  Password to connect to the directory service. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  Username to connect to the directory service.
-	*/
-	Username *string `json:"username"`
+	  Username to connect to the directory service. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *DsServiceAccount) MarshalJSON() ([]byte, error) {
@@ -5407,53 +5199,40 @@ func NewDsServiceAccount() *DsServiceAccount {
 Description of the OIDC provider.
 */
 type Federation struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
-	ClaimMap *FederationClaims `json:"claimMap,omitempty"`
+	ClaimMap       *FederationClaims      `json:"claimMap,omitempty"`
 	/*
 	  API key for authenticating to the OIDC provider.
-	*/
-	CloudApiKey *string `json:"cloudApiKey,omitempty"`
+	*/CloudApiKey *string `json:"cloudApiKey,omitempty"`
 	/*
 	  Provider side tenant that is registering domain.
-	*/
-	CloudTenant *string `json:"cloudTenant,omitempty"`
+	*/CloudTenant *string `json:"cloudTenant,omitempty"`
 	/*
 	  User or service who created the OIDC provider.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the OIDC provider.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  IDP attached to the users of the OIDC provider.
-	*/
-	IdpId *string `json:"idpId,omitempty"`
+	*/IdpId *string `json:"idpId,omitempty"`
 	/*
 	  Last updated time of the OIDC provider.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  Well known URL of the OIDC provider.
-	*/
-	WellKnownConfig *string `json:"wellKnownConfig,omitempty"`
+	*/WellKnownConfig *string `json:"wellKnownConfig,omitempty"`
 }
 
 func (p *Federation) MarshalJSON() ([]byte, error) {
@@ -5580,19 +5359,15 @@ func NewFederation() *Federation {
 Mapping of claims from IAM to the OIDC provider.
 */
 type FederationClaims struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Email of the federation claim.
-	*/
-	Email *string `json:"email,omitempty"`
+	*/Email *string `json:"email,omitempty"`
 	/*
 	  Name of the federation claim.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 }
 
 func (p *FederationClaims) MarshalJSON() ([]byte, error) {
@@ -5683,19 +5458,14 @@ func NewFederationClaims() *FederationClaims {
 REST response for all response codes in API path /iam/v4.1.b3/authn/cert-auth-providers/{extId} Get operation
 */
 type GetCertAuthProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetCertAuthProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetCertAuthProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetCertAuthProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -5811,19 +5581,14 @@ func (p *GetCertAuthProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/directory-services/{extId} Get operation
 */
 type GetDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *GetDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -5939,19 +5704,14 @@ func (p *GetDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/saml-identity-providers/{extId} Get operation
 */
 type GetSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *GetSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -6067,19 +5827,14 @@ func (p *GetSamlIdentityProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/saml-identity-providers/{extId}/sp-metadata Get operation
 */
 type GetSamlIdpSpMetadataApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSamlIdpSpMetadataApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                   `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSamlIdpSpMetadataApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata              `json:"metadata,omitempty"`
 }
 
 func (p *GetSamlIdpSpMetadataApiResponse) MarshalJSON() ([]byte, error) {
@@ -6195,19 +5950,14 @@ func (p *GetSamlIdpSpMetadataApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/saml-sp-metadata Get operation
 */
 type GetSamlSpMetadataApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetSamlSpMetadataApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetSamlSpMetadataApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *GetSamlSpMetadataApiResponse) MarshalJSON() ([]byte, error) {
@@ -6323,19 +6073,14 @@ func (p *GetSamlSpMetadataApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{extId} Get operation
 */
 type GetUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata `json:"metadata,omitempty"`
 }
 
 func (p *GetUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -6451,19 +6196,14 @@ func (p *GetUserApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/user-groups/{extId} Get operation
 */
 type GetUserGroupApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetUserGroupApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetUserGroupApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *GetUserGroupApiResponse) MarshalJSON() ([]byte, error) {
@@ -6579,19 +6319,14 @@ func (p *GetUserGroupApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{userExtId}/keys/{extId} Get operation
 */
 type GetUserKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetUserKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetUserKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *GetUserKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -6707,19 +6442,14 @@ func (p *GetUserKeyApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/welcome-banner Get operation
 */
 type GetWelcomeBannerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfGetWelcomeBannerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                               `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfGetWelcomeBannerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata          `json:"metadata,omitempty"`
 }
 
 func (p *GetWelcomeBannerApiResponse) MarshalJSON() ([]byte, error) {
@@ -6926,27 +6656,21 @@ func (e GrantType) Ref() *GrantType {
 Information on a group of users.
 */
 type Group struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  The name of group.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Group) MarshalJSON() ([]byte, error) {
@@ -7207,32 +6931,24 @@ func (e GroupType) Ref() *GroupType {
 Information of the IDP.
 */
 type IdpMetadata struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Certificate for verification.
-	*/
-	Certificate *string `json:"certificate"`
+	  Certificate for verification. (Required)
+	*/Certificate *string `json:"certificate"`
 	/*
-	  Entity identifier of identity provider.
-	*/
-	EntityId *string `json:"entityId"`
+	  Entity identifier of identity provider. (Required)
+	*/EntityId *string `json:"entityId"`
 	/*
 	  Error URL of the identity provider.
-	*/
-	ErrorUrl *string `json:"errorUrl,omitempty"`
+	*/ErrorUrl *string `json:"errorUrl,omitempty"`
 	/*
-	  Login URL of the identity provider.
-	*/
-	LoginUrl *string `json:"loginUrl"`
+	  Login URL of the identity provider. (Required)
+	*/LoginUrl *string `json:"loginUrl"`
 	/*
 	  Logout URL of the identity provider.
-	*/
-	LogoutUrl *string `json:"logoutUrl,omitempty"`
-
+	*/LogoutUrl        *string             `json:"logoutUrl,omitempty"`
 	NameIdPolicyFormat *NameIdPolicyFormat `json:"nameIdPolicyFormat,omitempty"`
 }
 
@@ -7442,73 +7158,55 @@ func (e IdpType) Ref() *IdpType {
 Credentials in the form of a unique random key for the users.
 */
 type Key struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  External client to whom the key is allocated.
-	*/
-	AssignedTo *string `json:"assignedTo,omitempty"`
+	*/AssignedTo *string `json:"assignedTo,omitempty"`
 	/*
 	  User or service who created the key.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  The creation time of the key.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time    `json:"createdTime,omitempty"`
+	CreationType  *CreationType `json:"creationType,omitempty"`
 	/*
 	  Brief description of the key.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  The time when the key will expire.
-	*/
-	ExpiryTime *time.Time `json:"expiryTime,omitempty"`
+	*/ExpiryTime *time.Time `json:"expiryTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 
-	 */
-	KeyDetailsItemDiscriminator_ *string `json:"$keyDetailsItemDiscriminator,omitempty"`
+	 */KeyDetailsItemDiscriminator_ *string `json:"$keyDetailsItemDiscriminator,omitempty"`
 	/*
 	  Details specific to type of the key.
-	*/
-	KeyDetails *OneOfKeyKeyDetails `json:"keyDetails,omitempty"`
-
+	*/KeyDetails *OneOfKeyKeyDetails `json:"keyDetails,omitempty"`
+	// (Required)
 	KeyType *KeyKind `json:"keyType"`
 	/*
 	  User who updated the key.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  The time when the key was updated.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  The time when the key was last used.
-	*/
-	LastUsedTime *time.Time `json:"lastUsedTime,omitempty"`
+	*/LastUsedTime *time.Time `json:"lastUsedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
-	  Identifier for the key in the form of a name.
-	*/
-	Name *string `json:"name"`
-
+	  Identifier for the key in the form of a name. (Required)
+	*/Name *string    `json:"name"`
 	Status *KeyStatus `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Key) MarshalJSON() ([]byte, error) {
@@ -7772,15 +7470,12 @@ func (e KeyKind) Ref() *KeyKind {
 Migrate keys request.
 */
 type KeyMigrationSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Number of keys to be migrated in this API call.
-	*/
-	MaxKeyCount *int `json:"maxKeyCount"`
+	  Number of keys to be migrated in this API call. (Required)
+	*/MaxKeyCount *int `json:"maxKeyCount"`
 }
 
 func (p *KeyMigrationSpec) MarshalJSON() ([]byte, error) {
@@ -8032,19 +7727,14 @@ func (e KeyType) Ref() *KeyType {
 REST response for all response codes in API path /iam/v4.1.b3/authn/cert-auth-providers Get operation
 */
 type ListCertAuthProvidersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListCertAuthProvidersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListCertAuthProvidersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListCertAuthProvidersApiResponse) MarshalJSON() ([]byte, error) {
@@ -8160,19 +7850,14 @@ func (p *ListCertAuthProvidersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/directory-services Get operation
 */
 type ListDirectoryServicesApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListDirectoryServicesApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListDirectoryServicesApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ListDirectoryServicesApiResponse) MarshalJSON() ([]byte, error) {
@@ -8288,19 +7973,14 @@ func (p *ListDirectoryServicesApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/login-providers Get operation
 */
 type ListLoginProvidersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListLoginProvidersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                 `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListLoginProvidersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata            `json:"metadata,omitempty"`
 }
 
 func (p *ListLoginProvidersApiResponse) MarshalJSON() ([]byte, error) {
@@ -8416,19 +8096,14 @@ func (p *ListLoginProvidersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/saml-identity-providers Get operation
 */
 type ListSamlIdentityProvidersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListSamlIdentityProvidersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListSamlIdentityProvidersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ListSamlIdentityProvidersApiResponse) MarshalJSON() ([]byte, error) {
@@ -8544,19 +8219,14 @@ func (p *ListSamlIdentityProvidersApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/user-groups Get operation
 */
 type ListUserGroupsApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListUserGroupsApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListUserGroupsApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata        `json:"metadata,omitempty"`
 }
 
 func (p *ListUserGroupsApiResponse) MarshalJSON() ([]byte, error) {
@@ -8672,19 +8342,14 @@ func (p *ListUserGroupsApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{userExtId}/keys Get operation
 */
 type ListUserKeysApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListUserKeysApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListUserKeysApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata      `json:"metadata,omitempty"`
 }
 
 func (p *ListUserKeysApiResponse) MarshalJSON() ([]byte, error) {
@@ -8800,19 +8465,14 @@ func (p *ListUserKeysApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users Get operation
 */
 type ListUsersApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfListUsersApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfListUsersApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata   `json:"metadata,omitempty"`
 }
 
 func (p *ListUsersApiResponse) MarshalJSON() ([]byte, error) {
@@ -8928,53 +8588,40 @@ func (p *ListUsersApiResponse) SetData(v interface{}) error {
 Description of the login provider configured.
 */
 type LoginProvider struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Creation time of the login provider.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag for filtering the connectors for the UI to display.
-	*/
-	IsBrowserLoginSupported *bool `json:"isBrowserLoginSupported,omitempty"`
+	*/IsBrowserLoginSupported *bool `json:"isBrowserLoginSupported,omitempty"`
 	/*
 	  Flag indicating whether the login provider is shared with all projects or not.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Last update time of the login provider.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the login provider configured.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Project reference for the login provider.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  List of projects with which the login provider is shared.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *IdpType `json:"type,omitempty"`
+	*/TenantId *string  `json:"tenantId,omitempty"`
+	Type       *IdpType `json:"type,omitempty"`
 }
 
 func (p *LoginProvider) MarshalJSON() ([]byte, error) {
@@ -9101,65 +8748,49 @@ func NewLoginProvider() *LoginProvider {
 Request body for creating login request.
 */
 type LoginRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Approval prompt value for the login request.
-	*/
-	ApprovalPrompt *string `json:"approvalPrompt,omitempty"`
+	*/ApprovalPrompt *string `json:"approvalPrompt,omitempty"`
 	/*
 	  Audience value for the login request.
-	*/
-	Audience *string `json:"audience,omitempty"`
+	*/Audience *string `json:"audience,omitempty"`
 	/*
 	  Client identifier for the login request.
-	*/
-	ClientId *string `json:"clientId,omitempty"`
+	*/ClientId *string `json:"clientId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag to determine if service provider is enabled or not.
-	*/
-	IsServiceProviderEnabled *bool `json:"isServiceProviderEnabled,omitempty"`
+	*/IsServiceProviderEnabled *bool `json:"isServiceProviderEnabled,omitempty"`
 	/*
 	  Flag to determine if the user is logged in or not.
-	*/
-	IsUserLoggedIn *bool `json:"isUserLoggedIn,omitempty"`
+	*/IsUserLoggedIn *bool `json:"isUserLoggedIn,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Identifier for the login provider to be updated in the login request.
-	*/
-	LoginProviderId *string `json:"loginProviderId,omitempty"`
+	*/LoginProviderId *string `json:"loginProviderId,omitempty"`
 	/*
 	  Nonce value for the login request.
-	*/
-	Nonce *string `json:"nonce,omitempty"`
+	*/Nonce *string `json:"nonce,omitempty"`
 	/*
 	  Redirect URI for the login request.
-	*/
-	RedirectUri *string `json:"redirectUri,omitempty"`
-
-	ResponseType *ResponseType `json:"responseType,omitempty"`
+	*/RedirectUri *string       `json:"redirectUri,omitempty"`
+	ResponseType  *ResponseType `json:"responseType,omitempty"`
 	/*
 	  Supported scope values for the login request. The supported values are OPENID, PROFILE, EMAIL, OFFLINE_ACCESS and GROUPS. OPENID is a mandatory field.
-	*/
-	Scope []Scope `json:"scope,omitempty"`
+	*/Scope []Scope `json:"scope,omitempty"`
 	/*
 	  State value for the login request.
-	*/
-	State *string `json:"state,omitempty"`
+	*/State *string `json:"state,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *LoginRequest) MarshalJSON() ([]byte, error) {
@@ -9405,19 +9036,15 @@ func (e NameIdPolicyFormat) Ref() *NameIdPolicyFormat {
 The object key details.
 */
 type ObjectKeyDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Access key identifier.
-	*/
-	AccessKey *string `json:"accessKey,omitempty"`
+	*/AccessKey *string `json:"accessKey,omitempty"`
 	/*
 	  Secret Access Key, which will be returned during creation of the key of type OBJECT_KEY.
-	*/
-	SecretKey *string `json:"secretKey,omitempty"`
+	*/SecretKey *string `json:"secretKey,omitempty"`
 }
 
 func (p *ObjectKeyDetails) MarshalJSON() ([]byte, error) {
@@ -9508,47 +9135,37 @@ func NewObjectKeyDetails() *ObjectKeyDetails {
 The retrieved auth details.
 */
 type ObjectsAuthDetails struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  External client to whom this key is allocated.
-	*/
-	AssignedTo *string `json:"assignedTo"`
-
+	  External client to whom this key is allocated. (Required)
+	*/AssignedTo *string `json:"assignedTo"`
+	// (Required)
 	CreationType *CreationType `json:"creationType"`
 	/*
-	  Any additional user attributes obtained from the authentication provider in the form of key/value pairs.
-	*/
-	CustomClaims map[string]string `json:"customClaims"`
+	  Any additional user attributes obtained from the authentication provider in the form of key/value pairs. (Required)
+	*/CustomClaims map[string]string `json:"customClaims"`
 	/*
-	  Email ID of the user.
-	*/
-	EmailId *string `json:"emailId"`
+	  Email ID of the user. (Required)
+	*/EmailId *string `json:"emailId"`
 	/*
-	  Identifier of the IDP for the user.
-	*/
-	IdpId *string `json:"idpId"`
+	  Identifier of the IDP for the user. (Required)
+	*/IdpId *string `json:"idpId"`
 	/*
-	  This represents secret access key, which will be returned only during access key creation.
-	*/
-	SecretAccessKey *string `json:"secretAccessKey"`
+	  This represents secret access key, which will be returned only during access key creation. (Required)
+	*/SecretAccessKey *string `json:"secretAccessKey"`
 	/*
-	  ID of tenant for which configuration is being set up.
-	*/
-	TenantId *string `json:"tenantId"`
+	  ID of tenant for which configuration is being set up. (Required)
+	*/TenantId *string `json:"tenantId"`
 	/*
-	  User identifier who owns the bucket access key.
-	*/
-	UserId *string `json:"userId"`
-
+	  User identifier who owns the bucket access key. (Required)
+	*/UserId *string `json:"userId"`
+	// (Required)
 	UserType *UserType `json:"userType"`
 	/*
-	  Identifier of the user.
-	*/
-	Username *string `json:"username"`
+	  Identifier of the user. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *ObjectsAuthDetails) MarshalJSON() ([]byte, error) {
@@ -9696,15 +9313,12 @@ func NewObjectsAuthDetails() *ObjectsAuthDetails {
 The specification needed to fetch the auth details.
 */
 type ObjectsAuthSpec struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  The access key which is used to retrieve the auth details.
-	*/
-	AccessKey *string `json:"accessKey"`
+	  The access key which is used to retrieve the auth details. (Required)
+	*/AccessKey *string `json:"accessKey"`
 }
 
 func (p *ObjectsAuthSpec) MarshalJSON() ([]byte, error) {
@@ -9798,33 +9412,27 @@ func NewObjectsAuthSpec() *ObjectsAuthSpec {
 JSON Web Key that can be used to verify the signature of tokens issued by IAM.
 */
 type OidcKey struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Alg *AlgoType `json:"alg"`
 	/*
-	  Exponent for a standard PEM.
-	*/
-	E *string `json:"e"`
+	  Exponent for a standard PEM. (Required)
+	*/E *string `json:"e"`
 	/*
-	  Unique identifier of the key.
-	*/
-	Kid *string `json:"kid"`
-
+	  Unique identifier of the key. (Required)
+	*/Kid *string `json:"kid"`
+	// (Required)
 	Kty *KeyType `json:"kty"`
 	/*
-	  Modulus for a standard PEM.
-	*/
-	N *string `json:"n"`
-
+	  Modulus for a standard PEM. (Required)
+	*/N *string `json:"n"`
+	// (Required)
 	Use *UseType `json:"use"`
 	/*
-	  x509 certificate chain of the key.
-	*/
-	X5c *string `json:"x5c"`
+	  x509 certificate chain of the key. (Required)
+	*/X5c *string `json:"x5c"`
 }
 
 func (p *OidcKey) MarshalJSON() ([]byte, error) {
@@ -10045,105 +9653,78 @@ func (e OidcSubjectType) Ref() *OidcSubjectType {
 IAM OpenID userinfo response.
 */
 type OidcUserinfo struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  UUID V5 of the authentication connector that was used to verify the credentials of the user.
-	*/
-	ConnectorId *string `json:"connectorId,omitempty"`
+	*/ConnectorId *string `json:"connectorId,omitempty"`
 	/*
 	  Any additional user attributes obtained from the authentication provider in the form of key/value pairs.
-	*/
-	CustomClaims map[string]string `json:"customClaims,omitempty"`
+	*/CustomClaims map[string]string `json:"customClaims,omitempty"`
 	/*
 	  Default Landing Page for User
-	*/
-	DefaultLandingPagePath *string `json:"defaultLandingPagePath,omitempty"`
+	*/DefaultLandingPagePath *string `json:"defaultLandingPagePath,omitempty"`
 	/*
 	  Display name of the user. For LDAP and SAML users, this is set from AD config.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Email address of the subject.
-	*/
-	Email *string `json:"email,omitempty"`
+	*/Email *string `json:"email,omitempty"`
 	/*
 	  Expiration time for the identity claims in seconds since epoch.
-	*/
-	Exp *int64 `json:"exp,omitempty"`
+	*/Exp *int64 `json:"exp,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  First name of the user.
-	*/
-	FirstName *string `json:"firstName,omitempty"`
+	*/FirstName *string `json:"firstName,omitempty"`
 	/*
 	  List of groups obtained from the authentication provider for the user.
-	*/
-	Groups []Group `json:"groups,omitempty"`
+	*/Groups []Group `json:"groups,omitempty"`
 	/*
 	  Time at which the identity claims were issued in seconds since epoch.
-	*/
-	Iat *int64 `json:"iat,omitempty"`
+	*/Iat *int64 `json:"iat,omitempty"`
 	/*
 	  Boolean to indicate if the email address of end user has been verified by IAM.
-	*/
-	IsEmailVerified *bool `json:"isEmailVerified,omitempty"`
+	*/IsEmailVerified *bool `json:"isEmailVerified,omitempty"`
 	/*
 	  Base URL of the identity service which it asserts as its issuer identifier.
-	*/
-	Iss *string `json:"iss,omitempty"`
+	*/Iss *string `json:"iss,omitempty"`
 	/*
 	  Last name of the user.
-	*/
-	LastName *string `json:"lastName,omitempty"`
+	*/LastName *string `json:"lastName,omitempty"`
 	/*
 	  List of legacy Prism roles for the user.
-	*/
-	LegacyRoles []string `json:"legacyRoles,omitempty"`
+	*/LegacyRoles []string `json:"legacyRoles,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Default locale of the user.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  Middle name of the user.
-	*/
-	MiddleInitial *string `json:"middleInitial,omitempty"`
+	*/MiddleInitial *string `json:"middleInitial,omitempty"`
 	/*
 	  Display name of the user including the first and last name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Default region of the user.
-	*/
-	Region *string `json:"region,omitempty"`
-
-	Status *UserStatusType `json:"status,omitempty"`
+	*/Region *string         `json:"region,omitempty"`
+	Status   *UserStatusType `json:"status,omitempty"`
 	/*
 	  Subject identifier. A locally unique identifier for the end user.
-	*/
-	Sub *string `json:"sub,omitempty"`
-
+	*/Sub   *string          `json:"sub,omitempty"`
 	SubType *OidcSubjectType `json:"subType,omitempty"`
-
-	Tenant *Tenant `json:"tenant,omitempty"`
+	Tenant  *Tenant          `json:"tenant,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  UUID V5 created for the user by IAM.
-	*/
-	UserId *string `json:"userId,omitempty"`
+	*/UserId *string `json:"userId,omitempty"`
 }
 
 func (p *OidcUserinfo) MarshalJSON() ([]byte, error) {
@@ -10326,14 +9907,12 @@ func NewOidcUserinfo() *OidcUserinfo {
 Configuration for OpenLDAP directory service.
 */
 type OpenLdapConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	UserConfiguration *UserConfiguration `json:"userConfiguration"`
-
+	// (Required)
 	UserGroupConfiguration *UserGroupConfiguration `json:"userGroupConfiguration"`
 }
 
@@ -10434,23 +10013,18 @@ func NewOpenLdapConfig() *OpenLdapConfig {
 Information for password change of user.
 */
 type PasswordChangeRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  New password of the user.
-	*/
-	NewPassword *string `json:"newPassword"`
+	  New password of the user. (Required)
+	*/NewPassword *string `json:"newPassword"`
 	/*
-	  Current password of the user.
-	*/
-	OldPassword *string `json:"oldPassword"`
+	  Current password of the user. (Required)
+	*/OldPassword *string `json:"oldPassword"`
 	/*
-	  Identifier of the user.
-	*/
-	Username *string `json:"username"`
+	  Identifier of the user. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *PasswordChangeRequest) MarshalJSON() ([]byte, error) {
@@ -10556,15 +10130,12 @@ func NewPasswordChangeRequest() *PasswordChangeRequest {
 Change user password response object.
 */
 type PasswordChangeResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *PasswordChangeResponse) MarshalJSON() ([]byte, error) {
@@ -10658,15 +10229,12 @@ func NewPasswordChangeResponse() *PasswordChangeResponse {
 Information for password reset of user.
 */
 type PasswordResetRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  New password of the user.
-	*/
-	NewPassword *string `json:"newPassword"`
+	  New password of the user. (Required)
+	*/NewPassword *string `json:"newPassword"`
 }
 
 func (p *PasswordResetRequest) MarshalJSON() ([]byte, error) {
@@ -10760,15 +10328,12 @@ func NewPasswordResetRequest() *PasswordResetRequest {
 User password reset response.
 */
 type PasswordResetResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *PasswordResetResponse) MarshalJSON() ([]byte, error) {
@@ -10862,61 +10427,46 @@ func NewPasswordResetResponse() *PasswordResetResponse {
 Connector for the propagated identity providers from NC.
 */
 type PropagatedConnector struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or service who created the propagated connector.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the propagated connector.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Domain name for the directory service.
-	*/
-	DomainName *string `json:"domainName,omitempty"`
+	*/DomainName *string `json:"domainName,omitempty"`
 	/*
 	  Entity identifier of identity provider.
-	*/
-	EntityId *string `json:"entityId,omitempty"`
+	*/EntityId *string `json:"entityId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  Flag indicating whether the propagated connector is shared with all projects or not.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Last updated time of the propagated connector.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the propagated identity provider which is used as the connector name.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Project reference for the propagated connector.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  List of projects with which the propagated connector is shared.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	Type *IdpType `json:"type,omitempty"`
+	*/TenantId *string  `json:"tenantId,omitempty"`
+	Type       *IdpType `json:"type,omitempty"`
 }
 
 func (p *PropagatedConnector) MarshalJSON() ([]byte, error) {
@@ -11051,19 +10601,14 @@ func NewPropagatedConnector() *PropagatedConnector {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{extId}/$actions/reset-password Post operation
 */
 type ResetUserPasswordApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfResetUserPasswordApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfResetUserPasswordApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata           `json:"metadata,omitempty"`
 }
 
 func (p *ResetUserPasswordApiResponse) MarshalJSON() ([]byte, error) {
@@ -11262,19 +10807,14 @@ func (e ResponseType) Ref() *ResponseType {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{userExtId}/keys/{extId}/$actions/revoke Post operation
 */
 type RevokeUserKeyApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfRevokeUserKeyApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                            `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfRevokeUserKeyApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata       `json:"metadata,omitempty"`
 }
 
 func (p *RevokeUserKeyApiResponse) MarshalJSON() ([]byte, error) {
@@ -11390,95 +10930,71 @@ func (p *RevokeUserKeyApiResponse) SetData(v interface{}) error {
 Information of SAML IDP.
 */
 type SamlIdentityProvider struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or service who created the SAML identity provider.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the SAML identity provider.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  SAML assertions for a list of custom attribute elements.
-	*/
-	CustomAttributes []string `json:"customAttributes,omitempty"`
+	*/CustomAttributes []string `json:"customAttributes,omitempty"`
 	/*
 	  SAML assertion email attribute element.
-	*/
-	EmailAttribute *string `json:"emailAttribute,omitempty"`
+	*/EmailAttribute *string `json:"emailAttribute,omitempty"`
 	/*
 	  It will be used as an issuer in SAML authnRequest.
-	*/
-	EntityIssuer *string `json:"entityIssuer,omitempty"`
+	*/EntityIssuer *string `json:"entityIssuer,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  SAML assertion groups attribute element.
-	*/
-	GroupsAttribute *string `json:"groupsAttribute,omitempty"`
+	*/GroupsAttribute *string `json:"groupsAttribute,omitempty"`
 	/*
 	  Delimiter is used to split the value of an attribute into multiple groups.
-	*/
-	GroupsDelim *string `json:"groupsDelim,omitempty"`
-
-	IdpMetadata *IdpMetadata `json:"idpMetadata,omitempty"`
+	*/GroupsDelim *string      `json:"groupsDelim,omitempty"`
+	IdpMetadata   *IdpMetadata `json:"idpMetadata,omitempty"`
 	/*
 	  Metadata URL that provides IDP details.
-	*/
-	IdpMetadataUrl *string `json:"idpMetadataUrl,omitempty"`
+	*/IdpMetadataUrl *string `json:"idpMetadataUrl,omitempty"`
 	/*
 	  Base64 encoded metadata in XML format with IDP details.
-	*/
-	IdpMetadataXml *string `json:"idpMetadataXml,omitempty"`
+	*/IdpMetadataXml *string `json:"idpMetadataXml,omitempty"`
 	/*
 	  Flag indicating whether the SAML identity provider is shared with all projects or not.
-	*/
-	IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
+	*/IsSharedWithAllProjects *bool `json:"isSharedWithAllProjects,omitempty"`
 	/*
 	  Flag indicating signing of SAML authnRequests.
-	*/
-	IsSignedAuthnReqEnabled *bool `json:"isSignedAuthnReqEnabled,omitempty"`
+	*/IsSignedAuthnReqEnabled *bool `json:"isSignedAuthnReqEnabled,omitempty"`
 	/*
 	  Last updated time of the SAML identity provider.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Unique name of the IDP.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  Project reference for the SAML identity provider.
-	*/
-	ProjectExtId *string `json:"projectExtId,omitempty"`
+	*/ProjectExtId *string `json:"projectExtId,omitempty"`
 	/*
 	  The URL to redirect the user after successful authentication. Use this optional input when the user needs to be redirected to a different URL other than the default, such as when the PC is behind a reverse proxy and the user needs to be redirected to the reverse proxy URL instead of the PC URL.
-	*/
-	RedirectURL *string `json:"redirectURL,omitempty"`
-
+	*/RedirectURL            *string                `json:"redirectURL,omitempty"`
 	RequestSigningCredential *SamlSigningCredential `json:"requestSigningCredential,omitempty"`
 	/*
 	  List of projects with which the SAML identity provider is shared.
-	*/
-	SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
+	*/SharedWithProjects []string `json:"sharedWithProjects,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 	/*
 	  SAML assertion username attribute element.
-	*/
-	UsernameAttribute *string `json:"usernameAttribute,omitempty"`
+	*/UsernameAttribute *string `json:"usernameAttribute,omitempty"`
 }
 
 func (p *SamlIdentityProvider) MarshalJSON() ([]byte, error) {
@@ -11654,15 +11170,12 @@ func NewSamlIdentityProvider() *SamlIdentityProvider {
 Response for SAML identity provider share all operation.
 */
 type SamlIdentityProviderShareAllResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *SamlIdentityProviderShareAllResponse) MarshalJSON() ([]byte, error) {
@@ -11756,15 +11269,12 @@ func NewSamlIdentityProviderShareAllResponse() *SamlIdentityProviderShareAllResp
 Information for the share SAML identity provider request. It requires the projectExtId attribute.
 */
 type SamlIdentityProviderShareRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Project reference for the SAML identity provider.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  Project reference for the SAML identity provider. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 }
 
 func (p *SamlIdentityProviderShareRequest) MarshalJSON() ([]byte, error) {
@@ -11858,15 +11368,12 @@ func NewSamlIdentityProviderShareRequest() *SamlIdentityProviderShareRequest {
 Response for SAML identity provider share operation.
 */
 type SamlIdentityProviderShareResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *SamlIdentityProviderShareResponse) MarshalJSON() ([]byte, error) {
@@ -11960,15 +11467,12 @@ func NewSamlIdentityProviderShareResponse() *SamlIdentityProviderShareResponse {
 Response for SAML identity provider unshare all operation.
 */
 type SamlIdentityProviderUnshareAllResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *SamlIdentityProviderUnshareAllResponse) MarshalJSON() ([]byte, error) {
@@ -12062,15 +11566,12 @@ func NewSamlIdentityProviderUnshareAllResponse() *SamlIdentityProviderUnshareAll
 Information for the unshare SAML identity provider request. It requires the projectExtId attribute.
 */
 type SamlIdentityProviderUnshareRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Project reference for the SAML identity provider.
-	*/
-	ProjectExtId *string `json:"projectExtId"`
+	  Project reference for the SAML identity provider. (Required)
+	*/ProjectExtId *string `json:"projectExtId"`
 }
 
 func (p *SamlIdentityProviderUnshareRequest) MarshalJSON() ([]byte, error) {
@@ -12164,15 +11665,12 @@ func NewSamlIdentityProviderUnshareRequest() *SamlIdentityProviderUnshareRequest
 Response for SAML identity provider unshare operation.
 */
 type SamlIdentityProviderUnshareResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *SamlIdentityProviderUnshareResponse) MarshalJSON() ([]byte, error) {
@@ -12266,27 +11764,21 @@ func NewSamlIdentityProviderUnshareResponse() *SamlIdentityProviderUnshareRespon
 Credential containing the private key and public certificate used for signing and verifying SAML Authentication and Single Logout requests."
 */
 type SamlSigningCredential struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  The timestamp when the certificate becomes active.
-	*/
-	CertActivationDate *time.Time `json:"certActivationDate,omitempty"`
+	*/CertActivationDate *time.Time `json:"certActivationDate,omitempty"`
 	/*
 	  The timestamp when the certificate expires.
-	*/
-	CertExpiryDate *time.Time `json:"certExpiryDate,omitempty"`
+	*/CertExpiryDate *time.Time `json:"certExpiryDate,omitempty"`
 	/*
 	  PEM-encoded RSA private key used to sign the SAML Authentication and Single Logout Requests.
-	*/
-	PrivateKey *string `json:"privateKey,omitempty"`
+	*/PrivateKey *string `json:"privateKey,omitempty"`
 	/*
 	  Public certificate used by an identity provider to verify the signature of the SAML Authentication and Single Logout Requests.
-	*/
-	PublicCertificate *string `json:"publicCertificate,omitempty"`
+	*/PublicCertificate *string `json:"publicCertificate,omitempty"`
 }
 
 func (p *SamlSigningCredential) MarshalJSON() ([]byte, error) {
@@ -12564,19 +12056,14 @@ func (e ScopesType) Ref() *ScopesType {
 REST response for all response codes in API path /iam/v4.1.b3/authn/directory-services/{extId}/$actions/search Post operation
 */
 type SearchDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfSearchDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfSearchDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *SearchDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -12692,19 +12179,14 @@ func (p *SearchDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/directory-service/{extId}/$actions/share-all Post operation
 */
 type ShareAllDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShareAllDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                       `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShareAllDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                  `json:"metadata,omitempty"`
 }
 
 func (p *ShareAllDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -12820,19 +12302,14 @@ func (p *ShareAllDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/saml-identity-provider/{extId}/$actions/share-all Post operation
 */
 type ShareAllSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShareAllSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                           `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShareAllSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                      `json:"metadata,omitempty"`
 }
 
 func (p *ShareAllSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -12948,19 +12425,14 @@ func (p *ShareAllSamlIdentityProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/directory-service/{extId}/$actions/share Post operation
 */
 type ShareDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShareDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                    `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShareDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata               `json:"metadata,omitempty"`
 }
 
 func (p *ShareDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -13076,19 +12548,14 @@ func (p *ShareDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/saml-identity-provider/{extId}/$actions/share Post operation
 */
 type ShareSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfShareSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                        `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfShareSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                   `json:"metadata,omitempty"`
 }
 
 func (p *ShareSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -13358,19 +12825,15 @@ func (e SubjectType) Ref() *SubjectType {
 System configuration resource.
 */
 type SystemConfig struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Last update time for the system configuration.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
-	  Name Value Pair of the system configuration.
-	*/
-	NameValuePair []import3.KVPair `json:"nameValuePair"`
+	  Name Value Pair of the system configuration. (Required)
+	*/NameValuePair []import3.KVPair `json:"nameValuePair"`
 }
 
 func (p *SystemConfig) MarshalJSON() ([]byte, error) {
@@ -13468,27 +12931,21 @@ func NewSystemConfig() *SystemConfig {
 Information regarding the tenant that the user belongs to.
 */
 type Tenant struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Name of the tenant that the user belongs to.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *Tenant) MarshalJSON() ([]byte, error) {
@@ -13587,58 +13044,44 @@ func NewTenant() *Tenant {
 Information of the OIDC Token request.
 */
 type TokenRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Audience for the OIDC token request.
-	*/
-	Audience *string `json:"audience,omitempty"`
+	*/Audience *string `json:"audience,omitempty"`
 	/*
 	  Client assertion for the OIDC token request.
-	*/
-	ClientAssertion *string `json:"client_assertion,omitempty"`
+	*/ClientAssertion *string `json:"client_assertion,omitempty"`
 	/*
 	  Client assertion type for the OIDC token request.
-	*/
-	ClientAssertionType *string `json:"client_assertion_type,omitempty"`
+	*/ClientAssertionType *string `json:"client_assertion_type,omitempty"`
 	/*
-	  Client identifier for the OIDC token request.
-	*/
-	ClientId *string `json:"client_id"`
+	  Client identifier for the OIDC token request. (Required)
+	*/ClientId *string `json:"client_id"`
 	/*
 	  Code for the OIDC token.
-	*/
-	Code *string `json:"code,omitempty"`
+	*/Code *string `json:"code,omitempty"`
 	/*
 	  Connector identifier for the connector of a user.
-	*/
-	ConnectorId *string `json:"connector_id,omitempty"`
-
+	*/ConnectorId *string `json:"connector_id,omitempty"`
+	// (Required)
 	GrantType *GrantType `json:"grant_type"`
 	/*
 	  Non-tenant issuer for the OIDC token request.
-	*/
-	NonTenantIssuer *string `json:"non_tenant_issuer,omitempty"`
+	*/NonTenantIssuer *string `json:"non_tenant_issuer,omitempty"`
 	/*
 	  Redirect URI for the OIDC token request.
-	*/
-	RedirectUri *string `json:"redirect_uri,omitempty"`
+	*/RedirectUri *string `json:"redirect_uri,omitempty"`
 	/*
 	  Request token to get the OIDC token.
-	*/
-	RefreshToken *string `json:"refresh_token,omitempty"`
+	*/RefreshToken *string `json:"refresh_token,omitempty"`
 	/*
 	  Scopes for the OIDC token.
-	*/
-	Scope *string `json:"scope,omitempty"`
+	*/Scope *string `json:"scope,omitempty"`
 	/*
 	  Subject token for the OIDC token request.
-	*/
-	SubjectToken *string `json:"subject_token,omitempty"`
-
+	*/SubjectToken   *string      `json:"subject_token,omitempty"`
 	SubjectTokenType *SubjectType `json:"subject_token_type,omitempty"`
 }
 
@@ -13783,19 +13226,14 @@ func NewTokenRequest() *TokenRequest {
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/directory-service/{extId}/$actions/unshare-all Post operation
 */
 type UnshareAllDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnshareAllDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnshareAllDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *UnshareAllDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -13911,19 +13349,14 @@ func (p *UnshareAllDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/saml-identity-provider/{extId}/$actions/unshare-all Post operation
 */
 type UnshareAllSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnshareAllSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                             `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnshareAllSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                        `json:"metadata,omitempty"`
 }
 
 func (p *UnshareAllSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -14039,19 +13472,14 @@ func (p *UnshareAllSamlIdentityProviderApiResponse) SetData(v interface{}) error
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/directory-service/{extId}/$actions/unshare Post operation
 */
 type UnshareDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnshareDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                      `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnshareDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                 `json:"metadata,omitempty"`
 }
 
 func (p *UnshareDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -14167,19 +13595,14 @@ func (p *UnshareDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/config/saml-identity-provider/{extId}/$actions/unshare Post operation
 */
 type UnshareSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUnshareSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                          `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUnshareSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                     `json:"metadata,omitempty"`
 }
 
 func (p *UnshareSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -14295,19 +13718,14 @@ func (p *UnshareSamlIdentityProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/cert-auth-providers/{extId} Put operation
 */
 type UpdateCertAuthProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateCertAuthProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateCertAuthProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *UpdateCertAuthProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -14423,19 +13841,14 @@ func (p *UpdateCertAuthProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/directory-services/{extId} Put operation
 */
 type UpdateDirectoryServiceApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateDirectoryServiceApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                     `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateDirectoryServiceApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                `json:"metadata,omitempty"`
 }
 
 func (p *UpdateDirectoryServiceApiResponse) MarshalJSON() ([]byte, error) {
@@ -14551,19 +13964,14 @@ func (p *UpdateDirectoryServiceApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/saml-identity-providers/{extId} Put operation
 */
 type UpdateSamlIdentityProviderApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateSamlIdentityProviderApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateSamlIdentityProviderApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata                    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateSamlIdentityProviderApiResponse) MarshalJSON() ([]byte, error) {
@@ -14679,19 +14087,14 @@ func (p *UpdateSamlIdentityProviderApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/users/{extId} Put operation
 */
 type UpdateUserApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateUserApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                         `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateUserApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata    `json:"metadata,omitempty"`
 }
 
 func (p *UpdateUserApiResponse) MarshalJSON() ([]byte, error) {
@@ -14807,19 +14210,14 @@ func (p *UpdateUserApiResponse) SetData(v interface{}) error {
 REST response for all response codes in API path /iam/v4.1.b3/authn/welcome-banner Put operation
 */
 type UpdateWelcomeBannerApiResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 
-	 */
-	DataItemDiscriminator_ *string `json:"$dataItemDiscriminator,omitempty"`
-
-	Data *OneOfUpdateWelcomeBannerApiResponseData `json:"data,omitempty"`
-
-	Metadata *import2.ApiResponseMetadata `json:"metadata,omitempty"`
+	 */DataItemDiscriminator_ *string                                  `json:"$dataItemDiscriminator,omitempty"`
+	Data                      *OneOfUpdateWelcomeBannerApiResponseData `json:"data,omitempty"`
+	Metadata                  *import2.ApiResponseMetadata             `json:"metadata,omitempty"`
 }
 
 func (p *UpdateWelcomeBannerApiResponse) MarshalJSON() ([]byte, error) {
@@ -15010,113 +14408,84 @@ func (e UseType) Ref() *UseType {
 Information of the user.
 */
 type User struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Indicates additional attributes of the user.
-	*/
-	AdditionalAttributes []import3.KVPair `json:"additionalAttributes,omitempty"`
+	*/AdditionalAttributes []import3.KVPair `json:"additionalAttributes,omitempty"`
 	/*
 	  Bucket access keys for the user.
-	*/
-	BucketsAccessKeys []BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
+	*/BucketsAccessKeys []BucketsAccessKey `json:"bucketsAccessKeys,omitempty"`
 	/*
 	  User or Service who created the user.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the user.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
-
-	CreationType *CreationType `json:"creationType,omitempty"`
+	*/CreatedTime *time.Time    `json:"createdTime,omitempty"`
+	CreationType  *CreationType `json:"creationType,omitempty"`
 	/*
 	  Default Landing Page for User
-	*/
-	DefaultLandingPagePath *string `json:"defaultLandingPagePath,omitempty"`
+	*/DefaultLandingPagePath *string `json:"defaultLandingPagePath,omitempty"`
 	/*
 	  Description of the user.
-	*/
-	Description *string `json:"description,omitempty"`
+	*/Description *string `json:"description,omitempty"`
 	/*
 	  Display name of the user. For LDAP and SAML users, this is set from AD config.
-	*/
-	DisplayName *string `json:"displayName,omitempty"`
+	*/DisplayName *string `json:"displayName,omitempty"`
 	/*
 	  Email ID of the user.
-	*/
-	EmailId *string `json:"emailId,omitempty"`
+	*/EmailId *string `json:"emailId,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
+	*/ExtId *string `json:"extId,omitempty"`
 	/*
 	  First name of the user.
-	*/
-	FirstName *string `json:"firstName,omitempty"`
+	*/FirstName *string `json:"firstName,omitempty"`
 	/*
 	  Flag indicating whether the user has object keys or not.
-	*/
-	HasObjectKeys *bool `json:"hasObjectKeys,omitempty"`
+	*/HasObjectKeys *bool `json:"hasObjectKeys,omitempty"`
 	/*
 	  Identifier of the IDP for the user.
-	*/
-	IdpId *string `json:"idpId,omitempty"`
+	*/IdpId *string `json:"idpId,omitempty"`
 	/*
 	  Flag to force the user to reset password.
-	*/
-	IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
+	*/IsForceResetPasswordEnabled *bool `json:"isForceResetPasswordEnabled,omitempty"`
 	/*
 	  The last successful login time for the user.
-	*/
-	LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
+	*/LastLoginTime *time.Time `json:"lastLoginTime,omitempty"`
 	/*
 	  Last name of the user.
-	*/
-	LastName *string `json:"lastName,omitempty"`
+	*/LastName *string `json:"lastName,omitempty"`
 	/*
 	  Last updated by this user ID.
-	*/
-	LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
+	*/LastUpdatedBy *string `json:"lastUpdatedBy,omitempty"`
 	/*
 	  The last updated time for the user.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Default locale of the user.
-	*/
-	Locale *string `json:"locale,omitempty"`
+	*/Locale *string `json:"locale,omitempty"`
 	/*
 	  Middle name of the user.
-	*/
-	MiddleInitial *string `json:"middleInitial,omitempty"`
+	*/MiddleInitial *string `json:"middleInitial,omitempty"`
 	/*
 	  Password of the user.
-	*/
-	Password *string `json:"password,omitempty"`
+	*/Password *string `json:"password,omitempty"`
 	/*
 	  Default region of the user.
-	*/
-	Region *string `json:"region,omitempty"`
-
-	Status *UserStatusType `json:"status,omitempty"`
+	*/Region *string         `json:"region,omitempty"`
+	Status   *UserStatusType `json:"status,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
-
-	UserType *UserType `json:"userType,omitempty"`
+	*/TenantId *string   `json:"tenantId,omitempty"`
+	UserType   *UserType `json:"userType,omitempty"`
 	/*
 	  Identifier of the user.
-	*/
-	Username *string `json:"username,omitempty"`
+	*/Username *string `json:"username,omitempty"`
 }
 
 func (p *User) MarshalJSON() ([]byte, error) {
@@ -15307,23 +14676,18 @@ func NewUser() *User {
 User configuration for OpenLDAP directory service.
 */
 type UserConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Object class in the OpenLDAP system that corresponds to the users.
-	*/
-	UserObjectClass *string `json:"userObjectClass"`
+	  Object class in the OpenLDAP system that corresponds to the users. (Required)
+	*/UserObjectClass *string `json:"userObjectClass"`
 	/*
-	  Base DN for user search.
-	*/
-	UserSearchBase *string `json:"userSearchBase"`
+	  Base DN for user search. (Required)
+	*/UserSearchBase *string `json:"userSearchBase"`
 	/*
-	  Unique identifier for each user that can be used in authentication.
-	*/
-	UsernameAttribute *string `json:"usernameAttribute"`
+	  Unique identifier for each user that can be used in authentication. (Required)
+	*/UsernameAttribute *string `json:"usernameAttribute"`
 }
 
 func (p *UserConfiguration) MarshalJSON() ([]byte, error) {
@@ -15429,49 +14793,37 @@ func NewUserConfiguration() *UserConfiguration {
 Information of the user group.
 */
 type UserGroup struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  User or Service who created the user group.
-	*/
-	CreatedBy *string `json:"createdBy,omitempty"`
+	*/CreatedBy *string `json:"createdBy,omitempty"`
 	/*
 	  Creation time of the user group.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Identifier for the user group in the form of a distinguished name.
-	*/
-	DistinguishedName *string `json:"distinguishedName,omitempty"`
+	*/DistinguishedName *string `json:"distinguishedName,omitempty"`
 	/*
 	  A globally unique identifier of an instance that is suitable for external consumption.
-	*/
-	ExtId *string `json:"extId,omitempty"`
-
+	*/ExtId   *string    `json:"extId,omitempty"`
 	GroupType *GroupType `json:"groupType,omitempty"`
 	/*
 	  Identifier of the IDP for the user group.
-	*/
-	IdpId *string `json:"idpId,omitempty"`
+	*/IdpId *string `json:"idpId,omitempty"`
 	/*
 	  Last updated time of the user group.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 	/*
 	  A HATEOAS style link for the response.  Each link contains a user-friendly name identifying the link and an address for retrieving the particular resource.
-	*/
-	Links []import2.ApiLink `json:"links,omitempty"`
+	*/Links []import2.ApiLink `json:"links,omitempty"`
 	/*
 	  Common Name of the user group.
-	*/
-	Name *string `json:"name,omitempty"`
+	*/Name *string `json:"name,omitempty"`
 	/*
 	  A globally unique identifier that represents the tenant that owns this entity. The system automatically assigns it, and it and is immutable from an API consumer perspective (some use cases may cause this ID to change - For instance, a use case may require the transfer of ownership of the entity, but these cases are handled automatically on the server).
-	*/
-	TenantId *string `json:"tenantId,omitempty"`
+	*/TenantId *string `json:"tenantId,omitempty"`
 }
 
 func (p *UserGroup) MarshalJSON() ([]byte, error) {
@@ -15594,27 +14946,21 @@ func NewUserGroup() *UserGroup {
 User Group configuration for OpenLDAP directory service.
 */
 type UserGroupConfiguration struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Attribute in a group that associates users to the group.
-	*/
-	GroupMemberAttribute *string `json:"groupMemberAttribute"`
+	  Attribute in a group that associates users to the group. (Required)
+	*/GroupMemberAttribute *string `json:"groupMemberAttribute"`
 	/*
-	  User attribute value that will be used in group entity to associate user to the group.
-	*/
-	GroupMemberAttributeValue *string `json:"groupMemberAttributeValue"`
+	  User attribute value that will be used in group entity to associate user to the group. (Required)
+	*/GroupMemberAttributeValue *string `json:"groupMemberAttributeValue"`
 	/*
-	  Object class in the OpenLDAP system that corresponds to groups.
-	*/
-	GroupObjectClass *string `json:"groupObjectClass"`
+	  Object class in the OpenLDAP system that corresponds to groups. (Required)
+	*/GroupObjectClass *string `json:"groupObjectClass"`
 	/*
-	  Base DN for group search.
-	*/
-	GroupSearchBase *string `json:"groupSearchBase"`
+	  Base DN for group search. (Required)
+	*/GroupSearchBase *string `json:"groupSearchBase"`
 }
 
 func (p *UserGroupConfiguration) MarshalJSON() ([]byte, error) {
@@ -15726,12 +15072,10 @@ func NewUserGroupConfiguration() *UserGroupConfiguration {
 Information to change state of user.
 */
 type UserStateUpdate struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
-
+	// (Required)
 	Status *UserStatusType `json:"status"`
 }
 
@@ -15826,15 +15170,12 @@ func NewUserStateUpdate() *UserStateUpdate {
 User state update response object.
 */
 type UserStateUpdateResponse struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Action API successful message.
-	*/
-	Message *string `json:"message"`
+	  Action API successful message. (Required)
+	*/Message *string `json:"message"`
 }
 
 func (p *UserStateUpdateResponse) MarshalJSON() ([]byte, error) {
@@ -16102,19 +15443,15 @@ func (e UserType) Ref() *UserType {
 Request body for validating credentials.
 */
 type ValidateCredentialsRequest struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
-	  Password of the user.
-	*/
-	Password *string `json:"password"`
+	  Password of the user. (Required)
+	*/Password *string `json:"password"`
 	/*
-	  Identifier of the user.
-	*/
-	Username *string `json:"username"`
+	  Identifier of the user. (Required)
+	*/Username *string `json:"username"`
 }
 
 func (p *ValidateCredentialsRequest) MarshalJSON() ([]byte, error) {
@@ -16214,27 +15551,21 @@ func NewValidateCredentialsRequest() *ValidateCredentialsRequest {
 Welcome banner API.
 */
 type WelcomeBanner struct {
-	ObjectType_ *string `json:"$objectType,omitempty"`
-
-	Reserved_ map[string]interface{} `json:"$reserved,omitempty"`
-
+	ObjectType_    *string                `json:"$objectType,omitempty"`
+	Reserved_      map[string]interface{} `json:"$reserved,omitempty"`
 	UnknownFields_ map[string]interface{} `json:"$unknownFields,omitempty"`
 	/*
 	  Content of the welcome banner.
-	*/
-	Content *string `json:"content,omitempty"`
+	*/Content *string `json:"content,omitempty"`
 	/*
 	  Creation time of the welcome banner.
-	*/
-	CreatedTime *time.Time `json:"createdTime,omitempty"`
+	*/CreatedTime *time.Time `json:"createdTime,omitempty"`
 	/*
 	  Flag to denote whether the welcome banner is enabled or not.
-	*/
-	IsEnabled *bool `json:"isEnabled,omitempty"`
+	*/IsEnabled *bool `json:"isEnabled,omitempty"`
 	/*
 	  Last updated time of the welcome banner.
-	*/
-	LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
+	*/LastUpdatedTime *time.Time `json:"lastUpdatedTime,omitempty"`
 }
 
 func (p *WelcomeBanner) MarshalJSON() ([]byte, error) {
